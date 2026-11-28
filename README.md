@@ -108,10 +108,11 @@ is reached the tile stops at the goal and its caption gives the real count.
 ### Sample sets
 
 "Charger les exemples" offers the sets that ship with the site, in groups:
-three courses for French speakers, in Dutch, English and Italian, Spanish
-basics, French, mathematics, sciences, history, geography and a few
-curiosities. Each course has twenty-six sets and about 900 words and phrases,
-on the same plan. Sets 1 to 12 lay the basics, from first words and numbers to
+three courses for French speakers, in Dutch, English and Italian, the
+vocabulary of the Knap 4 Dutch textbook, Spanish basics, French,
+mathematics, sciences, history, geography and a few curiosities. Each of
+the three courses has twenty-six sets and about 900 words and phrases, on
+the same plan. Sets 1 to 12 lay the basics, from first words and numbers to
 everyday verbs, adjectives and the small words that hold sentences together.
 Sets 13 to 26 go further: work, school, nature and weather, animals, leisure,
 shopping, travel and feelings, then telling the time, verbs that behave in
@@ -145,6 +146,14 @@ dictionaries did not confirm. Cards that share a French answer, such as dank
 je and dank u for merci, carry a hint that tells them apart, and where a word
 has two usual French renderings both are accepted, as with de jas for le
 manteau or la veste.
+
+Knap 4 has nineteen sets, one per vocabulary list of the textbook, about
+400 words and phrases, transcribed from the book with its French. Nouns
+carry their article, irregular verbs their past forms in brackets, which may
+be left out, and phrases built on an infinitive say so in their hint. A few
+words in the same list differ by a letter or two, such as aanraden and
+afraden, maxima and minima, oosten and westen: to drill them by typing, turn
+off "Tolérer les fautes de frappe".
 
 Français has four sets: the present of twelve common irregular verbs, with
 the three vous forms that do not end in -ez, grammatical homophones, given as

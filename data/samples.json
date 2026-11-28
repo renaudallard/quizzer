@@ -8,6 +8,11 @@
       "description": "Un cours en 26 jeux pour francophones, des premiers mots aux verbes irréguliers."
     },
     {
+      "id": "knap4",
+      "title": "Knap 4",
+      "description": "Le vocabulaire de Knap 4 en 19 jeux: les loisirs, le sport, la météo et les vacances."
+    },
+    {
       "id": "en",
       "title": "Anglais",
       "description": "Un cours en 26 jeux pour francophones, et les verbes irréguliers les plus courants."
@@ -3999,6 +4004,1803 @@
           "term": "de reis",
           "def": "de reizen",
           "hint": "le voyage"
+        }
+      ]
+    },
+    {
+      "id": "sample-knap4-01",
+      "group": "knap4",
+      "title": "Knap 4 · 1: Wat doen jongeren in hun vrije tijd?",
+      "description": "Sorties, musées et magasins: ce que font les jeunes de leur temps libre.",
+      "termLang": "nl",
+      "defLang": "fr",
+      "cards": [
+        {
+          "term": "beoefenen",
+          "def": "pratiquer"
+        },
+        {
+          "term": "de bioscoop",
+          "def": "le cinéma"
+        },
+        {
+          "term": "de jeugdbeweging",
+          "def": "le mouvement de jeunesse"
+        },
+        {
+          "term": "het museum (pl.: musea)",
+          "def": "le musée"
+        },
+        {
+          "term": "het muziekinstrument",
+          "def": "l'instrument de musique"
+        },
+        {
+          "term": "op stap gaan",
+          "def": "sortir"
+        },
+        {
+          "term": "het pretpark",
+          "def": "le parc d'attractions"
+        },
+        {
+          "term": "de tentoonstelling",
+          "def": "l'exposition"
+        },
+        {
+          "term": "de vrije tijd",
+          "def": "le temps libre"
+        },
+        {
+          "term": "winkelen",
+          "def": "faire les magasins"
+        }
+      ]
+    },
+    {
+      "id": "sample-knap4-02",
+      "group": "knap4",
+      "title": "Knap 4 · 2: Op zoek naar een leuke hobby",
+      "description": "Trouver un loisir qui convient, seul ou en équipe.",
+      "termLang": "nl",
+      "defLang": "fr",
+      "cards": [
+        {
+          "term": "achter het scherm zitten (zat, gezeten)",
+          "def": "être derrière l'écran"
+        },
+        {
+          "term": "beschouwen als",
+          "def": "considérer comme"
+        },
+        {
+          "term": "de bezigheid / de hobby",
+          "def": "l'occupation"
+        },
+        {
+          "term": "creatief",
+          "def": "créatif"
+        },
+        {
+          "term": "eronder lijden (leed, geleden)",
+          "def": "en pâtir"
+        },
+        {
+          "term": "fit",
+          "def": "en forme"
+        },
+        {
+          "term": "geïnteresseerd zijn in",
+          "def": "être intéressé par"
+        },
+        {
+          "term": "geschikt",
+          "def": "adapté"
+        },
+        {
+          "term": "gezond",
+          "def": "sain, sainement"
+        },
+        {
+          "term": "goed omgaan met (ging om, omgegaan)",
+          "def": "bien s'entendre avec"
+        },
+        {
+          "term": "de individuele sport",
+          "def": "le sport individuel"
+        },
+        {
+          "term": "interesse hebben voor",
+          "def": "s'intéresser à"
+        },
+        {
+          "term": "kennismaken met",
+          "def": "faire connaissance avec"
+        },
+        {
+          "term": "de kunst",
+          "def": "l'art"
+        },
+        {
+          "term": "het lichaam",
+          "def": "le corps"
+        },
+        {
+          "term": "muziek maken",
+          "def": "faire de la musique"
+        },
+        {
+          "term": "de opendeurdag",
+          "def": "la journée portes ouvertes"
+        },
+        {
+          "term": "passen",
+          "def": "convenir"
+        },
+        {
+          "term": "de proefles",
+          "def": "la séance d'essai"
+        },
+        {
+          "term": "rondhangen met (hing, gehangen)",
+          "def": "trainer avec"
+        },
+        {
+          "term": "de samenleving / de maatschappij",
+          "def": "la société"
+        },
+        {
+          "term": "samenwerken",
+          "def": "collaborer"
+        },
+        {
+          "term": "schilderen",
+          "def": "peindre"
+        },
+        {
+          "term": "de sociale netwerken",
+          "def": "les réseaux sociaux"
+        },
+        {
+          "term": "de teamsport",
+          "def": "le sport d'équipe"
+        },
+        {
+          "term": "tijd besteden aan",
+          "def": "consacrer du temps à"
+        },
+        {
+          "term": "tijd spenderen met / tijd doorbrengen met",
+          "def": "passer du temps avec"
+        },
+        {
+          "term": "toneelspelen",
+          "def": "faire du théâtre"
+        },
+        {
+          "term": "uitgesloten",
+          "def": "exclu"
+        },
+        {
+          "term": "het uithoudingsvermogen",
+          "def": "l'endurance"
+        },
+        {
+          "term": "uitproberen",
+          "def": "essayer"
+        },
+        {
+          "term": "de verslaving",
+          "def": "l'addiction"
+        },
+        {
+          "term": "waarschijnlijk",
+          "def": "probablement"
+        },
+        {
+          "term": "het zelfvertrouwen",
+          "def": "la confiance en soi"
+        },
+        {
+          "term": "zich vervelen",
+          "def": "s'ennuyer"
+        },
+        {
+          "term": "zichzelf uiten",
+          "def": "s'exprimer"
+        }
+      ]
+    },
+    {
+      "id": "sample-knap4-03",
+      "group": "knap4",
+      "title": "Knap 4 · 3: Zo zeg je het: een boodschap achterlaten",
+      "description": "Laisser un message sur une boîte vocale.",
+      "termLang": "nl",
+      "defLang": "fr",
+      "cards": [
+        {
+          "term": "Bel me terug!",
+          "def": "Rappelle-moi !"
+        },
+        {
+          "term": "de voicemail",
+          "def": "la boite vocale"
+        },
+        {
+          "term": "een boodschap achterlaten (liet achter, achtergelaten)",
+          "def": "laisser un message"
+        },
+        {
+          "term": "Ik bel je op in verband met …",
+          "def": "Je t'appelle par rapport à …"
+        },
+        {
+          "term": "Ik bel om … te …",
+          "def": "J'appelle pour …"
+        },
+        {
+          "term": "Je bent er niet.",
+          "def": "Tu n'es pas là."
+        },
+        {
+          "term": "Je bent waarschijnlijk bezig.",
+          "def": "Tu es probablement occupé(e)."
+        },
+        {
+          "term": "Je bent waarschijnlijk niet bereikbaar.",
+          "def": "Tu es probablement non joignable."
+        },
+        {
+          "term": "Je bent waarschijnlijk niet thuis.",
+          "def": "Tu es probablement pas à la maison."
+        },
+        {
+          "term": "Je bent waarschijnlijk weg.",
+          "def": "Tu es probablement parti(e)."
+        },
+        {
+          "term": "Kun je later terugbellen?",
+          "def": "Peux-tu me rappeler plus tard ?"
+        }
+      ]
+    },
+    {
+      "id": "sample-knap4-04",
+      "group": "knap4",
+      "title": "Knap 4 · 4: Zo zeg je het: iemand iets aan- en afraden",
+      "description": "Donner un conseil, recommander ou déconseiller.",
+      "termLang": "nl",
+      "defLang": "fr",
+      "cards": [
+        {
+          "term": "Als ik je een goede raad mag geven: …",
+          "def": "Si je peux te donner un bon conseil : …"
+        },
+        {
+          "term": "Als ik jou was, zou ik …",
+          "def": "Si j'étais toi, je …"
+        },
+        {
+          "term": "Het zou beter zijn niet te …",
+          "def": "Il vaut mieux ne pas …",
+          "hint": "suivi d'un infinitif"
+        },
+        {
+          "term": "Ik raad je aan … te …",
+          "def": "Je te conseille de …",
+          "hint": "suivi d'un infinitif"
+        },
+        {
+          "term": "Ik raad je af … te …",
+          "def": "Je te déconseille de …",
+          "hint": "suivi d'un infinitif"
+        },
+        {
+          "term": "Je kunt beter …",
+          "def": "Tu ferais mieux de …",
+          "hint": "suivi d'un infinitif"
+        },
+        {
+          "term": "Je zou er beter aan doen … te …",
+          "def": "Tu ferais mieux de …",
+          "hint": "suivi de te et d'un infinitif"
+        },
+        {
+          "term": "Je zou moeten …",
+          "def": "Tu devrais …",
+          "hint": "suivi d'un infinitif"
+        }
+      ]
+    },
+    {
+      "id": "sample-knap4-05",
+      "group": "knap4",
+      "title": "Knap 4 · 5: Zo zeg je het: akkoord gaan of niet",
+      "description": "Dire qu'on est d'accord, ou pas tout à fait.",
+      "termLang": "nl",
+      "defLang": "fr",
+      "cards": [
+        {
+          "term": "Ik ben het met je eens.",
+          "def": "Je suis d'accord avec toi."
+        },
+        {
+          "term": "Ik ben het niet met jullie eens.",
+          "def": "Je ne suis pas d'accord avec vous."
+        },
+        {
+          "term": "Ik ga daar niet 100 % mee akkoord.",
+          "def": "Je ne suis pas à 100 % d'accord avec ça."
+        },
+        {
+          "term": "Ik ga daar niet volledig mee akkoord.",
+          "def": "Je ne suis pas entièrement d'accord avec ça."
+        },
+        {
+          "term": "Ik ga ermee akkoord.",
+          "def": "Je suis d'accord avec ça."
+        },
+        {
+          "term": "Ik ga er niet mee akkoord.",
+          "def": "Je ne suis pas d'accord avec ça."
+        }
+      ]
+    },
+    {
+      "id": "sample-knap4-06",
+      "group": "knap4",
+      "title": "Knap 4 · 6: Jongeren doen te weinig aan sport",
+      "description": "Le sport, la santé et les clubs.",
+      "termLang": "nl",
+      "defLang": "fr",
+      "cards": [
+        {
+          "term": "aan sport doen / sporten",
+          "def": "faire du sport"
+        },
+        {
+          "term": "aanmoedigen",
+          "def": "encourager"
+        },
+        {
+          "term": "aantrekkelijk",
+          "def": "attirant"
+        },
+        {
+          "term": "bewegen (bewoog, bewogen)",
+          "def": "bouger"
+        },
+        {
+          "term": "deelnemen aan (nam deel, deelgenomen)",
+          "def": "prendre part"
+        },
+        {
+          "term": "de gezondheid",
+          "def": "la santé"
+        },
+        {
+          "term": "het druk hebben (had, gehad)",
+          "def": "être sous pression"
+        },
+        {
+          "term": "huren",
+          "def": "louer"
+        },
+        {
+          "term": "inschrijven (schreef in, ingeschreven)",
+          "def": "inscrire"
+        },
+        {
+          "term": "de jeugd",
+          "def": "la jeunesse"
+        },
+        {
+          "term": "de jongere",
+          "def": "le jeune"
+        },
+        {
+          "term": "de lichamelijke opvoeding",
+          "def": "l'éducation physique"
+        },
+        {
+          "term": "het lid (pl.: leden)",
+          "def": "le membre"
+        },
+        {
+          "term": "lijden aan (leed, geleden)",
+          "def": "souffrir de"
+        },
+        {
+          "term": "lui",
+          "def": "paresseux"
+        },
+        {
+          "term": "het overgewicht",
+          "def": "le surpoids"
+        },
+        {
+          "term": "regelmatig",
+          "def": "régulièrement"
+        },
+        {
+          "term": "het scherm",
+          "def": "l'écran"
+        },
+        {
+          "term": "de speler",
+          "def": "le joueur"
+        },
+        {
+          "term": "tijd besteden",
+          "def": "consacrer du temps"
+        },
+        {
+          "term": "uitproberen",
+          "def": "essayer"
+        },
+        {
+          "term": "het voetbalveld",
+          "def": "le terrain de foot"
+        },
+        {
+          "term": "de wedstrijd",
+          "def": "la compétition"
+        },
+        {
+          "term": "weinig",
+          "def": "peu"
+        },
+        {
+          "term": "de ziekte",
+          "def": "la maladie"
+        }
+      ]
+    },
+    {
+      "id": "sample-knap4-07",
+      "group": "knap4",
+      "title": "Knap 4 · 7: Jeugdbewegingen zijn steeds populairder",
+      "description": "Le Chiro, les scouts et la vie de camp.",
+      "termLang": "nl",
+      "defLang": "fr",
+      "cards": [
+        {
+          "term": "een brief schrijven (schreef, geschreven)",
+          "def": "écrire une lettre"
+        },
+        {
+          "term": "de Chiro",
+          "def": "le Chiro (Patro flamand)"
+        },
+        {
+          "term": "de das",
+          "def": "le foulard"
+        },
+        {
+          "term": "de gidsen",
+          "def": "les guides"
+        },
+        {
+          "term": "de jeugdbeweging",
+          "def": "le mouvement de jeunesse"
+        },
+        {
+          "term": "het kamp",
+          "def": "le camp"
+        },
+        {
+          "term": "kamperen",
+          "def": "camper"
+        },
+        {
+          "term": "het kampthema",
+          "def": "le thème du camp"
+        },
+        {
+          "term": "het kampvuur",
+          "def": "le feu de camp"
+        },
+        {
+          "term": "de leider / de leidster",
+          "def": "chef / animateur / animatrice"
+        },
+        {
+          "term": "het nachtspel",
+          "def": "le jeu de nuit"
+        },
+        {
+          "term": "op kamp gaan",
+          "def": "aller au camp"
+        },
+        {
+          "term": "op tocht gaan",
+          "def": "partir en hike"
+        },
+        {
+          "term": "de scouts",
+          "def": "les scouts"
+        },
+        {
+          "term": "de tent",
+          "def": "la tente"
+        },
+        {
+          "term": "in een tent slapen",
+          "def": "dormir sous tente"
+        },
+        {
+          "term": "het uniform",
+          "def": "l'uniforme"
+        },
+        {
+          "term": "de vergadering",
+          "def": "la réunion"
+        },
+        {
+          "term": "de vriendschap",
+          "def": "l'amitié"
+        },
+        {
+          "term": "een zoektocht doen (deed, gedaan)",
+          "def": "faire un jeu de piste"
+        }
+      ]
+    },
+    {
+      "id": "sample-knap4-08",
+      "group": "knap4",
+      "title": "Knap 4 · 8: Wat voor weer krijgen we vandaag?",
+      "description": "La météo: le ciel, les températures et les prévisions.",
+      "termLang": "nl",
+      "defLang": "fr",
+      "cards": [
+        {
+          "term": "bewolkt",
+          "def": "nuageux"
+        },
+        {
+          "term": "de bliksem",
+          "def": "l'éclair"
+        },
+        {
+          "term": "de bui",
+          "def": "l'averse"
+        },
+        {
+          "term": "buiig",
+          "def": "pluvieux",
+          "hint": "averses"
+        },
+        {
+          "term": "dalen",
+          "def": "baisser / diminuer"
+        },
+        {
+          "term": "de donder",
+          "def": "le tonnerre"
+        },
+        {
+          "term": "droog",
+          "def": "sec"
+        },
+        {
+          "term": "de graad",
+          "def": "le degré"
+        },
+        {
+          "term": "de hagel",
+          "def": "la grêle"
+        },
+        {
+          "term": "ijskoud",
+          "def": "glacial"
+        },
+        {
+          "term": "de ijzel",
+          "def": "le verglas"
+        },
+        {
+          "term": "kans op",
+          "def": "un risque de"
+        },
+        {
+          "term": "kil",
+          "def": "froid / glacial"
+        },
+        {
+          "term": "koud",
+          "def": "froid"
+        },
+        {
+          "term": "krachtig",
+          "def": "vigoureux / fort"
+        },
+        {
+          "term": "het kwik",
+          "def": "le mercure"
+        },
+        {
+          "term": "matig",
+          "def": "modéré"
+        },
+        {
+          "term": "de maxima",
+          "def": "les maximums"
+        },
+        {
+          "term": "de minima",
+          "def": "les minimums"
+        },
+        {
+          "term": "de mist",
+          "def": "le brouillard"
+        },
+        {
+          "term": "de neerslag",
+          "def": "les précipitations"
+        },
+        {
+          "term": "het onweer",
+          "def": "l'orage"
+        },
+        {
+          "term": "de opklaring",
+          "def": "l'éclaircie"
+        },
+        {
+          "term": "prachtig",
+          "def": "magnifique"
+        },
+        {
+          "term": "pret hebben",
+          "def": "s'amuser"
+        },
+        {
+          "term": "de regen",
+          "def": "la pluie"
+        },
+        {
+          "term": "regenachtig",
+          "def": "pluvieux",
+          "hint": "pluie"
+        },
+        {
+          "term": "de regenboog",
+          "def": "l'arc-en-ciel"
+        },
+        {
+          "term": "het rotweer",
+          "def": "le temps exécrable"
+        },
+        {
+          "term": "schommelen",
+          "def": "varier / osciller"
+        },
+        {
+          "term": "de smeltende sneeuw",
+          "def": "la neige fondante"
+        },
+        {
+          "term": "de sneeuw",
+          "def": "la neige"
+        },
+        {
+          "term": "stijgen (steeg, gestegen)",
+          "def": "augmenter / grimper"
+        },
+        {
+          "term": "de storm",
+          "def": "la tempête"
+        },
+        {
+          "term": "de verwachtingen",
+          "def": "les prévisions",
+          "hint": "attentes"
+        },
+        {
+          "term": "voorspellen",
+          "def": "prédire"
+        },
+        {
+          "term": "de vooruitzichten",
+          "def": "les prévisions",
+          "hint": "perspectives"
+        },
+        {
+          "term": "de vorst",
+          "def": "le gel"
+        },
+        {
+          "term": "het vriespunt",
+          "def": "le point de congélation"
+        },
+        {
+          "term": "vriezen (vroor, gevroren)",
+          "def": "geler"
+        },
+        {
+          "term": "warm",
+          "def": "chaud"
+        },
+        {
+          "term": "het weer",
+          "def": "le temps / la météo"
+        },
+        {
+          "term": "het weerbericht",
+          "def": "le bulletin météo"
+        },
+        {
+          "term": "de wind",
+          "def": "le vent"
+        },
+        {
+          "term": "de wolk",
+          "def": "le nuage"
+        },
+        {
+          "term": "zacht",
+          "def": "doux"
+        },
+        {
+          "term": "de zon",
+          "def": "le soleil"
+        }
+      ]
+    },
+    {
+      "id": "sample-knap4-09",
+      "group": "knap4",
+      "title": "Knap 4 · 9: Gebruiksklaar Nederlands: een dag aan zee",
+      "description": "Glaces, cuistax et tennis à la côte.",
+      "termLang": "nl",
+      "defLang": "fr",
+      "cards": [
+        {
+          "term": "de bal",
+          "def": "la balle"
+        },
+        {
+          "term": "betalen",
+          "def": "payer"
+        },
+        {
+          "term": "het bolletje",
+          "def": "la boule"
+        },
+        {
+          "term": "de gocart",
+          "def": "le cuistax"
+        },
+        {
+          "term": "gratis",
+          "def": "gratuit"
+        },
+        {
+          "term": "het hoorntje",
+          "def": "le cornet"
+        },
+        {
+          "term": "huren",
+          "def": "louer"
+        },
+        {
+          "term": "de identiteitskaart",
+          "def": "la carte d'identité"
+        },
+        {
+          "term": "het ijsje",
+          "def": "la glace"
+        },
+        {
+          "term": "nodig hebben (had, gehad)",
+          "def": "avoir besoin"
+        },
+        {
+          "term": "het potje",
+          "def": "le petit pot"
+        },
+        {
+          "term": "het racket",
+          "def": "la raquette"
+        },
+        {
+          "term": "het rondje minigolf",
+          "def": "la partie de minigolf"
+        },
+        {
+          "term": "de slagroom",
+          "def": "la crème chantilly"
+        },
+        {
+          "term": "de tennisbaan",
+          "def": "le terrain de tennis"
+        },
+        {
+          "term": "ter beschikking",
+          "def": "à disposition"
+        },
+        {
+          "term": "vrij",
+          "def": "libre"
+        },
+        {
+          "term": "de wafel",
+          "def": "la gaufre"
+        }
+      ]
+    },
+    {
+      "id": "sample-knap4-10",
+      "group": "knap4",
+      "title": "Knap 4 · 10: Cultuurbad: muziekfestivals",
+      "description": "Les festivals de musique et ce qu'on y vit.",
+      "termLang": "nl",
+      "defLang": "fr",
+      "cards": [
+        {
+          "term": "de aandacht trekken (trok, getrokken)",
+          "def": "attirer l'attention"
+        },
+        {
+          "term": "het afval",
+          "def": "les déchets"
+        },
+        {
+          "term": "de armband",
+          "def": "le bracelet"
+        },
+        {
+          "term": "bekend staan om (stond, gestaan)",
+          "def": "être connu pour"
+        },
+        {
+          "term": "bestellen",
+          "def": "commander"
+        },
+        {
+          "term": "bevatten",
+          "def": "contenir"
+        },
+        {
+          "term": "eigen",
+          "def": "propre (à soi)"
+        },
+        {
+          "term": "de ervaring",
+          "def": "l'expérience"
+        },
+        {
+          "term": "geluk hebben (had, gehad)",
+          "def": "avoir de la chance"
+        },
+        {
+          "term": "de geschiedenis",
+          "def": "l'histoire"
+        },
+        {
+          "term": "de getuigenis",
+          "def": "le témoignage"
+        },
+        {
+          "term": "het gezicht",
+          "def": "le visage"
+        },
+        {
+          "term": "goedkoop",
+          "def": "bon marché"
+        },
+        {
+          "term": "grappig",
+          "def": "comique"
+        },
+        {
+          "term": "handig",
+          "def": "pratique"
+        },
+        {
+          "term": "iets te weten komen",
+          "def": "découvrir quelque chose"
+        },
+        {
+          "term": "Ik kan mijn ogen niet geloven.",
+          "def": "Je n'en crois pas mes yeux."
+        },
+        {
+          "term": "de indruk hebben (had, gehad)",
+          "def": "avoir l'impression"
+        },
+        {
+          "term": "leeg",
+          "def": "vide"
+        },
+        {
+          "term": "de luchtballon",
+          "def": "la montgolfière"
+        },
+        {
+          "term": "meemaken",
+          "def": "vivre (une expérience)"
+        },
+        {
+          "term": "Mijn geluk kan niet op.",
+          "def": "Je nage dans le bonheur."
+        },
+        {
+          "term": "nauwelijks",
+          "def": "à peine"
+        },
+        {
+          "term": "de nieuwigheid",
+          "def": "la nouveauté"
+        },
+        {
+          "term": "onmiddellijk",
+          "def": "immédiatement"
+        },
+        {
+          "term": "ontmoeten",
+          "def": "rencontrer"
+        },
+        {
+          "term": "optreden (trad op, opgetreden)",
+          "def": "se produire"
+        },
+        {
+          "term": "plaatsvinden (vond plaats, plaatsgevonden)",
+          "def": "avoir lieu"
+        },
+        {
+          "term": "reizen",
+          "def": "voyager"
+        },
+        {
+          "term": "reuze",
+          "def": "génial / fantastique"
+        },
+        {
+          "term": "de rook",
+          "def": "la fumée"
+        },
+        {
+          "term": "schandalig",
+          "def": "scandaleux"
+        },
+        {
+          "term": "schreeuwen",
+          "def": "crier / hurler"
+        },
+        {
+          "term": "de smaak",
+          "def": "le gout"
+        },
+        {
+          "term": "stralend",
+          "def": "rayonnant"
+        },
+        {
+          "term": "tenminste",
+          "def": "au moins"
+        },
+        {
+          "term": "ter wereld",
+          "def": "au monde"
+        },
+        {
+          "term": "uitgeven (gaf uit, uitgegeven)",
+          "def": "dépenser"
+        },
+        {
+          "term": "uitnodigen",
+          "def": "inviter"
+        },
+        {
+          "term": "verblijven (verbleef, verbleven)",
+          "def": "séjourner"
+        },
+        {
+          "term": "vergelijken (vergeleek, vergeleken)",
+          "def": "comparer"
+        },
+        {
+          "term": "verscheidene",
+          "def": "plusieurs"
+        },
+        {
+          "term": "verzorgd",
+          "def": "soigné"
+        },
+        {
+          "term": "voorbijvliegen (vloog voorbij, voorbijgevlogen)",
+          "def": "passer très vite"
+        },
+        {
+          "term": "voorspellen",
+          "def": "prédire"
+        },
+        {
+          "term": "het vuur",
+          "def": "le feu"
+        }
+      ]
+    },
+    {
+      "id": "sample-knap4-11",
+      "group": "knap4",
+      "title": "Knap 4 · 11: Taalfun: vrijetijdsactiviteiten",
+      "description": "Sports, magasins et activités de loisir.",
+      "termLang": "nl",
+      "defLang": "fr",
+      "cards": [
+        {
+          "term": "de aanvaller",
+          "def": "l'attaquant"
+        },
+        {
+          "term": "achter zijn rug staan (stond, gestaan)",
+          "def": "être sur son dos"
+        },
+        {
+          "term": "het gezelschapsspel",
+          "def": "le jeu de société"
+        },
+        {
+          "term": "de kledingzaak",
+          "def": "le magasin de vêtements"
+        },
+        {
+          "term": "de muziekacademie",
+          "def": "l'académie de musique"
+        },
+        {
+          "term": "noodzakelijk",
+          "def": "nécessaire"
+        },
+        {
+          "term": "paardrijden (reed paard, paardgereden)",
+          "def": "faire de l'équitation"
+        },
+        {
+          "term": "de ploeg / het team",
+          "def": "l'équipe"
+        },
+        {
+          "term": "scoren",
+          "def": "marquer"
+        },
+        {
+          "term": "skiën",
+          "def": "skier"
+        },
+        {
+          "term": "de speler",
+          "def": "le joueur"
+        },
+        {
+          "term": "winkelen",
+          "def": "faire les magasins"
+        },
+        {
+          "term": "zingen (zong, gezongen)",
+          "def": "chanter"
+        }
+      ]
+    },
+    {
+      "id": "sample-knap4-12",
+      "group": "knap4",
+      "title": "Knap 4 · 12: Quiz: wat voor een reiziger ben jij?",
+      "description": "Les voyages, les destinations et les vacances.",
+      "termLang": "nl",
+      "defLang": "fr",
+      "cards": [
+        {
+          "term": "de avontuurlijke reis",
+          "def": "le voyage d'aventure"
+        },
+        {
+          "term": "het badpak",
+          "def": "le maillot"
+        },
+        {
+          "term": "de bestemming",
+          "def": "la destination"
+        },
+        {
+          "term": "de bezienswaardigheid",
+          "def": "le monument / la curiosité"
+        },
+        {
+          "term": "bezoeken (bezocht, bezocht)",
+          "def": "visiter"
+        },
+        {
+          "term": "de culturele vakantie",
+          "def": "les vacances culturelles"
+        },
+        {
+          "term": "Dat is de moeite waard.",
+          "def": "Cela en vaut la peine."
+        },
+        {
+          "term": "feesten",
+          "def": "faire la fête"
+        },
+        {
+          "term": "genieten (genoot, genoten)",
+          "def": "profiter"
+        },
+        {
+          "term": "inbegrepen zijn (was, waren, geweest)",
+          "def": "être compris"
+        },
+        {
+          "term": "kamperen",
+          "def": "camper"
+        },
+        {
+          "term": "het landschap",
+          "def": "le paysage"
+        },
+        {
+          "term": "met vakantie zijn / op vakantie zijn (was, waren, geweest)",
+          "def": "être en vacances"
+        },
+        {
+          "term": "ontdekken",
+          "def": "découvrir"
+        },
+        {
+          "term": "op vakantie gaan / met vakantie gaan (ging, gegaan)",
+          "def": "partir en vacances"
+        },
+        {
+          "term": "plannen",
+          "def": "planifier / organiser"
+        },
+        {
+          "term": "de plek / de plaats",
+          "def": "l'endroit"
+        },
+        {
+          "term": "prachtig",
+          "def": "magnifique"
+        },
+        {
+          "term": "de reis",
+          "def": "le voyage"
+        },
+        {
+          "term": "de reisgids",
+          "def": "le guide touristique"
+        },
+        {
+          "term": "reizen",
+          "def": "voyager"
+        },
+        {
+          "term": "de reiziger",
+          "def": "le voyageur"
+        },
+        {
+          "term": "rustig / kalm",
+          "def": "calme / paisible"
+        },
+        {
+          "term": "de stedentrip / de citytrip",
+          "def": "le city trip"
+        },
+        {
+          "term": "thuisblijven (bleef thuis, thuisgebleven)",
+          "def": "rester à la maison"
+        },
+        {
+          "term": "voorbereiden",
+          "def": "préparer"
+        },
+        {
+          "term": "de wereldreis",
+          "def": "le tour du monde"
+        }
+      ]
+    },
+    {
+      "id": "sample-knap4-13",
+      "group": "knap4",
+      "title": "Knap 4 · 13: Types vakantie: smaken verschillen",
+      "description": "Vacances au soleil, sportives, linguistiques ou humanitaires.",
+      "termLang": "nl",
+      "defLang": "fr",
+      "cards": [
+        {
+          "term": "het bedrag",
+          "def": "le montant"
+        },
+        {
+          "term": "boeken",
+          "def": "réserver"
+        },
+        {
+          "term": "deelnemen aan (nam deel, deelgenomen)",
+          "def": "participer à"
+        },
+        {
+          "term": "ervaring opdoen (deed op, opgedaan)",
+          "def": "acquérir de l'expérience"
+        },
+        {
+          "term": "de feestvakantie",
+          "def": "les vacances festives"
+        },
+        {
+          "term": "de fietstocht",
+          "def": "la balade à vélo"
+        },
+        {
+          "term": "gemiddeld",
+          "def": "environ"
+        },
+        {
+          "term": "goedkoop",
+          "def": "bon marché"
+        },
+        {
+          "term": "de humanitaire reis",
+          "def": "le voyage humanitaire"
+        },
+        {
+          "term": "in een gastgezin verblijven (verbleef, verbleven)",
+          "def": "séjourner dans une famille d'accueil"
+        },
+        {
+          "term": "naar het buitenland vertrekken (vertrok, vertrokken)",
+          "def": "partir à l'étranger"
+        },
+        {
+          "term": "het nadeel",
+          "def": "le désavantage"
+        },
+        {
+          "term": "ontspannen (ontspande, ontspannen)",
+          "def": "se détendre"
+        },
+        {
+          "term": "op het strand liggen (lag, gelegen)",
+          "def": "s'allonger sur la plage / être allongé sur la plage"
+        },
+        {
+          "term": "een reis maken",
+          "def": "faire un voyage"
+        },
+        {
+          "term": "relaxen",
+          "def": "se relaxer"
+        },
+        {
+          "term": "de sportvakantie",
+          "def": "les vacances sportives"
+        },
+        {
+          "term": "taallessen volgen",
+          "def": "suivre des cours de langues"
+        },
+        {
+          "term": "de taalreis",
+          "def": "le voyage linguistique"
+        },
+        {
+          "term": "een tent opzetten",
+          "def": "monter une tente"
+        },
+        {
+          "term": "ver",
+          "def": "loin"
+        },
+        {
+          "term": "het voordeel",
+          "def": "l'avantage"
+        },
+        {
+          "term": "het vrijwilligerswerk",
+          "def": "le bénévolat"
+        },
+        {
+          "term": "de wintersport",
+          "def": "les sports d'hiver"
+        },
+        {
+          "term": "zijn talenkennis verbeteren",
+          "def": "améliorer ses connaissances en langues"
+        },
+        {
+          "term": "zijn vriendenkring uitbreiden",
+          "def": "étendre son cercle d'amis"
+        },
+        {
+          "term": "zonnecrème smeren",
+          "def": "appliquer de la crème solaire"
+        },
+        {
+          "term": "de zonvakantie",
+          "def": "les vacances au soleil"
+        }
+      ]
+    },
+    {
+      "id": "sample-knap4-14",
+      "group": "knap4",
+      "title": "Knap 4 · 14: Terug van vakantie",
+      "description": "Raconter ses vacances: lieux, activités et impressions.",
+      "termLang": "nl",
+      "defLang": "fr",
+      "cards": [
+        {
+          "term": "bang zijn (was, waren, geweest)",
+          "def": "avoir peur"
+        },
+        {
+          "term": "de berg",
+          "def": "la montagne"
+        },
+        {
+          "term": "in de bergen stappen",
+          "def": "marcher dans la montagne"
+        },
+        {
+          "term": "bestellen",
+          "def": "commander"
+        },
+        {
+          "term": "bruinen",
+          "def": "bronzer"
+        },
+        {
+          "term": "dichtbij",
+          "def": "proche / près"
+        },
+        {
+          "term": "duiken (dook, gedoken)",
+          "def": "plonger / faire de la plongée"
+        },
+        {
+          "term": "het eiland",
+          "def": "l'île"
+        },
+        {
+          "term": "gelukkig",
+          "def": "heureux, heureusement"
+        },
+        {
+          "term": "gevaarlijk",
+          "def": "dangereux"
+        },
+        {
+          "term": "Griekenland",
+          "def": "la Grèce"
+        },
+        {
+          "term": "huren",
+          "def": "louer"
+        },
+        {
+          "term": "indrukwekkend",
+          "def": "impressionnant"
+        },
+        {
+          "term": "luieren",
+          "def": "se prélasser"
+        },
+        {
+          "term": "nieuwsgierig",
+          "def": "curieux"
+        },
+        {
+          "term": "onvergetelijk",
+          "def": "inoubliable"
+        },
+        {
+          "term": "Oostenrijk",
+          "def": "l'Autriche"
+        },
+        {
+          "term": "overal",
+          "def": "partout"
+        },
+        {
+          "term": "het strand",
+          "def": "la plage"
+        },
+        {
+          "term": "terug",
+          "def": "de retour, de nouveau"
+        },
+        {
+          "term": "vallen (viel, gevallen)",
+          "def": "tomber"
+        },
+        {
+          "term": "vermoeiend",
+          "def": "fatigant"
+        },
+        {
+          "term": "verschillend",
+          "def": "différent"
+        },
+        {
+          "term": "wandelen",
+          "def": "se promener"
+        },
+        {
+          "term": "het weer",
+          "def": "le temps (qu'il fait)"
+        }
+      ]
+    },
+    {
+      "id": "sample-knap4-15",
+      "group": "knap4",
+      "title": "Knap 4 · 15: Gebruiksklaar Nederlands: een hotelkamer boeken",
+      "description": "Réserver une chambre et régler les détails.",
+      "termLang": "nl",
+      "defLang": "fr",
+      "cards": [
+        {
+          "term": "Alles is voor mekaar.",
+          "def": "Tout est en ordre."
+        },
+        {
+          "term": "betalen",
+          "def": "payer"
+        },
+        {
+          "term": "dat komt op / dat komt neer op",
+          "def": "cela revient à"
+        },
+        {
+          "term": "een kamer vrij hebben (had, gehad)",
+          "def": "avoir une chambre de libre"
+        },
+        {
+          "term": "een prettige dag",
+          "def": "une bonne journée"
+        },
+        {
+          "term": "graag",
+          "def": "aimer",
+          "hint": "suivi d'un verbe à l'infinitif"
+        },
+        {
+          "term": "het groen",
+          "def": "la verdure"
+        },
+        {
+          "term": "Het is erg druk.",
+          "def": "C'est très animé."
+        },
+        {
+          "term": "jammer genoeg",
+          "def": "malheureusement"
+        },
+        {
+          "term": "kloppen",
+          "def": "être exact / correspondre"
+        },
+        {
+          "term": "dat klopt",
+          "def": "c'est correct"
+        },
+        {
+          "term": "de ochtend",
+          "def": "le matin / la matinée"
+        },
+        {
+          "term": "het ontbijt",
+          "def": "le petit-déjeuner"
+        },
+        {
+          "term": "de streek",
+          "def": "la région"
+        },
+        {
+          "term": "het voorschot",
+          "def": "l'acompte"
+        },
+        {
+          "term": "zenden (zond, gezonden)",
+          "def": "envoyer"
+        }
+      ]
+    },
+    {
+      "id": "sample-knap4-16",
+      "group": "knap4",
+      "title": "Knap 4 · 16: Gebruiksklaar Nederlands: in het postkantoor",
+      "description": "Lettres, colis et timbres.",
+      "termLang": "nl",
+      "defLang": "fr",
+      "cards": [
+        {
+          "term": "afhangen van (hing af, afgehangen)",
+          "def": "dépendre de"
+        },
+        {
+          "term": "de brief",
+          "def": "la lettre"
+        },
+        {
+          "term": "de brievenbus",
+          "def": "la boite aux lettres"
+        },
+        {
+          "term": "de envelop",
+          "def": "l'enveloppe"
+        },
+        {
+          "term": "het gewicht",
+          "def": "le poids"
+        },
+        {
+          "term": "de handtekening",
+          "def": "la signature"
+        },
+        {
+          "term": "de identiteitskaart",
+          "def": "la carte d'identité"
+        },
+        {
+          "term": "ontvangen (ontving, ontvangen)",
+          "def": "recevoir"
+        },
+        {
+          "term": "het pakket",
+          "def": "le colis"
+        },
+        {
+          "term": "de postzegel",
+          "def": "le timbre"
+        },
+        {
+          "term": "de prentbriefkaart",
+          "def": "la carte postale"
+        },
+        {
+          "term": "steken (stak, gestoken)",
+          "def": "mettre / glisser"
+        },
+        {
+          "term": "versturen",
+          "def": "envoyer"
+        }
+      ]
+    },
+    {
+      "id": "sample-knap4-17",
+      "group": "knap4",
+      "title": "Knap 4 · 17: Zo kan je de leukste vakantie ooit beleven",
+      "description": "Préparer un voyage: transport, logement et achats.",
+      "termLang": "nl",
+      "defLang": "fr",
+      "cards": [
+        {
+          "term": "aankopen doen (deed, gedaan)",
+          "def": "faire des achats"
+        },
+        {
+          "term": "de accommodatie",
+          "def": "l'hébergement"
+        },
+        {
+          "term": "bekend",
+          "def": "connu"
+        },
+        {
+          "term": "beleven",
+          "def": "vivre"
+        },
+        {
+          "term": "de boottocht",
+          "def": "l'excursion en bateau"
+        },
+        {
+          "term": "handig",
+          "def": "pratique"
+        },
+        {
+          "term": "Heb je zin in … ?",
+          "def": "As-tu envie de … ?"
+        },
+        {
+          "term": "Ik stel voor dat …",
+          "def": "Je propose que …"
+        },
+        {
+          "term": "Ik zou … willen …",
+          "def": "Je voudrais …"
+        },
+        {
+          "term": "de korting",
+          "def": "la réduction"
+        },
+        {
+          "term": "de kosten",
+          "def": "les frais"
+        },
+        {
+          "term": "de luchthaven",
+          "def": "l'aéroport"
+        },
+        {
+          "term": "het medicijn",
+          "def": "le médicament"
+        },
+        {
+          "term": "het openbaar vervoer",
+          "def": "les transports en commun"
+        },
+        {
+          "term": "de paklijst",
+          "def": "la liste des bagages"
+        },
+        {
+          "term": "passen",
+          "def": "convenir / aller"
+        },
+        {
+          "term": "de pendelbus",
+          "def": "la navette"
+        },
+        {
+          "term": "het vervoer",
+          "def": "le transport"
+        },
+        {
+          "term": "het vliegticket",
+          "def": "le ticket d'avion"
+        },
+        {
+          "term": "Wat denk je hiervan?",
+          "def": "Qu'en penses-tu ?"
+        },
+        {
+          "term": "zonnig",
+          "def": "ensoleillé"
+        }
+      ]
+    },
+    {
+      "id": "sample-knap4-18",
+      "group": "knap4",
+      "title": "Knap 4 · 18: Cultuurbad: Vlamingen en de Ardennen",
+      "description": "Les Flamands en vacances dans les Ardennes.",
+      "termLang": "nl",
+      "defLang": "fr",
+      "cards": [
+        {
+          "term": "beschrijven (beschreef, beschreven)",
+          "def": "décrire"
+        },
+        {
+          "term": "doorbrengen (bracht door, doorgebracht)",
+          "def": "passer (du temps)"
+        },
+        {
+          "term": "gezellig",
+          "def": "agréable"
+        },
+        {
+          "term": "koel",
+          "def": "frais"
+        },
+        {
+          "term": "de kust",
+          "def": "la côte"
+        },
+        {
+          "term": "de ruimte",
+          "def": "l'espace (la place disponible)"
+        },
+        {
+          "term": "de rust",
+          "def": "le calme"
+        },
+        {
+          "term": "het vakantiehuis",
+          "def": "la maison de vacances / le gite"
+        },
+        {
+          "term": "het verlengd weekend",
+          "def": "le weekend prolongé"
+        },
+        {
+          "term": "voelen",
+          "def": "sentir"
+        },
+        {
+          "term": "het zomerweer",
+          "def": "la météo estivale"
+        }
+      ]
+    },
+    {
+      "id": "sample-knap4-19",
+      "group": "knap4",
+      "title": "Knap 4 · 19: Taalfun: vakantielanden",
+      "description": "Les pays de vacances et les points cardinaux.",
+      "termLang": "nl",
+      "defLang": "fr",
+      "cards": [
+        {
+          "term": "Australië",
+          "def": "l'Australie"
+        },
+        {
+          "term": "België",
+          "def": "la Belgique"
+        },
+        {
+          "term": "Duitsland",
+          "def": "l'Allemagne"
+        },
+        {
+          "term": "Engeland",
+          "def": "l'Angleterre"
+        },
+        {
+          "term": "Frankrijk",
+          "def": "la France"
+        },
+        {
+          "term": "de hoofdstad",
+          "def": "la capitale"
+        },
+        {
+          "term": "Italië",
+          "def": "l'Italie"
+        },
+        {
+          "term": "Marokko",
+          "def": "le Maroc"
+        },
+        {
+          "term": "het noorden",
+          "def": "le nord"
+        },
+        {
+          "term": "het oosten",
+          "def": "l'est"
+        },
+        {
+          "term": "Portugal",
+          "def": "le Portugal"
+        },
+        {
+          "term": "Spanje",
+          "def": "l'Espagne"
+        },
+        {
+          "term": "Turkije",
+          "def": "la Turquie"
+        },
+        {
+          "term": "de Verenigde Staten / de VS",
+          "def": "les États-Unis"
+        },
+        {
+          "term": "het westen",
+          "def": "l'ouest"
+        },
+        {
+          "term": "Zuid-Afrika",
+          "def": "l'Afrique du Sud"
+        },
+        {
+          "term": "het zuiden",
+          "def": "le sud"
+        },
+        {
+          "term": "Zwitserland",
+          "def": "la Suisse"
         }
       ]
     },
