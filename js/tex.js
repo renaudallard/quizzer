@@ -269,8 +269,17 @@ function formula(math, chemText) {
   const fence = display ? '$$' : '$';
   /* A dollar inside \(…\) would open a formula of its own on the card:
      it is a dollar sign there. */
-  const inner = (display || math.startsWith('\\(') ? math.slice(2, -2) : math.slice(1, -1)).trim()
+  const bare = (display || math.startsWith('\\(') ? math.slice(2, -2) : math.slice(1, -1)).trim()
     .replace(/(?<!\\)\$/g, '\\$');
+  /* A control space \  at its end lost its space to the trim: its
+     backslash would escape the closing dollar, so it goes too. */
+  let inner = bare;
+  for (;;) {
+    let slashes = 0;
+    while (inner[inner.length - 1 - slashes] === '\\') slashes++;
+    if (slashes % 2 === 0) break;
+    inner = inner.slice(0, -1).trimEnd();
+  }
   if (!inner) return '';
   if (chemText && soleCommand(inner, 'ce')) {
     const found = chemicalFormula(inner);
