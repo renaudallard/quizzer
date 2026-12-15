@@ -340,6 +340,8 @@ function cardText(source, chemText, depth = 0) {
       const name = (text.slice(at + 1).match(/^[a-zA-Z]+/) || [text[at + 1] || ''])[0];
       const begin = at;
       at += 1 + name.length;
+      /* A starred command, as \hspace* or \section*, is the command. */
+      if (/^[a-zA-Z]/.test(name) && text[at] === '*') at++;
       if (name.length === 1 && Object.hasOwn(ACCENTS, name)) {
         if (/[a-z]/i.test(name)) while (text[at] === ' ') at++;
         let letter = text[at] || '';
