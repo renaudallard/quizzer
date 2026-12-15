@@ -305,6 +305,7 @@ function cardText(source, chemText, depth = 0) {
         put(Object.hasOwn(LETTERS, name) ? LETTERS[name] : SIGNS[name]);
         if (text.startsWith('{}', at)) at += 2;
         else if (/[a-zA-Z]/.test(name)) while (text[at] === ' ' && Object.hasOwn(LETTERS, name)) at++;
+        if (name === '\\' && text[at] === '*') at++;
         if (name === '\\' && text[at] === '[') at = Math.max(at, close(at));
         continue;
       }
@@ -412,15 +413,20 @@ function skipArguments(text, at, name, close) {
   return next;
 }
 
-/* Rules between rows draw nothing on a card. Their arguments are short,
-   so every part of the pattern is bounded, and none can be retried over
-   a long run of spaces. */
+/* Rules between rows draw nothing on a card, with their width, as in
+   \midrule[0.5pt], and the columns they cross, as in
+   \cmidrule[1pt](lr){1-2}. Their arguments are short, so every part of
+   the pattern is bounded, and none can be retried over a long run of
+   spaces. */
+const GAP = '[ \\t]{0,8}';
+const WIDTH = GAP + '(?:\\[[^\\]\\n]{0,32}\\])?';
+const COLUMNS = GAP + '\\{[^}\\n]{0,32}\\}';
 const RULES = new RegExp([
-  '\\\\(?:hline|toprule|midrule|bottomrule|endhead|endfirsthead|endfoot|endlastfoot|hdashline)(?![a-zA-Z])',
-  '\\\\addlinespace(?![a-zA-Z])(?:\\[[^\\]\\n]{0,32}\\])?',
-  '\\\\(?:cmidrule|cline)(?![a-zA-Z])(?:\\([^)\\n]{0,16}\\))?(?:\\[[^\\]\\n]{0,32}\\])?\\{[^}\\n]{0,32}\\}',
-  '\\\\specialrule(?:\\{[^}\\n]{0,32}\\}){3}',
-  '\\\\arrayrulecolor(?:\\[[^\\]\\n]{0,32}\\])?\\{[^}\\n]{0,32}\\}',
+  '\\\\(?:hline|endhead|endfirsthead|endfoot|endlastfoot|hdashline|morecmidrules)(?![a-zA-Z])',
+  '\\\\(?:toprule|midrule|bottomrule|addlinespace)(?![a-zA-Z])' + WIDTH,
+  '\\\\(?:cmidrule|cline)(?![a-zA-Z])' + WIDTH + GAP + '(?:\\([^)\\n]{0,16}\\))?' + WIDTH + COLUMNS,
+  '\\\\specialrule(?:' + COLUMNS + '){3}',
+  '\\\\arrayrulecolor(?![a-zA-Z])' + WIDTH + COLUMNS,
 ].join('|'), 'g');
 
 /* A \midrule under the first row, or a first row all in bold, makes it
@@ -429,7 +435,9 @@ function tableRows(body, chemText) {
   const rows = [];
   let header = false;
   split(body.replace(/\\tabularnewline(?![a-zA-Z])/g, '\\\\'), '\\\\').forEach((line) => {
-    const content = line.replace(/^\s*\[[^\]]*\]/, '');
+    /* What \\ takes after it: a star, which keeps the rows on one page,
+       and the space it adds under the row. */
+    const content = line.replace(/^\s*\*?\s*(?:\[[^\]]*\])?/, '');
     if (rows.length === 1 && /^\s*\\midrule/.test(content)) header = true;
     const cells = split(content.replace(RULES, ' '), '&').map((cell) => cardText(cell, chemText));
     if (cells.some(Boolean)) rows.push(cells);
