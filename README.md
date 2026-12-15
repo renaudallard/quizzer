@@ -779,14 +779,15 @@ the storage figure in the settings counts it.
   or lowered signs Unicode has, as in `CO₂` or `XIXᵉ`, or plain letters where
   it has none, as in `1er`, `--`, `---` and the TeX quotes become dashes and
   quotes, `\multicolumn` and other commands give their last argument, and
-  `\label`, `\cite`, `\footnote`, colours and spacing are dropped. Math stays
-  LaTeX between dollars, `\(…\)` and `\[…\]` included, without the spaces just
-  inside its dollars, which a card would not read as LaTeX, and with a space
-  before a digit that follows it. So do `\ce` and `\chemfig` written in the
-  text, with the same space before a digit. "Écrire la chimie du LaTeX en
-  texte" writes as text a `\ce` formula alone between its dollars or written
-  in the text, when text can write it; math that holds more than the formula
-  stays LaTeX. Groups more than 8 deep are read as the text they hold.
+  `\label`, `\cite`, `\footnote`, colours and vertical spacing are dropped,
+  `\quad` and `\hspace` give a space. Math stays LaTeX between dollars,
+  `\(…\)` and `\[…\]` included, without the spaces just inside its dollars,
+  which a card would not read as LaTeX, and with a space before a digit that
+  follows it. So do `\ce` and `\chemfig` written in the text, with the same
+  space before a digit. "Écrire la chimie du LaTeX en texte" writes as text a
+  `\ce` formula alone between its dollars or written in the text, when text
+  can write it; math that holds more than the formula stays LaTeX. Groups more
+  than 8 deep are read as the text they hold.
 - **CSV and LaTeX files** open into the same box as pasted text, so the lines
   can be checked before the set is created. The file name becomes the title
   unless one was typed. UTF-16 files with a byte order mark, such as Excel's

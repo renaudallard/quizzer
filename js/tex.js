@@ -191,7 +191,7 @@ const SIGNS = {
   newline: '\n', '\\': '\n', par: '\n', LaTeX: 'LaTeX', TeX: 'TeX', textasciitilde: '~', textbackslash: '\u0003',
 };
 /* Commands whose arguments hold no text of the card. */
-const DROPPED = new Set(['label', 'ref', 'eqref', 'cite', 'footnote', 'hspace', 'vspace', 'rule', 'includegraphics',
+const DROPPED = new Set(['label', 'ref', 'eqref', 'cite', 'footnote', 'vspace', 'rule', 'includegraphics',
   'cellcolor', 'rowcolor', 'color', 'caption', 'index', 'phantom', 'setlength']);
 const MARKS = { textbf: '**', emph: '*', textit: '*', textsl: '*' };
 /* How many arguments in braces a command takes, its options in square
