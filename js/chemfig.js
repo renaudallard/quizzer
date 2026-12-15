@@ -33,9 +33,10 @@ const ORDERS = { '-': 1, '=': 2, '~': 3 };
 
 /* Commands an atom may hold: the ones read as a sign or as their text. */
 const ATOM_COMMANDS = new Set(['phantom', 'oplus', 'ominus', 'mathrm', 'text', 'textrm', 'mathbf', 'mathit',
-  'cdot', 'alpha', 'beta', 'gamma', 'delta', 'epsilon', 'eta', 'theta', 'kappa', 'lambda', 'mu', 'nu', 'xi',
-  'pi', 'rho', 'sigma', 'tau', 'phi', 'chi', 'psi', 'omega', 'Gamma', 'Delta', 'Theta', 'Lambda', 'Xi', 'Pi',
-  'Sigma', 'Phi', 'Psi', 'Omega']);
+  'cdot', 'alpha', 'beta', 'gamma', 'delta', 'epsilon', 'varepsilon', 'zeta', 'eta', 'theta', 'vartheta',
+  'iota', 'kappa', 'lambda', 'mu', 'nu', 'xi', 'omicron', 'pi', 'varpi', 'rho', 'varrho', 'sigma', 'varsigma',
+  'tau', 'upsilon', 'phi', 'varphi', 'chi', 'psi', 'omega', 'Gamma', 'Delta', 'Theta', 'Lambda', 'Xi', 'Pi',
+  'Sigma', 'Upsilon', 'Phi', 'Psi', 'Omega']);
 
 const rad = (degrees) => (degrees * Math.PI) / 180;
 const dir = (angle) => ({ x: Math.cos(rad(angle)), y: Math.sin(rad(angle)) });
