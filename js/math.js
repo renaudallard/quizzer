@@ -135,19 +135,24 @@ function molecule({ tex, display, raw }) {
       }
     }
   }
+  /* An arc runs from its first angle to its second, as in TikZ:
+     counterclockwise when the second is the larger, clockwise otherwise,
+     so [330,30] goes the long way round. */
   for (const circle of drawn.circles) {
     reach(circle.x, circle.y, circle.r + STROKE);
-    if (circle.to - circle.from >= 360) {
+    const turn = circle.to - circle.from;
+    if (Math.abs(turn) >= 360) {
       shapes.push(svg('circle', { cx: circle.x * UNIT, cy: -circle.y * UNIT, r: circle.r * UNIT }));
-    } else {
+    } else if (turn) {
       const point = (angle) => [
         (circle.x + circle.r * Math.cos((angle * Math.PI) / 180)) * UNIT,
         -(circle.y + circle.r * Math.sin((angle * Math.PI) / 180)) * UNIT,
       ];
       const [sx, sy] = point(circle.from);
       const [ex, ey] = point(circle.to);
-      const large = ((circle.to - circle.from) % 360 + 360) % 360 > 180 ? 1 : 0;
-      shapes.push(svg('path', { d: `M${sx} ${sy}A${circle.r * UNIT} ${circle.r * UNIT} 0 ${large} 0 ${ex} ${ey}` }));
+      const large = Math.abs(turn) > 180 ? 1 : 0;
+      const clockwise = turn < 0 ? 1 : 0;
+      shapes.push(svg('path', { d: `M${sx} ${sy}A${circle.r * UNIT} ${circle.r * UNIT} 0 ${large} ${clockwise} ${ex} ${ey}` }));
     }
   }
   for (const atom of drawn.atoms) {

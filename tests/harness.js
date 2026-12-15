@@ -313,6 +313,8 @@ async function run() {
     const svg = cardText('$\\chemfig{H-O-H}$').querySelector('svg.chemfig');
     assert(svg && svg.querySelectorAll('line').length === 2 && svg.querySelectorAll('text').length === 3, 'eau mal dessinée');
     assert(svg.getAttribute('aria-label') === 'H₂O', 'nom lu: ' + svg.getAttribute('aria-label'));
+    const arc = (code) => cardText('$\\chemfig{' + code + '}$').querySelector('path').getAttribute('d').split(' ').slice(4, 6).join(' ');
+    assert(arc('**[30,330]6(------)') === '1 0' && arc('**[330,30]6(------)') === '1 1', 'sens des arcs');
     assert(cardText('$\\chemfig{\\lewis{X}}$').querySelector('.math-error'), 'erreur non signalée');
     /* A dashed hook between far atoms draws a bounded number of dashes. */
     let far = 'A?[a]' + '-[,5]A'.repeat(40);
