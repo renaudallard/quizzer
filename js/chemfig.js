@@ -254,7 +254,9 @@ function parse(code, step) {
     return Number(field);
   };
 
-  const invisible = (options) => options.slice(4).some((option) => /^draw\s*=\s*none$/.test(option));
+  /* The options passed to tikz come fifth in the options of a bond, as in
+     [,,,,draw=none], and third in those of a hook, as in ?[a,1,draw=none]. */
+  const invisible = (tikz) => tikz.some((option) => /^draw\s*=\s*none$/.test(option));
 
   /* Joins two atoms of two groups, from the edge of one to the edge of
      the other, as chemfig leaves a gap between an atom and its bond. */
@@ -273,7 +275,7 @@ function parse(code, step) {
       coeff: coeffOf(options[1], base.coeff),
       from: numberOf(options[2]) ?? base.from,
       to: numberOf(options[3]) ?? base.to,
-      hidden: invisible(options) || base.hidden,
+      hidden: invisible(options.slice(4)) || base.hidden,
     };
   }
 
@@ -298,7 +300,7 @@ function parse(code, step) {
     const b = centre(current, current.ref);
     const right = rightward(Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI);
     join(marked, right ? marked.atoms.length - 1 : 0, current, right ? 0 : current.atoms.length - 1, kind,
-      { shift: 0, hidden: invisible(options.slice(1)) });
+      { shift: 0, hidden: invisible(options.slice(2)) });
   }
 
   /* A ring attached to current: ring holds the ring current is a vertex
@@ -394,7 +396,7 @@ function parse(code, step) {
         const right = rightward(angle);
         const fromIndex = atomIndex(current, numberOf(options[2]) ?? scope.defaults.from,
           right ? current.atoms.length - 1 : 0);
-        const hidden = invisible(options) || scope.defaults.hidden;
+        const hidden = invisible(options.slice(4)) || scope.defaults.hidden;
         spaces();
         skipName();
         /* The last side of a whole ring comes back to where it started. */
