@@ -197,12 +197,17 @@ const ITALIC_MARK = /(?<![\\*])\*(?![*])/g;
 const unmarked = (text) => outsideMath(text, (raw) => raw.replace(/(?<!\\)\*/g, ''));
 
 /* Text whose stars a card would show, as runs it cannot read side by
-   side, loses its marks there: \textbf{a}\emph{b} gives ab. */
+   side, loses its marks there: \textbf{a}\emph{b} gives ab. A card shows
+   the stars written \* and those of the runs it cannot read, so it shows
+   more of them than the first alone when a run is left unread. */
+const stars = (text) => (text.match(/\*/g) || []).length;
+
 function readable(text) {
   if (!text.includes('*')) return text;
   return outsideMath(text, (raw) => {
-    const left = runs(raw.replace(/\\\*/g, '\u0005')).some((run) => run.text.includes('*'));
-    return left ? raw.replace(/(?<!\\)\*/g, '') : raw;
+    const written = (raw.match(/\\\*/g) || []).length;
+    const shown = runs(raw).reduce((count, run) => count + stars(run.text), 0);
+    return shown > written ? raw.replace(/(?<!\\)\*/g, '') : raw;
   });
 }
 
