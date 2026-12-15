@@ -463,6 +463,8 @@ async function run() {
     assert(flat === 'a=$\\frac{1}{2}\\ce{H2O}$ | b=H₂O', 'formule entière écrite en texte: ' + flat);
     const nested = io.parseCards('\\begin{description}\\item[A] a: \\begin{itemize}\\item x \\item y\\end{itemize} \\item[B] b\\end{description}');
     assert(pairs(nested) === 'A=a:\nx\ny | B=b', 'liste dans une liste: ' + pairs(nested));
+    const raised = pairs(table('CO\\textsubscript{2} & XIX\\textsuperscript{e} \\\\ 1\\textsuperscript{er} & x\\textsuperscript{(a)} \\\\'));
+    assert(raised === 'CO₂=XIXᵉ | 1er=x(a)', 'exposants et indices: ' + raised);
     const unclosed = pairs(table('a & \\begin{x}\\begin{x} p \\\\ q \\end{x} \\\\ c & d \\\\'));
     assert(unclosed === 'a=p\nq | c=d', 'environnement fermé dans un autre resté ouvert: ' + unclosed);
     return cards.length + ' cartes';

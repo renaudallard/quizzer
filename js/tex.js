@@ -5,7 +5,7 @@
    LaTeX between dollars, \ce and \chemfig included, unless chemistry is
    asked for as text. */
 
-import { chemicalFormula } from './text.js';
+import { chemicalFormula, typeset } from './text.js';
 import { soleCommand } from './chemfig.js';
 
 const TABLES = ['tabular', 'tabular*', 'tabularx', 'tabulary', 'longtable'];
@@ -179,6 +179,13 @@ const MARKS = { textbf: '**', emph: '*', textit: '*', textsl: '*' };
 /* Switches such as {\bf word} mark the rest of their group. */
 const SWITCHES = { bf: '**', bfseries: '**', em: '*', it: '*', itshape: '*' };
 
+/* \textsuperscript and \textsubscript as the signs Unicode has for them,
+   as in CO₂ or XIXᵉ, or as plain letters where it lacks one, as in 1er. */
+function raised(sign, text) {
+  const written = typeset(sign + '(' + text + ')');
+  return written.includes(sign + '(') ? text : written;
+}
+
 const mark = (marker, text) => (text.trim() ? marker + text.trim() + marker : '');
 
 /* The arguments in braces after a command, its options in square
@@ -349,8 +356,8 @@ function cardText(source, chemText, depth = 0) {
          \multicolumn{2}{c}{word}. */
       const inner = cardText(args[args.length - 1], chemText, depth + 1);
       if (Object.hasOwn(MARKS, name)) emit(mark(MARKS[name], inner), at);
-      else if (name === 'textsuperscript') put('^(' + inner + ')');
-      else if (name === 'textsubscript') put('_(' + inner + ')');
+      else if (name === 'textsuperscript') put(raised('^', inner));
+      else if (name === 'textsubscript') put(raised('_', inner));
       else emit(inner, at);
       continue;
     }

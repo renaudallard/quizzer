@@ -754,10 +754,12 @@ the storage figure in the settings counts it.
   `{\bf …}` and `{\em …}` become bold and italic, except inside a word,
   which a card cannot mark in part, and two runs of bold side by side join
   into one. Accents such as `\'e`, `\^{\i}` or `\c{c}` and the letters
-  `\oe` or `\ss` become letters, `--`, `---` and the TeX quotes become
-  dashes and quotes, `\multicolumn` and other commands give their last
-  argument, and `\label`, `\cite`, `\footnote`, colours and spacing are
-  dropped. Math stays LaTeX between dollars, `\(…\)`
+  `\oe` or `\ss` become letters, `\textsuperscript` and `\textsubscript`
+  the raised or lowered signs Unicode has, as in `CO₂` or `XIXᵉ`, or plain
+  letters where it has none, as in `1er`, `--`, `---` and the TeX quotes
+  become dashes and quotes, `\multicolumn` and other commands give their
+  last argument, and `\label`, `\cite`, `\footnote`, colours and spacing
+  are dropped. Math stays LaTeX between dollars, `\(…\)`
   and `\[…\]` included, without the spaces just inside its dollars, which a
   card would not read as LaTeX, and with a space before a digit that
   follows it. So do `\ce` and `\chemfig` written in the text. "Écrire la
