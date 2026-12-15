@@ -300,12 +300,6 @@ function cardText(source, chemText, depth = 0) {
     parts.push(piece);
     last = piece[piece.length - 1];
   };
-  /* A digit right after the closing dollar of a formula would keep it
-     from closing: a space sets them apart. */
-  const putFormula = (piece, at) => {
-    put(piece);
-    if (piece.endsWith('$') && /\d/.test(text[at] || '')) put(' ');
-  };
   /* The spaces at the edges of a piece stand outside its runs, between
      them and the words around. */
   const emit = (piece, at) => {
@@ -337,9 +331,8 @@ function cardText(source, chemText, depth = 0) {
   for (let at = 0; at < text.length;) {
     const math = mathEnd(at);
     if (math > 0) {
-      const piece = formula(text.slice(at, math), chemText);
+      put(formula(text.slice(at, math), chemText));
       at = math;
-      putFormula(piece, at);
       continue;
     }
     const char = text[at];
@@ -401,7 +394,7 @@ function cardText(source, chemText, depth = 0) {
       /* A molecule or a reaction written in the text stays LaTeX, or
          becomes text when asked. */
       if (name === 'ce' || name === 'chemfig') {
-        if (args.length) putFormula(formula('$' + text.slice(begin, end) + '$', chemText), at);
+        if (args.length) put(formula('$' + text.slice(begin, end) + '$', chemText));
         continue;
       }
       if (DROPPED.has(name) || !args.length) continue;
@@ -436,14 +429,44 @@ function cardText(source, chemText, depth = 0) {
       at += 2;
       continue;
     }
-    put(char === '~' ? ' ' : char === '*' ? '\\*' : char === '}' ? '' : char);
+    /* A dollar that opens no formula is a dollar sign, written \$ on a
+       card. */
+    put(char === '~' ? ' ' : char === '*' ? '\\*' : char === '$' ? '\\$' : char === '}' ? '' : char);
     at++;
   }
   if (pending) parts.push(pending);
   /* Only the whole cell loses the spaces at its edges: inside it they
      part a group from the words around. */
   const written = switched(parts.join('')).replace(/[ \t]+/g, ' ').replace(/ ?\n ?/g, '\n').replace(/\n{2,}/g, '\n');
-  return depth ? written : readable(written.trim());
+  return depth ? written : readable(apart(written.trim()));
+}
+
+/* A digit right after the closing dollar of a formula would keep the
+   dollar from closing: a space sets them apart. Every dollar of a cell
+   opens or closes a formula, a dollar sign being written \$, so the
+   fences pair up as they come, wherever a group put them. */
+function apart(text) {
+  let out = '';
+  let open = '';
+  for (let at = 0; at < text.length; at++) {
+    const char = text[at];
+    if (char === '\\') {
+      out += text.slice(at, at + 2);
+      at++;
+    } else if (char !== '$') out += char;
+    else if (!open) {
+      open = text[at + 1] === '$' ? '$$' : '$';
+      out += open;
+      at += open.length - 1;
+    } else if (!text.startsWith(open, at)) out += char;
+    else {
+      out += open;
+      at += open.length - 1;
+      open = '';
+      if (/\d/.test(text[at + 1] || '')) out += ' ';
+    }
+  }
+  return out;
 }
 
 /* What follows a switch in its group, marked as it says, the last switch

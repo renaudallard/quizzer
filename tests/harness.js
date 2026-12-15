@@ -472,6 +472,7 @@ async function run() {
       ['chat & cat \\\\ \\cline{1-2} chien & dog \\\\ \\specialrule{1pt}{2pt}{2pt} lapin & rabbit', 'chat=cat | chien=dog | lapin=rabbit'],
       ['eau & $ \\ce{H2O} $ \\\\ x & $x$2', 'eau=$\\ce{H2O}$ | x=$x$ 2'],
       ['y & \\ce{H2O}2 \\\\', 'y=$\\ce{H2O}$ 2'],
+      ['{$x$}2 & \\textbf{$x$}2 \\\\ \\emph{\\ce{H2O}}2 & $x${2}', '$x$ 2=$x$ 2 | $\\ce{H2O}$ 2=$x$ 2'],
       ['\\textbf{Hello }world & un \\emph{grand }chien \\\\ {a }b & a{ }b', '**Hello** world=un *grand* chien | a b=a b'],
       ['\\emph{a} {b} & \\color{red}{cat} \\\\ \\cellcolor{gray}{dog} & \\multicolumn{2}{c}{word}', '*a* b=cat | dog=word'],
       ['a\\textbf{b}c & \\textbf{a}\\textbf{b}', 'abc=**ab**'],
@@ -481,6 +482,7 @@ async function run() {
         'eau=water | feu=fire | air=air'],
     ];
     for (const [body, want] of rows) assert(pairs(table(body)) === want, body + ' donne ' + pairs(table(body)));
+    assert(pairs(table('cost $5 & ok \\\\')) === 'cost \\$5=ok', 'dollar seul: ' + pairs(table('cost $5 & ok \\\\')));
     const flat = pairs(table('a & $\\frac{1}{2}\\ce{H2O}$ \\\\ b & $\\ce{H2O}$', { chemText: true }));
     assert(flat === 'a=$\\frac{1}{2}\\ce{H2O}$ | b=H₂O', 'formule entière écrite en texte: ' + flat);
     const nested = io.parseCards('\\begin{description}\\item[A] a: \\begin{itemize}\\item x \\item y\\end{itemize} \\item[B] b\\end{description}');
