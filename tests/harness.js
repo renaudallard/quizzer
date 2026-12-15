@@ -284,6 +284,7 @@ async function run() {
       ['\\chemfig{*5(-N(-H)---(-C(=[::60]O)-[::-60]OH)-)}', 'C₅H₉NO₂'],
       ['\\chemfig{C|{(CH_3)_3}-OH}', 'C₄H₁₀O'],
       ['\\chemfig{\\cdot CH_3}', 'CH₃'], ['\\chemfig{\\oplus N-H}', 'HN'],
+      ['\\chemfig{(-[:0])(-[:0])-[:0]}', 'C₂H₂'],
     ];
     for (const [code, formula] of formulas) {
       const read = text.plain('$' + code + '$');

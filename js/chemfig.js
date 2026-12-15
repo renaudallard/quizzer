@@ -577,13 +577,15 @@ export function molecularFormula(tex) {
      a ring fused onto another, is that atom. */
   const points = nodes.map((made) => centre(made, made.ref));
   const owner = nodes.map((made, i) => i);
+  /* Each vertex goes to the first one found where it stands, a labelled
+     atom first, so that any number of them standing together are one. */
   const sorted = nodes.map((made, i) => i).sort((a, b) => Number(nodes[a].empty) - Number(nodes[b].empty));
-  for (const i of sorted) {
-    if (!nodes[i].empty) continue;
-    const found = sorted.find((j) => j !== i && owner[j] === j
+  sorted.forEach((i, k) => {
+    if (!nodes[i].empty) return;
+    const found = sorted.slice(0, k).find((j) => owner[j] === j
       && Math.hypot(points[i].x - points[j].x, points[i].y - points[j].y) < 0.05);
     if (found !== undefined) owner[i] = found;
-  }
+  });
   const index = new Map(nodes.map((made, i) => [made, i]));
   const same = (made) => nodes[owner[index.get(made)]];
   /* The circle stands for the double bonds of a ring: a vertex that has
