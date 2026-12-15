@@ -198,6 +198,7 @@ export function segments(text) {
   const plainPart = (raw) => ({ text: raw.replace(/\\\$/g, '$'), raw });
   let start = 0;
   let at = 0;
+  const missing = {};
   while (at < source.length) {
     if (source[at] === '\\' && source[at + 1] === '$') {
       at += 2;
@@ -205,7 +206,7 @@ export function segments(text) {
     }
     if (source[at] === '$') {
       const fence = source[at + 1] === '$' ? '$$' : '$';
-      const end = closingDollar(source, at + fence.length, fence);
+      const end = closingDollar(source, at + fence.length, fence, missing);
       if (end > 0) {
         if (at > start) parts.push(plainPart(source.slice(start, at)));
         parts.push({
@@ -224,14 +225,18 @@ export function segments(text) {
 /* Where the fence that opened before from closes, or -1. A backslash
    takes the character after it along, from the first one on, so the
    dollar of "$\$x$" closes nothing. The formula holds a character at
-   least. */
-function closingDollar(source, from, fence) {
+   least. missing[fence] is where a search for it once failed: a search
+   from further on reads the same signs, and fails too, so it is not made,
+   or many unclosed dollars would each read the rest of the text again. */
+function closingDollar(source, from, fence, missing) {
   if (from >= source.length || /\s/.test(source[from])) return -1;
+  if (from >= (missing[fence] ?? Infinity)) return -1;
   for (let at = from; at < source.length; at++) {
     if (source[at] === '\\') at++;
     else if (at > from && source.startsWith(fence, at) && !/\s/.test(source[at - 1])
       && !/\d/.test(source[at + fence.length] || '')) return at;
   }
+  missing[fence] = from;
   return -1;
 }
 

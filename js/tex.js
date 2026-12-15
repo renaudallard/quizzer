@@ -267,7 +267,10 @@ function argumentsAt(text, at, close, count) {
 function formula(math, chemText) {
   const display = math.startsWith('$$') || math.startsWith('\\[');
   const fence = display ? '$$' : '$';
-  const inner = (display || math.startsWith('\\(') ? math.slice(2, -2) : math.slice(1, -1)).trim();
+  /* A dollar inside \(…\) would open a formula of its own on the card:
+     it is a dollar sign there. */
+  const inner = (display || math.startsWith('\\(') ? math.slice(2, -2) : math.slice(1, -1)).trim()
+    .replace(/(?<!\\)\$/g, '\\$');
   if (!inner) return '';
   if (chemText && soleCommand(inner, 'ce')) {
     const found = chemicalFormula(inner);

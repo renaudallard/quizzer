@@ -227,6 +227,10 @@ async function run() {
     const opened = performance.now();
     text.runs('(**a'.repeat(25000));
     assert(performance.now() - opened < 2000, 'du gras jamais fermé lu en ' + Math.round(performance.now() - opened) + ' ms');
+    /* Nor many dollars that open no formula. */
+    const dollars = performance.now();
+    text.segments('$a '.repeat(30000));
+    assert(performance.now() - dollars < 2000, 'des dollars sans fin lus en ' + Math.round(performance.now() - dollars) + ' ms');
     /* Nor a formula of carets to read it slowly. */
     const carets = performance.now();
     text.plain('$\\ce{' + '^'.repeat(30000) + '{}}$');
@@ -512,6 +516,7 @@ async function run() {
     ];
     for (const [body, want] of rows) assert(pairs(table(body)) === want, body + ' donne ' + pairs(table(body)));
     assert(pairs(table('cost $5 & ok \\\\')) === 'cost \\$5=ok', 'dollar seul: ' + pairs(table('cost $5 & ok \\\\')));
+    assert(pairs(table('a & \\(x $ y\\) \\\\')) === 'a=$x \\$ y$', 'dollar dans une formule');
     const long = pairs(io.parseCards('\\begin{longtable}{ll}\\textbf{Mot} & \\textbf{Sens} \\\\ \\endfirsthead '
       + '\\textbf{Mot} & \\textbf{Sens} \\\\ \\endhead suite & page \\\\ \\endfoot chat & cat \\\\ \\end{longtable}'));
     assert(long === 'chat=cat', 'longtable: ' + long);
