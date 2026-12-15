@@ -573,6 +573,10 @@ async function run() {
     };
     const def = main.querySelector('textarea[data-role="def"]');
     assert(leave(def, 'SO_4^(2-)') === 'SO₄²⁻', 'définition: ' + def.value);
+    def.value = 'x^2 et y^2';
+    def.setSelectionRange(4, 4);
+    def.dispatchEvent(new Event('change', { bubbles: true }));
+    assert(def.value === 'x² et y²' && def.selectionStart === 3, 'curseur après réécriture: ' + def.selectionStart);
     const bulk = main.querySelector('textarea.textarea');
     assert(leave(bulk, 'eau; H_2O') === 'eau; H₂O', 'ajout groupé: ' + bulk.value);
     const title = main.querySelector('input:not([data-role])');

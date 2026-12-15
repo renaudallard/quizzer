@@ -555,7 +555,14 @@ export function editorView(id, folder = '') {
     if (field.matches('.textarea') && isLatex(field.value)) return;
     const value = typeset(field.value, draft.chemistry);
     if (value === field.value) return;
+    /* A value set by script puts the caret at its end: it goes back to
+       where it was in the text as rewritten, since a formula or a table
+       may be put there next. */
+    const caret = (at) => Math.min(typeset(field.value.slice(0, at), draft.chemistry).length, value.length);
+    const start = caret(field.selectionStart);
+    const end = caret(field.selectionEnd);
     field.value = value;
+    field.setSelectionRange(start, end);
     field.dispatchEvent(new Event('input', { bubbles: true }));
   });
   return root;
