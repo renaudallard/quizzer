@@ -397,12 +397,14 @@ function mhchem(text) {
    H_2SO_4 or \mathrm{SO_4^{2-}}, between dollars or not. Returns
    { tex, text }: the formula as $\ce{…}$, and as text, or null for text
    when no text can write it, as for an arrow with a condition. A \chemfig
-   molecule is drawn and has no text. Null when there is no formula. */
+   molecule is drawn and has no text. A dollar left inside means nothing in
+   a formula and is dropped. Null when there is no formula. */
 export function chemicalFormula(source) {
   let value = String(source).trim();
   const fenced = value.match(/^\$\$([\s\S]+)\$\$$/) || value.match(/^\$([\s\S]+)\$$/)
     || value.match(/^\\\(([\s\S]+)\\\)$/) || value.match(/^\\\[([\s\S]+)\\\]$/);
   if (fenced) value = fenced[1].trim();
+  value = value.replace(/\\?\$/g, '').trim();
   if (!value) return null;
   if (chemfigCode(value)) return { tex: '$' + value + '$', text: null };
   const ce = soleCommand(value, 'ce');
@@ -411,9 +413,10 @@ export function chemicalFormula(source) {
   else if (/[\\{}]/.test(value)) code = mhchem(plain('$' + value + '$'));
   else if (value.includes('_')) code = mhchem(typeset(value));
   else code = mhchem(value);
-  if (!code) return null;
+  if (!code || code.includes('$')) return null;
   const tex = '$\\ce{' + code + '}$';
   const text = plain(tex);
+  if (!text.trim()) return null;
   return { tex, text: /[\\{}[\]]|[_^]\(/.test(text) ? null : text };
 }
 

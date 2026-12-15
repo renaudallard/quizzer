@@ -323,6 +323,8 @@ async function run() {
       assert(found && found.tex === tex && found.text === written, given + ' donne ' + JSON.stringify(found));
     }
     assert(text.chemicalFormula('  ') === null, 'formule vide');
+    assert(text.chemicalFormula('H2O$').tex === '$\\ce{H2O}$', 'dollar laissé dans la formule');
+    assert(text.chemicalFormula('\\') === null, 'barre oblique seule prise pour une formule');
     const words = [
       ['acide H2SO4', 'acide H₂SO₄'], ['(NH4)2SO4', '(NH₄)₂SO₄'], ['CuSO4.5H2O.', 'CuSO₄·5H₂O.'],
       ['Na+ + Cl- -> NaCl', 'Na⁺ + Cl⁻ → NaCl'], ['Fe^3+', 'Fe³⁺'], ['Mg2+', 'Mg₂⁺'], ['Paris', 'Paris'],
