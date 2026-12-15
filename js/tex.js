@@ -176,6 +176,10 @@ const SIGNS = {
 const DROPPED = new Set(['label', 'ref', 'eqref', 'cite', 'footnote', 'hspace', 'vspace', 'rule', 'includegraphics',
   'cellcolor', 'rowcolor', 'color', 'caption', 'index', 'phantom', 'setlength']);
 const MARKS = { textbf: '**', emph: '*', textit: '*', textsl: '*' };
+/* How many arguments in braces a command takes, its options in square
+   brackets aside. A group after them is text again, as in \emph{a} {b}
+   or \color{red}{cat}. A command not listed takes one. */
+const ARITY = { textcolor: 2, colorbox: 2, href: 2, setlength: 2, rule: 2, parbox: 2, raisebox: 2, multicolumn: 3, multirow: 3 };
 /* Switches such as {\bf word} mark the rest of their group. */
 const SWITCHES = { bf: '**', bfseries: '**', em: '*', it: '*', itshape: '*' };
 
@@ -213,12 +217,12 @@ function mark(marker, text) {
   return marker + outsideMath(inner, (raw) => raw.replace(ITALIC_MARK, '')) + marker;
 }
 
-/* The arguments in braces after a command, its options in square
-   brackets passed over, and where they end. */
-function argumentsAt(text, at, close) {
+/* The arguments in braces after a command, count of them at most, its
+   options in square brackets passed over, and where they end. */
+function argumentsAt(text, at, close, count) {
   const args = [];
   let end = at;
-  for (;;) {
+  while (args.length < count) {
     let next = end;
     while (/[ \t]/.test(text[next] || '')) next++;
     if (text[next] !== '{' && text[next] !== '[') break;
@@ -374,7 +378,7 @@ function cardText(source, chemText, depth = 0) {
         }
         continue;
       }
-      const { args, end } = argumentsAt(text, at, close);
+      const { args, end } = argumentsAt(text, at, close, ARITY[name] || 1);
       at = end;
       /* A molecule or a reaction written in the text stays LaTeX, or
          becomes text when asked. */
