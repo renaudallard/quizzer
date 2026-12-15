@@ -520,7 +520,14 @@ const RULES = new RegExp([
 function tableRows(body, chemText) {
   const rows = [];
   let header = false;
-  split(body.replace(/\\tabularnewline(?![a-zA-Z])/g, '\\\\'), '\\\\').forEach((line) => {
+  /* A longtable gives the rows it repeats at the top and the foot of its
+     pages before \endfirsthead, \endhead, \endfoot or \endlastfoot: its
+     cards are the rows after the last of them, with no header. */
+  let start = 0;
+  for (const found of body.matchAll(/\\(?:endfirsthead|endhead|endfoot|endlastfoot)(?![a-zA-Z])/g)) {
+    start = found.index + found[0].length;
+  }
+  split(body.slice(start).replace(/\\tabularnewline(?![a-zA-Z])/g, '\\\\'), '\\\\').forEach((line) => {
     /* What \\ takes after it: a star, which keeps the rows on one page,
        and the space it adds under the row. */
     const content = line.replace(/^\s*\*?\s*(?:\[[^\]]*\])?/, '');
@@ -528,6 +535,7 @@ function tableRows(body, chemText) {
     const cells = split(content.replace(RULES, ' '), '&').map((cell) => cardText(cell, chemText));
     if (cells.some(Boolean)) rows.push(cells);
   });
+  if (start) return { rows, header: false };
   if (rows.length > 1 && rows[0].every((cell) => !cell || /^\*\*[^*]+\*\*$/.test(cell))) header = true;
   return { rows, header };
 }

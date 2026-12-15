@@ -483,6 +483,9 @@ async function run() {
     ];
     for (const [body, want] of rows) assert(pairs(table(body)) === want, body + ' donne ' + pairs(table(body)));
     assert(pairs(table('cost $5 & ok \\\\')) === 'cost \\$5=ok', 'dollar seul: ' + pairs(table('cost $5 & ok \\\\')));
+    const long = pairs(io.parseCards('\\begin{longtable}{ll}\\textbf{Mot} & \\textbf{Sens} \\\\ \\endfirsthead '
+      + '\\textbf{Mot} & \\textbf{Sens} \\\\ \\endhead suite & page \\\\ \\endfoot chat & cat \\\\ \\end{longtable}'));
+    assert(long === 'chat=cat', 'longtable: ' + long);
     const flat = pairs(table('a & $\\frac{1}{2}\\ce{H2O}$ \\\\ b & $\\ce{H2O}$', { chemText: true }));
     assert(flat === 'a=$\\frac{1}{2}\\ce{H2O}$ | b=H₂O', 'formule entière écrite en texte: ' + flat);
     const nested = io.parseCards('\\begin{description}\\item[A] a: \\begin{itemize}\\item x \\item y\\end{itemize} \\item[B] b\\end{description}');
