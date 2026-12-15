@@ -188,10 +188,11 @@ function chemicalWords(text) {
 }
 
 /* LaTeX is left as it was written. In a chemistry set, chemical formulas
-   get their indices too. */
+   get their indices too, once the keyboard notation is written, so that
+   H_2SO4 is done in one go. */
 export function typeset(text, chemical = false) {
   return segments(text).map((part) => (part.tex === undefined
-    ? notation(chemical ? chemicalWords(part.raw) : part.raw) : part.raw)).join('');
+    ? (chemical ? chemicalWords(notation(part.raw)) : notation(part.raw)) : part.raw)).join('');
 }
 
 /* LaTeX sits between dollars, as in "$\frac{1}{2}$", or between double

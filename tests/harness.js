@@ -373,6 +373,7 @@ async function run() {
       ['Na+ + Cl- -> NaCl', 'Na⁺ + Cl⁻ → NaCl'], ['Fe^3+', 'Fe³⁺'], ['Mg2+', 'Mg₂⁺'], ['Paris', 'Paris'],
       ['U.S.A.', 'U.S.A.'], ['Fe(III)', 'Fe(III)'], ['$\\ce{H2O}$ H2O', '$\\ce{H2O}$ H₂O'], ['**CO2**', '**CO₂**'],
       ['Na+.', 'Na⁺.'], ['**Cl-**', '**Cl⁻**'], ['Na+/Cl-', 'Na⁺/Cl⁻'],
+      ['H_2SO4', 'H₂SO₄'], ['C_6H12O6', 'C₆H₁₂O₆'],
     ];
     for (const [typed, written] of words) {
       assert(text.typeset(typed, true) === written, typed + ' donne ' + text.typeset(typed, true));
