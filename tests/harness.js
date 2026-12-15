@@ -273,6 +273,7 @@ async function run() {
     assert(text.grade('Na+(g)', '$\\ce{Na+(g)}$').verdict === 'correct', 'charge suivie de (g)');
     assert(text.grade('Cu^2+(s)', 'Cu²⁺(s)').verdict === 'correct', 'charge suivie de (s)');
     assert(text.grade('V = U oplus W', '$V = U \\oplus W$').verdict === 'correct', 'oplus tapé');
+    assert(text.grade('XOR', 'XOR / ⊕').verdict === 'correct', 'texte avec ⊕ pris pour une formule');
     assert(text.grade('SO4^2-', '$\\ce{SO4^2-}$').verdict === 'correct', 'ion écrit avec mhchem');
     assert(text.textKey('$\\frac{1}{2}$') === text.textKey('½'), 'même invite');
     assert(text.typeset('x^2 et $x^2$') === 'x² et $x^2$', 'le LaTeX ne doit pas changer');
