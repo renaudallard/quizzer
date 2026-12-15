@@ -52,7 +52,9 @@ const FUNCTION_NAME = new RegExp('\\b(?:' + FUNCTIONS + ')\\b', 'gi');
 const FUNCTION_CALL = new RegExp('(' + FUNCTIONS + ')(\\^[\\p{L}\\d]+)?\\(([\\p{L}\\d.]+)\\)', 'gu');
 const LETTER_EXPONENTS = 'ᵃᵇᶜᵈᵉⁱᵏᵐᵖᵗᵘᵛˣʸᶻ⁼⁽⁾';
 const ABBREVIATION = /(?<=[\d\p{Lu}])(?:\p{Lm}{2,}|ᵉ)(?!\p{Lm})/gu;
-const SET_APART = /\s+\/\s*|\/\s+|\s+\([^()]*\)/g;
+/* A run of spaces is taken from its first one, or a long run with no
+   slash or bracket after it would be tried again from each of its spaces. */
+const SET_APART = /(?<!\s)\s+\/\s*|\/\s+|(?<!\s)\s+\([^()]*\)/g;
 
 export function isMath(text) {
   const value = String(text).replace(ABBREVIATION, '');
