@@ -348,6 +348,7 @@ async function run() {
       ['CH4 + 2O2 ->[\\Delta] CO2', '$\\ce{CH4 + 2O2 ->[\\Delta] CO2}$', null], ['A →[Δ] B', '$\\ce{A ->[Δ] B}$', null],
       ['[Cu(NH3)4]^2+', '$\\ce{[Cu(NH3)4]^2+}$', '[Cu(NH₃)₄]²⁺'], ['K4[Fe(CN)6]', '$\\ce{K4[Fe(CN)6]}$', 'K₄[Fe(CN)₆]'],
       ['[H+]', '$\\ce{[H+]}$', null],
+      ['Fe^(3+)', '$\\ce{Fe^{3+}}$', 'Fe³⁺'], ['SO4^(2-)', '$\\ce{SO4^{2-}}$', 'SO₄²⁻'],
       ['\\chemfig{H-O-H}', '$\\chemfig{H-O-H}$', null], ['\\ce{A} + \\ce{B}', '$\\ce{A + B}$', 'A + B'],
     ];
     for (const [given, tex, written] of cases) {
