@@ -752,7 +752,7 @@ the storage figure in the settings counts it.
   A line that starts with `#`, spaces and tabs aside, is a comment and is
   ignored, and a line of spaces or tabs holds no data; quote a term that
   starts with `#` to keep it. The CSV export does this by itself.
-- **LaTeX documents**, texts that start with a command or a comment, blank
+- **LaTeX documents**, texts that start with a command, comments and blank
   lines aside, opened as `.tex` files or pasted, on the import page or in the
   editor's bulk box, give a card for each row of their `tabular`, `tabular*`,
   `tabularx`, `tabulary` and `longtable` environments, the first cell the
