@@ -397,7 +397,10 @@ function cardText(source, chemText, depth = 0) {
           letter = text[at + 1];
           at += 2;
         } else at++;
-        put((letter.replace(/^\\([ij])$/, '$1') + ACCENTS[name]).normalize('NFC'));
+        /* With nothing to sit on, as in \~{} or \^{}, an accent is the sign
+           itself, the way LaTeX writes a tilde or a caret in text. */
+        if (!letter) put(/[~^'`"]/.test(name) ? name : '');
+        else put((letter.replace(/^\\([ij])$/, '$1') + ACCENTS[name]).normalize('NFC'));
         continue;
       }
       if (Object.hasOwn(LETTERS, name) || Object.hasOwn(SIGNS, name)) {
