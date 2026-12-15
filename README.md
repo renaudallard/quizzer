@@ -764,26 +764,26 @@ the storage figure in the settings counts it.
   Comments and the rules between rows, such as `\hline`, `\midrule` or
   `\cline`, are dropped, a line break of the source is a space and `\\` or an
   empty line a new line. A table or a list inside a cell or an item gives its
-  text, a row or an entry on each line. `\textbf`, `\emph`, `\textit`,
-  `{\bf …}` and `{\em …}` become bold and italic, except where a card cannot
-  mark them: inside a word, around a formula, as italic around bold, or right
-  against another run, as in `\textbf{a}\emph{b}`, which leaves both plain.
-  Two runs of bold side by side, or bold inside bold, join into one. Where a
-  card would still show stars, as with `\emph{Note*}`, the text of the cell
-  between its formulas is left plain. Accents such as `\'e`, `\^{\i}` or
-  `\c{c}` and the letters `\oe` or `\ss` become letters, `\textsuperscript`
-  and `\textsubscript` the raised or lowered signs Unicode has, as in `CO₂` or
-  `XIXᵉ`, or plain letters where it has none, as in `1er`, `--`, `---` and the
-  TeX quotes become dashes and quotes, `\multicolumn` and other commands give
-  their last argument, and `\label`, `\cite`, `\footnote`, colours and spacing
-  are dropped. Math stays LaTeX between dollars, `\(…\)` and `\[…\]` included,
-  without the spaces just inside its dollars, which a card would not read as
-  LaTeX, and with a space before a digit that follows it. So do `\ce` and
-  `\chemfig` written in the text, with the same space before a digit. "Écrire
-  la chimie du LaTeX en texte" writes as text a `\ce` formula alone between
-  its dollars or written in the text, when text can write it; math that holds
-  more than the formula stays LaTeX. Groups more than 8 deep are read as the
-  text they hold.
+  text, a row or an entry on each line, the cells of a row still apart by
+  their `&`. `\textbf`, `\emph`, `\textit`, `{\bf …}` and `{\em …}` become
+  bold and italic, except where a card cannot mark them: inside a word, around
+  a formula, as italic around bold, or right against another run, as in
+  `\textbf{a}\emph{b}`, which leaves both plain. Two runs of bold side by
+  side, or bold inside bold, join into one. Where a card would still show
+  stars, as with `\emph{Note*}`, the text of the cell between its formulas is
+  left plain. Accents such as `\'e`, `\^{\i}` or `\c{c}` and the letters `\oe`
+  or `\ss` become letters, `\textsuperscript` and `\textsubscript` the raised
+  or lowered signs Unicode has, as in `CO₂` or `XIXᵉ`, or plain letters where
+  it has none, as in `1er`, `--`, `---` and the TeX quotes become dashes and
+  quotes, `\multicolumn` and other commands give their last argument, and
+  `\label`, `\cite`, `\footnote`, colours and spacing are dropped. Math stays
+  LaTeX between dollars, `\(…\)` and `\[…\]` included, without the spaces just
+  inside its dollars, which a card would not read as LaTeX, and with a space
+  before a digit that follows it. So do `\ce` and `\chemfig` written in the
+  text, with the same space before a digit. "Écrire la chimie du LaTeX en
+  texte" writes as text a `\ce` formula alone between its dollars or written
+  in the text, when text can write it; math that holds more than the formula
+  stays LaTeX. Groups more than 8 deep are read as the text they hold.
 - **CSV and LaTeX files** open into the same box as pasted text, so the lines
   can be checked before the set is created. The file name becomes the title
   unless one was typed. UTF-16 files with a byte order mark, such as Excel's
