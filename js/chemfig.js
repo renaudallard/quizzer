@@ -608,7 +608,9 @@ export function molecularFormula(tex) {
       const hydrogens = 4 - (valence.get(made) || 0) - (aromatic.has(made) && !multiple.has(made) ? 1 : 0);
       if (hydrogens > 0) add('H', hydrogens);
     } else {
-      for (const [symbol, count] of elements(made.atoms.map((atom) => atom.raw).join(''))) add(symbol, count);
+      /* Atoms are set apart, so that a command ending one, as \cdot, does
+         not take the capital that starts the next. */
+      for (const [symbol, count] of elements(made.atoms.map((atom) => atom.raw).join(' '))) add(symbol, count);
     }
   }
   const order = [...counts.keys()].sort();
