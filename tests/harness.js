@@ -514,6 +514,8 @@ async function run() {
     assert(flat === 'a=$\\frac{1}{2}\\ce{H2O}$ | b=H₂O', 'formule entière écrite en texte: ' + flat);
     const nested = io.parseCards('\\begin{description}\\item[A] a: \\begin{itemize}\\item x \\item y\\end{itemize} \\item[B] b\\end{description}');
     assert(pairs(nested) === 'A=a:\nx\ny | B=b', 'liste dans une liste: ' + pairs(nested));
+    const joined = pairs(table('hydro%\n    gen & \\textbf{a}%\n  \\textbf{b} \\\\'));
+    assert(joined === 'hydrogen=**ab**', 'commentaire en fin de ligne: ' + joined);
     const first = pairs(table('*a & star \\\\[2pt] b & c \\\\* d & e \\\\')) + ' | ' + pairs(table('[H+] & ion \\\\'));
     assert(first === '\\*a=star | b=c | d=e | [H+]=ion', 'première rangée: ' + first);
     const raised = pairs(table('CO\\textsubscript{2} & XIX\\textsuperscript{e} \\\\ 1\\textsuperscript{er} & x\\textsuperscript{(a)} \\\\'));
