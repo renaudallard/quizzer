@@ -206,15 +206,21 @@ function readable(text) {
   });
 }
 
-/* A run of bold or italic as a card writes it. A run of the same kind
-   inside it joins it, and bold inside italic, which a card cannot write,
-   leaves the italic out. */
+/* Where text starts and ends once the spaces around it are left out. */
+const edges = (text) => [text.length - text.trimStart().length, text.trimEnd().length];
+
+/* A run of bold or italic as a card writes it, the spaces at its edges
+   left outside the stars. A run of the same kind inside it joins it, and
+   bold inside italic, which a card cannot write, leaves the italic out. */
 function mark(marker, text) {
-  const inner = text.trim();
-  if (!inner) return '';
-  if (marker === '**') return marker + outsideMath(inner, (raw) => raw.replace(BOLD_MARK, '')) + marker;
-  if (/(?<!\\)\*\*/.test(outsideMath(inner, (raw) => raw))) return inner;
-  return marker + outsideMath(inner, (raw) => raw.replace(ITALIC_MARK, '')) + marker;
+  const [from, to] = edges(text);
+  if (from >= to) return text;
+  const inner = text.slice(from, to);
+  let marked;
+  if (marker === '**') marked = marker + outsideMath(inner, (raw) => raw.replace(BOLD_MARK, '')) + marker;
+  else if (/(?<!\\)\*\*/.test(outsideMath(inner, (raw) => raw))) marked = inner;
+  else marked = marker + outsideMath(inner, (raw) => raw.replace(ITALIC_MARK, '')) + marker;
+  return text.slice(0, from) + marked + text.slice(to);
 }
 
 /* The arguments in braces after a command, count of them at most, its
@@ -250,20 +256,25 @@ function formula(math, chemText) {
 }
 
 /* A line break of the source is a space, as in TeX, and an empty line a
-   new line. */
+   new line. Only the spaces around a line break go with it: those at the
+   edges of the text part it from what is around. */
 function joinLines(source) {
+  if (!source.trim()) return source ? ' ' : '';
+  const lines = source.split('\n');
   let out = '';
   let blank = false;
-  for (const line of source.split('\n')) {
-    const content = line.trim();
-    if (!content) {
-      blank = true;
-      continue;
+  lines.forEach((line, i) => {
+    let content = line;
+    if (i > 0) content = content.trimStart();
+    if (i < lines.length - 1) content = content.trimEnd();
+    if (!content.trim()) {
+      if (i > 0) blank = true;
+      return;
     }
-    if (out) out += blank ? '\\par ' : ' ';
+    if (i > 0 && out) out += blank ? '\\par ' : ' ';
     out += content;
     blank = false;
-  }
+  });
   return out;
 }
 
@@ -295,26 +306,33 @@ function cardText(source, chemText, depth = 0) {
     put(piece);
     if (piece.endsWith('$') && /\d/.test(text[at] || '')) put(' ');
   };
+  /* The spaces at the edges of a piece stand outside its runs, between
+     them and the words around. */
   const emit = (piece, at) => {
-    if (!piece) return;
-    const lead = (piece.match(/^\*+/) || [''])[0];
-    let tail = 0;
-    while (piece[piece.length - 1 - tail] === '*' && piece[piece.length - 2 - tail] !== '\\') tail++;
-    if (!lead && !tail) {
+    const [from, to] = edges(piece);
+    if (from >= to) {
       put(piece);
       return;
     }
-    /* A card marks neither part of a word nor a run around a formula. */
-    if ((!pending && WORD.test(last)) || WORD.test(text[at] || '') || hasMath(piece)) {
-      put(unmarked(piece));
-      return;
+    put(piece.slice(0, from));
+    const core = piece.slice(from, to);
+    const after = piece.slice(to);
+    const lead = (core.match(/^\*+/) || [''])[0];
+    let tail = 0;
+    while (core[core.length - 1 - tail] === '*' && core[core.length - 2 - tail] !== '\\') tail++;
+    if (!lead && !tail) put(core);
+    else if ((!pending && WORD.test(last)) || (!after && WORD.test(text[at] || '')) || hasMath(core)) {
+      /* A card marks neither part of a word nor a run around a formula. */
+      put(unmarked(core));
+    } else {
+      const joined = lead && tail && pending === lead;
+      const inner = core.slice(joined ? lead.length : 0, tail ? core.length - tail : core.length);
+      if (joined) parts.push(inner);
+      else put(inner);
+      pending = tail ? core.slice(core.length - tail) : '';
+      last = '*';
     }
-    const joined = lead && tail && pending === lead;
-    const inner = piece.slice(joined ? lead.length : 0, tail ? piece.length - tail : piece.length);
-    if (joined) parts.push(inner);
-    else put(inner);
-    pending = tail ? piece.slice(piece.length - tail) : '';
-    last = '*';
+    put(after);
   };
   for (let at = 0; at < text.length;) {
     const math = mathEnd(at);
@@ -422,8 +440,10 @@ function cardText(source, chemText, depth = 0) {
     at++;
   }
   if (pending) parts.push(pending);
-  const written = switched(parts.join('')).replace(/[ \t]+/g, ' ').replace(/ ?\n ?/g, '\n').replace(/\n{2,}/g, '\n').trim();
-  return depth ? written : readable(written);
+  /* Only the whole cell loses the spaces at its edges: inside it they
+     part a group from the words around. */
+  const written = switched(parts.join('')).replace(/[ \t]+/g, ' ').replace(/ ?\n ?/g, '\n').replace(/\n{2,}/g, '\n');
+  return depth ? written : readable(written.trim());
 }
 
 /* What follows a switch in its group, marked as it says, the last switch

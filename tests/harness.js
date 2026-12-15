@@ -472,6 +472,7 @@ async function run() {
       ['chat & cat \\\\ \\cline{1-2} chien & dog \\\\ \\specialrule{1pt}{2pt}{2pt} lapin & rabbit', 'chat=cat | chien=dog | lapin=rabbit'],
       ['eau & $ \\ce{H2O} $ \\\\ x & $x$2', 'eau=$\\ce{H2O}$ | x=$x$ 2'],
       ['y & \\ce{H2O}2 \\\\', 'y=$\\ce{H2O}$ 2'],
+      ['\\textbf{Hello }world & un \\emph{grand }chien \\\\ {a }b & a{ }b', '**Hello** world=un *grand* chien | a b=a b'],
       ['\\emph{a} {b} & \\color{red}{cat} \\\\ \\cellcolor{gray}{dog} & \\multicolumn{2}{c}{word}', '*a* b=cat | dog=word'],
       ['a\\textbf{b}c & \\textbf{a}\\textbf{b}', 'abc=**ab**'],
       ['\\textbf{H$_2$O} & {\\bf a {\\bf b} c} \\\\ \\textbf{a}\\emph{b} & \\emph{a \\textbf{b} c}',
