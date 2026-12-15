@@ -404,12 +404,13 @@ weight above bold to tell it apart.
 
 The stars hug the text they mark and stand apart from what is around: the
 opening ones come first or after a space, an opening bracket or quote or an
-apostrophe, the closing ones last or before a space or a closing sign. A
-star that multiplies is then never taken for one, as in `2*x*y`, `a * b` or
-`(a)*(b)*(c)`. `\*` writes a star, and what sits between dollars is left
-to LaTeX. Grading, read aloud and the comparison of prompts ignore bold and
-italic: `chat` is right for `**chat**`. The title and the description of a
-set are plain text.
+apostrophe, the closing ones last or before a space or a closing sign. A star
+that multiplies is then never taken for one, as in `2*x*y`, `a * b` or
+`(a)*(b)*(c)`. A bold run holds no pair of stars of its own, so `**a**b**c**`
+is not bold. `\*` writes a star, and what sits between dollars is left to
+LaTeX. Grading, read aloud and the comparison of prompts ignore bold and
+italic: `chat` is right for `**chat**`. The title and the description of a set
+are plain text.
 
 ### Pictures
 

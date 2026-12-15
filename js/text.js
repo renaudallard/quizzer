@@ -522,7 +522,7 @@ export function hasTable(text) {
    "\*" is a star. */
 const BEFORE = '(?<![^\\s([{«“‘’"\'|])';
 const AFTER = '(?![^\\s)\\]}»”’"\'|.,;:!?…])';
-const STRONG = new RegExp(BEFORE + '\\*\\*(?=\\S)([^\\n]*?[^\\s\\\\])\\*\\*' + AFTER, 'g');
+const STRONG = new RegExp(BEFORE + '\\*\\*(?=\\S)((?:[^*\\n]|\\*(?!\\*))*?[^\\s\\\\])\\*\\*' + AFTER, 'g');
 const EMPHASIS = new RegExp(BEFORE + '\\*(?=[^\\s*])([^*\\n]*?[^\\s*\\\\])\\*' + AFTER, 'g');
 
 /* Text cut where its weight or its slant changes, as { text, bold, italic }

@@ -223,6 +223,10 @@ async function run() {
     assert(text.maskAnswer('école primaire') === 'é···· p·······', 'indice: ' + text.maskAnswer('école primaire'));
     assert(text.maskAnswer('e\u0301cole') === 'é····', 'accent décomposé: ' + text.maskAnswer('e\u0301cole'));
     assert(text.maskAnswer('𝒳𝒴 a') === '𝒳· a', 'lettres hors du plan de base: ' + text.maskAnswer('𝒳𝒴 a'));
+    /* Nor a long text of unclosed bold to read it slowly. */
+    const opened = performance.now();
+    text.runs('(**a'.repeat(25000));
+    assert(performance.now() - opened < 2000, 'du gras jamais fermé lu en ' + Math.round(performance.now() - opened) + ' ms');
     /* A long run of spaces is no reason to grade slowly. */
     const started = performance.now();
     text.grade('a', 'a' + ' '.repeat(20000) + 'x');
