@@ -293,6 +293,11 @@ async function run() {
     assert(svg && svg.querySelectorAll('line').length === 2 && svg.querySelectorAll('text').length === 3, 'eau mal dessinée');
     assert(svg.getAttribute('aria-label') === 'H₂O', 'nom lu: ' + svg.getAttribute('aria-label'));
     assert(cardText('$\\chemfig{\\lewis{X}}$').querySelector('.math-error'), 'erreur non signalée');
+    /* A dashed hook between far atoms draws a bounded number of dashes. */
+    let far = 'A?[a]' + '-[,5]A'.repeat(40);
+    while (far.length + 6 <= 1000) far += '?[a,6]';
+    const dashed = cardText('$\\chemfig{' + far + '}$').querySelectorAll('line').length;
+    assert(dashed < 3000, dashed + ' traits pour une molécule de 1000 caractères');
     assert(text.grade('C2H6O', '$\\chemfig{-[:30]-[:-30]OH}$').verdict === 'correct', 'formule brute refusée');
     assert(text.textKey('$\\chemfig{-[:30]-[:-30]OH}$') !== text.textKey('$\\chemfig{H_3C-O-CH_3}$'), 'isomères confondus');
     return formulas.length + ' molécules';

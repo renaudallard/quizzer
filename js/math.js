@@ -61,6 +61,11 @@ function draw({ node, tex, display, raw }) {
    dark theme needs nothing of its own. */
 const UNIT = 20;
 const STROKE = 0.06;
+/* A dashed wedge has a dash every DASH_STEP em, and no more than
+   MAX_DASHES: a hook may join atoms far apart, and its dashes then spread
+   out rather than fill the page with lines. */
+const DASH_STEP = 0.3;
+const MAX_DASHES = 12;
 
 function molecule({ tex, display, raw }) {
   const drawn = layout(tex);
@@ -120,7 +125,7 @@ function molecule({ tex, display, raw }) {
       if (kind.length === 1 || kind[1] === '|') {
         polygon([[tx, ty], [bx + nx * half, by + ny * half], [bx - nx * half, by - ny * half]], kind.length === 1);
       } else {
-        const dashes = Math.max(2, Math.round(length / 0.3));
+        const dashes = Math.min(MAX_DASHES, Math.max(2, Math.round(length / DASH_STEP)));
         for (let i = 1; i <= dashes; i++) {
           const k = i / dashes;
           const cx = tx + (bx - tx) * k;
