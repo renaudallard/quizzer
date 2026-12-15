@@ -570,6 +570,16 @@ export function layout(tex) {
    hydrogens its four bonds leave room for, a vertex of a ring with a
    circle in it sharing one more unless a double bond is written there. A labelled atom counts as written, its
    charge aside. Null when the code cannot be read. */
+/* The labels of the atoms, for a molecule that holds no element, as
+   \chemfig{\alpha} or \chemfig{e^-}: an empty group sets two atoms of
+   one vertex apart, so that \cdot does not take the letter after it. */
+export function atomLabels(tex) {
+  const parsed = read(tex);
+  if (parsed.error) return null;
+  return parsed.nodes.filter((made) => !made.empty)
+    .map((made) => made.atoms.map((atom) => atom.raw).join('{}')).join(' ');
+}
+
 export function molecularFormula(tex) {
   const parsed = read(tex);
   if (parsed.error) return null;

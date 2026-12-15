@@ -1,7 +1,7 @@
 /* Answer comparison. Learners should not lose a point over a missing accent or
    a slipped key, so grading has three outcomes: correct, almost, wrong. */
 
-import { chemfigCode, molecularFormula, soleCommand } from './chemfig.js';
+import { atomLabels, chemfigCode, molecularFormula, soleCommand } from './chemfig.js';
 
 /* Punctuation that carries no meaning in an answer, French quotes, dashes and
    hyphens included. Symbols such as # / % & keep their meaning. */
@@ -358,7 +358,12 @@ function latex(tex, depth = 0) {
         at = end < 0 ? tex.length : end + 1;
       }
       const code = raw();
-      return molecularFormula(tex.slice(begin, at)) ?? code;
+      const source = tex.slice(begin, at);
+      const formula = molecularFormula(source);
+      if (formula) return formula;
+      /* With no element in it, a molecule reads as its labels. */
+      const labels = formula === '' ? latex(atomLabels(source), level + 1).trim() : '';
+      return labels || code;
     }
     return name;
   }
