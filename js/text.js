@@ -120,8 +120,15 @@ function script(mark, plain) {
    as in H2O. A star or a point between letters, and a star between
    anything but two digits, is a product that may as well be left out: 2*x
    is 2x and mol.L is mol·L. */
+/* A charge before a state other than that of a solution, as in Na+(g)
+   or Cu^2+(s), read as \ce reads it. Only a sign after an element, a
+   bracket or a caret counts, as the case still tells them apart here: in
+   maths x-(s) is a difference. */
+const SOLID_CHARGE = /((?:[A-Z][a-z]?|[)\]])\d*)\^?(\d*[+\-−])(?=\((?:s|l|g)\))/g;
+
 function formula(text) {
-  const out = String(text).normalize('NFC').toLowerCase()
+  const out = String(text).normalize('NFC').replace(SOLID_CHARGE, (found, base, charge) => base + script('^', charge))
+    .toLowerCase()
     .replace(SUPERSCRIPT_RUN, (found) => script('^', [...found].map((char) => SUPERSCRIPTS[char]).join('')))
     .replace(SUBSCRIPT_RUN, (found) => {
       const plain = [...found].map((char) => SUBSCRIPTS[char]).join('');

@@ -270,6 +270,8 @@ async function run() {
     assert(text.grade('a ominus b', '$a \\ominus b$').verdict === 'correct', 'ominus tapé');
     assert(text.grade('Cu^2+(aq)', '$\\ce{Cu^2+(aq)}$').verdict === 'correct', 'charge suivie de son état');
     assert(text.grade('x - (s)', 'x-(s)').verdict === 'correct', '(s) pris pour un état en maths');
+    assert(text.grade('Na+(g)', '$\\ce{Na+(g)}$').verdict === 'correct', 'charge suivie de (g)');
+    assert(text.grade('Cu^2+(s)', 'Cu²⁺(s)').verdict === 'correct', 'charge suivie de (s)');
     assert(text.grade('V = U oplus W', '$V = U \\oplus W$').verdict === 'correct', 'oplus tapé');
     assert(text.grade('SO4^2-', '$\\ce{SO4^2-}$').verdict === 'correct', 'ion écrit avec mhchem');
     assert(text.textKey('$\\frac{1}{2}$') === text.textKey('½'), 'même invite');
