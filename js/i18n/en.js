@@ -507,6 +507,10 @@ export default {
   "help.latex.p3": "In `\\ce{…}`, the digits after an element are its index and a final sign its charge, as mhchem draws them: `\\ce{Fe3+}` gives Fe₃⁺. For Fe³⁺, write `\\ce{Fe^3+}`.",
   "help.latex.p4": "A mistake in the LaTeX shows in red without breaking the card. Commands that would lead to a link or a picture, such as `\\href` or `\\includegraphics`, are refused. The engine, KaTeX, is only loaded for the first formula: until then, or if it cannot be loaded, the formula shows on one line, in the form it is graded by.",
 
+  "help.chemistry.title": "Chemistry",
+  "help.chemistry.p3": "A molecule is drawn from chemfig code between dollars, `$\\chemfig{…}$`: single bonds `-`, double `=` and triple `~`, Cram bonds `<` and `>`, angles `[1]`, `[:30]` or `[::60]`, branches in brackets, rings `*6(…)` with their circle `**6(…)`, and the hooks `?` that join distant atoms. Commands such as `\\charge`, `\\lewis` or `!` are not understood, and the code then shows in red.",
+  "help.chemistry.p4": "A drawn molecule is read and graded as its molecular formula, in Hill order: carbon, hydrogen, then the other elements alphabetically. An empty vertex is a carbon carrying the hydrogens its four bonds leave room for, and charges are left out. `C2H6O` is right for ethanol, yet two isomers that share their formula stay two different answers in a multiple choice.",
+
   "help.grading.title": "How answers are graded",
   "help.grading.p1": "Case, punctuation and spaces do not count: `leau` matches `l’eau` and `pays bas` matches `Pays-Bas`. Ligatures are typed as a keyboard does: `coeur` matches `cœur`.",
   "help.grading.p2": "Two tolerances, on by default, are set in “{settings}”. “{accents}” accepts `ecole` for `école`. “{typos}” gives “{almost}” rather than “{wrong}” for one letter off, two beyond eight letters, but none under five letters. “{almost}” counts as a right answer, and the expected answer is shown.",

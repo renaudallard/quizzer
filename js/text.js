@@ -1,6 +1,8 @@
 /* Answer comparison. Learners should not lose a point over a missing accent or
    a slipped key, so grading has three outcomes: correct, almost, wrong. */
 
+import { chemfigCode, molecularFormula } from './chemfig.js';
+
 /* Punctuation that carries no meaning in an answer, French quotes, dashes and
    hyphens included. Symbols such as # / % & keep their meaning. */
 const PUNCT = /[.,;:!?"'‘’‚‛“”„‟«»‹›()[\]{}¿¡…·‐‑‒–—―-]/g;
@@ -232,7 +234,7 @@ const LATEX = {
   rightarrow: '→', gets: '←', leftarrow: '←', leftrightarrow: '↔', mapsto: '↦', rightleftharpoons: '⇌',
   uparrow: '↑', downarrow: '↓', circ: '∘', degree: '°', prime: '′', ldots: '…', dots: '…', cdots: '⋯',
   angle: '∠', perp: '⊥', parallel: '∥', mid: '|', vert: '|', lvert: '|', rvert: '|', langle: '⟨',
-  rangle: '⟩', lbrace: '{', rbrace: '}', hbar: 'ℏ', ell: 'ℓ',
+  rangle: '⟩', lbrace: '{', rbrace: '}', hbar: 'ℏ', ell: 'ℓ', oplus: '⊕', ominus: '⊖',
 };
 const LATEX_SPACE = new Set(['quad', 'qquad', ',', ';', ':', ' ', '\\']);
 const LATEX_DROP = new Set(['big', 'Big', 'bigg', 'Bigg', 'bigl', 'bigr', 'Bigl', 'Bigr', 'displaystyle',
@@ -296,6 +298,16 @@ function latex(tex) {
     }
     if (name === 'mathbb') return [...argument()].map((char) => DOUBLE_STRUCK[char] || char).join('');
     if (name === 'ce') return chemistry(raw());
+    if (name === 'chemfig') {
+      const begin = at - name.length - 1;
+      while (/\s/.test(tex[at] || '')) at++;
+      if (tex[at] === '[') {
+        const end = tex.indexOf(']', at);
+        at = end < 0 ? tex.length : end + 1;
+      }
+      const code = raw();
+      return molecularFormula(tex.slice(begin, at)) ?? code;
+    }
     return name;
   }
   let out = '';
@@ -485,6 +497,11 @@ function plainTyped(text) {
    words, and text made only of punctuation is compared as written. A formula
    is compared as a formula, LaTeX as it reads on one line. */
 export function textKey(text) {
+  /* Isomers share their formula, so a molecule is told apart by how it
+     is drawn. */
+  if (segments(text).some((part) => part.tex !== undefined && chemfigCode(part.tex))) {
+    return 'chemfig ' + String(text).replace(/\s+/g, '');
+  }
   const value = plain(text);
   if (isMath(value)) return formula(value);
   return normalize(value, false) || value.trim();

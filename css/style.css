@@ -500,6 +500,17 @@ a.stat-tile:hover { border-color: var(--accent); transform: translateY(-2px); co
 .card-table th { background: var(--surface-2); font-weight: 650; }
 .card-row .card-table-wrap, .math-preview .card-table-wrap { margin-left: 0; }
 
+/* Molecules drawn from \chemfig: lines and atoms in the colour of the
+   text, the picture scaled down when a side is too narrow for it. */
+.chemfig { vertical-align: middle; max-width: 100%; height: auto; overflow: visible; }
+.chemfig line, .chemfig polygon, .chemfig circle, .chemfig path {
+  fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round;
+}
+.chemfig .filled { fill: currentColor; }
+.chemfig text { fill: currentColor; stroke: none; text-anchor: middle; }
+.chemfig-display { display: block; margin: 0.4em auto; }
+.math-error { color: var(--critical-ink); }
+
 /* Labelled pictures: the stage wraps the picture tightly, so a zone held
    in fractions of it lands where it was drawn. */
 .diagram-wrap { text-align: center; }

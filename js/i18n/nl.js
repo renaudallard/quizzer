@@ -507,6 +507,10 @@ export default {
   "help.latex.p3": "In `\\ce{…}` zijn de cijfers na een element de index en is een teken op het eind de lading, zoals mhchem ze tekent: `\\ce{Fe3+}` geeft Fe₃⁺. Voor Fe³⁺ schrijf je `\\ce{Fe^3+}`.",
   "help.latex.p4": "Een fout in de LaTeX verschijnt in het rood zonder de kaart te breken. Commando’s die naar een link of een afbeelding zouden leiden, zoals `\\href` of `\\includegraphics`, worden geweigerd. De motor, KaTeX, wordt pas bij de eerste formule geladen: tot dan, of als hij niet geladen kan worden, staat de formule op één regel, in de vorm waarmee ze nagekeken wordt.",
 
+  "help.chemistry.title": "Scheikunde",
+  "help.chemistry.p3": "Een molecuul wordt getekend uit chemfig-code tussen dollartekens, `$\\chemfig{…}$`: enkelvoudige bindingen `-`, dubbele `=` en drievoudige `~`, Cram-bindingen `<` en `>`, hoeken `[1]`, `[:30]` of `[::60]`, vertakkingen tussen haakjes, ringen `*6(…)` met hun cirkel `**6(…)`, en de haken `?` die verre atomen verbinden. Commando’s zoals `\\charge`, `\\lewis` of `!` worden niet begrepen, en de code verschijnt dan in rood.",
+  "help.chemistry.p4": "Een getekend molecuul wordt gelezen en nagekeken als zijn molecuulformule, in de volgorde van Hill: koolstof, waterstof en dan de andere elementen alfabetisch. Een leeg hoekpunt is een koolstofatoom met de waterstofatomen waarvoor zijn vier bindingen ruimte laten, en ladingen tellen niet mee. `C2H6O` is juist voor ethanol, maar twee isomeren met dezelfde formule blijven twee verschillende antwoorden in een meerkeuzevraag.",
+
   "help.grading.title": "Hoe antwoorden worden nagekeken",
   "help.grading.p1": "Hoofdletters, leestekens en spaties tellen niet: `leau` komt overeen met `l’eau` en `pays bas` met `Pays-Bas`. Ligaturen typ je zoals een toetsenbord dat doet: `coeur` komt overeen met `cœur`.",
   "help.grading.p2": "Twee toleranties, standaard aan, stel je in bij “{settings}”. “{accents}” aanvaardt `cafe` voor `café`. “{typos}” geeft “{almost}” in plaats van “{wrong}” voor één letter verschil, twee boven acht letters, maar geen onder vijf letters. “{almost}” telt als een goed antwoord, en het verwachte antwoord wordt getoond.",

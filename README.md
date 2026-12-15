@@ -302,6 +302,27 @@ on one line. A mistake in the LaTeX shows in red rather than breaking the
 card. Commands that could reach a link, a picture or the page, such as
 `\href` or `\includegraphics`, are refused.
 
+### Chemistry
+
+A molecule is drawn from chemfig code between dollars, as in
+`$\chemfig{H-C(-[2]H)(-[6]H)-H}$`, with the geometry the chemfig manual
+gives: single, double and triple bonds `-`, `=` and `~`, Cram bonds `<`,
+`>`, `<:`, `>:`, `<|` and `>|`, double bonds shifted with `=^` and `=_`,
+angles `[1]` in steps of 45°, `[:30]` absolute and `[::60]` relative, a
+length coefficient and the departure and arrival atoms of a bond, default
+values at the start of a molecule or a branch, branches in brackets,
+rings `*6(…)`, fused rings and rings with a circle `**6(…)`, hooks `?` that
+join distant atoms, `draw=none` for a bond left undrawn, and the
+`angle increment` option. Groups of atoms are cut into atoms as chemfig
+cuts them, `|` included, and may hold indices, charges, `\oplus`,
+`\ominus`, Greek letters and `\phantom`. The drawing is an SVG in the
+colour of the text, sized with it and shrunk to fit a narrow side, and needs
+no KaTeX. Code chemfig has but this does not, such as `\charge`, `\lewis`,
+`\chemabove`, submolecules with `!` or `\setchemfig`, shows in red, as a
+LaTeX mistake does; `@{name}` marks and the bond offsets `#(…)` are read and
+ignored. A molecule fills its pair of dollars alone. A molecule of more than
+400 atoms, 32 branches one inside the other or 4000 characters is refused.
+
 ### Tables
 
 A side of a card, or its hint, may hold a table, written as in Markdown:
@@ -475,6 +496,15 @@ mhchem draws them: `$\ce{Fe3+}$` reads `Fe₃⁺`, so write `$\ce{Fe^3+}$` for
 the iron ion. An answer may also be typed in LaTeX, with or without its
 dollars: `\frac{1}{2}` is right for `1/2`.
 
+A molecule drawn with `\chemfig` is read, graded and read aloud as its
+molecular formula, in Hill order: carbon, then hydrogen, then the other
+elements alphabetically. An empty vertex is a carbon with the hydrogens its
+four bonds leave room for, a vertex of a ring with a circle sharing one
+more unless a double bond is written there, and a labelled atom counts as
+written, its charge aside, so `C2H6O` is right for
+`$\chemfig{-[:30]-[:-30]OH}$`. Two isomers share their formula, but a
+multiple choice and a match tell them apart by how they are drawn.
+
 Two tolerances are on by default and can be turned off in the settings:
 
 - **Accents.** `ecole` is accepted for `école`, and the verdict then shows
@@ -557,7 +587,9 @@ answer its table calls right, so the manual cannot drift from the site.
       text.js             answer comparison, hint masking, formula notation,
                           tables, bold and italic, LaTeX read on one line
       math.js             card text drawn: tables, line breaks, bold and
-                          italic, and LaTeX by KaTeX, loaded on first use
+                          italic, molecules, and LaTeX by KaTeX, loaded on
+                          first use
+      chemfig.js          chemfig molecules laid out and their formula
       io.js               delimited text, downloads, share links
       images.js           card pictures, kept in IndexedDB
       diagram.js          a labelled picture with its zones laid over it
@@ -584,6 +616,7 @@ exercises the store, the Leitner ladder, answer grading, the formula notation
 the editor writes, LaTeX read on one line and drawn by KaTeX, the line
 breaks a card keeps, tables on cards, the empty one the editor inserts and
 the grid that edits one, bold and italic and the buttons that set them,
+molecules drawn from chemfig and read as their formula,
 the typed answers the manual calls right, the CSV and share link round
 trips, and
 reading CSV files in UTF-8, UTF-16 and Windows-1252. It renders all eighteen
@@ -746,6 +779,10 @@ with the arrow keys, and the page stays where it was scrolled.
 - Leaving the editor through the top bar without saving loses the draft. The
   save button is always visible in the sticky bar, and closing the tab warns.
 - Read aloud depends on the voices the browser and system provide.
+- Molecules are drawn from a part of chemfig only (see
+  [Chemistry](#chemistry)). The width of an atom is guessed from its letters
+  before it is drawn, so a bond may stop a little short of or into an
+  unusual label.
 - The zones of a labelled picture are drawn with a mouse, a pen or a finger;
   there is no way to draw one from the keyboard. Typing the labels back in
   needs no pointer.

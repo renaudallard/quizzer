@@ -507,6 +507,10 @@ export default {
   "help.latex.p3": "Dans `\\ce{…}`, les chiffres qui suivent un élément sont son indice et le signe final sa charge, comme mhchem les dessine: `\\ce{Fe3+}` donne Fe₃⁺. Pour Fe³⁺, écrivez `\\ce{Fe^3+}`.",
   "help.latex.p4": "Une erreur dans le LaTeX s’affiche en rouge sans casser la carte. Les commandes qui mèneraient à un lien ou à une image, comme `\\href` ou `\\includegraphics`, sont refusées. Le moteur, KaTeX, n’est chargé qu’à la première formule: en attendant, ou s’il ne peut pas l’être, la formule s’affiche sur une ligne, sous la forme qui sert à la corriger.",
 
+  "help.chemistry.title": "Chimie",
+  "help.chemistry.p3": "Une molécule se dessine d’après du code chemfig entre dollars, `$\\chemfig{…}$`: liaisons simples `-`, doubles `=` et triples `~`, liaisons de Cram `<` et `>`, angles `[1]`, `[:30]` ou `[::60]`, branches entre parenthèses, cycles `*6(…)` et leur cercle `**6(…)`, et crochets `?` qui relient deux atomes lointains. Des commandes comme `\\charge`, `\\lewis` ou `!` ne sont pas comprises, et le code s’affiche alors en rouge.",
+  "help.chemistry.p4": "Une molécule dessinée se lit et se corrige comme sa formule brute, dans l’ordre de Hill: le carbone, l’hydrogène, puis les autres éléments par ordre alphabétique. Un sommet vide est un carbone qui porte les hydrogènes que ses quatre liaisons laissent libres, et les charges ne comptent pas. `C2H6O` est donc juste pour l’éthanol, mais deux isomères qui partagent leur formule restent deux réponses différentes dans un choix multiple.",
+
   "help.grading.title": "Correction des réponses",
   "help.grading.p1": "Les majuscules, la ponctuation et les espaces ne comptent pas: `leau` vaut `l’eau` et `pays bas` vaut `Pays-Bas`. Les ligatures se tapent comme au clavier: `coeur` vaut `cœur`.",
   "help.grading.p2": "Deux tolérances, actives par défaut, se règlent dans les « {settings} ». « {accents} » accepte `ecole` pour `école`. « {typos} » donne « {almost} » plutôt que « {wrong} » pour une lettre de travers, deux au-delà de huit lettres, mais aucune sous cinq lettres. « {almost} » compte comme une bonne réponse, et la réponse attendue s’affiche.",

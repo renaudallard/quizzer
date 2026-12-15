@@ -29,6 +29,7 @@ import { matchView } from '../js/modes/match.js';
 import { labelsView } from '../js/modes/labels.js';
 import { mathReady } from '../js/math.js';
 import { cardText } from '../js/study.js';
+import * as chemfig from '../js/chemfig.js';
 
 /* Both keys the app writes, its state and the copy of a payload it could not
    read, are set aside for the run. */
@@ -253,6 +254,48 @@ async function run() {
     assert(!cardText('5 $ et 10 $').querySelector('.math'), 'des prix pris pour du LaTeX');
     assert(cardText('$\\frac{1}{$').querySelector('.katex-error'), 'erreur non signalée');
     return 'KaTeX ' + katex.version;
+  });
+
+  /* Molecules are drawn from chemfig with its geometry, and read as their
+     molecular formula, an empty vertex a carbon with its hydrogens. */
+  check('chemfig dessine et lit les molécules', () => {
+    const formulas = [
+      ['\\chemfig{H-C(-[2]H)(-[6]H)-H}', 'CH₄'], ['\\chemfig{-[:30]-[:-30]OH}', 'C₂H₆O'],
+      ['\\chemfig{H_3C-O-CH_3}', 'C₂H₆O'], ['\\chemfig{*6(-=-=-=)}', 'C₆H₆'], ['\\chemfig{**6(------)}', 'C₆H₆'],
+      ['\\chemfig{*6(------)}', 'C₆H₁₂'], ['\\chemfig{H-C~C-H}', 'C₂H₂'],
+      ['\\chemfig{*6(-=*6(-=-=-)-=-=)}', 'C₁₀H₈'],
+      ['\\chemfig{H_2N-[:30](-[:90])-[:-30](=[:-90]O)-[:30]OH}', 'C₃H₇NO₂'],
+      ['\\chemfig{*5(-N(-H)---(-C(=[::60]O)-[::-60]OH)-)}', 'C₅H₉NO₂'],
+      ['\\chemfig{C|{(CH_3)_3}-OH}', 'C₄H₁₀O'],
+    ];
+    for (const [code, formula] of formulas) {
+      const read = text.plain('$' + code + '$');
+      assert(read === formula, code + ' se lit ' + read);
+    }
+    const square = chemfig.layout('\\chemfig{A*4(-B-C-D-)}');
+    const at = Object.fromEntries(square.atoms.map((atom) => [atom.raw, [atom.x, atom.y].map(Math.round).join(',')]));
+    assert(at.A === '0,0' && at.B === '3,0' && at.C === '3,3' && at.D === '0,3', 'carré: ' + JSON.stringify(at));
+    const ring = chemfig.layout('\\chemfig{A-B*5(-C-D-E-F-)}');
+    const c = ring.atoms.find((atom) => atom.raw === 'C');
+    const f = ring.atoms.find((atom) => atom.raw === 'F');
+    assert(Math.abs(c.x - f.x) < 1e-9 && Math.abs(c.y + f.y) < 1e-9, 'le cycle n’est pas dans l’axe de la liaison');
+    const benzene = chemfig.layout('\\chemfig{*6(-=-=-=)}');
+    assert(benzene.lines.filter((line) => line.kind === '=' && line.shift === 1).length === 3, 'doubles liaisons hors du cycle');
+    for (const wrong of ['\\chemfig{\\charge{90=\\|}{X}}', '\\chemfig{A-B(}', '\\chemfig{*2(--)}', '\\chemfig{!{x}}',
+      '\\chemfig{' + 'A('.repeat(40) + '}']) {
+      assert(chemfig.layout(wrong).error, 'pas d’erreur pour ' + wrong);
+    }
+    assert(chemfig.layout('\\chemfig{' + '-'.repeat(500) + '}').error, 'molécule sans limite');
+    assert(chemfig.layout('\\chemfig{' + 'A'.repeat(500) + '}').error, 'groupe sans limite');
+    assert(chemfig.layout('\\chemfig{A-[:' + '9'.repeat(400) + ']B}').error, 'angle infini accepté');
+    assert(text.plain('$\\chemfig{**6(=-=-=-)}$') === 'C₆H₆', 'cercle et doubles liaisons');
+    const svg = cardText('$\\chemfig{H-O-H}$').querySelector('svg.chemfig');
+    assert(svg && svg.querySelectorAll('line').length === 2 && svg.querySelectorAll('text').length === 3, 'eau mal dessinée');
+    assert(svg.getAttribute('aria-label') === 'H₂O', 'nom lu: ' + svg.getAttribute('aria-label'));
+    assert(cardText('$\\chemfig{\\lewis{X}}$').querySelector('.math-error'), 'erreur non signalée');
+    assert(text.grade('C2H6O', '$\\chemfig{-[:30]-[:-30]OH}$').verdict === 'correct', 'formule brute refusée');
+    assert(text.textKey('$\\chemfig{-[:30]-[:-30]OH}$') !== text.textKey('$\\chemfig{H_3C-O-CH_3}$'), 'isomères confondus');
+    return formulas.length + ' molécules';
   });
 
   check('notation des formules', () => {

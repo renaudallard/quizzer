@@ -23,6 +23,13 @@ const LATEX = [
   '$\\ce{CuSO4.5H2O}$', '$\\ce{N2 + 3H2 <=> 2NH3}$', '$\\ce{Fe^3+}$',
 ];
 
+/* Molecules drawn from chemfig, and the formula they are read as. */
+const CHEMFIG = [
+  '$\\chemfig{H-C(-[2]H)(-[6]H)-H}$', '$\\chemfig{-[:30]-[:-30]OH}$',
+  '$\\chemfig{H_3C-C(=[1]O)-[7]OH}$', '$\\chemfig{**6(------)}$',
+  '$\\chemfig{H_2N-[:30](-[:90])-[:-30](=[:-90]O)-[:30]OH}$',
+];
+
 /* A typed answer and a card answer it is right for. Exported so the test
    page can hold the grading to it. */
 export const TYPED = [
@@ -81,6 +88,8 @@ const TABLES = {
     NOTATION.map((typed) => [code(typed), typeset(typed)])),
   latex: () => table(['help.col.source', 'help.col.shown', 'help.col.readAs'],
     LATEX.map((source) => [code(source), richText(source), plain(source)])),
+  chemfig: () => table(['help.col.source', 'help.col.shown', 'help.col.readAs'],
+    CHEMFIG.map((source) => [code(source), richText(source), plain(source)])),
   typed: () => table(['help.col.typed', 'help.col.acceptedFor'],
     TYPED.map(([typed, expected]) => [code(typed), richText(expected)])),
   modes: (vars) => el('dl', { class: 'help-modes' },
@@ -96,6 +105,7 @@ const SECTIONS = [
   ['cards', ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8', 'p9', 'p10']],
   ['formulas', ['p1', 'notation', 'p2']],
   ['latex', ['p1', 'latex', 'p2', 'p3', 'p4']],
+  ['chemistry', ['p3', 'chemfig', 'p4']],
   ['grading', ['p1', 'p2', 'p3', 'p4', 'typed', 'p5', 'p6']],
   ['transfer', ['p1', 'p2', 'p3']],
   ['data', ['p1', 'p2', 'p3']],
