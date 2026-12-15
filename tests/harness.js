@@ -223,6 +223,10 @@ async function run() {
     assert(text.maskAnswer('école primaire') === 'é···· p·······', 'indice: ' + text.maskAnswer('école primaire'));
     assert(text.maskAnswer('e\u0301cole') === 'é····', 'accent décomposé: ' + text.maskAnswer('e\u0301cole'));
     assert(text.maskAnswer('𝒳𝒴 a') === '𝒳· a', 'lettres hors du plan de base: ' + text.maskAnswer('𝒳𝒴 a'));
+    for (const [formula, hint] of [['C₂H₅NO₂', 'C₂·₅··₂'], ['H₂O', 'H₂·'], ['U = R × I', 'U = · × ·'], ['$\\chemfig{-[:30]-[:-30]OH}$', 'C₂·₆·'],
+      ['acide H₂SO₄', 'a···· H₂S·₄'], ['sin(x)', 's··(x)']]) {
+      assert(text.maskAnswer(formula) === hint, 'indice de ' + formula + ': ' + text.maskAnswer(formula));
+    }
     assert(text.truncate('ab😀cd', 4) === 'ab😀…', 'coupe: ' + text.truncate('ab😀cd', 4));
     assert(text.truncate('abcd', 4) === 'abcd', 'texte court coupé');
     return 'ok';

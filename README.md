@@ -56,6 +56,11 @@ pairs for a small set, six from six cards on. When cards are added or
 removed and the board changes size, the next round sets a new best time
 rather than chase one made with fewer pairs.
 
+"Indice", in Écrire, shows the answer with only the first letter of each
+word, `é···· p·······` for `école primaire`. A formula has no words: only
+its first letter shows, with its digits and signs, `C₂·₅··₂` for
+`C₂H₅NO₂`, unless it holds a word such as `sin` or `mol`.
+
 The quiz can run against a time limit, from one to thirty minutes. The
 countdown sits above the question and turns red for the last fifth of the
 time, a minute at most. When it runs out the quiz ends: an answer already
