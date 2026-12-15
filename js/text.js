@@ -816,14 +816,16 @@ export function gradeAny(input, answers, options = {}) {
    some of them take two of, and an accent typed apart stays on its letter.
    The letters of a formula are no words, as in C₂H₅NO₂, where each
    element alone would give the answer away: only its first letter shows,
-   with its digits and signs, C₂·₅··₂. A formula that holds a word, three
-   small letters in a row as in sin or mol, keeps the hint of words. */
+   with its digits and signs, C₂•₅••₂, a bullet standing for each other
+   letter, since a formula may hold a point of its own, as CuSO₄·5H₂O. A
+   formula that holds a word, three small letters in a row as in sin or
+   mol, keeps the hint of words. */
 export function maskAnswer(text) {
   const value = plain(text).normalize('NFC');
   if (isMath(value) && !/\p{Ll}{3}/u.test(value)) {
     let shown = false;
     return value.replace(/\p{L}\p{M}*/gu, (letter) => {
-      if (shown) return '·';
+      if (shown) return '•';
       shown = true;
       return letter;
     });

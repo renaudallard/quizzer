@@ -228,7 +228,8 @@ async function run() {
     text.grade('a', 'a' + ' '.repeat(20000) + 'x');
     const spent = performance.now() - started;
     assert(spent < 2000, 'une suite d’espaces corrigée en ' + Math.round(spent) + ' ms');
-    for (const [formula, hint] of [['C₂H₅NO₂', 'C₂·₅··₂'], ['H₂O', 'H₂·'], ['U = R × I', 'U = · × ·'], ['$\\chemfig{-[:30]-[:-30]OH}$', 'C₂·₆·'],
+    for (const [formula, hint] of [['C₂H₅NO₂', 'C₂•₅••₂'], ['H₂O', 'H₂•'], ['U = R × I', 'U = • × •'], ['$\\chemfig{-[:30]-[:-30]OH}$', 'C₂•₆•'],
+      ['CuSO₄·5H₂O', 'C•••₄·5•₂•'],
       ['acide H₂SO₄', 'a···· H₂S·₄'], ['sin(x)', 's··(x)']]) {
       assert(text.maskAnswer(formula) === hint, 'indice de ' + formula + ': ' + text.maskAnswer(formula));
     }
