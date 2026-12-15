@@ -437,7 +437,10 @@ export function chemicalFormula(source) {
   const tex = '$\\ce{' + code + '}$';
   const text = plain(tex);
   if (!text.trim()) return null;
-  return { tex, text: /[\\{}[\]]|[_^]\(/.test(text) ? null : text };
+  /* Text writes a bracket, as in [Cu(NH₃)₄]²⁺, but not a condition over
+     an arrow, a charge inside a bracket, as in [H+], which mhchem raises,
+     nor a group or a command it could not read. */
+  return { tex, text: /[\\{}]|[_^]\(|[→←↔⇌]\[|[+\-−][)\]]/.test(text) ? null : text };
 }
 
 /* A table is written as in Markdown, a row on each line between pipes,
