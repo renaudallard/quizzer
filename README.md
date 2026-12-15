@@ -175,12 +175,18 @@ derivatives were checked by computing them, and every answer was typed as a
 plain keyboard would, x^2, sqrt and pi included, to be sure the grading
 takes it.
 
-Sciences adds seven sets to the chemical symbols: the prefixes and units of
+Sciences adds eight sets to the chemical symbols: the prefixes and units of
 the International System, physics formulas, common chemical formulas, the
-solar system, and the bones and organs of the human body. Bones renamed in
-1998 accept both names, such as fibula and péroné. The prefixes, units and
-chemical formulas were checked against Wikipedia and Wikidata, the anatomy
-and the solar system against the French Wikipedia articles.
+20 standard amino acids, the solar system, and the bones and organs of the
+human body. Bones renamed in 1998 accept both names, such as fibula and
+péroné. The prefixes, units and chemical formulas were checked against
+Wikipedia and Wikidata, the anatomy and the solar system against the French
+Wikipedia articles. Each amino acid is a name with its three letter and one
+letter codes, which may be left out of a typed answer, and its structure
+drawn with chemfig in its neutral form, side chain up. Every drawing was
+checked against the SMILES and the molecular formula Wikidata gives, atom
+by atom with its hydrogens, so that leucine and isoleucine, or the
+tautomer of histidine, cannot be swapped.
 
 Histoire gives the year of thirty-nine events of French history, from Alésia
 to the euro, and eighteen of Belgian history, from the 1830 revolution to

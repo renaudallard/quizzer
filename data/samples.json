@@ -40,7 +40,7 @@
     {
       "id": "sci",
       "title": "Sciences",
-      "description": "Préfixes et unités du Système international, formules de physique et de chimie, symboles chimiques, système solaire, os et organes du corps humain."
+      "description": "Préfixes et unités du Système international, formules de physique et de chimie, acides aminés, symboles chimiques, système solaire, os et organes du corps humain."
     },
     {
       "id": "hist",
@@ -15945,6 +15945,97 @@
           "term": "saccharose",
           "def": "C₁₂H₂₂O₁₁",
           "hint": "le sucre de table"
+        }
+      ]
+    },
+    {
+      "id": "sample-sci-acides-amines",
+      "group": "sci",
+      "title": "Acides aminés",
+      "description": "Les 20 acides aminés standard: leur nom, leurs codes à trois lettres et à une lettre, et leur structure.",
+      "termLang": "fr",
+      "defLang": "fr",
+      "chemistry": true,
+      "cards": [
+        {
+          "term": "glycine (Gly, G)",
+          "def": "$\\chemfig{H_2N-[:30]-[:-30](=[:-90]O)-[:30]OH}$"
+        },
+        {
+          "term": "alanine (Ala, A)",
+          "def": "$\\chemfig{H_2N-[:30](-[:90])-[:-30](=[:-90]O)-[:30]OH}$"
+        },
+        {
+          "term": "valine (Val, V)",
+          "def": "$\\chemfig{H_2N-[:30](-[:90](-[:150])-[:30])-[:-30](=[:-90]O)-[:30]OH}$"
+        },
+        {
+          "term": "leucine (Leu, L)",
+          "def": "$\\chemfig{H_2N-[:30](-[:90]-[:30](-[:90])-[:-30])-[:-30](=[:-90]O)-[:30]OH}$"
+        },
+        {
+          "term": "isoleucine (Ile, I)",
+          "def": "$\\chemfig{H_2N-[:30](-[:90](-[:150])-[:30]-[:90])-[:-30](=[:-90]O)-[:30]OH}$"
+        },
+        {
+          "term": "proline (Pro, P)",
+          "def": "$\\chemfig{*5(-N(-H)-(-[::0]C(=[::60]O)-[::-60]OH)---)}$"
+        },
+        {
+          "term": "phénylalanine (Phe, F)",
+          "def": "$\\chemfig{H_2N-[:30](-[:90]-[:30]*6(=-=-=-))-[:-30](=[:-90]O)-[:30]OH}$"
+        },
+        {
+          "term": "tryptophane (Trp, W)",
+          "def": "$\\chemfig{H_2N-[:30](-[:90]-[:30]*5(=-N(-H)-*6(-=-=-)=-))-[:-30](=[:-90]O)-[:30]OH}$"
+        },
+        {
+          "term": "méthionine (Met, M)",
+          "def": "$\\chemfig{H_2N-[:30](-[:90]-[:30]-[:90]S-[:30])-[:-30](=[:-90]O)-[:30]OH}$"
+        },
+        {
+          "term": "sérine (Ser, S)",
+          "def": "$\\chemfig{H_2N-[:30](-[:90]-[:30]OH)-[:-30](=[:-90]O)-[:30]OH}$"
+        },
+        {
+          "term": "thréonine (Thr, T)",
+          "def": "$\\chemfig{H_2N-[:30](-[:90](-[:150]HO)-[:30])-[:-30](=[:-90]O)-[:30]OH}$"
+        },
+        {
+          "term": "cystéine (Cys, C)",
+          "def": "$\\chemfig{H_2N-[:30](-[:90]-[:30]SH)-[:-30](=[:-90]O)-[:30]OH}$"
+        },
+        {
+          "term": "tyrosine (Tyr, Y)",
+          "def": "$\\chemfig{H_2N-[:30](-[:90]-[:30]*6(=-=(-OH)-=-))-[:-30](=[:-90]O)-[:30]OH}$"
+        },
+        {
+          "term": "asparagine (Asn, N)",
+          "def": "$\\chemfig{H_2N-[:30](-[:90]-[:150](=[:90]O)-[:210]H_2N)-[:-30](=[:-90]O)-[:30]OH}$"
+        },
+        {
+          "term": "glutamine (Gln, Q)",
+          "def": "$\\chemfig{H_2N-[:30](-[:90]-[:30]-[:90](=[:150]O)-[:30]NH_2)-[:-30](=[:-90]O)-[:30]OH}$"
+        },
+        {
+          "term": "acide aspartique (Asp, D)",
+          "def": "$\\chemfig{H_2N-[:30](-[:90]-[:150](=[:90]O)-[:210]HO)-[:-30](=[:-90]O)-[:30]OH}$"
+        },
+        {
+          "term": "acide glutamique (Glu, E)",
+          "def": "$\\chemfig{H_2N-[:30](-[:90]-[:30]-[:90](=[:150]O)-[:30]OH)-[:-30](=[:-90]O)-[:30]OH}$"
+        },
+        {
+          "term": "lysine (Lys, K)",
+          "def": "$\\chemfig{H_2N-[:30](-[:90]-[:30]-[:90]-[:30]-[:90,,,1]NH_2)-[:-30](=[:-90]O)-[:30]OH}$"
+        },
+        {
+          "term": "arginine (Arg, R)",
+          "def": "$\\chemfig{H_2N-[:30](-[:90]-[:30]-[:90]-[:30]N(-[:-30]H)-[:90](=[:150]HN)-[:30]NH_2)-[:-30](=[:-90]O)-[:30]OH}$"
+        },
+        {
+          "term": "histidine (His, H)",
+          "def": "$\\chemfig{H_2N-[:30](-[:90]-[:30]*5(=-N(-H)-=N-))-[:-30](=[:-90]O)-[:30]OH}$"
         }
       ]
     },
