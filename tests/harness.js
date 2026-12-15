@@ -418,6 +418,45 @@ async function run() {
     return 'ok';
   });
 
+  /* A LaTeX document gives the rows of its tables and the items of its
+     description lists, its header row left out. */
+  check('cartes lues d’un document LaTeX', () => {
+    const source = [
+      '\\begin{tabular}{lll} % vocabulaire', '\\toprule', 'Nom & Formule & Indice \\\\', '\\midrule',
+      'Acide & \\ce{H2SO4} & fort \\\\', '\\\'Eau & $\\mathrm{H_2O}$ & 50\\,\\% \\& \\emph{plus} \\\\ \\hline',
+      '\\multicolumn{1}{c}{Éthanol} & \\chemfig{-[:30]-[:-30]OH} & {\\bf alcool} \\\\', '\\bottomrule', '\\end{tabular}',
+      '\\begin{description}', '\\itemsep 2pt', '\\item[R\\\'eaction] \\ce{A -> B}', 'sur deux lignes\\\\ puis une',
+      '\\item sans terme', '\\item[c\\oe ur] 2*x', '\\end{description}',
+    ].join('\n');
+    const cards = io.parseCards(source);
+    const want = [
+      ['Acide', '$\\ce{H2SO4}$', 'fort'], ['Éau', '$\\mathrm{H_2O}$', '50 % & *plus*'],
+      ['Éthanol', '$\\chemfig{-[:30]-[:-30]OH}$', '**alcool**'],
+      ['Réaction', '$\\ce{A -> B}$ sur deux lignes\npuis une', ''], ['cœur', '2\\*x', ''],
+    ];
+    assert(cards.length === want.length, cards.length + ' cartes: ' + JSON.stringify(cards));
+    want.forEach(([term, def, hint], i) => {
+      const card = cards[i];
+      assert(card.term === term && card.def === def && card.hint === hint, 'carte ' + (i + 1) + ': ' + JSON.stringify(card));
+    });
+    assert(io.parseCards(source, { chemText: true })[0].def === 'H₂SO₄', 'chimie non écrite en texte');
+    assert(io.parseCards('chat;cat').length === 1, 'CSV lu comme du LaTeX');
+    const table = (body, options) => io.parseCards('\\begin{tabular}{ll}' + body + '\\end{tabular}', options);
+    const pairs = (cards) => cards.map((card) => card.term + '=' + card.def).join(' | ');
+    const rows = [
+      ['a & \\begin{tabular}{@{}l@{}} x \\\\ y \\end{tabular} \\\\ c & d \\\\', 'a=x\ny | c=d'],
+      ['chat & cat \\\\ \\cline{1-2} chien & dog \\\\ \\specialrule{1pt}{2pt}{2pt} lapin & rabbit', 'chat=cat | chien=dog | lapin=rabbit'],
+      ['eau & $ \\ce{H2O} $ \\\\ x & $x$2', 'eau=$\\ce{H2O}$ | x=$x$ 2'],
+      ['a\\textbf{b}c & \\textbf{a}\\textbf{b}', 'abc=**ab**'],
+    ];
+    for (const [body, want] of rows) assert(pairs(table(body)) === want, body + ' donne ' + pairs(table(body)));
+    const flat = pairs(table('a & $\\frac{1}{2}\\ce{H2O}$ \\\\ b & $\\ce{H2O}$', { chemText: true }));
+    assert(flat === 'a=$\\frac{1}{2}\\ce{H2O}$ | b=H₂O', 'formule entière écrite en texte: ' + flat);
+    const nested = io.parseCards('\\begin{description}\\item[A] a: \\begin{itemize}\\item x \\item y\\end{itemize} \\item[B] b\\end{description}');
+    assert(pairs(nested) === 'A=a:\nx\ny | B=b', 'liste dans une liste: ' + pairs(nested));
+    return cards.length + ' cartes';
+  });
+
   const utf8 = await io.readText(new Blob(['\ufeffterme;définition\nécole;school\n']));
   const legacy = await io.readText(new Blob([Uint8Array.from('café;coffee', (char) => char.charCodeAt(0))]));
   /* UTF-16 little endian with its byte order mark; every character here fits
@@ -584,6 +623,10 @@ async function run() {
     box.checked = true;
     box.dispatchEvent(new Event('change', { bubbles: true }));
     assert(leave('H2SO4') === 'H₂SO₄', 'formule: ' + def.value);
+    const bulk = main.querySelector('textarea.textarea');
+    bulk.value = '\\begin{tabular}{ll} eau & H2O \\\\ \\end{tabular}';
+    bulk.dispatchEvent(new Event('change', { bubbles: true }));
+    assert(bulk.value.includes('H2O \\\\'), 'le LaTeX collé a changé: ' + bulk.value);
     const made = store.createSet({ title: 'chimie', chemistry: true, cards: [{ term: 'eau', def: 'H₂O' }] });
     assert(store.getSet(made.id).chemistry === true, 'case perdue');
     assert(io.decodeShare(io.encodeShare(made)).chemistry === true, 'case perdue dans un lien');

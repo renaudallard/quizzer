@@ -2,6 +2,7 @@
 
 import { normalize } from './text.js';
 import { toBase64, fromBase64 } from './util.js';
+import { isLatex, texBlocks } from './tex.js';
 
 const QUOTE = '"';
 
@@ -135,6 +136,18 @@ export function parseDelimited(source) {
       def: (cells[1] || '').trim(),
       hint: (cells[2] || '').trim(),
     }))
+    .filter((card) => card.term && card.def);
+}
+
+/* Cards from delimited lines, or from the tables and description lists
+   of a LaTeX document, the first two cells of a row a term and a
+   definition, the third a hint. A first row that names the columns is
+   no card. options.chemText writes LaTeX chemistry as text. */
+export function parseCards(source, options = {}) {
+  if (!isLatex(source)) return parseDelimited(source);
+  return texBlocks(source, options)
+    .flatMap(({ rows, header }) => (rows.length && (header || looksLikeHeader(rows[0])) ? rows.slice(1) : rows))
+    .map((cells) => ({ term: cells[0] || '', def: cells[1] || '', hint: cells[2] || '' }))
     .filter((card) => card.term && card.def);
 }
 

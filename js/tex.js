@@ -1,0 +1,460 @@
+/* Cards read from a LaTeX document: the rows of its tables, as a term, a
+   definition and a hint, and the items of its description lists, as
+   \item[term] definition. Text commands become what a card writes, bold
+   and italic between stars and accents as letters, and formulas stay
+   LaTeX between dollars, \ce and \chemfig included, unless chemistry is
+   asked for as text. */
+
+import { chemicalFormula } from './text.js';
+import { soleCommand } from './chemfig.js';
+
+const TABLES = ['tabular', 'tabular*', 'tabularx', 'tabulary', 'longtable'];
+const ENVIRONMENT = '\\\\begin\\s*\\{(tabular\\*?|tabularx|tabulary|longtable|description)\\}';
+
+export function isLatex(text) {
+  return new RegExp(ENVIRONMENT).test(String(text));
+}
+
+/* The source without its comments: a % that no backslash escapes runs to
+   the end of its line, which goes with it, as in TeX. */
+function uncomment(source) {
+  let out = '';
+  for (let at = 0; at < source.length; at++) {
+    if (source[at] === '\\') {
+      out += source.slice(at, at + 2);
+      at++;
+    } else if (source[at] === '%') {
+      while (at < source.length && source[at] !== '\n') at++;
+    } else out += source[at];
+  }
+  return out;
+}
+
+/* Options in square brackets are short: one is looked for over this many
+   characters at most, a group in braces counting as one. */
+const OPTION_REACH = 1000;
+/* Groups nested deeper than this are read as the text they hold. */
+const MAX_NESTING = 32;
+
+/* A text with its groups found once, so that none is looked for twice:
+   close(at) is where the group in braces or square brackets that opens
+   at at ends, past its closing sign, and math(at) where the math that
+   opens there ends, $…$, $$…$$, \(…\) or \[…\]. Both give -1 when nothing
+   opens there or it never closes. */
+function scanner(text) {
+  const pairs = new Map();
+  const open = [];
+  for (let i = 0; i < text.length; i++) {
+    if (text[i] === '\\') i++;
+    else if (text[i] === '{') open.push(i);
+    else if (text[i] === '}' && open.length) pairs.set(open.pop(), i + 1);
+  }
+  const close = (at) => {
+    if (text[at] === '{') return pairs.get(at) ?? -1;
+    if (text[at] !== '[') return -1;
+    for (let i = at + 1, steps = 0; i < text.length && steps < OPTION_REACH; i++, steps++) {
+      if (text[i] === '\\') i++;
+      else if (text[i] === ']') return i + 1;
+      else if (text[i] === '}') return -1;
+      else if (text[i] === '{') {
+        if (!pairs.has(i)) return -1;
+        i = pairs.get(i) - 1;
+      }
+    }
+    return -1;
+  };
+  /* Where a closing sign was looked for in vain: none comes after it, so
+     no later math can close either. */
+  const missing = new Map();
+  const math = (at) => {
+    let sign;
+    let from;
+    if (text[at] === '\\' && (text[at + 1] === '(' || text[at + 1] === '[')) {
+      sign = text[at + 1] === '(' ? '\\)' : '\\]';
+      from = at + 2;
+    } else if (text[at] === '$') {
+      sign = text[at + 1] === '$' ? '$$' : '$';
+      from = at + sign.length;
+    } else return -1;
+    if (missing.has(sign) && at >= missing.get(sign)) return -1;
+    for (let end = from; end < text.length; end++) {
+      if (text.startsWith(sign, end)) return end + sign.length;
+      if (text[end] === '\\' && sign[0] === '$') end++;
+    }
+    missing.set(sign, at);
+    return -1;
+  };
+  /* Where the environment that \begin opens at at ends, past its \end, an
+     environment of the same name inside it included. Each search for the
+     next \begin or \end of the name starts where the last one stopped. */
+  const ended = new Map();
+  const environment = (at) => {
+    const found = /^\\begin\s*\{([^{}]{1,32})\}/.exec(text.slice(at, at + 48));
+    if (!found) return -1;
+    const name = found[1];
+    if (ended.has(name) && at >= ended.get(name)) return -1;
+    const open = '\\begin{' + name + '}';
+    const shut = '\\end{' + name + '}';
+    let i = at + found[0].length;
+    let nextOpen = text.indexOf(open, i);
+    let nextShut = text.indexOf(shut, i);
+    for (let depth = 1; depth > 0;) {
+      if (nextShut < 0) {
+        ended.set(name, at);
+        return -1;
+      }
+      if (nextOpen >= 0 && nextOpen < nextShut) {
+        depth++;
+        i = nextOpen + open.length;
+        nextOpen = text.indexOf(open, i);
+      } else {
+        depth--;
+        i = nextShut + shut.length;
+        nextShut = text.indexOf(shut, i);
+        if (nextOpen >= 0 && nextOpen < i) nextOpen = text.indexOf(open, i);
+      }
+    }
+    return i;
+  };
+  return { close, math, environment };
+}
+
+/* Text cut where separator stands outside braces, math and the
+   environments inside it, such as a table in a cell. A separator that
+   ends on a letter, as \item, is no prefix of a longer command such as
+   \itemsep. */
+function split(text, separator) {
+  const parts = [];
+  const whole = (at) => !/[a-zA-Z]$/.test(separator) || !/[a-zA-Z]/.test(text[at + separator.length] || '');
+  const { math: mathEnd, environment } = scanner(text);
+  let depth = 0;
+  let from = 0;
+  for (let at = 0; at < text.length; at++) {
+    if (depth === 0 && text.startsWith(separator, at) && whole(at)) {
+      parts.push(text.slice(from, at));
+      at += separator.length - 1;
+      from = at + 1;
+      continue;
+    }
+    const math = mathEnd(at);
+    const inner = math > 0 ? -1 : environment(at);
+    if (math > 0) at = math - 1;
+    else if (inner > 0) at = inner - 1;
+    else if (text[at] === '\\') at++;
+    else if (text[at] === '{') depth++;
+    else if (text[at] === '}') depth--;
+  }
+  parts.push(text.slice(from));
+  return parts;
+}
+
+const ACCENTS = {
+  "'": '́', '`': '̀', '^': '̂', '"': '̈', '~': '̃', '=': '̄', '.': '̇',
+  c: '̧', u: '̆', v: '̌', H: '̋', k: '̨', r: '̊',
+};
+const LETTERS = { oe: 'œ', OE: 'Œ', ae: 'æ', AE: 'Æ', ss: 'ß', o: 'ø', O: 'Ø', aa: 'å', AA: 'Å', l: 'ł', L: 'Ł' };
+const SIGNS = {
+  '&': '&', '%': '%', _: '_', '#': '#', '{': '{', '}': '}', $: '\\$', ',': ' ', ';': ' ', ':': ' ', ' ': ' ',
+  '!': '', '-': '', '/': '', quad: ' ', qquad: ' ', ldots: '…', dots: '…', textendash: '–', textemdash: '—',
+  og: '« ', fg: ' »', guillemotleft: '«', guillemotright: '»', textdegree: '°', degree: '°', euro: '€',
+  newline: '\n', '\\': '\n', par: '\n', LaTeX: 'LaTeX', TeX: 'TeX', textasciitilde: '~', textbackslash: '\\',
+};
+/* Commands whose arguments hold no text of the card. */
+const DROPPED = new Set(['label', 'ref', 'eqref', 'cite', 'footnote', 'hspace', 'vspace', 'rule', 'includegraphics',
+  'cellcolor', 'rowcolor', 'color', 'caption', 'index', 'phantom', 'setlength']);
+const MARKS = { textbf: '**', emph: '*', textit: '*', textsl: '*' };
+/* Switches such as {\bf word} mark the rest of their group. */
+const SWITCHES = { bf: '**', bfseries: '**', em: '*', it: '*', itshape: '*' };
+
+const mark = (marker, text) => (text.trim() ? marker + text.trim() + marker : '');
+
+/* The arguments in braces after a command, its options in square
+   brackets passed over, and where they end. */
+function argumentsAt(text, at, close) {
+  const args = [];
+  let end = at;
+  for (;;) {
+    let next = end;
+    while (/[ \t]/.test(text[next] || '')) next++;
+    if (text[next] !== '{' && text[next] !== '[') break;
+    const after = close(next);
+    if (after < 0) break;
+    if (text[next] === '{') args.push(text.slice(next + 1, after - 1));
+    end = after;
+  }
+  return { args, end };
+}
+
+/* Math as it goes on the card: LaTeX between dollars with no space
+   inside them, as a card reads it, or with chemText a \ce formula alone
+   between its dollars as text, when text can write it. */
+function formula(math, chemText) {
+  const display = math.startsWith('$$') || math.startsWith('\\[');
+  const fence = display ? '$$' : '$';
+  const inner = (display || math.startsWith('\\(') ? math.slice(2, -2) : math.slice(1, -1)).trim();
+  if (!inner) return '';
+  if (chemText && soleCommand(inner, 'ce')) {
+    const found = chemicalFormula(inner);
+    if (found && found.text !== null) return found.text;
+  }
+  return fence + inner + fence;
+}
+
+/* A line break of the source is a space, as in TeX, and an empty line a
+   new line. */
+function joinLines(source) {
+  let out = '';
+  let blank = false;
+  for (const line of source.split('\n')) {
+    const content = line.trim();
+    if (!content) {
+      blank = true;
+      continue;
+    }
+    if (out) out += blank ? '\\par ' : ' ';
+    out += content;
+    blank = false;
+  }
+  return out;
+}
+
+const WORD = /[\p{L}\p{N}]/u;
+
+/* A cell or an item written as a card writes it. A line break in the
+   source is a space, as in TeX, and \\ or an empty line a new line. */
+function cardText(source, chemText, depth = 0) {
+  const text = joinLines(source);
+  const { close, math: mathEnd } = scanner(text);
+  const deep = depth >= MAX_NESTING;
+  /* Bold or italic inside a word would show its stars, since a card marks
+     whole words only: it stays plain there. The closing stars of a run
+     wait for what comes next, so that a run of the same kind right after
+     joins it. */
+  const parts = [];
+  let pending = '';
+  let last = '';
+  const put = (piece) => {
+    if (!piece) return;
+    if (pending) parts.push(pending);
+    pending = '';
+    parts.push(piece);
+    last = piece[piece.length - 1];
+  };
+  const emit = (piece, at) => {
+    if (!piece) return;
+    const lead = (piece.match(/^\*+/) || [''])[0];
+    let tail = 0;
+    while (piece[piece.length - 1 - tail] === '*' && piece[piece.length - 2 - tail] !== '\\') tail++;
+    if (!lead && !tail) {
+      put(piece);
+      return;
+    }
+    if ((!pending && WORD.test(last)) || WORD.test(text[at] || '')) {
+      put(piece.replace(/(?<!\\)\*/g, ''));
+      return;
+    }
+    const joined = lead && tail && pending === lead;
+    const inner = piece.slice(joined ? lead.length : 0, tail ? piece.length - tail : piece.length);
+    if (joined) parts.push(inner);
+    else put(inner);
+    pending = tail ? piece.slice(piece.length - tail) : '';
+    last = '*';
+  };
+  for (let at = 0; at < text.length;) {
+    const math = mathEnd(at);
+    if (math > 0) {
+      put(formula(text.slice(at, math), chemText));
+      at = math;
+      /* A digit after the closing dollar would keep it from closing. */
+      if (/\d/.test(text[at] || '')) put(' ');
+      continue;
+    }
+    const char = text[at];
+    if (char === '\\') {
+      const name = (text.slice(at + 1).match(/^[a-zA-Z]+/) || [text[at + 1] || ''])[0];
+      const begin = at;
+      at += 1 + name.length;
+      if (name.length === 1 && Object.hasOwn(ACCENTS, name)) {
+        if (/[a-z]/i.test(name)) while (text[at] === ' ') at++;
+        let letter = text[at] || '';
+        if (letter === '{') {
+          const end = close(at);
+          letter = end < 0 ? '' : text.slice(at + 1, end - 1).trim();
+          at = end < 0 ? text.length : end;
+        } else if (letter === '\\' && /^\\[ij](?![a-zA-Z])/.test(text.slice(at))) {
+          letter = text[at + 1];
+          at += 2;
+        } else at++;
+        put((letter.replace(/^\\([ij])$/, '$1') + ACCENTS[name]).normalize('NFC'));
+        continue;
+      }
+      if (Object.hasOwn(LETTERS, name) || Object.hasOwn(SIGNS, name)) {
+        put(Object.hasOwn(LETTERS, name) ? LETTERS[name] : SIGNS[name]);
+        if (text.startsWith('{}', at)) at += 2;
+        else if (/[a-zA-Z]/.test(name)) while (text[at] === ' ' && Object.hasOwn(LETTERS, name)) at++;
+        if (name === '\\' && text[at] === '[') at = Math.max(at, close(at));
+        continue;
+      }
+      if (Object.hasOwn(SWITCHES, name)) {
+        put('\u0001' + SWITCHES[name] + '\u0002');
+        continue;
+      }
+      if (deep) continue;
+      /* A list or a table inside a cell or an item gives its text, an
+         entry or a row on each line. */
+      if (name === 'begin' || name === 'end') {
+        const environment = text.slice(at, at + 48).match(/^\s*\{([^{}]{1,32})\}/);
+        if (environment) {
+          at += environment[0].length;
+          if (name === 'begin') at = skipArguments(text, at, environment[1], close);
+        }
+        put('\n');
+        continue;
+      }
+      if (name === 'item') {
+        put('\n');
+        while (text[at] === ' ') at++;
+        const end = text[at] === '[' ? close(at) : -1;
+        if (end > 0) {
+          emit(cardText(text.slice(at + 1, end - 1), chemText, depth + 1), end);
+          put(' ');
+          at = end;
+        }
+        continue;
+      }
+      const { args, end } = argumentsAt(text, at, close);
+      at = end;
+      /* A molecule or a reaction written in the text stays LaTeX, or
+         becomes text when asked. */
+      if (name === 'ce' || name === 'chemfig') {
+        if (args.length) put(formula('$' + text.slice(begin, end) + '$', chemText));
+        continue;
+      }
+      if (DROPPED.has(name) || !args.length) continue;
+      /* The last argument is the text, as in \textcolor{red}{word} or
+         \multicolumn{2}{c}{word}. */
+      const inner = cardText(args[args.length - 1], chemText, depth + 1);
+      if (Object.hasOwn(MARKS, name)) emit(mark(MARKS[name], inner), at);
+      else if (name === 'textsuperscript') put('^(' + inner + ')');
+      else if (name === 'textsubscript') put('_(' + inner + ')');
+      else emit(inner, at);
+      continue;
+    }
+    if (char === '{') {
+      const end = deep ? -1 : close(at);
+      if (end < 0) {
+        at++;
+        continue;
+      }
+      const inner = text.slice(at + 1, end - 1);
+      at = end;
+      emit(switched(cardText(inner, chemText, depth + 1)), at);
+      continue;
+    }
+    const dashes = text.slice(at).match(/^-{2,3}/);
+    if (dashes) {
+      put(dashes[0].length === 3 ? '—' : '–');
+      at += dashes[0].length;
+      continue;
+    }
+    if (text.startsWith('``', at) || text.startsWith("''", at)) {
+      put(text[at] === '`' ? '“' : '”');
+      at += 2;
+      continue;
+    }
+    put(char === '~' ? ' ' : char === '*' ? '\\*' : char === '}' ? '' : char);
+    at++;
+  }
+  if (pending) parts.push(pending);
+  return switched(parts.join('')).replace(/[ \t]+/g, ' ').replace(/ ?\n ?/g, '\n').replace(/\n{2,}/g, '\n').trim();
+}
+
+/* What follows a switch in its group, marked as it says, the last switch
+   first so that it lands inside the one before. A group seldom holds more
+   than two: past SWITCH_LIMIT the others are dropped. */
+const SWITCH_LIMIT = 4;
+
+function switched(text) {
+  let count = 0;
+  let out = text.replace(/\u0001\*+\u0002/g, (found) => (++count > SWITCH_LIMIT ? '' : found));
+  for (const found of [...out.matchAll(/\u0001(\*+)\u0002/g)].reverse()) {
+    out = out.slice(0, found.index) + mark(found[1], out.slice(found.index + found[0].length));
+  }
+  return out;
+}
+
+/* The arguments after \begin{name} that hold no rows: the position and
+   the columns of a table, and its width first for those that have one. */
+function skipArguments(text, at, name, close) {
+  const wanted = !TABLES.includes(name) ? 0 : name === 'tabular' || name === 'longtable' ? 1 : 2;
+  let next = at;
+  for (let taken = 0; taken < wanted;) {
+    while (/\s/.test(text[next] || '')) next++;
+    if (text[next] !== '{' && text[next] !== '[') break;
+    const end = close(next);
+    if (end < 0) return text.length;
+    if (text[next] === '{') taken++;
+    next = end;
+  }
+  return next;
+}
+
+/* Rules between rows draw nothing on a card. Their arguments are short,
+   so every part of the pattern is bounded, and none can be retried over
+   a long run of spaces. */
+const RULES = new RegExp([
+  '\\\\(?:hline|toprule|midrule|bottomrule|endhead|endfirsthead|endfoot|endlastfoot|hdashline)(?![a-zA-Z])',
+  '\\\\addlinespace(?![a-zA-Z])(?:\\[[^\\]\\n]{0,32}\\])?',
+  '\\\\(?:cmidrule|cline)(?![a-zA-Z])(?:\\([^)\\n]{0,16}\\))?(?:\\[[^\\]\\n]{0,32}\\])?\\{[^}\\n]{0,32}\\}',
+  '\\\\specialrule(?:\\{[^}\\n]{0,32}\\}){3}',
+  '\\\\arrayrulecolor(?:\\[[^\\]\\n]{0,32}\\])?\\{[^}\\n]{0,32}\\}',
+].join('|'), 'g');
+
+/* A \midrule under the first row, or a first row all in bold, makes it
+   a header. */
+function tableRows(body, chemText) {
+  const rows = [];
+  let header = false;
+  split(body.replace(/\\tabularnewline(?![a-zA-Z])/g, '\\\\'), '\\\\').forEach((line) => {
+    const content = line.replace(/^\s*\[[^\]]*\]/, '');
+    if (rows.length === 1 && /^\s*\\midrule/.test(content)) header = true;
+    const cells = split(content.replace(RULES, ' '), '&').map((cell) => cardText(cell, chemText));
+    if (cells.some(Boolean)) rows.push(cells);
+  });
+  if (rows.length > 1 && rows[0].every((cell) => !cell || /^\*\*[^*]+\*\*$/.test(cell))) header = true;
+  return { rows, header };
+}
+
+function descriptionRows(body, chemText) {
+  const rows = [];
+  for (const part of split(body, '\\item').slice(1)) {
+    const at = part.search(/\S/);
+    if (at < 0 || part[at] !== '[') continue;
+    const end = scanner(part).close(at);
+    if (end < 0) continue;
+    rows.push([cardText(part.slice(at + 1, end - 1), chemText), cardText(part.slice(end), chemText)]);
+  }
+  return { rows, header: false };
+}
+
+/* The tables and description lists of a document, in their order, as
+   { rows, header }, header saying that the first row names the columns.
+   options.chemText writes \ce formulas as text when it can. */
+export function texBlocks(source, options = {}) {
+  const text = uncomment(String(source).replace(/\r\n?/g, '\n'));
+  const out = [];
+  const pattern = new RegExp(ENVIRONMENT, 'g');
+  const { close, environment } = scanner(text);
+  let found;
+  while ((found = pattern.exec(text))) {
+    const name = found[1];
+    const start = skipArguments(text, pattern.lastIndex, name, close);
+    /* An environment that never ends runs to the end of the document. */
+    const after = environment(found.index);
+    const end = after < 0 ? text.length : after - ('\\end{' + name + '}').length;
+    const body = text.slice(start, Math.max(start, end));
+    out.push(TABLES.includes(name) ? tableRows(body, options.chemText) : descriptionRows(body, options.chemText));
+    pattern.lastIndex = after < 0 ? text.length : after;
+  }
+  return out;
+}

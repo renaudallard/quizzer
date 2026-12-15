@@ -3,9 +3,29 @@
 import { el, icon, toast } from '../dom.js';
 import { t, getLocale } from '../i18n/index.js';
 import * as store from '../store.js';
-import { shareUrl, copyText } from '../io.js';
+import { shareUrl, copyText, readText } from '../io.js';
 import { cardImage } from '../images.js';
 import { richText } from '../math.js';
+
+/* A button that opens a file of cards, CSV or LaTeX, and gives its text
+   and its name to use(text, name). */
+const CARD_FILES = '.csv,.tsv,.txt,.tex,text/csv,text/tab-separated-values,text/plain,text/x-tex,application/x-tex';
+
+export function cardFileButton(id, use) {
+  const file = el('input', { type: 'file', accept: CARD_FILES, class: 'sr-only', id });
+  file.addEventListener('change', async () => {
+    const chosen = file.files && file.files[0];
+    if (!chosen) return;
+    try {
+      use(await readText(chosen), chosen.name);
+    } catch {
+      toast(t('transfer.fileFailed'));
+    } finally {
+      file.value = '';
+    }
+  });
+  return [file, el('label', { class: 'btn', for: id }, icon('upload'), t('transfer.csvFile'))];
+}
 
 /* A checkbox with its label and, under it, what it does. */
 export function switchRow(key, hintKey, checked, onChange) {

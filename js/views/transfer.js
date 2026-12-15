@@ -5,11 +5,11 @@ import { el, icon, toast } from '../dom.js';
 import { t, tn, setLocale } from '../i18n/index.js';
 import * as store from '../store.js';
 import { getTheme, setTheme } from '../theme.js';
-import { download, parseDelimited, readText, decodeShare } from '../io.js';
+import { download, parseCards, decodeShare } from '../io.js';
 import { navigate, setBusy } from '../router.js';
 import { dayKey } from '../util.js';
 import { exportImages, importImages } from '../images.js';
-import { notFoundPanel, shareControls, cardRow, toastSaved } from './shared.js';
+import { notFoundPanel, shareControls, cardRow, toastSaved, switchRow, cardFileButton } from './shared.js';
 
 
 function exportPanel() {
@@ -79,28 +79,20 @@ function pastePanel() {
     class: 'textarea', placeholder: t('transfer.csvPlaceholder'), 'aria-label': t('transfer.csvTitle'),
   });
   setBusy(() => Boolean(text.value.trim() || name.value.trim()));
-  const file = el('input', {
-    type: 'file', accept: '.csv,.tsv,.txt,text/csv,text/tab-separated-values,text/plain',
-    class: 'sr-only', id: 'csv-file',
-  });
   /* A file only fills the box: the cards come from the same button as pasted
      text, once the learner has seen them. */
-  file.addEventListener('change', async () => {
-    const chosen = file.files && file.files[0];
-    if (!chosen) return;
-    try {
-      text.value = await readText(chosen);
-      if (!name.value.trim()) name.value = chosen.name.replace(/\.[^.]+$/, '');
-    } catch {
-      toast(t('transfer.fileFailed'));
-    } finally {
-      file.value = '';
-    }
+  const file = cardFileButton('csv-file', (content, fileName) => {
+    text.value = content;
+    if (!name.value.trim()) name.value = fileName.replace(/\.[^.]+$/, '');
+  });
+  let chemText = false;
+  const chem = switchRow('transfer.texChemText', 'transfer.texChemTextHint', false, (value) => {
+    chemText = value;
   });
   const create = el('button', { type: 'button', class: 'btn btn-primary' }, icon('plus'), t('transfer.csvCreate'));
 
   create.addEventListener('click', () => {
-    const cards = parseDelimited(text.value);
+    const cards = parseCards(text.value, { chemText });
     if (!cards.length) {
       toast(t('editor.bulkEmpty'));
       return;
@@ -118,11 +110,10 @@ function pastePanel() {
   return el('section', { class: 'panel stack' },
     el('h2', {}, t('transfer.csvTitle')),
     el('p', { class: 'field-hint' }, t('transfer.csvBody')),
-    el('div', { class: 'row' },
-      file,
-      el('label', { class: 'btn', for: 'csv-file' }, icon('upload'), t('transfer.csvFile'))),
+    el('div', { class: 'row' }, file),
     el('label', { class: 'field' }, el('span', {}, t('transfer.csvName')), name),
     text,
+    chem,
     el('div', { class: 'row' }, create));
 }
 

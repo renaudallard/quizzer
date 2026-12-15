@@ -614,7 +614,9 @@ answer its table calls right, so the manual cannot drift from the site.
                           italic, molecules, and LaTeX by KaTeX, loaded on
                           first use
       chemfig.js          chemfig molecules laid out and their formula
-      io.js               delimited text, downloads, share links
+      tex.js              cards read from a LaTeX document
+      io.js               delimited text, LaTeX documents, downloads, share
+                          links
       images.js           card pictures, kept in IndexedDB
       diagram.js          a labelled picture with its zones laid over it
       util.js             identifiers, shuffling, dates
@@ -642,7 +644,8 @@ the editor writes, LaTeX read on one line and drawn by KaTeX, the line
 breaks a card keeps, tables on cards, the empty one the editor inserts and
 the grid that edits one, bold and italic and the buttons that set them,
 molecules drawn from chemfig and read as their formula, chemical formulas
-typed or pasted, the formula panel and chemistry sets in the editor,
+typed or pasted, the formula panel and chemistry sets in the editor, cards
+read from a LaTeX document,
 the typed answers the manual calls right, the CSV and share link round
 trips, and
 reading CSV files in UTF-8, UTF-16 and Windows-1252. It renders all eighteen
@@ -731,13 +734,38 @@ the storage figure in the settings counts it.
   A line that starts with `#`, spaces and tabs aside, is a comment and is
   ignored, and a line of spaces or tabs holds no data; quote a term that
   starts with `#` to keep it. The CSV export does this by itself.
-- **CSV files** open into the same box as pasted text, so the lines can be
-  checked before the set is created. The file name becomes the title unless one
-  was typed. UTF-16 files with a byte order mark, such as Excel's "Unicode
-  Text" export, are read as such, and a file that is not UTF-8 is read as
-  Windows-1252, the encoding Excel on Windows still uses for CSV. Lines may
-  end the Unix, the Windows or the old Mac way, which Excel's
-  "CSV (Macintosh)" still writes.
+- **LaTeX documents**, opened as `.tex` files or pasted, on the import page
+  or in the editor's bulk box, give a card for each row of their `tabular`,
+  `tabular*`, `tabularx`, `tabulary` and `longtable` environments, the first
+  cell the term, the second the definition and the third the hint, and one
+  for each `\item[term]` of their `description` lists. A first row whose
+  cells are all bold, or that a `\midrule` follows, or whose first two cells
+  name the columns as a CSV header does, is a header and no card. Comments
+  and the rules between rows, such as `\hline`, `\midrule` or `\cline`,
+  are dropped, a line break of the source is a space and `\\` or an empty
+  line a new line. A table or a list inside a cell or an item gives its
+  text, a row or an entry on each line. `\textbf`, `\emph`, `\textit`,
+  `{\bf …}` and `{\em …}` become bold and italic, except inside a word,
+  which a card cannot mark in part, and two runs of bold side by side join
+  into one. Accents such as `\'e`, `\^{\i}` or `\c{c}` and the letters
+  `\oe` or `\ss` become letters, `--`, `---` and the TeX quotes become
+  dashes and quotes, `\multicolumn` and other commands give their last
+  argument, and `\label`, `\cite`, `\footnote`, colours and spacing are
+  dropped. Math stays LaTeX between dollars, `\(…\)`
+  and `\[…\]` included, without the spaces just inside its dollars, which a
+  card would not read as LaTeX, and with a space before a digit that
+  follows it. So do `\ce` and `\chemfig` written in the text. "Écrire la
+  chimie du LaTeX en texte" writes as text a `\ce` formula alone between
+  its dollars or written in the text, when text can write it; math that
+  holds more than the formula stays LaTeX. Groups more than 32 deep are
+  read as the text they hold.
+- **CSV and LaTeX files** open into the same box as pasted text, so the lines
+  can be checked before the set is created. The file name becomes the title
+  unless one was typed. UTF-16 files with a byte order mark, such as Excel's
+  "Unicode Text" export, are read as such, and a file that is not UTF-8 is
+  read as Windows-1252, the encoding Excel on Windows still uses for CSV.
+  Lines may end the Unix, the Windows or the old Mac way, which Excel's "CSV
+  (Macintosh)" still writes.
 - **Share links** carry the cards in the URL fragment, base64url encoded, so
   the recipient needs no account and the link never reaches a server.
   Progress is deliberately left behind, and so are pictures: a link carries

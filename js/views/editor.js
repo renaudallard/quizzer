@@ -4,9 +4,10 @@
 import { el, icon, toast, mount } from '../dom.js';
 import { t, tn, getLocale } from '../i18n/index.js';
 import * as store from '../store.js';
-import { parseDelimited } from '../io.js';
+import { parseCards } from '../io.js';
+import { isLatex } from '../tex.js';
 import { navigate, onCleanup, setBusy } from '../router.js';
-import { notFoundPanel, toastSaved, folderTree, folderPath, switchRow } from './shared.js';
+import { notFoundPanel, toastSaved, folderTree, folderPath, switchRow, cardFileButton } from './shared.js';
 import { addImage, cardImage, IMAGE_ERRORS } from '../images.js';
 import { typeset, hasMath, hasEmphasis, tableSource, blocks } from '../text.js';
 import { clamp } from '../util.js';
@@ -267,8 +268,18 @@ export function editorView(id, folder = '') {
     'aria-label': t('editor.bulk'),
   });
   const bulkButton = el('button', { type: 'button', class: 'btn' }, icon('plus'), t('editor.bulkAdd'));
+  /* A file only fills the box, as on the import page, and its lines are
+     written as typed lines are once the box is left. */
+  const bulkFile = cardFileButton('bulk-file', (text) => {
+    bulkText.value = text;
+    bulkText.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+  let chemText = false;
+  const bulkChem = switchRow('transfer.texChemText', 'transfer.texChemTextHint', false, (value) => {
+    chemText = value;
+  });
   bulkButton.addEventListener('click', () => {
-    const parsed = parseDelimited(bulkText.value);
+    const parsed = parseCards(bulkText.value, { chemText });
     if (!parsed.length) {
       toast(t('editor.bulkEmpty'));
       return;
@@ -513,7 +524,9 @@ export function editorView(id, folder = '') {
     el('section', { class: 'panel stack', style: { marginBottom: '20px' } },
       el('h2', {}, t('editor.bulk')),
       el('p', { class: 'field-hint' }, t('editor.bulkHint')),
+      el('div', { class: 'row' }, bulkFile),
       bulkText,
+      bulkChem,
       el('div', { class: 'row' }, bulkButton)),
 
     el('div', { class: 'sticky-actions' },
@@ -538,6 +551,8 @@ export function editorView(id, folder = '') {
   root.addEventListener('change', (event) => {
     const field = event.target;
     if (!field.matches('[data-role], .table-cell, .textarea')) return;
+    /* A LaTeX document is read as it was written. */
+    if (field.matches('.textarea') && isLatex(field.value)) return;
     const value = typeset(field.value, draft.chemistry);
     if (value === field.value) return;
     field.value = value;

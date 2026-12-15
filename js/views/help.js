@@ -54,7 +54,7 @@ function labels() {
     bulk: 'editor.bulk', hint: 'common.hint', image: 'editor.image', symbols: 'editor.symbols',
     table: 'editor.table', newFolder: 'home.newFolder', folder: 'editor.folder', parent: 'folder.parent',
     bold: 'editor.bold', italic: 'editor.italic',
-    chem: 'editor.chem', chemistry: 'editor.chemistry',
+    chem: 'editor.chem', chemistry: 'editor.chemistry', texChemText: 'transfer.texChemText',
     diagrams: 'diagram.section', check: 'quiz.check',
     reverse: 'flashcards.reverse', starred: 'flashcards.starredOnly', sort: 'flashcards.sort',
     know: 'flashcards.know', learning: 'flashcards.learning',
@@ -108,7 +108,7 @@ const SECTIONS = [
   ['latex', ['p1', 'latex', 'p2', 'p3', 'p4']],
   ['chemistry', ['p1', 'p2', 'p3', 'chemfig', 'p4']],
   ['grading', ['p1', 'p2', 'p3', 'p4', 'typed', 'p5', 'p6']],
-  ['transfer', ['p1', 'p2', 'p3']],
+  ['transfer', ['p1', 'p2', 'p3', 'p4']],
   ['data', ['p1', 'p2', 'p3']],
 ];
 
