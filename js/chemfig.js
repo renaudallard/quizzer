@@ -570,12 +570,6 @@ export function layout(tex) {
   return { atoms, lines, circles };
 }
 
-/* The molecular formula of a molecule, in Hill's order: carbon, then
-   hydrogen, then the other elements in alphabetical order, or all of them
-   alphabetically without carbon. An empty vertex is a carbon with the
-   hydrogens its four bonds leave room for, a vertex of a ring with a
-   circle in it sharing one more unless a double bond is written there. A labelled atom counts as written, its
-   charge aside. Null when the code cannot be read. */
 /* The labels of the atoms, for a molecule that holds no element, as
    \chemfig{\alpha} or \chemfig{e^-}: an empty group sets two atoms of
    one vertex apart, so that \cdot does not take the letter after it. */
@@ -586,6 +580,13 @@ export function atomLabels(tex) {
     .map((made) => made.atoms.map((atom) => atom.raw).join('{}')).join(' ');
 }
 
+/* The molecular formula of a molecule, in Hill's order: carbon, then
+   hydrogen, then the other elements in alphabetical order, or all of them
+   alphabetically without carbon. An empty vertex is a carbon with the
+   hydrogens its four bonds leave room for, a vertex of a ring with a
+   circle in it sharing one more unless a double bond is written there. A
+   labelled atom counts as written, its charge aside. Null when the code
+   cannot be read. */
 export function molecularFormula(tex) {
   const parsed = read(tex);
   if (parsed.error) return null;
