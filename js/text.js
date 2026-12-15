@@ -624,7 +624,7 @@ export function textKey(text) {
   const parts = segments(text);
   if (parts.some((part) => part.tex !== undefined && chemfigCode(part.tex))) {
     return 'chemfig ' + parts.map((part) => (part.tex === undefined
-      ? normalize(part.text, false) : part.raw.replace(/\s+/g, ''))).join(' ').trim();
+      ? normalize(part.text, false) : '$' + part.tex.replace(/\s+/g, '') + '$')).join(' ').trim();
   }
   const value = plain(text);
   if (isMath(value)) return formula(value);
