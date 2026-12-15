@@ -7,6 +7,15 @@ import { shareUrl, copyText } from '../io.js';
 import { cardImage } from '../images.js';
 import { richText } from '../math.js';
 
+/* A checkbox with its label and, under it, what it does. */
+export function switchRow(key, hintKey, checked, onChange) {
+  const box = el('input', { type: 'checkbox', checked, onchange: () => onChange(box.checked) });
+  return el('label', { class: 'checkbox' }, box,
+    el('span', { class: 'checkbox-text' },
+      el('span', {}, t(key)),
+      el('small', {}, t(hintKey))));
+}
+
 /* True when the set holds a picture, which a link or a CSV file leaves
    behind. */
 export function hasPictures(set) {

@@ -148,6 +148,8 @@ export default {
   "editor.defLang": "Taal van de definities",
   "editor.langNone": "Niet opgegeven",
   "editor.langHint": "Wordt gebruikt om kaarten voor te lezen, en bepaalt of het lidwoord van een antwoord mag wegvallen.",
+  "editor.chemistry": "Scheikundeset",
+  "editor.chemistryHint": "Wanneer je een veld van een kaart verlaat, krijgen de formules hun indices en ladingen: H2SO4 wordt H₂SO₄, CuSO4.5H2O wordt CuSO₄·5H₂O en Na+ wordt Na⁺. Een lading groter dan één houdt haar dakje: Fe^3+ geeft Fe³⁺, Fe3+ zou Fe₃⁺ geven.",
   "editor.cards": "Kaarten",
   "editor.addCard": "Kaart toevoegen",
   "editor.termPlaceholder": "Term",
@@ -518,6 +520,7 @@ export default {
 
   "help.chemistry.title": "Scheikunde",
   "help.chemistry.p1": "“{chem}”, boven de kaarten, zet een formule waar de cursor in een kaart stond. Typ ze zoals op een toetsenbord, `H2SO4`, `Fe^3+` of `CuSO4.5H2O`, of plak ze in LaTeX, met `\\ce` of `\\mathrm`, al dan niet tussen dollartekens. Ze komt erin als tekst, H₂SO₄, of als LaTeX, naar keuze. Een formule die tekst niet kan schrijven, zoals een pijl met een voorwaarde, komt erin als LaTeX.",
+  "help.chemistry.p2": "“{chemistry}”, bij de instellingen van een set, schrijft de formules van de kaarten met hun indices en ladingen zodra je een veld verlaat: `H2SO4` wordt H₂SO₄ en `Na+` wordt Na⁺. Net als in `\\ce` zijn de cijfers na een element de index: `Mg2+` geeft Mg₂⁺, dus schrijf `Mg^2+` voor het magnesiumion. Elk woord dat met een hoofdletter begint en een cijfer bevat, verandert zo, ook `B12`, dus vink dit alleen aan voor scheikundesets.",
   "help.chemistry.p3": "Een molecuul wordt getekend uit chemfig-code tussen dollartekens, `$\\chemfig{…}$`: enkelvoudige bindingen `-`, dubbele `=` en drievoudige `~`, Cram-bindingen `<` en `>`, hoeken `[1]`, `[:30]` of `[::60]`, vertakkingen tussen haakjes, ringen `*6(…)` met hun cirkel `**6(…)`, en de haken `?` die verre atomen verbinden. Commando’s zoals `\\charge`, `\\lewis` of `!` worden niet begrepen, en de code verschijnt dan in rood.",
   "help.chemistry.p4": "Een getekend molecuul wordt gelezen en nagekeken als zijn molecuulformule, in de volgorde van Hill: koolstof, waterstof en dan de andere elementen alfabetisch. Een leeg hoekpunt is een koolstofatoom met de waterstofatomen waarvoor zijn vier bindingen ruimte laten, en ladingen tellen niet mee. `C2H6O` is juist voor ethanol, maar twee isomeren met dezelfde formule blijven twee verschillende antwoorden in een meerkeuzevraag.",
 

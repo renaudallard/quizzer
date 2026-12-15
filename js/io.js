@@ -175,6 +175,7 @@ export function encodeShare(set) {
     d: set.description || undefined,
     tl: set.termLang || undefined,
     dl: set.defLang || undefined,
+    ch: set.chemistry ? 1 : undefined,
     c: textCards(set.cards).map((card) => (card.hint ? [card.term, card.def, card.hint] : [card.term, card.def])),
   };
   return base64urlEncode(JSON.stringify(compact));
@@ -193,6 +194,7 @@ export function decodeShare(payload) {
       description: typeof data.d === 'string' ? data.d : '',
       termLang: typeof data.tl === 'string' ? data.tl : '',
       defLang: typeof data.dl === 'string' ? data.dl : '',
+      chemistry: data.ch === 1,
       cards,
     };
   } catch {

@@ -160,9 +160,25 @@ function notation(text) {
     .replace(SCRIPT, (found, mark, bracketed, braced, bare) => raise(mark, bracketed || braced || bare) || found);
 }
 
-/* LaTeX is left as it was written. */
-export function typeset(text) {
-  return segments(text).map((part) => (part.tex === undefined ? notation(part.raw) : part.raw)).join('');
+/* A word written as a chemical formula, as H2SO4, (NH4)2SO4,
+   CuSO4.5H2O, Fe^3+ or Na+: elements or brackets with their numbers, a
+   point between digits joining a hydrate, a charge at the end. */
+const CHEMICAL_PART = '\\d*(?:[A-Z][a-z]?|[()[\\]])(?:[A-Z][a-z]?|[()[\\]]|\\d)*';
+const CHEMICAL_WORD = new RegExp('(?<![\\p{L}\\d_^\\\\])' + CHEMICAL_PART + '(?:(?:\\.(?=\\d)|·)' + CHEMICAL_PART + ')*'
+  + '(?:\\^\\d*[+\\-−]|[+\\-−](?=$|[\\s,;:.!?…)\\]*/»”"\'’]))?(?![\\p{L}\\d])', 'gu');
+
+/* Its indices and its charge written as mhchem draws them, digits after
+   an element or a bracket going down: a word with neither stays as it is. */
+function chemicalWords(text) {
+  return text.replace(CHEMICAL_WORD, (word) => (/[\p{L})\]]\d|[+\-−]$/u.test(word)
+    ? chemistry(word.replace(/·/g, '.').replace(/−/g, '-')) : word));
+}
+
+/* LaTeX is left as it was written. In a chemistry set, chemical formulas
+   get their indices too. */
+export function typeset(text, chemical = false) {
+  return segments(text).map((part) => (part.tex === undefined
+    ? notation(chemical ? chemicalWords(part.raw) : part.raw) : part.raw)).join('');
 }
 
 /* LaTeX sits between dollars, as in "$\frac{1}{2}$", or between double

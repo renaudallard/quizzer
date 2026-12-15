@@ -6,7 +6,7 @@ import * as store from '../store.js';
 import { THEMES, getTheme, setTheme, onThemeChange } from '../theme.js';
 import { onCleanup } from '../router.js';
 import { chooseLanguage, fillLanguageSelect } from '../language.js';
-import { toastSaved } from './shared.js';
+import { toastSaved, switchRow } from './shared.js';
 import { clearImages } from '../images.js';
 
 function formatBytes(bytes) {
@@ -18,14 +18,6 @@ function formatBytes(bytes) {
   } catch {
     return kilobytes.toFixed(1) + ' kB';
   }
-}
-
-function switchRow(key, hintKey, checked, onChange) {
-  const box = el('input', { type: 'checkbox', checked, onchange: () => onChange(box.checked) });
-  return el('label', { class: 'checkbox' }, box,
-    el('span', { class: 'checkbox-text' },
-      el('span', {}, t(key)),
-      el('small', {}, t(hintKey))));
 }
 
 /* focus names a field to land on, as the daily goal tile does with "goal". */

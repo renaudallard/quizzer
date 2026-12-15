@@ -112,6 +112,9 @@ export function normalizeSet(raw) {
     defLang: str(raw && raw.defLang),
     /* The id of the folder holding the set, or nothing. */
     folder: str(raw && raw.folder),
+    /* A chemistry set writes the formulas of its cards with their
+       indices as they are typed. */
+    chemistry: Boolean(raw && raw.chemistry === true),
     bestMatchMs: raw && Number.isFinite(raw.bestMatchMs) ? raw.bestMatchMs : null,
     /* How many pairs the board of that time held, or nothing for a time
        kept before boards were counted. */

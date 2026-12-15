@@ -315,6 +315,18 @@ write, such as an arrow carrying a condition, `->[\Delta]`, goes in as LaTeX,
 and so does a `\chemfig` molecule. The formula is set apart from the text
 around it by a space.
 
+"Jeu de chimie", among the settings of a set, writes the formulas of its
+cards with their indices and charges once a field is left, as mhchem would
+draw them: `H2SO4` becomes `H₂SO₄`, `(NH4)2SO4` becomes `(NH₄)₂SO₄`,
+`CuSO4.5H2O` becomes `CuSO₄·5H₂O` and `Na+ + Cl-` becomes `Na⁺ + Cl⁻`. As in
+`\ce{}`, the digits after an element are its index, so `Mg2+` gives `Mg₂⁺`
+and the magnesium ion is written `Mg^2+`. Every word made of capitals,
+each with at most one small letter after it, brackets and digits, that
+holds a digit after a letter or a bracket or ends on a charge changes this
+way, `B12` included, which is why the setting belongs to a set and is off
+by default. LaTeX between dollars, the title and the description are left
+alone. The setting travels in backups and share links.
+
 A molecule is drawn from chemfig code between dollars, as in
 `$\chemfig{H-C(-[2]H)(-[6]H)-H}$`, with the geometry the chemfig manual
 gives: single, double and triple bonds `-`, `=` and `~`, Cram bonds `<`,
@@ -630,7 +642,7 @@ the editor writes, LaTeX read on one line and drawn by KaTeX, the line
 breaks a card keeps, tables on cards, the empty one the editor inserts and
 the grid that edits one, bold and italic and the buttons that set them,
 molecules drawn from chemfig and read as their formula, chemical formulas
-typed or pasted, the formula panel in the editor,
+typed or pasted, the formula panel and chemistry sets in the editor,
 the typed answers the manual calls right, the CSV and share link round
 trips, and
 reading CSV files in UTF-8, UTF-16 and Windows-1252. It renders all eighteen

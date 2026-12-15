@@ -6,7 +6,7 @@ import { t, tn, getLocale } from '../i18n/index.js';
 import * as store from '../store.js';
 import { parseDelimited } from '../io.js';
 import { navigate, onCleanup, setBusy } from '../router.js';
-import { notFoundPanel, toastSaved, folderTree, folderPath } from './shared.js';
+import { notFoundPanel, toastSaved, folderTree, folderPath, switchRow } from './shared.js';
 import { addImage, cardImage, IMAGE_ERRORS } from '../images.js';
 import { typeset, hasMath, hasEmphasis, tableSource, blocks } from '../text.js';
 import { clamp } from '../util.js';
@@ -101,7 +101,7 @@ export function editorView(id, folder = '') {
         diagrams: existing.diagrams.map((diagram) => ({ ...diagram, zones: diagram.zones.map((zone) => ({ ...zone })) })),
       }
     : {
-        title: '', description: '', termLang: '', defLang: '',
+        title: '', description: '', termLang: '', defLang: '', chemistry: false,
         folder: store.getFolder(folder) ? folder : '',
         cards: [blankCard(), blankCard(), blankCard()],
         diagrams: [],
@@ -333,6 +333,7 @@ export function editorView(id, folder = '') {
       description: draft.description.trim(),
       termLang: draft.termLang,
       defLang: draft.defLang,
+      chemistry: draft.chemistry,
       folder: draft.folder,
       cards,
       diagrams: draft.diagrams,
@@ -491,7 +492,11 @@ export function editorView(id, folder = '') {
         el('label', { class: 'field', style: { flex: '1 1 200px' } },
           el('span', {}, t('editor.defLang')),
           languageSelect(draft.defLang, (value) => { draft.defLang = value; markDirty(); }))),
-      el('p', { class: 'field-hint' }, t('editor.langHint'))),
+      el('p', { class: 'field-hint' }, t('editor.langHint')),
+      switchRow('editor.chemistry', 'editor.chemistryHint', draft.chemistry, (value) => {
+        draft.chemistry = value;
+        markDirty();
+      })),
 
     el('section', { style: { marginBottom: '20px' } },
       el('div', { class: 'row-between', style: { marginBottom: '12px' } },
@@ -529,11 +534,11 @@ export function editorView(id, folder = '') {
   });
   /* The keyboard notation of a card, of a cell of its tables or of the
      bulk lines is written with its signs once the field is left, so x^2
-     becomes x². */
+     becomes x², and in a chemistry set H2SO4 becomes H₂SO₄. */
   root.addEventListener('change', (event) => {
     const field = event.target;
     if (!field.matches('[data-role], .table-cell, .textarea')) return;
-    const value = typeset(field.value);
+    const value = typeset(field.value, draft.chemistry);
     if (value === field.value) return;
     field.value = value;
     field.dispatchEvent(new Event('input', { bubbles: true }));

@@ -314,7 +314,17 @@ async function run() {
       assert(found && found.tex === tex && found.text === written, given + ' donne ' + JSON.stringify(found));
     }
     assert(text.chemicalFormula('  ') === null, 'formule vide');
-    return cases.length + ' cas';
+    const words = [
+      ['acide H2SO4', 'acide H₂SO₄'], ['(NH4)2SO4', '(NH₄)₂SO₄'], ['CuSO4.5H2O.', 'CuSO₄·5H₂O.'],
+      ['Na+ + Cl- -> NaCl', 'Na⁺ + Cl⁻ → NaCl'], ['Fe^3+', 'Fe³⁺'], ['Mg2+', 'Mg₂⁺'], ['Paris', 'Paris'],
+      ['U.S.A.', 'U.S.A.'], ['Fe(III)', 'Fe(III)'], ['$\\ce{H2O}$ H2O', '$\\ce{H2O}$ H₂O'], ['**CO2**', '**CO₂**'],
+      ['Na+.', 'Na⁺.'], ['**Cl-**', '**Cl⁻**'], ['Na+/Cl-', 'Na⁺/Cl⁻'],
+    ];
+    for (const [typed, written] of words) {
+      assert(text.typeset(typed, true) === written, typed + ' donne ' + text.typeset(typed, true));
+    }
+    assert(text.typeset('H2SO4') === 'H2SO4', 'formule changée hors d’un jeu de chimie');
+    return cases.length + words.length + ' cas';
   });
 
   check('notation des formules', () => {
@@ -556,6 +566,29 @@ async function run() {
     input.dispatchEvent(new Event('input', { bubbles: true }));
     assert(panel.querySelector('.field-hint[aria-live]').textContent, 'pas de mot pour une molécule');
     assert(panel.querySelector('.math-preview svg.chemfig'), 'molécule non dessinée');
+    return 'ok';
+  });
+
+  /* A chemistry set writes the indices of its formulas as a field is
+     left, and keeps saying so once saved. */
+  check('un jeu de chimie écrit ses formules', () => {
+    main.replaceChildren(editorView(null));
+    const box = [...main.querySelectorAll('.checkbox input')].find((node) => node.closest('.panel'));
+    const def = main.querySelector('textarea[data-role="def"]');
+    const leave = (value) => {
+      def.value = value;
+      def.dispatchEvent(new Event('change', { bubbles: true }));
+      return def.value;
+    };
+    assert(leave('H2SO4') === 'H2SO4', 'formule changée sans la case');
+    box.checked = true;
+    box.dispatchEvent(new Event('change', { bubbles: true }));
+    assert(leave('H2SO4') === 'H₂SO₄', 'formule: ' + def.value);
+    const made = store.createSet({ title: 'chimie', chemistry: true, cards: [{ term: 'eau', def: 'H₂O' }] });
+    assert(store.getSet(made.id).chemistry === true, 'case perdue');
+    assert(io.decodeShare(io.encodeShare(made)).chemistry === true, 'case perdue dans un lien');
+    assert(store.normalizeSet({ chemistry: 'yes' }).chemistry === false, 'case lue d’une valeur quelconque');
+    store.deleteSet(made.id);
     return 'ok';
   });
 

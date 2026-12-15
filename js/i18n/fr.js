@@ -148,6 +148,8 @@ export default {
   "editor.defLang": "Langue des définitions",
   "editor.langNone": "Non précisée",
   "editor.langHint": "Sert à la lecture à voix haute, et dit si l’article d’une réponse peut s’oublier.",
+  "editor.chemistry": "Jeu de chimie",
+  "editor.chemistryHint": "Quand un champ d’une carte est quitté, ses formules prennent leurs indices et leurs charges: H2SO4 devient H₂SO₄, CuSO4.5H2O devient CuSO₄·5H₂O et Na+ devient Na⁺. Une charge de plus de un garde son accent circonflexe: Fe^3+ donne Fe³⁺, Fe3+ donnerait Fe₃⁺.",
   "editor.cards": "Cartes",
   "editor.addCard": "Ajouter une carte",
   "editor.termPlaceholder": "Terme",
@@ -518,6 +520,7 @@ export default {
 
   "help.chemistry.title": "Chimie",
   "help.chemistry.p1": "« {chem} », au-dessus des cartes, ajoute une formule là où se trouvait le curseur dans une carte. Tapez-la comme au clavier, `H2SO4`, `Fe^3+` ou `CuSO4.5H2O`, ou collez-la en LaTeX, avec `\\ce` ou `\\mathrm`, entre dollars ou non. Elle s’insère en texte, H₂SO₄, ou en LaTeX, au choix. Une formule que le texte ne sait pas écrire, comme une flèche qui porte une condition, s’insère en LaTeX.",
+  "help.chemistry.p2": "« {chemistry} », dans les réglages d’un jeu, écrit les formules de ses cartes avec leurs indices et leurs charges dès qu’un champ est quitté: `H2SO4` devient H₂SO₄ et `Na+` devient Na⁺. Comme dans `\\ce`, les chiffres qui suivent un élément sont son indice: `Mg2+` donne Mg₂⁺, écrivez donc `Mg^2+` pour l’ion magnésium. Tout mot qui commence par une majuscule et porte un chiffre change ainsi, `B12` compris: ne cochez la case que pour un jeu de chimie.",
   "help.chemistry.p3": "Une molécule se dessine d’après du code chemfig entre dollars, `$\\chemfig{…}$`: liaisons simples `-`, doubles `=` et triples `~`, liaisons de Cram `<` et `>`, angles `[1]`, `[:30]` ou `[::60]`, branches entre parenthèses, cycles `*6(…)` et leur cercle `**6(…)`, et crochets `?` qui relient deux atomes lointains. Des commandes comme `\\charge`, `\\lewis` ou `!` ne sont pas comprises, et le code s’affiche alors en rouge.",
   "help.chemistry.p4": "Une molécule dessinée se lit et se corrige comme sa formule brute, dans l’ordre de Hill: le carbone, l’hydrogène, puis les autres éléments par ordre alphabétique. Un sommet vide est un carbone qui porte les hydrogènes que ses quatre liaisons laissent libres, et les charges ne comptent pas. `C2H6O` est donc juste pour l’éthanol, mais deux isomères qui partagent leur formule restent deux réponses différentes dans un choix multiple.",
 
