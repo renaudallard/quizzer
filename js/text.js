@@ -610,9 +610,11 @@ function plainTyped(text) {
    is compared as a formula, LaTeX as it reads on one line. */
 export function textKey(text) {
   /* Isomers share their formula, so a molecule is told apart by how it
-     is drawn. */
-  if (segments(text).some((part) => part.tex !== undefined && chemfigCode(part.tex))) {
-    return 'chemfig ' + String(text).replace(/\s+/g, '');
+     is drawn: by its code, the text around it read as any text. */
+  const parts = segments(text);
+  if (parts.some((part) => part.tex !== undefined && chemfigCode(part.tex))) {
+    return 'chemfig ' + parts.map((part) => (part.tex === undefined
+      ? normalize(part.text, false) : part.raw.replace(/\s+/g, ''))).join(' ').trim();
   }
   const value = plain(text);
   if (isMath(value)) return formula(value);

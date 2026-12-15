@@ -342,6 +342,7 @@ async function run() {
     assert(dashed < 3000, dashed + ' traits pour une molécule de 1000 caractères');
     assert(text.grade('C2H6O', '$\\chemfig{-[:30]-[:-30]OH}$').verdict === 'correct', 'formule brute refusée');
     assert(text.textKey('$\\chemfig{-[:30]-[:-30]OH}$') !== text.textKey('$\\chemfig{H_3C-O-CH_3}$'), 'isomères confondus');
+    assert(text.textKey('Éthanol: $\\chemfig{-[:30]-[:-30]OH}$') === text.textKey('éthanol $\\chemfig{-[:30]-[:-30]OH}$'), 'casse autour d’une molécule');
     return formulas.length + ' molécules';
   });
 
