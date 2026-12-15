@@ -192,11 +192,12 @@ function chemicalWords(text) {
 }
 
 /* LaTeX is left as it was written. In a chemistry set, chemical formulas
-   get their indices too, once the keyboard notation is written, so that
+   get their indices too, read before the keyboard notation, which takes
+   a sign before a comma for no charge, as in Fe^3+, and after it, so that
    H_2SO4 is done in one go. */
 export function typeset(text, chemical = false) {
   return segments(text).map((part) => (part.tex === undefined
-    ? (chemical ? chemicalWords(notation(part.raw)) : notation(part.raw)) : part.raw)).join('');
+    ? (chemical ? chemicalWords(notation(chemicalWords(part.raw))) : notation(part.raw)) : part.raw)).join('');
 }
 
 /* LaTeX sits between dollars, as in "$\frac{1}{2}$", or between double

@@ -376,6 +376,7 @@ async function run() {
       ['U.S.A.', 'U.S.A.'], ['Fe(III)', 'Fe(III)'], ['$\\ce{H2O}$ H2O', '$\\ce{H2O}$ H₂O'], ['**CO2**', '**CO₂**'],
       ['Na+.', 'Na⁺.'], ['**Cl-**', '**Cl⁻**'], ['Na+/Cl-', 'Na⁺/Cl⁻'],
       ['H_2SO4', 'H₂SO₄'], ['C_6H12O6', 'C₆H₁₂O₆'],
+      ['Fe^3+, Cu^2+', 'Fe³⁺, Cu²⁺'], ['SO4^2- est l’ion', 'SO₄²⁻ est l’ion'],
     ];
     for (const [typed, written] of words) {
       assert(text.typeset(typed, true) === written, typed + ' donne ' + text.typeset(typed, true));
