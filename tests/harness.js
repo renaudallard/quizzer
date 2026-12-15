@@ -606,6 +606,10 @@ async function run() {
     def.setSelectionRange(4, 4);
     def.dispatchEvent(new Event('change', { bubbles: true }));
     assert(def.value === 'x² et y²' && def.selectionStart === 3, 'curseur après réécriture: ' + def.selectionStart);
+    def.value = 'x^2 $x^2$ et y^2';
+    def.setSelectionRange(8, 8);
+    def.dispatchEvent(new Event('change', { bubbles: true }));
+    assert(def.value === 'x² $x^2$ et y²' && def.selectionStart === 7, 'curseur dans le LaTeX: ' + def.selectionStart);
     const bulk = main.querySelector('textarea.textarea');
     assert(leave(bulk, 'eau; H_2O') === 'eau; H₂O', 'ajout groupé: ' + bulk.value);
     const title = main.querySelector('input:not([data-role])');

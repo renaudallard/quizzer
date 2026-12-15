@@ -9,7 +9,7 @@ import { isLatex } from '../tex.js';
 import { navigate, onCleanup, setBusy } from '../router.js';
 import { notFoundPanel, toastSaved, folderTree, folderPath, switchRow, cardFileButton } from './shared.js';
 import { addImage, cardImage, IMAGE_ERRORS } from '../images.js';
-import { typeset, hasMath, hasEmphasis, tableSource, blocks } from '../text.js';
+import { typeset, hasMath, hasEmphasis, tableSource, blocks, segments } from '../text.js';
 import { clamp } from '../util.js';
 import { diagramsEditor } from './diagrams.js';
 import { tableEditors, focusTable } from './tables.js';
@@ -557,8 +557,22 @@ export function editorView(id, folder = '') {
     if (value === field.value) return;
     /* A value set by script puts the caret at its end: it goes back to
        where it was in the text as rewritten, since a formula or a table
-       may be put there next. */
-    const caret = (at) => Math.min(typeset(field.value.slice(0, at), draft.chemistry).length, value.length);
+       may be put there next. Inside LaTeX, which is left as written, it
+       keeps its place in its formula. */
+    const caret = (at) => {
+      let from = 0;
+      for (const part of segments(field.value)) {
+        const to = from + part.raw.length;
+        if (at <= to) {
+          if (part.tex !== undefined && at > from) {
+            return Math.min(typeset(field.value.slice(0, from), draft.chemistry).length + at - from, value.length);
+          }
+          break;
+        }
+        from = to;
+      }
+      return Math.min(typeset(field.value.slice(0, at), draft.chemistry).length, value.length);
+    };
     const start = caret(field.selectionStart);
     const end = caret(field.selectionEnd);
     field.value = value;
