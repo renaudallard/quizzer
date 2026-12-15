@@ -554,10 +554,11 @@ function tableRows(body, chemText) {
   for (const found of body.matchAll(/\\(?:endfirsthead|endhead|endfoot|endlastfoot)(?![a-zA-Z])/g)) {
     start = found.index + found[0].length;
   }
-  split(body.slice(start).replace(/\\tabularnewline(?![a-zA-Z])/g, '\\\\'), '\\\\').forEach((line) => {
+  split(body.slice(start).replace(/\\tabularnewline(?![a-zA-Z])/g, '\\\\'), '\\\\').forEach((line, i) => {
     /* What \\ takes after it: a star, which keeps the rows on one page,
-       and the space it adds under the row. */
-    const content = line.replace(/^\s*\*?\s*(?:\[[^\]]*\])?/, '');
+       and the space it adds under the row. The first row follows no \\,
+       so a bracket or a star there is its own, as in [H+]. */
+    const content = i ? line.replace(/^\s*\*?\s*(?:\[[^\]]*\])?/, '') : line;
     if (rows.length === 1 && /^\s*\\midrule/.test(content)) header = true;
     const cells = split(content.replace(RULES, ' '), '&').map((cell) => cardText(cell, chemText));
     if (cells.some(Boolean)) rows.push(cells);
