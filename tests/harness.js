@@ -273,6 +273,9 @@ async function run() {
     assert(text.grade('Na+(g)', '$\\ce{Na+(g)}$').verdict === 'correct', 'charge suivie de (g)');
     assert(text.grade('Cu^2+(s)', 'Cu²⁺(s)').verdict === 'correct', 'charge suivie de (s)');
     assert(text.grade('(a+b) - (s)', '(a+b)-(s)').verdict === 'correct', 'espaces autour d’une différence avant (s)');
+    for (const typed of ['Na+ et Cl-', 'Na+, K+', '[H+]', 'Fe^3+ et Fe^2+', 'CuSO4.5H2O', 'SO4^2- ion']) {
+      assert(text.grade(typed, text.typeset(typed, true)).verdict === 'correct', 'texte d’origine d’une carte de chimie: ' + typed);
+    }
     {
       const read = (tex) => io.parseCards('\\begin{description}\\item[a] ' + tex + '\\end{description}')[0].def;
       assert(read('x%\n\ny') === 'x\ny' && read('x%\n  \n y') === 'x\ny' && read('hydro%\n  gen') === 'hydrogen'

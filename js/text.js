@@ -129,9 +129,32 @@ function script(mark, plain) {
    of them is not tried in many ways. */
 const SOLID_CHARGE = /((?:[A-Z](?:\s*[a-z])?|[)\]])(?:\s*\d)*)\s*(?:\^\s*((?:\d\s*)*[+\-−])|([+\-−]))(?=\s*\(\s*[slg]\s*\))/g;
 
+/* A chemistry set raises the charge of a formula before a word or a sign
+   of punctuation too, as in Na⁺ et Cl⁻ or [H⁺]: there, where a sign typed
+   is no charge, a raised one after a letter or a bracket reads as typed,
+   Fe³⁺ et as Fe^3+ et. e⁻ˣ stays an exponent, since a raised letter
+   follows, and a word may follow a caret only after a space, as e^-x is
+   maths. A number may follow a raised sign after a space, as in Mg⁺ 3SO₄,
+   but not a caret, as L^ - 1 is maths too. A raised sign after a digit,
+   as in x→0⁺, is left as it is. Each space sits in a group that needs a
+   sign after it, so that a long run of them is not tried in many ways. */
+const LOOSE_CHARGE = new RegExp('((?:\\p{L}|[)\\]])(?:\\s*[\\d₀-₉])*)\\s*(?:'
+  + '([⁰¹²³⁴⁵⁶⁷⁸⁹]*)([⁺⁻])(?=\\s*(?:(?!\\p{Lm})\\p{L}|[,;:.!?…)\\]/»”"\'’])|\\s+\\d)'
+  + '|\\^\\s*(?:\\(\\s*(?:(\\d+)\\s*)?([+\\-−])\\s*\\)|\\{\\s*(?:(\\d+)\\s*)?([+\\-−])\\s*\\}|(?:(\\d+)\\s*)?([+\\-−]))'
+  + '(?=\\s*[,;:.!?…)\\]/»”"\'’]|\\s+(?!\\p{Lm})\\p{L}))', 'gu');
+/* The point of a hydrate, as in CuSO4.5H2O, is the product it stands for.
+   It follows an element or a bracket, so that a number as 0.5M keeps it. */
+const HYDRATE = /((?:[A-Z][a-z]?|[)\]])\d*)\.(?=\d+[A-Z(])/g;
+
 function formula(text) {
-  const out = String(text).normalize('NFC')
+  const out = String(text).normalize('NFC').replace(HYDRATE, '$1*')
     .replace(SOLID_CHARGE, (found, base, raised, sign) => (base + script('^', raised ?? sign)).replace(/\s+/g, ''))
+    .replace(LOOSE_CHARGE, (found, base, ...groups) => {
+      const [digits = '', sign] = [groups.slice(0, 2), groups.slice(2, 4), groups.slice(4, 6), groups.slice(6, 8)]
+        .find((pair) => pair[1] !== undefined);
+      const charge = [...digits].map((char) => SUPERSCRIPTS[char] ?? char).join('') + (sign === '⁺' ? '+' : sign === '⁻' ? '-' : sign);
+      return base.replace(/\s+/g, '') + (charge.length > 1 ? '^' : '') + charge;
+    })
     .toLowerCase()
     .replace(SUPERSCRIPT_RUN, (found) => script('^', [...found].map((char) => SUPERSCRIPTS[char]).join('')))
     .replace(SUBSCRIPT_RUN, (found) => {
