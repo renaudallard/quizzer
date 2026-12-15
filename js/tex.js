@@ -314,10 +314,22 @@ function cardText(source, chemText, depth = 0) {
   const parts = [];
   let pending = '';
   let last = '';
+  /* The opening stars of the run whose closing stars wait, opener of them
+     at the start of parts[opened]: a run that turns out to touch a word or
+     a run of another kind loses its marks, and only its own. */
+  let opened = -1;
+  let opener = 0;
+  const unmark = () => {
+    if (opened >= 0) parts[opened] = parts[opened].slice(opener);
+    pending = '';
+    opened = -1;
+  };
   const put = (piece) => {
     if (!piece) return;
+    if (pending && WORD.test(piece[0])) unmark();
     if (pending) parts.push(pending);
     pending = '';
+    opened = -1;
     parts.push(piece);
     last = piece[piece.length - 1];
   };
@@ -339,11 +351,19 @@ function cardText(source, chemText, depth = 0) {
     else if ((!pending && WORD.test(last)) || (!after && WORD.test(text[at] || '')) || hasMath(core)) {
       /* A card marks neither part of a word nor a run around a formula. */
       put(unmarked(core));
+    } else if (pending && lead && pending !== lead) {
+      /* Runs of two kinds side by side, as **a***b*, are read by no card. */
+      unmark();
+      put(unmarked(core));
     } else {
       const joined = lead && tail && pending === lead;
       const inner = core.slice(joined ? lead.length : 0, tail ? core.length - tail : core.length);
       if (joined) parts.push(inner);
-      else put(inner);
+      else {
+        put(inner);
+        opened = tail ? parts.length - 1 : -1;
+        opener = lead.length;
+      }
       pending = tail ? core.slice(core.length - tail) : '';
       last = '*';
     }
@@ -387,6 +407,8 @@ function cardText(source, chemText, depth = 0) {
       }
       if (Object.hasOwn(SWITCHES, name)) {
         put('\u0001' + SWITCHES[name] + '\u0002');
+        /* As in TeX, the spaces after a command's name go with it. */
+        while (text[at] === ' ' || text[at] === '\t') at++;
         continue;
       }
       if (deep) continue;

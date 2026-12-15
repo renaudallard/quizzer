@@ -502,6 +502,7 @@ async function run() {
       ['C:\\textbackslash{}Windows & \\textbackslash\\emph{x} \\\\', 'C:\\Windows=\\\u200bx'],
       ['{$x$}2 & \\textbf{$x$}2 \\\\ \\emph{\\ce{H2O}}2 & $x${2}', '$x$ 2=$x$ 2 | $\\ce{H2O}$ 2=$x$ 2'],
       ['\\textbf{Hello }world & un \\emph{grand }chien \\\\ {a }b & a{ }b', '**Hello** world=un *grand* chien | a b=a b'],
+      ['\\textbf{x} y \\textbf{a}\\emph{b} & \\textbf{a}{\\em b} \\textbf{c} \\\\', '**x** y ab=ab **c**'],
       ['\\emph{a} {b} & \\color{red}{cat} \\\\ \\cellcolor{gray}{dog} & \\multicolumn{2}{c}{word}', '*a* b=cat | dog=word'],
       ['a\\textbf{b}c & \\textbf{a}\\textbf{b}', 'abc=**ab**'],
       ['\\textbf{H$_2$O} & {\\bf a {\\bf b} c} \\\\ \\textbf{a}\\emph{b} & \\emph{a \\textbf{b} c}',

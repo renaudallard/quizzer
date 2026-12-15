@@ -765,8 +765,10 @@ the storage figure in the settings counts it.
   text, a row or an entry on each line. `\textbf`, `\emph`, `\textit`,
   `{\bf …}` and `{\em …}` become bold and italic, except where a card cannot
   mark them: inside a word, around a formula, as italic around bold, or right
-  against another run, as in `\textbf{a}\emph{b}`. Two runs of bold side by
-  side, or bold inside bold, join into one. Accents such as `\'e`, `\^{\i}` or
+  against another run, as in `\textbf{a}\emph{b}`, which leaves both plain.
+  Two runs of bold side by side, or bold inside bold, join into one. Where a
+  card would still show stars, as with `\emph{Note*}`, the text of the cell
+  between its formulas is left plain. Accents such as `\'e`, `\^{\i}` or
   `\c{c}` and the letters `\oe` or `\ss` become letters, `\textsuperscript`
   and `\textsubscript` the raised or lowered signs Unicode has, as in `CO₂` or
   `XIXᵉ`, or plain letters where it has none, as in `1er`, `--`, `---` and the
