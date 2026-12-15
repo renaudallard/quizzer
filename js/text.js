@@ -266,7 +266,7 @@ const DOUBLE_STRUCK = { N: 'ℕ', Z: 'ℤ', Q: 'ℚ', R: 'ℝ', C: 'ℂ' };
 /* Groups and arguments nested deeper than this read as the text they
    hold, so that no formula, however deep, can exhaust the stack or be
    read again at every level. */
-const LATEX_DEPTH = 64;
+const LATEX_DEPTH = 16;
 
 /* LaTeX written on one line, the way the rest of a card is: \frac{a+b}{2}
    is (a+b)/2, \sqrt{x} is √x and x^{n-1} is xⁿ⁻¹. depth is how deep tex

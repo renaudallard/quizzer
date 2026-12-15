@@ -32,9 +32,9 @@ function uncomment(source) {
 
 /* Options in square brackets are short: one is looked for over this many
    characters at most, a group in braces counting as one. */
-const OPTION_REACH = 1000;
+const OPTION_REACH = 256;
 /* Groups nested deeper than this are read as the text they hold. */
-const MAX_NESTING = 32;
+const MAX_NESTING = 8;
 
 /* A text with its groups found once, so that none is looked for twice:
    close(at) is where the group in braces or square brackets that opens
@@ -42,23 +42,24 @@ const MAX_NESTING = 32;
    opens there ends, $…$, $$…$$, \(…\) or \[…\]. Both give -1 when nothing
    opens there or it never closes. */
 function scanner(text) {
-  const pairs = new Map();
+  /* Past the brace that closes the one at i, or 0 when none does. */
+  const pairs = new Int32Array(text.length);
   const open = [];
   for (let i = 0; i < text.length; i++) {
     if (text[i] === '\\') i++;
     else if (text[i] === '{') open.push(i);
-    else if (text[i] === '}' && open.length) pairs.set(open.pop(), i + 1);
+    else if (text[i] === '}' && open.length) pairs[open.pop()] = i + 1;
   }
   const close = (at) => {
-    if (text[at] === '{') return pairs.get(at) ?? -1;
+    if (text[at] === '{') return pairs[at] || -1;
     if (text[at] !== '[') return -1;
     for (let i = at + 1, steps = 0; i < text.length && steps < OPTION_REACH; i++, steps++) {
       if (text[i] === '\\') i++;
       else if (text[i] === ']') return i + 1;
       else if (text[i] === '}') return -1;
       else if (text[i] === '{') {
-        if (!pairs.has(i)) return -1;
-        i = pairs.get(i) - 1;
+        if (!pairs[i]) return -1;
+        i = pairs[i] - 1;
       }
     }
     return -1;

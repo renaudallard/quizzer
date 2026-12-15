@@ -776,7 +776,7 @@ the storage figure in the settings counts it.
   `\chemfig` written in the text, with the same space before a digit. "Écrire
   la chimie du LaTeX en texte" writes as text a `\ce` formula alone between
   its dollars or written in the text, when text can write it; math that holds
-  more than the formula stays LaTeX. Groups more than 32 deep are read as the
+  more than the formula stays LaTeX. Groups more than 8 deep are read as the
   text they hold.
 - **CSV and LaTeX files** open into the same box as pasted text, so the lines
   can be checked before the set is created. The file name becomes the title
