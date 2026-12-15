@@ -486,7 +486,9 @@ function cardText(source, chemText, depth = 0) {
   /* Only the whole cell loses the spaces at its edges: inside it they
      part a group from the words around. */
   const written = switched(parts.join('')).replace(/[ \t]+/g, ' ').replace(/ ?\n ?/g, '\n').replace(/\n{2,}/g, '\n');
-  return depth ? written : readable(apart(backslashes(written.trim())));
+  /* Marks taken off by readable() may leave a digit right after a
+     formula, so the spaces go in again after it. */
+  return depth ? written : apart(readable(apart(backslashes(written.trim()))));
 }
 
 /* A backslash written \textbackslash would escape the star, the dollar
@@ -504,7 +506,9 @@ function apart(text) {
   let open = '';
   for (let at = 0; at < text.length; at++) {
     const char = text[at];
-    if (char === '\\') {
+    /* As a card reads them: out of a formula only \$ is escaped, inside
+       one a backslash takes any sign after it. */
+    if (char === '\\' && (open || text[at + 1] === '$')) {
       out += text.slice(at, at + 2);
       at++;
     } else if (char !== '$') out += char;
