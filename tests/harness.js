@@ -457,6 +457,8 @@ async function run() {
       ['chat & cat \\\\ \\cline{1-2} chien & dog \\\\ \\specialrule{1pt}{2pt}{2pt} lapin & rabbit', 'chat=cat | chien=dog | lapin=rabbit'],
       ['eau & $ \\ce{H2O} $ \\\\ x & $x$2', 'eau=$\\ce{H2O}$ | x=$x$ 2'],
       ['a\\textbf{b}c & \\textbf{a}\\textbf{b}', 'abc=**ab**'],
+      ['\\textbf{H$_2$O} & {\\bf a {\\bf b} c} \\\\ \\textbf{a}\\emph{b} & \\emph{a \\textbf{b} c}',
+        'H$_2$O=**a b c** | ab=a **b** c'],
       ['\\toprule[1pt] Nom & Sens \\\\ \\midrule[0.5pt] eau & water \\\\ \\cmidrule[1pt](lr){1-2} feu & fire \\\\* air & air \\\\ \\bottomrule[1pt]',
         'eau=water | feu=fire | air=air'],
     ];

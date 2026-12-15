@@ -751,10 +751,12 @@ the storage figure in the settings counts it.
   are dropped, a line break of the source is a space and `\\` or an empty
   line a new line. A table or a list inside a cell or an item gives its
   text, a row or an entry on each line. `\textbf`, `\emph`, `\textit`,
-  `{\bf …}` and `{\em …}` become bold and italic, except inside a word,
-  which a card cannot mark in part, and two runs of bold side by side join
-  into one. Accents such as `\'e`, `\^{\i}` or `\c{c}` and the letters
-  `\oe` or `\ss` become letters, `\textsuperscript` and `\textsubscript`
+  `{\bf …}` and `{\em …}` become bold and italic, except where a card
+  cannot mark them: inside a word, around a formula, as italic around
+  bold, or right against another run, as in `\textbf{a}\emph{b}`. Two
+  runs of bold side by side, or bold inside bold, join into one. Accents
+  such as `\'e`, `\^{\i}` or `\c{c}` and the letters `\oe` or `\ss`
+  become letters, `\textsuperscript` and `\textsubscript`
   the raised or lowered signs Unicode has, as in `CO₂` or `XIXᵉ`, or plain
   letters where it has none, as in `1er`, `--`, `---` and the TeX quotes
   become dashes and quotes, `\multicolumn` and other commands give their

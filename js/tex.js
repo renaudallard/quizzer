@@ -5,7 +5,7 @@
    LaTeX between dollars, \ce and \chemfig included, unless chemistry is
    asked for as text. */
 
-import { chemicalFormula, typeset } from './text.js';
+import { chemicalFormula, typeset, segments, hasMath, runs } from './text.js';
 import { soleCommand } from './chemfig.js';
 
 const TABLES = ['tabular', 'tabular*', 'tabularx', 'tabulary', 'longtable'];
@@ -186,7 +186,32 @@ function raised(sign, text) {
   return written.includes(sign + '(') ? text : written;
 }
 
-const mark = (marker, text) => (text.trim() ? marker + text.trim() + marker : '');
+/* Text with fn applied outside its math, which is left as written. */
+const outsideMath = (text, fn) => segments(text).map((part) => (part.tex === undefined ? fn(part.raw) : part.raw)).join('');
+const BOLD_MARK = /(?<!\\)\*\*/g;
+const ITALIC_MARK = /(?<![\\*])\*(?![*])/g;
+const unmarked = (text) => outsideMath(text, (raw) => raw.replace(/(?<!\\)\*/g, ''));
+
+/* Text whose stars a card would show, as runs it cannot read side by
+   side, loses its marks there: \textbf{a}\emph{b} gives ab. */
+function readable(text) {
+  if (!text.includes('*')) return text;
+  return outsideMath(text, (raw) => {
+    const left = runs(raw.replace(/\\\*/g, '\u0005')).some((run) => run.text.includes('*'));
+    return left ? raw.replace(/(?<!\\)\*/g, '') : raw;
+  });
+}
+
+/* A run of bold or italic as a card writes it. A run of the same kind
+   inside it joins it, and bold inside italic, which a card cannot write,
+   leaves the italic out. */
+function mark(marker, text) {
+  const inner = text.trim();
+  if (!inner) return '';
+  if (marker === '**') return marker + outsideMath(inner, (raw) => raw.replace(BOLD_MARK, '')) + marker;
+  if (/(?<!\\)\*\*/.test(outsideMath(inner, (raw) => raw))) return inner;
+  return marker + outsideMath(inner, (raw) => raw.replace(ITALIC_MARK, '')) + marker;
+}
 
 /* The arguments in braces after a command, its options in square
    brackets passed over, and where they end. */
@@ -269,8 +294,9 @@ function cardText(source, chemText, depth = 0) {
       put(piece);
       return;
     }
-    if ((!pending && WORD.test(last)) || WORD.test(text[at] || '')) {
-      put(piece.replace(/(?<!\\)\*/g, ''));
+    /* A card marks neither part of a word nor a run around a formula. */
+    if ((!pending && WORD.test(last)) || WORD.test(text[at] || '') || hasMath(piece)) {
+      put(unmarked(piece));
       return;
     }
     const joined = lead && tail && pending === lead;
@@ -387,7 +413,8 @@ function cardText(source, chemText, depth = 0) {
     at++;
   }
   if (pending) parts.push(pending);
-  return switched(parts.join('')).replace(/[ \t]+/g, ' ').replace(/ ?\n ?/g, '\n').replace(/\n{2,}/g, '\n').trim();
+  const written = switched(parts.join('')).replace(/[ \t]+/g, ' ').replace(/ ?\n ?/g, '\n').replace(/\n{2,}/g, '\n').trim();
+  return depth ? written : readable(written);
 }
 
 /* What follows a switch in its group, marked as it says, the last switch
