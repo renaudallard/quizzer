@@ -512,7 +512,7 @@ export default {
 
   "help.formulas.title": "Formules met het toetsenbord",
   "help.formulas.p1": "Een formule kun je ook met het toetsenbord typen, in de velden van een kaart of in “{bulk}”. Zodra je het veld verlaat, maakt `^` een exponent en `_` een index, en krijgen de pijlen en vergelijkingstekens hun echte vorm:",
-  "help.formulas.p2": "Na `^` of `_` komt een groep tussen haakjes of accolades, een getal, of één letter waar geen letter of cijfer op volgt: `e^xy` blijft zoals het is, `e^(xy)` geeft eˣʸ. Unicode heeft geen superscript voor sommige letters, zoals q, en ook niet voor `/`: `x^q` en `x^(1/2)` blijven zo staan, en het nakijken leest ze even goed. De titel, de beschrijving en wat tussen dollars staat, worden nooit veranderd.",
+  "help.formulas.p2": "Na `^` of `_` komt een groep tussen haakjes of accolades, een getal, of één letter waar geen letter of cijfer op volgt: `e^xy` blijft zoals het is, `e^(xy)` geeft eˣʸ. Unicode heeft geen superscript voor sommige letters, zoals q, en ook niet voor `/`: `x^q` en `x^(1/2)` blijven zo staan, en het nakijken leest ze even goed. De titel, de beschrijving en wat tussen dollars staat, worden nooit veranderd, en een LaTeX-document dat in “{bulk}” geplakt is evenmin.",
 
   "help.latex.title": "LaTeX",
   "help.latex.p1": "LaTeX tussen dollars wordt opgemaakt overal waar de kaart verschijnt. Een kant mag tekst en LaTeX mengen, en dubbele dollars zetten een formule apart, groter. Scheikunde schrijf je in `\\ce{…}`, zoals mhchem het wil. In de editor verschijnt onder elk veld met LaTeX een voorbeeld.",

@@ -288,7 +288,8 @@ charge sign, so `is_set` and `e^xy` stay as they are, while `e^(xy)`
 gives eˣʸ. Unicode has no superscript or subscript form of some letters,
 such as q, and of signs such as `/`: those stay as typed, `x^q` or
 `x^(1/2)`, which the grading reads just as well. The title and the
-description are never changed.
+description are never changed, and neither is a LaTeX document pasted in the
+bulk box, which is read as LaTeX.
 
 ### LaTeX
 

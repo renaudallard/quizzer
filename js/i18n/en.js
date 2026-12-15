@@ -512,7 +512,7 @@ export default {
 
   "help.formulas.title": "Formulas on the keyboard",
   "help.formulas.p1": "A formula can also be typed on the keyboard, in a card’s fields or in “{bulk}”. As soon as you leave the field, `^` makes an exponent, `_` an index, and the arrows and comparison signs take their real shape:",
-  "help.formulas.p2": "After `^` or `_` comes a group in brackets or braces, a number, or a single letter with no letter or digit after it: `e^xy` stays as it is, `e^(xy)` gives eˣʸ. Unicode has no superscript for some letters, such as q, nor for `/`: `x^q` and `x^(1/2)` stay written that way, and grading reads them just as well. The title, the description and what sits between dollars are never changed.",
+  "help.formulas.p2": "After `^` or `_` comes a group in brackets or braces, a number, or a single letter with no letter or digit after it: `e^xy` stays as it is, `e^(xy)` gives eˣʸ. Unicode has no superscript for some letters, such as q, nor for `/`: `x^q` and `x^(1/2)` stay written that way, and grading reads them just as well. The title, the description and what sits between dollars are never changed, nor is a LaTeX document pasted in “{bulk}”.",
 
   "help.latex.title": "LaTeX",
   "help.latex.p1": "LaTeX between dollars is typeset wherever the card is shown. A side may mix text and LaTeX, and double dollars set a formula apart, larger. Chemistry is written in `\\ce{…}`, the way mhchem wants it. In the editor, a preview shows under each field that holds LaTeX.",

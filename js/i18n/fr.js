@@ -512,7 +512,7 @@ export default {
 
   "help.formulas.title": "Formules au clavier",
   "help.formulas.p1": "Une formule peut aussi se taper au clavier, dans les champs d’une carte ou dans « {bulk} ». Dès que vous quittez le champ, `^` fait un exposant, `_` un indice, et les flèches et signes de comparaison prennent leur vraie forme:",
-  "help.formulas.p2": "Après `^` ou `_` vient un groupe entre parenthèses ou entre accolades, un nombre, ou une seule lettre qu’aucune lettre ni aucun chiffre ne suit: `e^xy` reste tel quel, `e^(xy)` donne eˣʸ. Unicode n’a pas d’exposant pour certaines lettres comme q, ni pour `/`: `x^q` et `x^(1/2)` restent écrits ainsi, et la correction les lit tout aussi bien. Le titre, la description et ce qui est entre dollars ne sont jamais modifiés.",
+  "help.formulas.p2": "Après `^` ou `_` vient un groupe entre parenthèses ou entre accolades, un nombre, ou une seule lettre qu’aucune lettre ni aucun chiffre ne suit: `e^xy` reste tel quel, `e^(xy)` donne eˣʸ. Unicode n’a pas d’exposant pour certaines lettres comme q, ni pour `/`: `x^q` et `x^(1/2)` restent écrits ainsi, et la correction les lit tout aussi bien. Le titre, la description et ce qui est entre dollars ne sont jamais modifiés, pas plus qu’un document LaTeX collé dans « {bulk} ».",
 
   "help.latex.title": "LaTeX",
   "help.latex.p1": "Du LaTeX entre dollars est mis en forme partout où la carte s’affiche. Un côté peut mêler texte et LaTeX, et des dollars doubles mettent une formule à part, en plus grand. La chimie s’écrit dans `\\ce{…}`, comme le veut mhchem. Dans l’éditeur, un aperçu s’affiche sous chaque champ qui contient du LaTeX.",
