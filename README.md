@@ -510,12 +510,12 @@ is right for `uₙ₊₁`.
 
 A sign at the end of a chemical formula is its charge when nothing or another
 operator follows it, or a state, `(aq)` always and `(s)`, `(l)` or `(g)` after
-an element: `Na+ + Cl- -> NaCl` is right for `Na⁺ + Cl⁻ → NaCl`, `SO4^2-` for
-`SO₄²⁻` and `Cu^2+(aq)` for `Cu²⁺(aq)`. A charge of more than one needs its
-caret, since `Fe3+` could be read as an index: `Fe^3+` is right for `Fe³⁺`.
-Arrows and the signs of sets and logic, such as `∈` or `∪`, make a formula
-only when no word sits in the answer, so `x → 0` is a formula and
-`cheval → chevaux` is text.
+a capital letter or a bracket, spaces aside: `Na+ + Cl- -> NaCl` is right for
+`Na⁺ + Cl⁻ → NaCl`, `SO4^2-` for `SO₄²⁻` and `Cu^2+(aq)` for `Cu²⁺(aq)`. A
+charge of more than one needs its caret, since `Fe3+` could be read as an
+index: `Fe^3+` is right for `Fe³⁺`. Arrows and the signs of sets and logic,
+such as `∈` or `∪`, make a formula only when no word sits in the answer, so
+`x → 0` is a formula and `cheval → chevaux` is text.
 
 Between single letters, a slash with a space beside it and a bracket after a
 space mean what they mean in text: `y / e` lists two answers and `α (Α)`

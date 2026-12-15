@@ -121,13 +121,17 @@ function script(mark, plain) {
    anything but two digits, is a product that may as well be left out: 2*x
    is 2x and mol.L is mol·L. */
 /* A charge before a state other than that of a solution, as in Na+(g)
-   or Cu^2+(s), read as \ce reads it. Only a sign after an element, a
-   bracket or a caret counts, as the case still tells them apart here: in
-   maths x-(s) is a difference. */
-const SOLID_CHARGE = /((?:[A-Z][a-z]?|[)\]])\d*)\^?(\d*[+\-−])(?=\((?:s|l|g)\))/g;
+   or Cu^2+(s), read as \ce reads it. Only a sign after a capital or a
+   bracket counts, as the case still tells them apart here: x-(s) stays a
+   difference. A capital may be a variable, V-(s) then reading as a
+   charge, so spaces do not matter, for both sides to read alike. Each
+   space sits in a group that needs a sign after it, so that a long run
+   of them is not tried in many ways. */
+const SOLID_CHARGE = /((?:[A-Z](?:\s*[a-z])?|[)\]])(?:\s*\d)*)\s*(?:\^\s*((?:\d\s*)*[+\-−])|([+\-−]))(?=\s*\(\s*[slg]\s*\))/g;
 
 function formula(text) {
-  const out = String(text).normalize('NFC').replace(SOLID_CHARGE, (found, base, charge) => base + script('^', charge))
+  const out = String(text).normalize('NFC')
+    .replace(SOLID_CHARGE, (found, base, raised, sign) => (base + script('^', raised ?? sign)).replace(/\s+/g, ''))
     .toLowerCase()
     .replace(SUPERSCRIPT_RUN, (found) => script('^', [...found].map((char) => SUPERSCRIPTS[char]).join('')))
     .replace(SUBSCRIPT_RUN, (found) => {
