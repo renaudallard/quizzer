@@ -264,6 +264,8 @@ async function run() {
     assert(text.grade('x+1/2', '$\\frac{x+1}{2}$').verdict === 'wrong', 'fraction sans parenthèses');
     assert(text.grade('\\frac{1}{2}', '1/2').verdict === 'correct', 'réponse tapée en LaTeX');
     assert(text.grade('a ominus b', '$a \\ominus b$').verdict === 'correct', 'ominus tapé');
+    assert(text.grade('Cu^2+(aq)', '$\\ce{Cu^2+(aq)}$').verdict === 'correct', 'charge suivie de son état');
+    assert(text.grade('x - (s)', 'x-(s)').verdict === 'correct', '(s) pris pour un état en maths');
     assert(text.grade('V = U oplus W', '$V = U \\oplus W$').verdict === 'correct', 'oplus tapé');
     assert(text.grade('SO4^2-', '$\\ce{SO4^2-}$').verdict === 'correct', 'ion écrit avec mhchem');
     assert(text.textKey('$\\frac{1}{2}$') === text.textKey('½'), 'même invite');
@@ -349,6 +351,7 @@ async function run() {
       ['[Cu(NH3)4]^2+', '$\\ce{[Cu(NH3)4]^2+}$', '[Cu(NH₃)₄]²⁺'], ['K4[Fe(CN)6]', '$\\ce{K4[Fe(CN)6]}$', 'K₄[Fe(CN)₆]'],
       ['[H+]', '$\\ce{[H+]}$', null],
       ['Fe^(3+)', '$\\ce{Fe^{3+}}$', 'Fe³⁺'], ['SO4^(2-)', '$\\ce{SO4^{2-}}$', 'SO₄²⁻'],
+      ['Na+(aq)', '$\\ce{Na+(aq)}$', 'Na⁺(aq)'], ['Cu^2+(aq)', '$\\ce{Cu^2+(aq)}$', 'Cu²⁺(aq)'],
       ['\\chemfig{H-O-H}', '$\\chemfig{H-O-H}$', null], ['\\ce{A} + \\ce{B}', '$\\ce{A + B}$', 'A + B'],
     ];
     for (const [given, tex, written] of cases) {

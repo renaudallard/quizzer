@@ -517,7 +517,7 @@ export default {
   "help.latex.title": "LaTeX",
   "help.latex.p1": "LaTeX between dollars is typeset wherever the card is shown. A side may mix text and LaTeX, and double dollars set a formula apart, larger. Chemistry is written in `\\ce{…}`, the way mhchem wants it. In the editor, a preview shows under each field that holds LaTeX.",
   "help.latex.p2": "As in Pandoc, an opening dollar has no space after it, and a closing dollar has no space before it nor a digit after it: `5 $ and 10 $` stays text. `\\$` writes a dollar sign.",
-  "help.latex.p3": "In `\\ce{…}`, the digits after an element are its index and a final sign its charge, as mhchem draws them: `\\ce{Fe3+}` gives Fe₃⁺. For Fe³⁺, write `\\ce{Fe^3+}`.",
+  "help.latex.p3": "In `\\ce{…}`, the digits after an element are its index and a final sign its charge, as mhchem draws them: `\\ce{Fe3+}` gives Fe₃⁺. For Fe³⁺, write `\\ce{Fe^3+}`. A state, (aq), (s), (l) or (g), may follow the charge: `\\ce{Cu^2+(aq)}` gives Cu²⁺(aq).",
   "help.latex.p4": "A mistake in the LaTeX shows in red without breaking the card. Commands that would lead to a link or a picture, such as `\\href` or `\\includegraphics`, are refused. The engine, KaTeX, is only loaded for the first formula: until then, or if it cannot be loaded, the formula shows on one line, in the form it is graded by.",
 
   "help.chemistry.title": "Chemistry",

@@ -517,7 +517,7 @@ export default {
   "help.latex.title": "LaTeX",
   "help.latex.p1": "Du LaTeX entre dollars est mis en forme partout où la carte s’affiche. Un côté peut mêler texte et LaTeX, et des dollars doubles mettent une formule à part, en plus grand. La chimie s’écrit dans `\\ce{…}`, comme le veut mhchem. Dans l’éditeur, un aperçu s’affiche sous chaque champ qui contient du LaTeX.",
   "help.latex.p2": "Comme dans Pandoc, le dollar ouvrant n’est pas suivi d’un espace, et le dollar fermant n’est ni précédé d’un espace ni suivi d’un chiffre: `5 $ et 10 $` reste du texte. `\\$` écrit un dollar.",
-  "help.latex.p3": "Dans `\\ce{…}`, les chiffres qui suivent un élément sont son indice et le signe final sa charge, comme mhchem les dessine: `\\ce{Fe3+}` donne Fe₃⁺. Pour Fe³⁺, écrivez `\\ce{Fe^3+}`.",
+  "help.latex.p3": "Dans `\\ce{…}`, les chiffres qui suivent un élément sont son indice et le signe final sa charge, comme mhchem les dessine: `\\ce{Fe3+}` donne Fe₃⁺. Pour Fe³⁺, écrivez `\\ce{Fe^3+}`. Un état, (aq), (s), (l) ou (g), peut suivre la charge: `\\ce{Cu^2+(aq)}` donne Cu²⁺(aq).",
   "help.latex.p4": "Une erreur dans le LaTeX s’affiche en rouge sans casser la carte. Les commandes qui mèneraient à un lien ou à une image, comme `\\href` ou `\\includegraphics`, sont refusées. Le moteur, KaTeX, n’est chargé qu’à la première formule: en attendant, ou s’il ne peut pas l’être, la formule s’affiche sur une ligne, sous la forme qui sert à la corriger.",
 
   "help.chemistry.title": "Chimie",

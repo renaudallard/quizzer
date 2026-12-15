@@ -517,7 +517,7 @@ export default {
   "help.latex.title": "LaTeX",
   "help.latex.p1": "LaTeX tussen dollars wordt opgemaakt overal waar de kaart verschijnt. Een kant mag tekst en LaTeX mengen, en dubbele dollars zetten een formule apart, groter. Scheikunde schrijf je in `\\ce{…}`, zoals mhchem het wil. In de editor verschijnt onder elk veld met LaTeX een voorbeeld.",
   "help.latex.p2": "Zoals in Pandoc staat er na een openingsdollar geen spatie, en voor een sluitdollar geen spatie en erna geen cijfer: `5 $ en 10 $` blijft tekst. `\\$` schrijft een dollarteken.",
-  "help.latex.p3": "In `\\ce{…}` zijn de cijfers na een element de index en is een teken op het eind de lading, zoals mhchem ze tekent: `\\ce{Fe3+}` geeft Fe₃⁺. Voor Fe³⁺ schrijf je `\\ce{Fe^3+}`.",
+  "help.latex.p3": "In `\\ce{…}` zijn de cijfers na een element de index en is een teken op het eind de lading, zoals mhchem ze tekent: `\\ce{Fe3+}` geeft Fe₃⁺. Voor Fe³⁺ schrijf je `\\ce{Fe^3+}`. Een toestand, (aq), (s), (l) of (g), mag op de lading volgen: `\\ce{Cu^2+(aq)}` geeft Cu²⁺(aq).",
   "help.latex.p4": "Een fout in de LaTeX verschijnt in het rood zonder de kaart te breken. Commando’s die naar een link of een afbeelding zouden leiden, zoals `\\href` of `\\includegraphics`, worden geweigerd. De motor, KaTeX, wordt pas bij de eerste formule geladen: tot dan, of als hij niet geladen kan worden, staat de formule op één regel, in de vorm waarmee ze nagekeken wordt.",
 
   "help.chemistry.title": "Scheikunde",

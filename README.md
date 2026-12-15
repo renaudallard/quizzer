@@ -507,13 +507,13 @@ an index after an underscore, `x_1` or `x1` for `x₁`. One with a sign inside
 goes in brackets: `x^(n-1)` is right for `xⁿ⁻¹`, `x^n-1` is not, and `u_(n+1)`
 is right for `uₙ₊₁`.
 
-A sign at the end of a chemical formula is its charge when nothing or
-another operator follows it: `Na+ + Cl- -> NaCl` is right for
-`Na⁺ + Cl⁻ → NaCl`, and `SO4^2-` for `SO₄²⁻`. A charge of more than one
-needs its caret, since `Fe3+` could be read as an index: `Fe^3+` is right
-for `Fe³⁺`. Arrows and the signs of sets and logic, such as `∈` or `∪`,
-make a formula only when no word sits in the answer, so `x → 0` is a
-formula and `cheval → chevaux` is text.
+A sign at the end of a chemical formula is its charge when nothing or another
+operator follows it, or the state of a solution: `Na+ + Cl- -> NaCl` is right
+for `Na⁺ + Cl⁻ → NaCl`, `SO4^2-` for `SO₄²⁻` and `Cu^2+(aq)` for `Cu²⁺(aq)`. A
+charge of more than one needs its caret, since `Fe3+` could be read as an
+index: `Fe^3+` is right for `Fe³⁺`. Arrows and the signs of sets and logic,
+such as `∈` or `∪`, make a formula only when no word sits in the answer, so
+`x → 0` is a formula and `cheval → chevaux` is text.
 
 Between single letters, a slash with a space beside it and a bracket after a
 space mean what they mean in text: `y / e` lists two answers and `α (Α)`
@@ -522,17 +522,18 @@ are formulas, and so is anything that holds another operator, such as
 `a - b / c`: write a division of single letters without spaces.
 
 LaTeX is graded as it reads on one line, so the answer is typed the way the
-rest of a formula is. `\frac{a}{b}` reads `a/b`, with brackets around a
-side that holds more than one term, so `(x+1)/2` is right for
-`$\frac{x+1}{2}$` and `x+1/2` is not. `\sqrt{x}` reads `√x`, which `sqrt x`
-matches, and a root of another index, as in `\sqrt[3]{x}`, reads
-`x^(1/3)`. Exponents and indices read as above, `$u_{n+1}$` as `uₙ₊₁`, and
-the commands as the signs they stand for, `\alpha` as `α`, `\leq` as `≤`,
-`\mathbb{R}` as `ℝ`, `^\circ` as `°` and a charge `^\oplus` as `⊕`. In
-`\ce{}` the digits after an element or a bracket are its index and a final
-sign is the charge, as mhchem draws them: `$\ce{Fe3+}$` reads `Fe₃⁺`, so
-write `$\ce{Fe^3+}$` for the iron ion. An answer may also be typed in
-LaTeX, with or without its dollars: `\frac{1}{2}` is right for `1/2`.
+rest of a formula is. `\frac{a}{b}` reads `a/b`, with brackets around a side
+that holds more than one term, so `(x+1)/2` is right for `$\frac{x+1}{2}$` and
+`x+1/2` is not. `\sqrt{x}` reads `√x`, which `sqrt x` matches, and a root of
+another index, as in `\sqrt[3]{x}`, reads `x^(1/3)`. Exponents and indices
+read as above, `$u_{n+1}$` as `uₙ₊₁`, and the commands as the signs they stand
+for, `\alpha` as `α`, `\leq` as `≤`, `\mathbb{R}` as `ℝ`, `^\circ` as `°` and
+a charge `^\oplus` as `⊕`. In `\ce{}` the digits after an element or a bracket
+are its index and a final sign is the charge, as mhchem draws them:
+`$\ce{Fe3+}$` reads `Fe₃⁺`, so write `$\ce{Fe^3+}$` for the iron ion. A state,
+`(aq)`, `(s)`, `(l)` or `(g)`, may follow the charge: `$\ce{Cu^2+(aq)}$` reads
+`Cu²⁺(aq)`. An answer may also be typed in LaTeX, with or without its dollars:
+`\frac{1}{2}` is right for `1/2`.
 
 A molecule drawn with `\chemfig` is read, graded and read aloud as its
 molecular formula, in Hill order: carbon, then hydrogen, then the other

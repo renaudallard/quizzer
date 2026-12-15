@@ -98,8 +98,12 @@ const SPELLED = {
 };
 const SPELLED_SIGN = new RegExp('[' + Object.keys(SPELLED).join('') + ']', 'g');
 /* A sign that ends an exponent or a chemical formula is a charge, as in
-   SO4^2- or Na+ + Cl-, when nothing or another operator follows it. */
-const CHARGE = '[+\\-−](?!>)(?=\\s*(?:$|[+\\-−=<>→⇌⇔↔]))';
+   SO4^2- or Na+ + Cl-, when nothing or another operator follows it, or
+   the state of a solution, as in Cu^2+(aq). The other states, (s), (l)
+   and (g), could be letters in brackets in maths: only chemistry, in \ce
+   and in a chemistry set, reads them after a charge. */
+const STATE = '\\((?:aq|s|l|g)\\)';
+const CHARGE = '[+\\-−](?!>)(?=\\s*(?:$|[+\\-−=<>→⇌⇔↔]|\\(aq\\)))';
 const EXPONENT_CHARGE = new RegExp('\\^(\\d*)(' + CHARGE + ')', 'gu');
 const BARE_CHARGE = new RegExp('([\\p{L}\\d)\\]])(' + CHARGE + ')', 'gu');
 
@@ -167,7 +171,7 @@ function notation(text) {
    point between digits joining a hydrate, a charge at the end. */
 const CHEMICAL_PART = '\\d*(?:[A-Z][a-z]?|[()[\\]])(?:[A-Z][a-z]?|[()[\\]]|\\d)*';
 const CHEMICAL_WORD = new RegExp('(?<![\\p{L}\\d_^\\\\])' + CHEMICAL_PART + '(?:(?:\\.(?=\\d)|·)' + CHEMICAL_PART + ')*'
-  + '(?:\\^\\d*[+\\-−]|[+\\-−](?=$|[\\s,;:.!?…)\\]*/»”"\'’]))?(?![\\p{L}\\d])', 'gu');
+  + '(?:\\^\\d*[+\\-−]|[+\\-−](?=$|[\\s,;:.!?…)\\]*/»”"\'’]|' + STATE + '))?(?![\\p{L}\\d])', 'gu');
 
 /* Its indices and its charge written as mhchem draws them, digits after
    an element or a bracket going down: a word with neither stays as it is. */
@@ -374,7 +378,10 @@ function chemistry(source) {
 }
 
 function molecule(part) {
-  const [, count, rest] = part.match(/^(\d*(?:\/\d+)?)(.*)$/);
+  const [, count, whole] = part.match(/^(\d*(?:\/\d+)?)(.*)$/);
+  /* A state comes after the charge, as in Cu^2+(aq). */
+  const state = (whole.match(new RegExp(STATE + '$')) || [''])[0];
+  const rest = whole.slice(0, whole.length - state.length);
   let body = rest;
   let charge = '';
   /* The charge follows the last caret: looking for it after every caret
@@ -390,7 +397,7 @@ function molecule(part) {
     body = body.slice(0, -1);
   }
   body = body.replace(/(?<=[\p{L})\]])\d+/gu, (digits) => raise('_', digits));
-  return count + body + (charge ? raise('^', charge) || '^(' + charge + ')' : '');
+  return count + body + (charge ? raise('^', charge) || '^(' + charge + ')' : '') + state;
 }
 
 /* A formula already written with its signs, as mhchem writes it in \ce{}:
