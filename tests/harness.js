@@ -456,6 +456,7 @@ async function run() {
       ['a & \\begin{tabular}{@{}l@{}} x \\\\ y \\end{tabular} \\\\ c & d \\\\', 'a=x\ny | c=d'],
       ['chat & cat \\\\ \\cline{1-2} chien & dog \\\\ \\specialrule{1pt}{2pt}{2pt} lapin & rabbit', 'chat=cat | chien=dog | lapin=rabbit'],
       ['eau & $ \\ce{H2O} $ \\\\ x & $x$2', 'eau=$\\ce{H2O}$ | x=$x$ 2'],
+      ['y & \\ce{H2O}2 \\\\', 'y=$\\ce{H2O}$ 2'],
       ['a\\textbf{b}c & \\textbf{a}\\textbf{b}', 'abc=**ab**'],
       ['\\textbf{H$_2$O} & {\\bf a {\\bf b} c} \\\\ \\textbf{a}\\emph{b} & \\emph{a \\textbf{b} c}',
         'H$_2$O=**a b c** | ab=a **b** c'],

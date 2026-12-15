@@ -285,6 +285,12 @@ function cardText(source, chemText, depth = 0) {
     parts.push(piece);
     last = piece[piece.length - 1];
   };
+  /* A digit right after the closing dollar of a formula would keep it
+     from closing: a space sets them apart. */
+  const putFormula = (piece, at) => {
+    put(piece);
+    if (piece.endsWith('$') && /\d/.test(text[at] || '')) put(' ');
+  };
   const emit = (piece, at) => {
     if (!piece) return;
     const lead = (piece.match(/^\*+/) || [''])[0];
@@ -309,10 +315,9 @@ function cardText(source, chemText, depth = 0) {
   for (let at = 0; at < text.length;) {
     const math = mathEnd(at);
     if (math > 0) {
-      put(formula(text.slice(at, math), chemText));
+      const piece = formula(text.slice(at, math), chemText);
       at = math;
-      /* A digit after the closing dollar would keep it from closing. */
-      if (/\d/.test(text[at] || '')) put(' ');
+      putFormula(piece, at);
       continue;
     }
     const char = text[at];
@@ -374,7 +379,7 @@ function cardText(source, chemText, depth = 0) {
       /* A molecule or a reaction written in the text stays LaTeX, or
          becomes text when asked. */
       if (name === 'ce' || name === 'chemfig') {
-        if (args.length) put(formula('$' + text.slice(begin, end) + '$', chemText));
+        if (args.length) putFormula(formula('$' + text.slice(begin, end) + '$', chemText), at);
         continue;
       }
       if (DROPPED.has(name) || !args.length) continue;
