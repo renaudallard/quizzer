@@ -84,39 +84,52 @@ function scanner(text) {
     missing.set(sign, at);
     return -1;
   };
-  /* Where the environment that \begin opens at at ends, past its \end, an
-     environment of the same name inside it included. Each search for the
-     next \begin or \end of the name starts where the last one stopped. */
-  const ended = new Map();
-  const environment = (at) => {
-    const found = /^\\begin\s*\{([^{}]{1,32})\}/.exec(text.slice(at, at + 48));
-    if (!found) return -1;
-    const name = found[1];
-    if (ended.has(name) && at >= ended.get(name)) return -1;
-    const open = '\\begin{' + name + '}';
-    const shut = '\\end{' + name + '}';
-    let i = at + found[0].length;
-    let nextOpen = text.indexOf(open, i);
-    let nextShut = text.indexOf(shut, i);
-    for (let depth = 1; depth > 0;) {
-      if (nextShut < 0) {
-        ended.set(name, at);
-        return -1;
+  /* The environments of the text, found in one pass, the first time they
+     are asked for: where each \begin stands, where its content starts,
+     and where the \end that closes it starts and ends, or -1 for both
+     when none does. An environment of the same name inside it is paired
+     first, and an escaped backslash begins nothing. */
+  let found = null;
+  let byPlace = null;
+  const environments = () => {
+    if (found) return found;
+    found = [];
+    const open = new Map();
+    const token = /\\(begin|end)\s*\{([^{}]{1,32})\}/y;
+    for (let i = 0; i < text.length; i++) {
+      if (text[i] !== '\\') continue;
+      token.lastIndex = i;
+      const match = token.exec(text);
+      if (!match) {
+        i++;
+        continue;
       }
-      if (nextOpen >= 0 && nextOpen < nextShut) {
-        depth++;
-        i = nextOpen + open.length;
-        nextOpen = text.indexOf(open, i);
+      const [whole, kind, name] = match;
+      if (kind === 'begin') {
+        const entry = { at: i, name, content: i + whole.length, body: -1, after: -1 };
+        found.push(entry);
+        if (!open.has(name)) open.set(name, []);
+        open.get(name).push(entry);
       } else {
-        depth--;
-        i = nextShut + shut.length;
-        nextShut = text.indexOf(shut, i);
-        if (nextOpen >= 0 && nextOpen < i) nextOpen = text.indexOf(open, i);
+        const entry = (open.get(name) || []).pop();
+        if (entry) {
+          entry.body = i;
+          entry.after = i + whole.length;
+        }
       }
+      i += whole.length - 1;
     }
-    return i;
+    byPlace = new Map(found.map((entry) => [entry.at, entry]));
+    return found;
   };
-  return { close, math, environment };
+  /* Where the environment that \begin opens at at ends, past its \end. */
+  const environment = (at) => {
+    if (text[at] !== '\\') return -1;
+    environments();
+    const entry = byPlace.get(at);
+    return entry ? entry.after : -1;
+  };
+  return { close, math, environment, environments };
 }
 
 /* Text cut where separator stands outside braces, math and the
@@ -443,18 +456,17 @@ function descriptionRows(body, chemText) {
 export function texBlocks(source, options = {}) {
   const text = uncomment(String(source).replace(/\r\n?/g, '\n'));
   const out = [];
-  const pattern = new RegExp(ENVIRONMENT, 'g');
-  const { close, environment } = scanner(text);
-  let found;
-  while ((found = pattern.exec(text))) {
-    const name = found[1];
-    const start = skipArguments(text, pattern.lastIndex, name, close);
-    /* An environment that never ends runs to the end of the document. */
-    const after = environment(found.index);
-    const end = after < 0 ? text.length : after - ('\\end{' + name + '}').length;
-    const body = text.slice(start, Math.max(start, end));
-    out.push(TABLES.includes(name) ? tableRows(body, options.chemText) : descriptionRows(body, options.chemText));
-    pattern.lastIndex = after < 0 ? text.length : after;
+  const { close, environments } = scanner(text);
+  let done = 0;
+  for (const { at, name, content, body, after } of environments()) {
+    if (at < done || (!TABLES.includes(name) && name !== 'description')) continue;
+    const start = skipArguments(text, content, name, close);
+    /* An environment that never ends runs to the end of the document,
+       and the environments inside one are read with it. */
+    const end = body < 0 ? text.length : body;
+    const inner = text.slice(start, Math.max(start, end));
+    out.push(TABLES.includes(name) ? tableRows(inner, options.chemText) : descriptionRows(inner, options.chemText));
+    done = after < 0 ? text.length : after;
   }
   return out;
 }
