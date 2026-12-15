@@ -261,10 +261,18 @@ const LATEX_CONTENT = new Set(['text', 'textrm', 'textit', 'textbf', 'textnormal
 const LATEX_FRACTIONS = new Set(['frac', 'dfrac', 'tfrac', 'cfrac']);
 const DOUBLE_STRUCK = { N: 'ℕ', Z: 'ℤ', Q: 'ℚ', R: 'ℝ', C: 'ℂ' };
 
+/* Groups and arguments nested deeper than this read as the text they
+   hold, so that no formula, however deep, can exhaust the stack or be
+   read again at every level. */
+const LATEX_DEPTH = 64;
+
 /* LaTeX written on one line, the way the rest of a card is: \frac{a+b}{2}
-   is (a+b)/2, \sqrt{x} is √x and x^{n-1} is xⁿ⁻¹. */
-function latex(tex) {
+   is (a+b)/2, \sqrt{x} is √x and x^{n-1} is xⁿ⁻¹. depth is how deep tex
+   sits in the formula. */
+function latex(tex, depth = 0) {
+  if (depth > LATEX_DEPTH) return tex.replace(/[{}]/g, '');
   let at = 0;
+  let level = depth;
   const wrap = (part) => (/^[\p{L}\p{N}.]*$/u.test(part) ? part : '(' + part + ')');
   /* The source of the next argument: a group in braces or one character. */
   function raw() {
@@ -280,7 +288,11 @@ function latex(tex) {
   }
   function argument() {
     while (/\s/.test(tex[at] || '')) at++;
-    return tex[at] === '\\' ? command() : latex(raw());
+    if (level >= LATEX_DEPTH) return raw().replace(/[{}]/g, '');
+    level++;
+    const part = tex[at] === '\\' ? command() : latex(raw(), level);
+    level--;
+    return part;
   }
   function command() {
     at++;
@@ -306,7 +318,7 @@ function latex(tex) {
       let index = '';
       if (tex[at] === '[') {
         const end = tex.indexOf(']', at);
-        index = latex(tex.slice(at + 1, end < 0 ? tex.length : end));
+        index = latex(tex.slice(at + 1, end < 0 ? tex.length : end), level + 1);
         at = end < 0 ? tex.length : end + 1;
       }
       const radicand = argument();
@@ -330,7 +342,7 @@ function latex(tex) {
   while (at < tex.length) {
     const char = tex[at];
     if (char === '\\') out += command();
-    else if (char === '{') out += latex(raw());
+    else if (char === '{') out += latex(raw(), level + 1);
     else if (char === '^' || char === '_') {
       at++;
       const part = argument();

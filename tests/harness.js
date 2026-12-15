@@ -238,6 +238,10 @@ async function run() {
       ['$N^\\oplus$', 'N⊕'], ['$O^{\\ominus}$', 'O⊖'],
     ];
     for (const [source, line] of cases) assert(text.plain(source) === line, source + ' donne ' + text.plain(source));
+    /* However deep a formula goes, it is read without exhausting the stack. */
+    for (const deep of ['{'.repeat(20000) + 'x' + '}'.repeat(20000), '\\sqrt'.repeat(20000) + 'x', 'x^{'.repeat(20000) + '2' + '}'.repeat(20000)]) {
+      assert(typeof text.plain('$' + deep + '$') === 'string', 'formule profonde illisible');
+    }
     assert(text.grade('(x+1)/2', '$\\frac{x+1}{2}$').verdict === 'correct', 'fraction tapée au clavier');
     assert(text.grade('x+1/2', '$\\frac{x+1}{2}$').verdict === 'wrong', 'fraction sans parenthèses');
     assert(text.grade('\\frac{1}{2}', '1/2').verdict === 'correct', 'réponse tapée en LaTeX');
