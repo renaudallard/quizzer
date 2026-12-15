@@ -749,12 +749,13 @@ the storage figure in the settings counts it.
   A line that starts with `#`, spaces and tabs aside, is a comment and is
   ignored, and a line of spaces or tabs holds no data; quote a term that
   starts with `#` to keep it. The CSV export does this by itself.
-- **LaTeX documents**, opened as `.tex` files or pasted, on the import page or
-  in the editor's bulk box, give a card for each row of their `tabular`,
-  `tabular*`, `tabularx`, `tabulary` and `longtable` environments, the first
-  cell the term, the second the definition and the third the hint, and one for
-  each `\item[term]` of their `description` lists. A first row whose cells are
-  all bold, or that a `\midrule` follows, or whose first two cells name the
+- **LaTeX documents**, texts that start with a command or a comment, blank
+  lines aside, opened as `.tex` files or pasted, on the import page or in the
+  editor's bulk box, give a card for each row of their `tabular`, `tabular*`,
+  `tabularx`, `tabulary` and `longtable` environments, the first cell the
+  term, the second the definition and the third the hint, and one for each
+  `\item[term]` of their `description` lists. A first row whose cells are all
+  bold, or that a `\midrule` follows, or whose first two cells name the
   columns as a CSV header does, is a header and no card, and so are the rows a
   `longtable` repeats on its pages, before its `\endhead` or `\endfoot`.
   Comments and the rules between rows, such as `\hline`, `\midrule` or

@@ -11,8 +11,21 @@ import { soleCommand } from './chemfig.js';
 const TABLES = ['tabular', 'tabular*', 'tabularx', 'tabulary', 'longtable'];
 const ENVIRONMENT = '\\\\begin\\s*\\{(tabular\\*?|tabularx|tabulary|longtable|description)\\}';
 
+/* A text is a LaTeX document when, blank lines and comments aside, it
+   starts with a command, as a .tex file or a pasted table does, and holds
+   a table or a description list. A CSV export starts with its header, so
+   cards that only mention \begin{tabular} keep their lines. */
 export function isLatex(text) {
-  return new RegExp(ENVIRONMENT).test(String(text));
+  const source = String(text);
+  let at = 0;
+  for (;;) {
+    while (/\s/.test(source[at] || '')) at++;
+    if (source[at] !== '%') break;
+    const end = source.indexOf('\n', at);
+    if (end < 0) return false;
+    at = end + 1;
+  }
+  return source[at] === '\\' && new RegExp(ENVIRONMENT).test(source);
 }
 
 /* The source without its comments: a % that no backslash escapes runs to

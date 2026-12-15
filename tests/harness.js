@@ -484,6 +484,8 @@ async function run() {
     });
     assert(io.parseCards(source, { chemText: true })[0].def === 'H₂SO₄', 'chimie non écrite en texte');
     assert(io.parseCards('chat;cat').length === 1, 'CSV lu comme du LaTeX');
+    const mentions = { cards: [{ term: 'tableau', def: '\\begin{tabular}{ll} a & b \\\\ \\end{tabular}', hint: '' }, { term: 'gras', def: '\\textbf{mot}', hint: '' }] };
+    assert(io.parseCards(io.toCSV(mentions)).map((card) => card.term).join() === 'tableau,gras', 'CSV qui cite du LaTeX lu comme du LaTeX');
     const table = (body, options) => io.parseCards('\\begin{tabular}{ll}' + body + '\\end{tabular}', options);
     const pairs = (cards) => cards.map((card) => card.term + '=' + card.def).join(' | ');
     const rows = [
