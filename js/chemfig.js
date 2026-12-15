@@ -138,6 +138,14 @@ function parse(code, step) {
   function group() {
     const atoms = [];
     let current = '';
+    /* Every command of an atom must be one drawn as text, in braces too,
+       as in {\lewis{2:,X}}. */
+    const take = (text) => {
+      for (const [, name] of text.matchAll(/\\([a-zA-Z]+|[^]?)/g)) {
+        if (/^[a-zA-Z]/.test(name) && !ATOM_COMMANDS.has(name)) fail('\\' + name + ' is not supported');
+      }
+      current += text;
+    };
     const cut = () => {
       if (current) atoms.push(current);
       current = '';
@@ -151,11 +159,10 @@ function parse(code, step) {
       if (char === '{') {
         const start = at;
         braces();
-        current += code.slice(start, at);
+        take(code.slice(start, at));
       } else if (char === '\\') {
         const name = (code.slice(at + 1).match(/^[a-zA-Z]+/) || [code[at + 1] || ''])[0];
-        if (/^[a-zA-Z]/.test(name) && !ATOM_COMMANDS.has(name)) fail('\\' + name + ' is not supported');
-        current += code.slice(at, at + 1 + name.length);
+        take(code.slice(at, at + 1 + name.length));
         at += 1 + name.length;
       } else if (char === '^' || char === '_') {
         current += char;
@@ -164,11 +171,10 @@ function parse(code, step) {
         if (code[at] === '{') {
           const start = at;
           braces();
-          current += code.slice(start, at);
+          take(code.slice(start, at));
         } else if (code[at] === '\\') {
           const name = (code.slice(at + 1).match(/^[a-zA-Z]+/) || [code[at + 1] || ''])[0];
-          if (/^[a-zA-Z]/.test(name) && !ATOM_COMMANDS.has(name)) fail('\\' + name + ' is not supported');
-          current += code.slice(at, at + 1 + name.length);
+          take(code.slice(at, at + 1 + name.length));
           at += 1 + name.length;
         } else if (at < code.length) current += code[at++];
       } else {

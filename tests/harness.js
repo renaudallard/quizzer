@@ -353,6 +353,8 @@ async function run() {
     assert(text.textKey('$\\chemfig{-[:30]-[:-30]OH}$') !== text.textKey('$\\chemfig{H_3C-O-CH_3}$'), 'isomères confondus');
     assert(text.textKey('Éthanol: $\\chemfig{-[:30]-[:-30]OH}$') === text.textKey('éthanol $\\chemfig{-[:30]-[:-30]OH}$'), 'casse autour d’une molécule');
     assert(text.textKey('$$\\chemfig{O=C=O}$$') === text.textKey('$\\chemfig{ O=C=O }$'), 'molécule entre $$');
+    assert(chemfig.layout('\\chemfig{{\\lewis{2:,X}}}').error && chemfig.layout('\\chemfig{A^{\\charge{90=-}{O}}}').error
+      && !chemfig.layout('\\chemfig{{\\alpha}-H_{\\mathrm{2}}}').error, 'commande non prise en charge entre accolades');
     assert(text.textKey('**Éthanol** $\\chemfig{-[:30]-[:-30]OH}$') === text.textKey('éthanol $\\chemfig{-[:30]-[:-30]OH}$'), 'gras autour d’une molécule');
     assert(text.plain('$\\chemfig{\\alpha-\\beta}$') === 'α β' && text.grade('e-', '$\\chemfig{e^-}$').verdict === 'correct', 'molécule sans élément');
     return formulas.length + ' molécules';
