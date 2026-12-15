@@ -198,6 +198,15 @@ export default {
   "editor.tableAlignLeft": "Links",
   "editor.tableAlignCenter": "Midden",
   "editor.tableAlignRight": "Rechts",
+  "editor.chem": "Chemische formule",
+  "editor.chemHint": "Typ een formule zoals op een toetsenbord, H2SO4, Fe^3+, CuSO4.5H2O of 2H2 + O2 -> 2H2O, of plak ze in LaTeX, met \\ce, $H_2O$ of \\mathrm. Een \\chemfig-structuur wordt getekend. De formule komt waar de cursor in een kaart stond.",
+  "editor.chemField": "Formule",
+  "editor.chemForm": "Formule schrijven",
+  "editor.chemText": "als tekst (H₂SO₄)",
+  "editor.chemLatex": "als LaTeX",
+  "editor.chemInsert": "Invoegen",
+  "editor.chemNoText": "Ze kan niet als tekst worden geschreven en komt er dus als LaTeX in.",
+  "editor.chemEmpty": "Typ eerst een formule.",
   "editor.image": "Afbeelding",
   "editor.addTermImage": "Afbeelding bij de term toevoegen",
   "editor.addDefImage": "Afbeelding bij de definitie toevoegen",
@@ -508,6 +517,7 @@ export default {
   "help.latex.p4": "Een fout in de LaTeX verschijnt in het rood zonder de kaart te breken. Commando’s die naar een link of een afbeelding zouden leiden, zoals `\\href` of `\\includegraphics`, worden geweigerd. De motor, KaTeX, wordt pas bij de eerste formule geladen: tot dan, of als hij niet geladen kan worden, staat de formule op één regel, in de vorm waarmee ze nagekeken wordt.",
 
   "help.chemistry.title": "Scheikunde",
+  "help.chemistry.p1": "“{chem}”, boven de kaarten, zet een formule waar de cursor in een kaart stond. Typ ze zoals op een toetsenbord, `H2SO4`, `Fe^3+` of `CuSO4.5H2O`, of plak ze in LaTeX, met `\\ce` of `\\mathrm`, al dan niet tussen dollartekens. Ze komt erin als tekst, H₂SO₄, of als LaTeX, naar keuze. Een formule die tekst niet kan schrijven, zoals een pijl met een voorwaarde, komt erin als LaTeX.",
   "help.chemistry.p3": "Een molecuul wordt getekend uit chemfig-code tussen dollartekens, `$\\chemfig{…}$`: enkelvoudige bindingen `-`, dubbele `=` en drievoudige `~`, Cram-bindingen `<` en `>`, hoeken `[1]`, `[:30]` of `[::60]`, vertakkingen tussen haakjes, ringen `*6(…)` met hun cirkel `**6(…)`, en de haken `?` die verre atomen verbinden. Commando’s zoals `\\charge`, `\\lewis` of `!` worden niet begrepen, en de code verschijnt dan in rood.",
   "help.chemistry.p4": "Een getekend molecuul wordt gelezen en nagekeken als zijn molecuulformule, in de volgorde van Hill: koolstof, waterstof en dan de andere elementen alfabetisch. Een leeg hoekpunt is een koolstofatoom met de waterstofatomen waarvoor zijn vier bindingen ruimte laten, en ladingen tellen niet mee. `C2H6O` is juist voor ethanol, maar twee isomeren met dezelfde formule blijven twee verschillende antwoorden in een meerkeuzevraag.",
 

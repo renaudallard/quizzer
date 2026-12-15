@@ -304,6 +304,17 @@ card. Commands that could reach a link, a picture or the page, such as
 
 ### Chemistry
 
+"Formule chimique", above the cards, adds a formula where the cursor was in
+a card's field or in a cell of its tables. It takes the formula typed as
+mhchem reads it, `H2SO4`, `Fe^3+`, `CuSO4.5H2O` or `2H2 + O2 -> 2H2O`, in
+the keyboard notation above, `H_2O`, already written, `H₂SO₄`, or pasted in
+LaTeX, `\ce{…}`, `$H_2SO_4$` or `\mathrm{SO_4^{2-}}`, between dollars or
+not, and shows it under the field before it goes in. It goes in as text,
+`H₂SO₄`, or as LaTeX, `$\ce{H2SO4}$`, as chosen; a formula that text cannot
+write, such as an arrow carrying a condition, `->[\Delta]`, goes in as LaTeX,
+and so does a `\chemfig` molecule. The formula is set apart from the text
+around it by a space.
+
 A molecule is drawn from chemfig code between dollars, as in
 `$\chemfig{H-C(-[2]H)(-[6]H)-H}$`, with the geometry the chemfig manual
 gives: single, double and triple bonds `-`, `=` and `~`, Cram bonds `<`,
@@ -585,7 +596,8 @@ answer its table calls right, so the manual cannot drift from the site.
       question.js         questions shared by quiz, test and learn
       chart.js            stat tiles, mastery bar, activity columns
       text.js             answer comparison, hint masking, formula notation,
-                          tables, bold and italic, LaTeX read on one line
+                          tables, bold and italic, LaTeX read on one line,
+                          chemical formulas typed or pasted
       math.js             card text drawn: tables, line breaks, bold and
                           italic, molecules, and LaTeX by KaTeX, loaded on
                           first use
@@ -601,8 +613,9 @@ answer its table calls right, so the manual cannot drift from the site.
       i18n/fr.js          French catalogue, the reference
       i18n/en.js          English catalogue
       i18n/nl.js          Dutch catalogue
-      views/              home, set, editor, tables and labelled pictures in
-                          the editor, stats, settings, transfer, samples, help
+      views/              home, set, editor, tables, chemical formulas and
+                          labelled pictures in the editor, stats, settings,
+                          transfer, samples, help
       modes/              flashcards, learn, review, quiz, test, write, match,
                           labels
     vendor/katex/         KaTeX 0.19.0 and mhchem, with their fonts and licence
@@ -616,7 +629,8 @@ exercises the store, the Leitner ladder, answer grading, the formula notation
 the editor writes, LaTeX read on one line and drawn by KaTeX, the line
 breaks a card keeps, tables on cards, the empty one the editor inserts and
 the grid that edits one, bold and italic and the buttons that set them,
-molecules drawn from chemfig and read as their formula,
+molecules drawn from chemfig and read as their formula, chemical formulas
+typed or pasted, the formula panel in the editor,
 the typed answers the manual calls right, the CSV and share link round
 trips, and
 reading CSV files in UTF-8, UTF-16 and Windows-1252. It renders all eighteen

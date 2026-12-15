@@ -458,6 +458,10 @@ a.stat-tile:hover { border-color: var(--accent); transform: translateY(-2px); co
 .math-preview { padding: 2px 4px; color: var(--ink-2); overflow-x: auto; }
 .table-tools { align-items: flex-end; margin-top: 10px; }
 .table-size { width: 7rem; }
+.chem-tools { margin-top: 10px; flex-wrap: nowrap; }
+.chem-tools .chem-input { flex: 1 1 auto; min-width: 0; }
+.chem-forms { gap: 14px; margin: 8px 0 4px; font-size: 0.9rem; }
+.chem-choice { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
 .math-preview:empty { display: none; }
 /* A table of a card as a grid to type in, under its field. Only a grid
    too wide for the side scrolls, sideways. */

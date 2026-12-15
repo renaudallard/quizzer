@@ -198,6 +198,15 @@ export default {
   "editor.tableAlignLeft": "Left",
   "editor.tableAlignCenter": "Centre",
   "editor.tableAlignRight": "Right",
+  "editor.chem": "Chemical formula",
+  "editor.chemHint": "Type a formula as on a keyboard, H2SO4, Fe^3+, CuSO4.5H2O or 2H2 + O2 -> 2H2O, or paste it in LaTeX, with \\ce, $H_2O$ or \\mathrm. A \\chemfig structure is drawn. It goes where the cursor was in a card.",
+  "editor.chemField": "Formula",
+  "editor.chemForm": "Write the formula",
+  "editor.chemText": "as text (H₂SO₄)",
+  "editor.chemLatex": "as LaTeX",
+  "editor.chemInsert": "Insert",
+  "editor.chemNoText": "It cannot be written as text, so it goes in as LaTeX.",
+  "editor.chemEmpty": "Type a formula first.",
   "editor.image": "Image",
   "editor.addTermImage": "Add an image to the term",
   "editor.addDefImage": "Add an image to the definition",
@@ -508,6 +517,7 @@ export default {
   "help.latex.p4": "A mistake in the LaTeX shows in red without breaking the card. Commands that would lead to a link or a picture, such as `\\href` or `\\includegraphics`, are refused. The engine, KaTeX, is only loaded for the first formula: until then, or if it cannot be loaded, the formula shows on one line, in the form it is graded by.",
 
   "help.chemistry.title": "Chemistry",
+  "help.chemistry.p1": "“{chem}”, above the cards, adds a formula where the cursor was in a card. Type it as on a keyboard, `H2SO4`, `Fe^3+` or `CuSO4.5H2O`, or paste it in LaTeX, with `\\ce` or `\\mathrm`, between dollars or not. It goes in as text, H₂SO₄, or as LaTeX, as you choose. A formula text cannot write, such as an arrow carrying a condition, goes in as LaTeX.",
   "help.chemistry.p3": "A molecule is drawn from chemfig code between dollars, `$\\chemfig{…}$`: single bonds `-`, double `=` and triple `~`, Cram bonds `<` and `>`, angles `[1]`, `[:30]` or `[::60]`, branches in brackets, rings `*6(…)` with their circle `**6(…)`, and the hooks `?` that join distant atoms. Commands such as `\\charge`, `\\lewis` or `!` are not understood, and the code then shows in red.",
   "help.chemistry.p4": "A drawn molecule is read and graded as its molecular formula, in Hill order: carbon, hydrogen, then the other elements alphabetically. An empty vertex is a carbon carrying the hydrogens its four bonds leave room for, and charges are left out. `C2H6O` is right for ethanol, yet two isomers that share their formula stay two different answers in a multiple choice.",
 

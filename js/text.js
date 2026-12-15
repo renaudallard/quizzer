@@ -1,7 +1,7 @@
 /* Answer comparison. Learners should not lose a point over a missing accent or
    a slipped key, so grading has three outcomes: correct, almost, wrong. */
 
-import { chemfigCode, molecularFormula } from './chemfig.js';
+import { chemfigCode, molecularFormula, soleCommand } from './chemfig.js';
 
 /* Punctuation that carries no meaning in an answer, French quotes, dashes and
    hyphens included. Symbols such as # / % & keep their meaning. */
@@ -354,6 +354,47 @@ function molecule(part) {
   }
   body = body.replace(/(?<=[\p{L})\]])\d+/gu, (digits) => raise('_', digits));
   return count + body + (charge ? raise('^', charge) || '^(' + charge + ')' : '');
+}
+
+/* A formula already written with its signs, as mhchem writes it in \ce{}:
+   H₂SO₄ is H2SO4, SO₄²⁻ is SO4^{2-} and → is ->. */
+const CE_SIGNS = { '→': ' -> ', '←': ' <- ', '↔': ' <-> ', '⇌': ' <=> ', '↑': ' ^ ', '↓': ' v ', '·': '.', '−': '-' };
+
+function mhchem(text) {
+  return text
+    .replace(SUBSCRIPT_RUN, (found) => {
+      const digits = [...found].map((char) => SUBSCRIPTS[char]).join('');
+      return /^\d+$/.test(digits) ? digits : '_{' + digits + '}';
+    })
+    .replace(SUPERSCRIPT_RUN, (found) => '^{' + [...found].map((char) => SUPERSCRIPTS[char]).join('') + '}')
+    .replace(/[→←↔⇌↑↓·−]/g, (char) => CE_SIGNS[char])
+    .replace(/\s+/g, ' ').trim();
+}
+
+/* A chemical formula given in any of the ways a learner may have it, for
+   a card: typed as mhchem reads it, H2SO4, Fe^3+ or CuSO4.5H2O, in the
+   keyboard notation, H_2O, already written, H₂O, or in LaTeX, \ce{…},
+   H_2SO_4 or \mathrm{SO_4^{2-}}, between dollars or not. Returns
+   { tex, text }: the formula as $\ce{…}$, and as text, or null for text
+   when no text can write it, as for an arrow with a condition. A \chemfig
+   molecule is drawn and has no text. Null when there is no formula. */
+export function chemicalFormula(source) {
+  let value = String(source).trim();
+  const fenced = value.match(/^\$\$([\s\S]+)\$\$$/) || value.match(/^\$([\s\S]+)\$$/)
+    || value.match(/^\\\(([\s\S]+)\\\)$/) || value.match(/^\\\[([\s\S]+)\\\]$/);
+  if (fenced) value = fenced[1].trim();
+  if (!value) return null;
+  if (chemfigCode(value)) return { tex: '$' + value + '$', text: null };
+  const ce = soleCommand(value, 'ce');
+  let code;
+  if (ce && !ce.options) code = mhchem(ce.code);
+  else if (/[\\{}]/.test(value)) code = mhchem(plain('$' + value + '$'));
+  else if (value.includes('_')) code = mhchem(typeset(value));
+  else code = mhchem(value);
+  if (!code) return null;
+  const tex = '$\\ce{' + code + '}$';
+  const text = plain(tex);
+  return { tex, text: /[\\{}[\]]|[_^]\(/.test(text) ? null : text };
 }
 
 /* A table is written as in Markdown, a row on each line between pipes,

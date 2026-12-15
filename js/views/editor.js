@@ -12,6 +12,7 @@ import { typeset, hasMath, hasEmphasis, tableSource, blocks } from '../text.js';
 import { clamp } from '../util.js';
 import { diagramsEditor } from './diagrams.js';
 import { tableEditors, focusTable } from './tables.js';
+import { chemistryPanel } from './chemistry.js';
 import { richText } from '../math.js';
 
 const LANG_CODES = [
@@ -353,8 +354,10 @@ export function editorView(id, folder = '') {
      the cursor then caret characters into it. The buttons never take the
      focus, so the caret stays where it was. */
   let lastField = null;
-  function insertText(text, caret = text.length) {
-    const field = lastField;
+  /* The last field of a card or cell of its tables, which a formula goes
+     into even after the formula's own field was used. */
+  let lastCard = null;
+  function insertText(text, caret = text.length, field = lastField) {
     const at = field.selectionStart;
     field.setRangeText(text, at, field.selectionEnd);
     field.setSelectionRange(at + caret, at + caret);
@@ -444,6 +447,21 @@ export function editorView(id, folder = '') {
         onclick: insertTable,
       }, icon('table'), t('editor.tableInsert'))));
 
+  /* A formula stands apart from what is around it, as a word does: a
+     digit after it would also keep the dollar closing its LaTeX from
+     closing it. */
+  const formulas = chemistryPanel((text) => {
+    if (!lastCard || !lastCard.isConnected) {
+      toast(t('editor.tableNoField'));
+      return false;
+    }
+    const { value, selectionStart: start, selectionEnd: end } = lastCard;
+    const before = start > 0 && !/\s/.test(value[start - 1]) ? ' ' : '';
+    const after = end < value.length && !/\s/.test(value[end]) ? ' ' : '';
+    insertText(before + text + after, before.length + text.length + after.length, lastCard);
+    return true;
+  });
+
   const pictures = diagramsEditor(draft.diagrams, markDirty);
 
   const addCard = el('button', { type: 'button', class: 'btn' }, icon('plus'), t('editor.addCard'));
@@ -482,6 +500,7 @@ export function editorView(id, folder = '') {
       formats,
       palette,
       tablePanel,
+      formulas,
       list),
 
     pictures.root,
@@ -497,6 +516,7 @@ export function editorView(id, folder = '') {
       cancel));
   root.addEventListener('focusin', (event) => {
     if (event.target.matches('input[type="text"], textarea')) lastField = event.target;
+    if (event.target.matches('[data-role], .table-cell')) lastCard = event.target;
   });
   /* Ctrl or Cmd with B or I, in a card's field or a cell, as the buttons. */
   root.addEventListener('keydown', (event) => {

@@ -298,6 +298,25 @@ async function run() {
     return formulas.length + ' molécules';
   });
 
+  /* A formula is taken however the learner has it, and goes in as text
+     or as \ce, the text only when it writes the whole formula. */
+  check('formules chimiques tapées ou collées', () => {
+    const cases = [
+      ['H2SO4', '$\\ce{H2SO4}$', 'H₂SO₄'], ['Fe^3+', '$\\ce{Fe^3+}$', 'Fe³⁺'],
+      ['CuSO4.5H2O', '$\\ce{CuSO4.5H2O}$', 'CuSO₄·5H₂O'], ['H_2O', '$\\ce{H2O}$', 'H₂O'],
+      ['H₂SO₄', '$\\ce{H2SO4}$', 'H₂SO₄'], ['\\ce{N2 + 3H2 <=> 2NH3}', '$\\ce{N2 + 3H2 <=> 2NH3}$', 'N₂ + 3H₂ ⇌ 2NH₃'],
+      ['$H_2SO_4$', '$\\ce{H2SO4}$', 'H₂SO₄'], ['\\mathrm{SO_4^{2-}}', '$\\ce{SO4^{2-}}$', 'SO₄²⁻'],
+      ['\\ce{CH4 + 2O2 ->[\\Delta] CO2}', '$\\ce{CH4 + 2O2 ->[\\Delta] CO2}$', null],
+      ['\\chemfig{H-O-H}', '$\\chemfig{H-O-H}$', null], ['\\ce{A} + \\ce{B}', '$\\ce{A + B}$', 'A + B'],
+    ];
+    for (const [given, tex, written] of cases) {
+      const found = text.chemicalFormula(given);
+      assert(found && found.tex === tex && found.text === written, given + ' donne ' + JSON.stringify(found));
+    }
+    assert(text.chemicalFormula('  ') === null, 'formule vide');
+    return cases.length + ' cas';
+  });
+
   check('notation des formules', () => {
     const cases = [
       ['x^10', 'x¹⁰'], ['x^(n-1)', 'xⁿ⁻¹'], ['e^x', 'eˣ'], ['e^xy', 'e^xy'], ['x^q', 'x^q'],
@@ -495,6 +514,48 @@ async function run() {
     enter(title);
     insert.click();
     assert(title.value === '', 'tableau dans le titre');
+    return 'ok';
+  });
+
+  /* A formula goes in where the cursor was in a card, even once its own
+     field was used, as text or as LaTeX. */
+  check('l’éditeur insère une formule chimique', () => {
+    main.replaceChildren(editorView(null));
+    const panel = [...main.querySelectorAll('.symbol-palette')].find((node) => node.querySelector('.chem-input'));
+    const input = panel.querySelector('.chem-input');
+    const insert = panel.querySelector('.chem-tools button');
+    const def = main.querySelector('textarea[data-role="def"]');
+    const enter = (field) => {
+      field.focus();
+      field.dispatchEvent(new Event('focusin', { bubbles: true }));
+    };
+    def.value = 'acide ';
+    enter(def);
+    def.setSelectionRange(6, 6);
+    enter(input);
+    input.value = 'H2SO4';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    assert(panel.querySelector('.math-preview').textContent === 'H₂SO₄', 'aperçu: ' + panel.querySelector('.math-preview').textContent);
+    insert.click();
+    assert(def.value === 'acide H₂SO₄', 'texte: ' + def.value);
+    assert(input.value === '', 'formule laissée dans son champ');
+    const tex = panel.querySelector('input[value="tex"]');
+    panel.querySelector('input[value="text"]').checked = false;
+    tex.checked = true;
+    tex.dispatchEvent(new Event('change', { bubbles: true }));
+    input.value = 'Fe^3+';
+    insert.click();
+    assert(def.value === 'acide H₂SO₄ $\\ce{Fe^3+}$', 'LaTeX: ' + def.value);
+    def.setSelectionRange(6, 6);
+    input.value = '2H2O';
+    insert.click();
+    assert(def.value === 'acide $\\ce{2H2O}$ H₂SO₄ $\\ce{Fe^3+}$', 'formule collée à sa voisine: ' + def.value);
+    tex.checked = false;
+    panel.querySelector('input[value="text"]').checked = true;
+    input.value = '\\chemfig{H-O-H}';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    assert(panel.querySelector('.field-hint[aria-live]').textContent, 'pas de mot pour une molécule');
+    assert(panel.querySelector('.math-preview svg.chemfig'), 'molécule non dessinée');
     return 'ok';
   });
 

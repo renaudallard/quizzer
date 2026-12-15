@@ -198,6 +198,15 @@ export default {
   "editor.tableAlignLeft": "Gauche",
   "editor.tableAlignCenter": "Centre",
   "editor.tableAlignRight": "Droite",
+  "editor.chem": "Formule chimique",
+  "editor.chemHint": "Tapez une formule comme au clavier, H2SO4, Fe^3+, CuSO4.5H2O ou 2H2 + O2 -> 2H2O, ou collez-la en LaTeX, avec \\ce, $H_2O$ ou \\mathrm. Une structure \\chemfig se dessine. La formule se place là où se trouvait le curseur dans une carte.",
+  "editor.chemField": "Formule",
+  "editor.chemForm": "Écrire la formule",
+  "editor.chemText": "en texte (H₂SO₄)",
+  "editor.chemLatex": "en LaTeX",
+  "editor.chemInsert": "Insérer",
+  "editor.chemNoText": "Elle ne s’écrit pas en texte: elle sera insérée en LaTeX.",
+  "editor.chemEmpty": "Tapez d’abord une formule.",
   "editor.image": "Image",
   "editor.addTermImage": "Ajouter une image au terme",
   "editor.addDefImage": "Ajouter une image à la définition",
@@ -508,6 +517,7 @@ export default {
   "help.latex.p4": "Une erreur dans le LaTeX s’affiche en rouge sans casser la carte. Les commandes qui mèneraient à un lien ou à une image, comme `\\href` ou `\\includegraphics`, sont refusées. Le moteur, KaTeX, n’est chargé qu’à la première formule: en attendant, ou s’il ne peut pas l’être, la formule s’affiche sur une ligne, sous la forme qui sert à la corriger.",
 
   "help.chemistry.title": "Chimie",
+  "help.chemistry.p1": "« {chem} », au-dessus des cartes, ajoute une formule là où se trouvait le curseur dans une carte. Tapez-la comme au clavier, `H2SO4`, `Fe^3+` ou `CuSO4.5H2O`, ou collez-la en LaTeX, avec `\\ce` ou `\\mathrm`, entre dollars ou non. Elle s’insère en texte, H₂SO₄, ou en LaTeX, au choix. Une formule que le texte ne sait pas écrire, comme une flèche qui porte une condition, s’insère en LaTeX.",
   "help.chemistry.p3": "Une molécule se dessine d’après du code chemfig entre dollars, `$\\chemfig{…}$`: liaisons simples `-`, doubles `=` et triples `~`, liaisons de Cram `<` et `>`, angles `[1]`, `[:30]` ou `[::60]`, branches entre parenthèses, cycles `*6(…)` et leur cercle `**6(…)`, et crochets `?` qui relient deux atomes lointains. Des commandes comme `\\charge`, `\\lewis` ou `!` ne sont pas comprises, et le code s’affiche alors en rouge.",
   "help.chemistry.p4": "Une molécule dessinée se lit et se corrige comme sa formule brute, dans l’ordre de Hill: le carbone, l’hydrogène, puis les autres éléments par ordre alphabétique. Un sommet vide est un carbone qui porte les hydrogènes que ses quatre liaisons laissent libres, et les charges ne comptent pas. `C2H6O` est donc juste pour l’éthanol, mais deux isomères qui partagent leur formule restent deux réponses différentes dans un choix multiple.",
 
