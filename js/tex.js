@@ -170,7 +170,7 @@ const SIGNS = {
   '&': '&', '%': '%', _: '_', '#': '#', '{': '{', '}': '}', $: '\\$', ',': ' ', ';': ' ', ':': ' ', ' ': ' ',
   '!': '', '-': '', '/': '', quad: ' ', qquad: ' ', ldots: '…', dots: '…', textendash: '–', textemdash: '—',
   og: '« ', fg: ' »', guillemotleft: '«', guillemotright: '»', textdegree: '°', degree: '°', euro: '€',
-  newline: '\n', '\\': '\n', par: '\n', LaTeX: 'LaTeX', TeX: 'TeX', textasciitilde: '~', textbackslash: '\\',
+  newline: '\n', '\\': '\n', par: '\n', LaTeX: 'LaTeX', TeX: 'TeX', textasciitilde: '~', textbackslash: '\u0003',
 };
 /* Commands whose arguments hold no text of the card. */
 const DROPPED = new Set(['label', 'ref', 'eqref', 'cite', 'footnote', 'hspace', 'vspace', 'rule', 'includegraphics',
@@ -445,8 +445,14 @@ function cardText(source, chemText, depth = 0) {
   /* Only the whole cell loses the spaces at its edges: inside it they
      part a group from the words around. */
   const written = switched(parts.join('')).replace(/[ \t]+/g, ' ').replace(/ ?\n ?/g, '\n').replace(/\n{2,}/g, '\n');
-  return depth ? written : readable(apart(written.trim()));
+  return depth ? written : readable(apart(backslashes(written.trim())));
 }
+
+/* A backslash written \textbackslash would escape the star, the dollar
+   or the pipe after it, which a card reads as signs of its own: an
+   invisible space keeps them apart. It waits as \u0003 until the cell is
+   written, since what comes after it is only known then. */
+const backslashes = (text) => text.replace(/\u0003([*$|]?)/g, (found, next) => (next ? '\\\u200b' + next : '\\'));
 
 /* A digit right after the closing dollar of a formula would keep the
    dollar from closing: a space sets them apart. Every dollar of a cell

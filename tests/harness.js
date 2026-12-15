@@ -474,6 +474,7 @@ async function run() {
       ['y & \\ce{H2O}2 \\\\', 'y=$\\ce{H2O}$ 2'],
       ['\\hspace*{1em}cat & \\section*{Titre} \\\\', 'cat=Titre'],
       ['\\emph{Note*} & \\textit{a*b} \\\\', 'Note\\*=a\\*b'],
+      ['C:\\textbackslash{}Windows & \\textbackslash\\emph{x} \\\\', 'C:\\Windows=\\\u200bx'],
       ['{$x$}2 & \\textbf{$x$}2 \\\\ \\emph{\\ce{H2O}}2 & $x${2}', '$x$ 2=$x$ 2 | $\\ce{H2O}$ 2=$x$ 2'],
       ['\\textbf{Hello }world & un \\emph{grand }chien \\\\ {a }b & a{ }b', '**Hello** world=un *grand* chien | a b=a b'],
       ['\\emph{a} {b} & \\color{red}{cat} \\\\ \\cellcolor{gray}{dog} & \\multicolumn{2}{c}{word}', '*a* b=cat | dog=word'],
