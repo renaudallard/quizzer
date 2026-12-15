@@ -227,6 +227,10 @@ async function run() {
     const opened = performance.now();
     text.runs('(**a'.repeat(25000));
     assert(performance.now() - opened < 2000, 'du gras jamais fermé lu en ' + Math.round(performance.now() - opened) + ' ms');
+    /* Nor a formula of carets to read it slowly. */
+    const carets = performance.now();
+    text.plain('$\\ce{' + '^'.repeat(30000) + '{}}$');
+    assert(performance.now() - carets < 2000, 'une formule de chapeaux lue en ' + Math.round(performance.now() - carets) + ' ms');
     /* A long run of spaces is no reason to grade slowly. */
     const started = performance.now();
     text.grade('a', 'a' + ' '.repeat(20000) + 'x');

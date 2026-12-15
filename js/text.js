@@ -377,11 +377,14 @@ function molecule(part) {
   const [, count, rest] = part.match(/^(\d*(?:\/\d+)?)(.*)$/);
   let body = rest;
   let charge = '';
-  const explicit = body.match(/\^\{?([^{}]*)\}?$/);
+  /* The charge follows the last caret: looking for it after every caret
+     would read the rest of the formula again each time. */
+  const caret = body.lastIndexOf('^');
+  const explicit = caret < 0 ? null : body.slice(caret).match(/^\^\{?([^{}]*)\}?$/);
   const bare = body.match(/(?<=[\p{L})\]\d])[+-]$/u);
   if (explicit) {
     charge = explicit[1];
-    body = body.slice(0, explicit.index);
+    body = body.slice(0, caret);
   } else if (bare) {
     charge = bare[0];
     body = body.slice(0, -1);
