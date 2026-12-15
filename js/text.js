@@ -643,11 +643,17 @@ function plainTyped(text) {
    is compared as a formula, LaTeX as it reads on one line. */
 export function textKey(text) {
   /* Isomers share their formula, so a molecule is told apart by how it
-     is drawn: by its code, the text around it read as any text. */
-  const parts = segments(text);
-  if (parts.some((part) => part.tex !== undefined && chemfigCode(part.tex))) {
-    return 'chemfig ' + parts.map((part) => (part.tex === undefined
-      ? normalize(part.text, false) : '$' + part.tex.replace(/\s+/g, '') + '$')).join(' ').trim();
+     is drawn: by its code, the text around it read as any text, its bold
+     and italic aside. A sign of no meaning holds each molecule's place. */
+  const codes = [];
+  const held = segments(text).map((part) => {
+    if (part.tex === undefined || !chemfigCode(part.tex)) return part.raw.replace(/\uE001/g, '');
+    codes.push('$' + part.tex.replace(/\s+/g, '') + '$');
+    return ' \uE001 ';
+  }).join('');
+  if (codes.length) {
+    let next = 0;
+    return 'chemfig ' + normalize(plain(held), false).replace(/\uE001/g, () => codes[next++]);
   }
   const value = plain(text);
   if (isMath(value)) return formula(value);
