@@ -462,6 +462,12 @@ function cardText(source, chemText, depth = 0) {
         if (args.length) put(formula('$' + text.slice(begin, end) + '$', chemText));
         continue;
       }
+      /* A space of some width is a space, as \quad is: one taken away or
+         of no width, as \hspace{-1em} or \hspace{0pt}, is none. */
+      if (name === 'hspace' && args.length) {
+        if (!/^(?:-|[0.]+[a-z]*$)/.test(args[0].replace(/\s+/g, ''))) put(' ');
+        continue;
+      }
       if (DROPPED.has(name) || !args.length) continue;
       /* The last argument is the text, as in \textcolor{red}{word} or
          \multicolumn{2}{c}{word}. */
