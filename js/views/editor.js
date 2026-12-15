@@ -557,24 +557,44 @@ export function editorView(id, folder = '') {
     if (value === field.value) return;
     /* A value set by script puts the caret at its end: it goes back to
        where it was in the text as rewritten, since a formula or a table
-       may be put there next. Inside LaTeX, which is left as written, it
-       keeps its place in its formula. */
+       may be put there next. Before or after all that changed, it keeps
+       its distance from that edge. Inside, a sign of no meaning is
+       rewritten with the text and shows its place; failing that, the text
+       before the caret is rewritten alone, a formula as written. */
+    const old = field.value;
+    let same = 0;
+    while (same < old.length && old[same] === value[same]) same++;
+    let tail = 0;
+    while (tail < old.length - same && tail < value.length - same
+      && old[old.length - 1 - tail] === value[value.length - 1 - tail]) tail++;
+    const MARK = '\uE000';
     const caret = (at) => {
+      if (at <= same) return at;
+      if (old.length - at <= tail) return value.length - (old.length - at);
+      /* The sign may change how what is next to it reads, as a digit after
+         a formula: put a sign or two further on, it still shows the place
+         when the signs between are left as they were. */
+      for (let skip = 0; skip <= 2 && at + skip <= old.length; skip++) {
+        const marked = typeset(old.slice(0, at + skip) + MARK + old.slice(at + skip), draft.chemistry);
+        const place = marked.indexOf(MARK);
+        if (place >= skip && marked.slice(0, place) + marked.slice(place + 1) === value
+          && marked.slice(place - skip, place) === old.slice(at, at + skip)) return place - skip;
+      }
       let from = 0;
-      for (const part of segments(field.value)) {
+      for (const part of segments(old)) {
         const to = from + part.raw.length;
         if (at <= to) {
           if (part.tex !== undefined && at > from) {
-            return Math.min(typeset(field.value.slice(0, from), draft.chemistry).length + at - from, value.length);
+            return Math.min(typeset(old.slice(0, from), draft.chemistry).length + at - from, value.length);
           }
           break;
         }
         from = to;
       }
-      return Math.min(typeset(field.value.slice(0, at), draft.chemistry).length, value.length);
+      return Math.min(typeset(old.slice(0, at), draft.chemistry).length, value.length);
     };
     const start = caret(field.selectionStart);
-    const end = caret(field.selectionEnd);
+    const end = field.selectionEnd === field.selectionStart ? start : caret(field.selectionEnd);
     field.value = value;
     field.setSelectionRange(start, end);
     field.dispatchEvent(new Event('input', { bubbles: true }));

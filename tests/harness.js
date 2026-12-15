@@ -622,6 +622,12 @@ async function run() {
     def.setSelectionRange(8, 8);
     def.dispatchEvent(new Event('change', { bubbles: true }));
     assert(def.value === 'x² $x^2$ et y²' && def.selectionStart === 7, 'curseur dans le LaTeX: ' + def.selectionStart);
+    for (const [typed, at, written, place] of [['e^xy et z^2', 3, 'e^xy et z²', 3], ['$x^2$5 et y^2', 5, '$x²$5 et y²', 4]]) {
+      def.value = typed;
+      def.setSelectionRange(at, at);
+      def.dispatchEvent(new Event('change', { bubbles: true }));
+      assert(def.value === written && def.selectionStart === place, typed + ': curseur ' + def.selectionStart);
+    }
     const bulk = main.querySelector('textarea.textarea');
     assert(leave(bulk, 'eau; H_2O') === 'eau; H₂O', 'ajout groupé: ' + bulk.value);
     const title = main.querySelector('input:not([data-role])');
