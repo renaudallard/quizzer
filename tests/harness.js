@@ -307,6 +307,8 @@ async function run() {
     assert(chemfig.layout('\\chemfig{A-[:' + '9'.repeat(400) + ']B}').error, 'angle infini accepté');
     assert(text.plain('$\\chemfig{**6(=-=-=-)}$') === 'C₆H₆', 'cercle et doubles liaisons');
     assert(chemfig.layout('\\chemfig{A?[a]-B-[2]C?[a,1,draw=none]}').lines.length === 2, 'crochet draw=none dessiné');
+    const stepped = chemfig.layout('\\chemfig[angle increment=+30]{A-[1]B}').atoms.find((atom) => atom.raw === 'B');
+    assert(Math.abs(stepped.y - 1.5) < 1e-9, 'angle increment=+30 ignoré');
     assert(chemfig.layout('\\chemfig{A-[,,,,draw=none]B-C}').lines.length === 1, 'liaison draw=none dessinée');
     const svg = cardText('$\\chemfig{H-O-H}$').querySelector('svg.chemfig');
     assert(svg && svg.querySelectorAll('line').length === 2 && svg.querySelectorAll('text').length === 3, 'eau mal dessinée');

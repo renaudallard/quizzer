@@ -511,7 +511,7 @@ function read(tex) {
   const source = chemfigCode(tex);
   if (!source) return { error: 'not a \\chemfig command' };
   if (source.code.length > MAX_SOURCE) return { error: 'molecule too long' };
-  const found = source.options.match(/angle increment\s*=\s*(-?\d+(?:\.\d+)?)/);
+  const found = source.options.match(/angle increment\s*=\s*([+-]?\d+(?:\.\d+)?)/);
   const step = found ? Number(found[1]) : ANGLE_STEP;
   if (!Number.isFinite(step)) return { error: 'bad angle increment' };
   try {
