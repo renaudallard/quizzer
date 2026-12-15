@@ -30,7 +30,8 @@ export function isLatex(text) {
 
 /* The source without its comments: a % that no backslash escapes runs to
    the end of its line, which goes with it, and so do the spaces that start
-   the next line, as in TeX: hydro% then gen on the next line is hydrogen. */
+   the next line, as in TeX: hydro% then gen on the next line is hydrogen.
+   An empty line after it still ends the paragraph. */
 function uncomment(source) {
   let out = '';
   for (let at = 0; at < source.length; at++) {
@@ -40,6 +41,7 @@ function uncomment(source) {
     } else if (source[at] === '%') {
       while (at < source.length && source[at] !== '\n') at++;
       while (source[at + 1] === ' ' || source[at + 1] === '\t') at++;
+      if (source[at + 1] === '\n') out += '\n';
     } else out += source[at];
   }
   return out;
