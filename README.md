@@ -350,7 +350,9 @@ no KaTeX. Code chemfig has but this does not, such as `\charge`, `\lewis`,
 `\chemabove`, submolecules with `!` or `\setchemfig`, shows in red, as a
 LaTeX mistake does; `@{name}` marks and the bond offsets `#(…)` are read and
 ignored. A molecule fills its pair of dollars alone. A molecule of more than
-400 atoms, 32 branches one inside the other or 4000 characters is refused.
+400 atoms, 32 branches or rings one inside the other or 4000 characters is
+refused, and so is a bond more than five times its usual length or a ring of
+fewer than 3 or more than 20 sides.
 
 ### Tables
 
