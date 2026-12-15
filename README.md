@@ -519,11 +519,11 @@ side that holds more than one term, so `(x+1)/2` is right for
 matches, and a root of another index, as in `\sqrt[3]{x}`, reads
 `x^(1/3)`. Exponents and indices read as above, `$u_{n+1}$` as `uₙ₊₁`, and
 the commands as the signs they stand for, `\alpha` as `α`, `\leq` as `≤`,
-`\mathbb{R}` as `ℝ` and `^\circ` as `°`. In `\ce{}` the digits after an
-element or a bracket are its index and a final sign is the charge, as
-mhchem draws them: `$\ce{Fe3+}$` reads `Fe₃⁺`, so write `$\ce{Fe^3+}$` for
-the iron ion. An answer may also be typed in LaTeX, with or without its
-dollars: `\frac{1}{2}` is right for `1/2`.
+`\mathbb{R}` as `ℝ`, `^\circ` as `°` and a charge `^\oplus` as `⊕`. In
+`\ce{}` the digits after an element or a bracket are its index and a final
+sign is the charge, as mhchem draws them: `$\ce{Fe3+}$` reads `Fe₃⁺`, so
+write `$\ce{Fe^3+}$` for the iron ion. An answer may also be typed in
+LaTeX, with or without its dollars: `\frac{1}{2}` is right for `1/2`.
 
 A molecule drawn with `\chemfig` is read, graded and read aloud as its
 molecular formula, in Hill order: carbon, then hydrogen, then the other

@@ -334,7 +334,11 @@ function latex(tex) {
     else if (char === '^' || char === '_') {
       at++;
       const part = argument();
-      out += char === '^' && part === '∘' ? '°' : char + '(' + part + ')';
+      /* Unicode raises no circle: a degree and a circled charge stand
+         as they are, ^\circ as ° and N^\oplus as N⊕. */
+      if (char === '^' && part === '∘') out += '°';
+      else if (char === '^' && (part === '⊕' || part === '⊖')) out += part;
+      else out += char + '(' + part + ')';
     } else {
       out += char === '~' || char === '&' ? ' ' : char === '}' ? '' : char;
       at++;

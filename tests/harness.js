@@ -235,6 +235,7 @@ async function run() {
       ['$\\ce{CuSO4.5H2O}$', 'CuSO₄·5H₂O'], ['$\\ce{N2 + 3H2 <=> 2NH3}$', 'N₂ + 3H₂ ⇌ 2NH₃'],
       ['aire : $\\pi r^2$', 'aire : π r²'], ['5 $ et 10 $', '5 $ et 10 $'], ['$5 et $10', '$5 et $10'], ['\\$5', '$5'],
       ['$\\$x$', '$x'], ['$\\$5$', '$5'], ['prix: $\\$x + y$', 'prix: $x + y'],
+      ['$N^\\oplus$', 'N⊕'], ['$O^{\\ominus}$', 'O⊖'],
     ];
     for (const [source, line] of cases) assert(text.plain(source) === line, source + ' donne ' + text.plain(source));
     assert(text.grade('(x+1)/2', '$\\frac{x+1}{2}$').verdict === 'correct', 'fraction tapée au clavier');
