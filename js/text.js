@@ -401,9 +401,14 @@ function mhchem(text) {
       return /^\d+$/.test(digits) ? digits : '_{' + digits + '}';
     })
     .replace(SUPERSCRIPT_RUN, (found) => '^{' + [...found].map((char) => SUPERSCRIPTS[char]).join('') + '}')
-    .replace(/[→←↔⇌↑↓·−]/g, (char) => CE_SIGNS[char])
+    .replace(/[→←↔⇌↑↓·−]/g, (char, at, whole) => (whole[at + 1] === '[' ? CE_SIGNS[char].trimEnd() : CE_SIGNS[char]))
     .replace(/\s+/g, ' ').trim();
 }
+
+/* An mhchem arrow that carries a condition, as ->[\Delta] or <=>[H+],
+   holds it right after it, a space would part them: such a formula is
+   mhchem's own and goes into \ce as written. */
+const CONDITION = /(?:->|<-|<->|<-->|<=>|<=>>|<<=>)\[/;
 
 /* A chemical formula given in any of the ways a learner may have it, for
    a card: typed as mhchem reads it, H2SO4, Fe^3+ or CuSO4.5H2O, in the
@@ -424,6 +429,7 @@ export function chemicalFormula(source) {
   const ce = soleCommand(value, 'ce');
   let code;
   if (ce && !ce.options) code = mhchem(ce.code);
+  else if (CONDITION.test(value)) code = mhchem(value);
   else if (/[\\{}]/.test(value)) code = mhchem(plain('$' + value + '$'));
   else if (value.includes('_')) code = mhchem(typeset(value));
   else code = mhchem(value);

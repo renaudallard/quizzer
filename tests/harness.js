@@ -329,6 +329,7 @@ async function run() {
       ['H₂SO₄', '$\\ce{H2SO4}$', 'H₂SO₄'], ['\\ce{N2 + 3H2 <=> 2NH3}', '$\\ce{N2 + 3H2 <=> 2NH3}$', 'N₂ + 3H₂ ⇌ 2NH₃'],
       ['$H_2SO_4$', '$\\ce{H2SO4}$', 'H₂SO₄'], ['\\mathrm{SO_4^{2-}}', '$\\ce{SO4^{2-}}$', 'SO₄²⁻'],
       ['\\ce{CH4 + 2O2 ->[\\Delta] CO2}', '$\\ce{CH4 + 2O2 ->[\\Delta] CO2}$', null],
+      ['CH4 + 2O2 ->[\\Delta] CO2', '$\\ce{CH4 + 2O2 ->[\\Delta] CO2}$', null], ['A →[Δ] B', '$\\ce{A ->[Δ] B}$', null],
       ['\\chemfig{H-O-H}', '$\\chemfig{H-O-H}$', null], ['\\ce{A} + \\ce{B}', '$\\ce{A + B}$', 'A + B'],
     ];
     for (const [given, tex, written] of cases) {
