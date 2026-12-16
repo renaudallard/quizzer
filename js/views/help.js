@@ -40,7 +40,7 @@ export const TYPED = [
   ["u'/u", 'u′/u'], ['mol.L^-1', 'mol·L⁻¹'], ['NH3.H2O', 'NH₃·H₂O'], ['x^(n-1)', 'xⁿ⁻¹'],
   ['Na+ + Cl- -> NaCl', 'Na⁺ + Cl⁻ → NaCl'], ['Fe^3+', 'Fe³⁺'], ['N#N', 'N≡N'],
   ['CO2 ^', 'CO₂↑'], ['AgCl v', 'AgCl↓'], ['5 mumol', '5 µmol'],
-  ['cheval -> chevaux', 'cheval → chevaux'],
+  ['cheval -> chevaux', 'cheval → chevaux'], ['A <- B', 'A ← B'],
   ['(x+1)/2', '$\\frac{x+1}{2}$'], ['\\frac{1}{2}', '1/2'],
 ];
 

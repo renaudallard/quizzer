@@ -25,11 +25,11 @@ const LEADING_POINT = /^([-–−+]?)\s*([.,])\s*(?=\d)/;
    "1ᵉʳ" or "Mˡˡᵉ", so they fold to them. The arrows of a gas and of a
    precipitate are typed as in \ce, as in AgCl v for AgCl↓, the micro
    sign of a keyboard is the Greek letter, and the signs the editor writes,
-   as → for ->, are right as they were typed. */
+   as → for ->, are right as they were typed, <=> for ⇔ as for ⇌. */
 export function normalize(text, stripAccents = true) {
   let out = String(text).normalize('NFC').toLowerCase().trim();
-  out = out.replace(/\p{Lm}/gu, (char) => char.normalize('NFKC')).replace(/[↑↓]/g, (char) => SPELLED[char]).replace(/µ/g, 'μ')
-    .replace(TYPED_SIGN, (found) => TYPED[found]);
+  out = out.replace(/\p{Lm}/gu, (char) => char.normalize('NFKC')).replace(/[↑↓←]/g, (char) => SPELLED[char]).replace(/µ/g, 'μ')
+    .replace(TYPED_SIGN, (found) => TYPED[found]).replace(/⇔/g, '⇌');
   out = out.replace(/[œæß]/g, (char) => LIGATURES[char]);
   if (stripAccents) out = out.normalize('NFD').replace(DIACRITICS, '').replace(/[øłđı]/g, (char) => STROKES[char]);
   out = out.replace(LEADING_POINT, '$10$2').replace(SIGN, '$1−').replace(DIGIT_GROUP, '$1').replace(PUNCT, ' ').replace(/\s+/g, ' ').trim();
@@ -52,8 +52,8 @@ export function normalize(text, stripAccents = true) {
    operators: they set alternatives and a precision apart, as in any text,
    so "y / e" and "α (Α)" are no formulas, while "u/v" and "f(x)" are. */
 const MATH_SIGN = /[+=<>×÷*^√∑∏∫∬∮±∓≤≥≠≈≡∝∞∂∇⇌⇄⇋⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿ₀₁₂₃₄₅₆₇₈₉₊₋₌ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓ½¼¾⅓⅔]|\d!|(^|[^\p{Script=Greek}])π(?!\p{Script=Greek})|\p{Script=Greek}[a-z\d]|[a-z\d]\p{Script=Greek}/iu;
-const FORMULA = /^[\s\p{L}\d.,()[\]{}+\-−*/^_=<>!|'′→⇒⇔↔∈∉⊂⊆∪∩∀∃¬∧∨⊕⊖]*$/u;
-const OPERATOR = /[-−*/^_=<>()[\]{}!|→⇒⇔↔∈∉⊂⊆∪∩∀∃¬∧∨⊕⊖]/u;
+const FORMULA = /^[\s\p{L}\d.,()[\]{}+\-−*/^_=<>!|'′→←⇒⇔↔∈∉⊂⊆∪∩∀∃¬∧∨⊕⊖]*$/u;
+const OPERATOR = /[-−*/^_=<>()[\]{}!|→←⇒⇔↔∈∉⊂⊆∪∩∀∃¬∧∨⊕⊖]/u;
 const FUNCTIONS = 'arcsin|arccos|arctan|sinh|cosh|tanh|sin|cos|tan|cot|ln|log|exp|sqrt';
 const FUNCTION_NAME = new RegExp('\\b(?:' + FUNCTIONS + ')\\b', 'gi');
 const FUNCTION_CALL = new RegExp('(' + FUNCTIONS + ')(\\^[\\p{L}\\d]+)?\\(([\\p{L}\\d.]+)\\)', 'gu');
@@ -95,7 +95,7 @@ const SUPERSCRIPT_RUN = run(SUPERSCRIPTS);
 const SUBSCRIPT_RUN = run(SUBSCRIPTS);
 const SPELLED = {
   '×': '*', '·': '*', '÷': '/', '⁄': '/', '−': '-', '–': '-', '≤': '<=', '≥': '>=', '≠': '!=', '√': 'sqrt', '′': "'",
-  '±': '+-', '≈': '~=', '→': '->', '⇒': '=>', '⇌': '<=>', '⇔': '<=>', '↔': '<->', '⇄': '<-->', '⇋': '<<=>', '≡': '#',
+  '±': '+-', '≈': '~=', '→': '->', '←': '<-', '⇒': '=>', '⇌': '<=>', '⇔': '<=>', '↔': '<->', '⇄': '<-->', '⇋': '<<=>', '≡': '#',
   '↑': '^', '↓': 'v',
   '∞': 'inf', '∫': 'int', '∑': 'sum', '∏': 'prod', '∂': 'partial', '∇': 'nabla', '⊕': 'oplus', '⊖': 'ominus', '∈': 'in', 'ℕ': 'n', 'ℤ': 'z', 'ℚ': 'q', 'ℝ': 'r', 'ℂ': 'c',
   '½': '1/2', '¼': '1/4', '¾': '3/4', '⅓': '1/3', '⅔': '2/3',
@@ -467,7 +467,7 @@ function chemistry(source) {
   const held = [];
   let next = 0;
   return source.replaceAll(HELD, '')
-    .replace(CONDITIONS, (found, arrow, conditions) => arrow.replace('<=>>', '<=>')
+    .replace(CONDITIONS, (found, arrow, conditions) => (arrow === '<-' ? CHEMISTRY_SIGNS[arrow] : arrow.replace('<=>>', '<=>'))
       + conditions.replace(/\[([^[\]]*)\]/g, (kept, inner) => {
         if (!inner.includes('\\')) return kept;
         held.push(latex(inner).trim());

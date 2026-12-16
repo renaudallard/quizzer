@@ -200,6 +200,8 @@ async function run() {
       ['x = 0.5', 'x = .5', 'correct'], ['x = 5', 'x = .5', 'wrong'], ['art.5', 'art. 5', 'correct'], ['0.5, 0.25', '.5, .25', 'correct'], [' - .5', '-.5', 'correct'], ['. 5', '.5', 'correct'], ['5', '. 5', 'wrong']]) {
       assert(text.grade(typed, expected).verdict === verdict, 'point en tête d’un nombre: ' + typed + ' pour ' + expected);
     }
+    assert(text.grade('A <- B', '$\\ce{A <- B}$').verdict === 'correct' && text.grade('A <-[T] B', '$\\ce{A <-[T] B}$').verdict === 'correct'
+      && text.grade('chaud <=> froid', 'chaud ⇔ froid').verdict === 'correct' && text.grade('A -> B', 'A ← B').verdict === 'wrong', 'flèche vers la gauche');
     assert(text.grade('Zn ->', 'Zn →').verdict === 'correct' && text.grade('cause => effet', 'cause ⇒ effet').verdict === 'correct'
       && text.grade('prix >= cent euros', 'prix ≤ cent euros').verdict === 'wrong', 'signe tapé dans un texte');
     assert(text.grade('5 μmol', '5 µmol').verdict === 'correct' && text.grade('5 µmol', '5 μmol').verdict === 'correct'
