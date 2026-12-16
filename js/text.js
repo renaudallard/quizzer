@@ -145,6 +145,8 @@ const SOLID_CHARGE = /((?:\p{L}|[)\]])(?:\s*(?:_\s*)?\d)*)\s*(?:\^\s*(?:\(\s*((?
 function formula(text) {
   const out = String(text).normalize('NFC')
     .toLowerCase()
+    /* A nuclide written with its atomic number first, as ₆¹⁴C, is ¹⁴₆C. */
+    .replace(/(^|[^\p{L}\d)\]])([₀-₉₋]+)([⁰¹²³⁴-⁹]+)(?=\p{L})/gu, '$1$3$2')
     .replace(SUPERSCRIPT_RUN, (found) => script('^', [...found].map((char) => SUPERSCRIPTS[char]).join('')))
     .replace(SUBSCRIPT_RUN, (found) => {
       const plain = [...found].map((char) => SUBSCRIPTS[char]).join('');
@@ -153,6 +155,8 @@ function formula(text) {
     .replace(SPELLED_SIGN, (char) => SPELLED[char])
     .replace(/infinity/g, 'inf')
     .replace(/([\^_])\{([^{}]*)\}/g, '$1($2)')
+    /* A nuclide typed with its atomic number first, as _6^14C, is ^14_6C. */
+    .replace(/(^|[^\p{L}\d)\]])_\(?(-?\d+)\)?\^\(?(\d+)\)?(?=\p{L})/gu, '$1^$3_$2')
     .replace(SOLID_CHARGE, (found, base, digits, after, raised, sign) => (base + script('^', digits ? digits + after : raised ?? sign)).replace(/\s+/g, ''))
     .replace(EXPONENT_CHARGE, (found, bracketed, raised, sign) => {
       const digits = (bracketed ?? raised).replace(/\s+/g, '');

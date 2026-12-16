@@ -354,6 +354,8 @@ async function run() {
       assert(text.plain('$\\ce{' + source + '}$') === line, source + ' lu ' + text.plain('$\\ce{' + source + '}$'));
     }
     assert(text.grade('Cu^2+/Cu', '$\\ce{Cu^2+/Cu}$').verdict === 'correct', 'charge avant une barre oblique');
+    for (const typed of ['_6^14C', '^14_6C', '_{6}^{14}C', '₆¹⁴C', '¹⁴₆C']) assert(text.grade(typed, '$\\ce{_6^14C}$').verdict === 'correct', 'nucléide tapé ' + typed);
+    assert(text.grade('x_1^2y', 'x²₁y').verdict === 'wrong', 'indice puis exposant hors nucléide');
     assert(text.grade('A <=>> B', '$\\ce{A <=>> B}$').verdict === 'correct' && text.grade('A <=> B', '$\\ce{A <=>> B}$').verdict === 'correct'
       && text.grade('A -> B', '$\\ce{A <=>> B}$').verdict === 'wrong', 'équilibre écrit <=>>');
     assert(text.grade('CaCO3 -> CaO + CO2 ^', '$\\ce{CaCO3 -> CaO + CO2 ^}$').verdict === 'correct'
