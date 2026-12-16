@@ -712,13 +712,23 @@ function listItems(text) {
     .map((item) => item.trim()).filter(Boolean);
 }
 
+/* A formula beside words, as in eau / H₂O, sulfate de cuivre (CuSO₄) or
+   acide sulfurique, H₂SO₄, is no formula as a whole: its alternatives, its
+   items and what its brackets leave are graded each as what it is, so a
+   charge in it still counts. */
+function besideWords(text) {
+  const brackets = [...text.matchAll(/\s\(([^()]*)\)/g)].map((found) => found[1]);
+  return [...splitAlternatives(text), ...listItems(text), ...brackets, text.replace(/\([^()]*\)/g, ' ')]
+    .some((part) => /\p{L}{2}/u.test(part) && !isMath(part));
+}
+
 /* A definition may list alternatives with " / " or ";", and may put an
    optional precision in brackets: "voiture / auto (familier)". The whole
    definition is always accepted as well. A formula is taken whole, since
    its slashes divide and its brackets count. */
 export function acceptedAnswers(definition) {
   const whole = plain(definition).trim();
-  if (isMath(whole)) return [whole];
+  if (isMath(whole) && !besideWords(whole)) return [whole];
   const variants = new Set();
   for (const part of [whole, ...splitAlternatives(whole)]) {
     const trimmed = part.trim();
@@ -844,7 +854,7 @@ function compareText(typed, expected, options) {
 function compareList(typed, expected, options) {
   const items = listItems(expected);
   const parts = listItems(typed);
-  if (items.length < 2 || !parts.length || isMath(expected)) return WRONG;
+  if (items.length < 2 || !parts.length || (isMath(expected) && !besideWords(expected))) return WRONG;
   const found = new Set();
   let exact = true;
   let accent = false;

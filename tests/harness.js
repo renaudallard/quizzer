@@ -280,6 +280,12 @@ async function run() {
       assert(text.grade(typed, text.typeset(typed, true)).verdict === 'correct', 'texte d’origine d’une carte de chimie: ' + typed);
       assert(text.grade(typed.toLowerCase().replace(/ /g, ''), text.typeset(typed, true)).verdict === 'correct', 'casse ou espaces dans le texte d’origine: ' + typed);
     }
+    /* A formula beside words is graded part by part, charges included. */
+    for (const [typed, expected, verdict] of [['eau', 'eau / H₂O', 'correct'], ['H2O', 'eau / H₂O', 'correct'], ['H2O2', 'eau / H₂O', 'wrong'],
+      ['sulfate de cuivre', 'sulfate de cuivre (CuSO₄)', 'correct'], ['H2SO4, acide sulfurique', 'acide sulfurique, H₂SO₄', 'correct'],
+      ['acide sulfurique', 'acide sulfurique, H₂SO₄', 'almost'], ['Na-', 'Na⁺ (sodium)', 'wrong'], ['Na+', 'Na⁺ (sodium)', 'correct'], ['Na- et Cl+', 'Na⁺ et Cl⁻', 'wrong']]) {
+      assert(text.grade(typed, expected).verdict === verdict, typed + ' pour ' + expected + ': ' + text.grade(typed, expected).verdict);
+    }
     for (const [typed, expected, verdict] of [['Cl -', 'Cl⁻', 'correct'], ['Fe^3 +', 'Fe³⁺', 'correct'], ['Cu^2 +(aq)', 'Cu²⁺(aq)', 'correct'], ['Cu^2+( a q )', 'Cu²⁺(aq)', 'correct'],
       ['Na + + Cl - -> NaCl', 'Na⁺ + Cl⁻ → NaCl', 'correct'], ['x  -  >  0', 'x -> 0', 'correct'], ['x^2 - y', 'x²⁻ʸ', 'wrong'], ['e^- x', 'e^-x', 'correct'], ['x^+ y', 'x^+y', 'correct'], ['x⁺ 2', 'x⁺2', 'correct'],
       ['e-x', 'e⁻ˣ', 'wrong'], ['x-1', 'x⁻¹', 'wrong'], ['Na+ (s)', 'Na⁺ (chlorure)', 'wrong'], ['CuSO4.5H2O', 'CuSO₄ · 5H₂O', 'correct']]) {
