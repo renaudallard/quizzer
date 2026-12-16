@@ -517,8 +517,8 @@ two digits may be left out, so `2*x` is `2x`, and so may a point before a
 letter, so `mol.L^-1` is `mol·L⁻¹`, `J.mol^-1.K^-1` is `J·mol⁻¹·K⁻¹` and
 `NH3.H2O` is `NH₃·H₂O`. After a function name the brackets
 around a single term may be left out too, so `sin x` is `sin(x)`, and a
-straight quote `'` stands for the prime `′`. An exponent is typed after a
-caret, letters included, `e^x` for `eˣ`, and an index after an underscore,
+straight quote `'`, or a curly one `’`, stands for the prime `′`. An exponent
+is typed after a caret, letters included, `e^x` for `eˣ`, and an index after an underscore,
 `x_1` or `x1` for `x₁`. One with a sign inside
 goes in brackets: `x^(n-1)` is right for `xⁿ⁻¹`, `x^n-1` is not, and `u_(n+1)`
 is right for `uₙ₊₁`. A sign that comes first needs none: `10^-3` and `10^(-3)`
