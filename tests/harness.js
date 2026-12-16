@@ -391,9 +391,10 @@ async function run() {
       assert(text.grade(typed, '$\\chemfig{' + molecule + '}$').verdict === verdict, typed + ' pour ' + molecule);
     }
     for (const size of [10, 20, 40]) {
-      for (const typed of ['cs'.repeat(size / 2), 'a'.repeat(size - 1) + '!']) {
+      for (const [typed, molecule] of [['cs'.repeat(size / 2), 'C-S-Cs-'.repeat(20) + 'C'], ['a'.repeat(size - 1) + '!', 'C-S-Cs-'.repeat(20) + 'C'],
+        ['spocsnhhnhsbbkhoniposnnhbksikkwnoybucocf'.slice(0, size), 'H-B-C-N-O-F-Si-P-S-K-Sc-Co-Ni-Cu-Y-Nb-In-Sn-Sb-I-Cs-Ho-Yb-Hf-W-Os-Pb-Bi-Po-U-'.repeat(4) + 'H']]) {
         const begin = performance.now();
-        text.grade(typed, '$\\chemfig{' + 'C-S-Cs-'.repeat(20) + 'C}$');
+        text.grade(typed, '$\\chemfig{' + molecule + '}$');
         assert(performance.now() - begin < 500, 'éléments lus en ' + (performance.now() - begin) + ' ms');
       }
     }

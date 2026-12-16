@@ -650,8 +650,10 @@ const ELEMENTS = new Set(('H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc
   + 'W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr Rf Db Sg Bh Hs Mt Ds Rg Cn '
   + 'Nh Fl Mc Lv Ts Og').toLowerCase().split(' '));
 /* Longer answers are not tried, as an answer read in any case may split
-   into elements in many ways. */
+   into elements in many ways, and the search gives up after so many of
+   them, the answer then being graded as written. */
 const MAX_ELEMENTS_TEXT = 40;
+const MAX_ELEMENT_STEPS = 1000;
 
 /* Whether a typed formula holds the elements of counts, in any order and
    any case: HCl and hcl for ClH, NH3 or NH₃ for H₃N. A count has no
@@ -667,7 +669,7 @@ export function sameElements(text, counts) {
   const search = (at) => {
     if (at === value.length) return [...want].every(([symbol, n]) => have.get(symbol) === n);
     const key = at + ' ' + [...have].join();
-    if (tried.has(key)) return false;
+    if (tried.has(key) || tried.size >= MAX_ELEMENT_STEPS) return false;
     tried.add(key);
     for (const size of [1, 2]) {
       const symbol = value.slice(at, at + size);
