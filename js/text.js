@@ -517,10 +517,11 @@ export function chemicalFormula(source) {
   let code;
   if (ce && !ce.options) code = mhchem(ce.code);
   else if (CONDITION.test(value)) code = mhchem(value);
-  else if (/[\\{}]/.test(value)) code = mhchem(plain('$' + value + '$'));
-  /* The keyboard notation, H_2O or Fe^(3+), is written with its signs
-     first: mhchem reads neither an underscore nor a bracketed charge. */
-  else if (/_|\^\(/.test(value)) code = mhchem(typeset(value));
+  else if (/\\/.test(value)) code = mhchem(plain('$' + value + '$'));
+  /* The keyboard notation, H_2O, SO_{4}^(2-) or Fe^(3+), is written with
+     its signs first: mhchem reads neither an underscore nor a bracketed
+     charge. */
+  else if (/[_{}]|\^\(/.test(value)) code = mhchem(typeset(value));
   else code = mhchem(value);
   if (!code || code.includes('$')) return null;
   const tex = '$\\ce{' + code + '}$';
