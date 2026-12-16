@@ -567,9 +567,11 @@ that holds more than one term, so `(x+1)/2` is right for `$\frac{x+1}{2}$` and
 `x+1/2` is not. `\sqrt{x}` reads `√x`, which `sqrt x` matches, and a root of
 another index, as in `\sqrt[3]{x}`, reads `x^(1/3)`. Exponents and indices
 read as above, `$u_{n+1}$` as `uₙ₊₁`, and the commands as the signs they stand
-for, `\alpha` as `α`, `\leq` as `≤`, `\mathbb{R}` as `ℝ`, `^\circ` as `°` and
-a charge `^\oplus` as `⊕`. In `\ce{}` the digits after an element or a bracket
-are its index and a final sign is the charge, as mhchem draws them:
+for, `\alpha` as `α`, `\leq` as `≤`, `\longrightarrow` as `→`, `\mathbb{R}` as
+`ℝ`, `^\circ` as `°` and a charge `^\oplus` as `⊕`, and an arrow with its
+condition as in `\ce`, `\xrightarrow{\Delta}` as `→[Δ]`. In `\ce{}` the digits
+after an element or a bracket are its index and a final sign is the charge,
+as mhchem draws them:
 `$\ce{Fe3+}$` reads `Fe₃⁺`, so write `$\ce{Fe^3+}$` for the iron ion. A state,
 `(aq)`, `(s)`, `(l)` or `(g)`, may follow the charge: `$\ce{Cu^2+(aq)}$` reads
 `Cu²⁺(aq)`, and so does `$\ce{Cu^{2+}_{(aq)}}$`, its state lowered. So may

@@ -347,10 +347,14 @@ const LATEX = {
   varnothing: '∅', forall: '∀', exists: '∃', neg: '¬', lnot: '¬', land: '∧', wedge: '∧', lor: '∨',
   vee: '∨', Rightarrow: '⇒', implies: '⇒', Leftarrow: '⇐', Leftrightarrow: '⇔', iff: '⇔', to: '→',
   rightarrow: '→', gets: '←', leftarrow: '←', leftrightarrow: '↔', mapsto: '↦', rightleftharpoons: '⇌',
+  longrightarrow: '→', longleftarrow: '←', longleftrightarrow: '↔', Longrightarrow: '⇒', Longleftarrow: '⇐',
+  Longleftrightarrow: '⇔', longmapsto: '↦', leftrightarrows: '⇄', rightleftarrows: '⇄', leftrightharpoons: '⇋',
   uparrow: '↑', downarrow: '↓', circ: '∘', degree: '°', prime: '′', ldots: '…', dots: '…', cdots: '⋯',
   angle: '∠', perp: '⊥', parallel: '∥', mid: '|', vert: '|', lvert: '|', rvert: '|', langle: '⟨',
   rangle: '⟩', lbrace: '{', rbrace: '}', hbar: 'ℏ', ell: 'ℓ', oplus: '⊕', ominus: '⊖',
 };
+const LABELLED_ARROWS = { xrightarrow: '→', xleftarrow: '←', xleftrightarrow: '↔', xrightleftharpoons: '⇌',
+  xLeftrightarrow: '⇔', xRightarrow: '⇒' };
 const LATEX_SPACE = new Set(['quad', 'qquad', ',', ';', ':', ' ', '\\']);
 const LATEX_DROP = new Set(['big', 'Big', 'bigg', 'Bigg', 'bigl', 'bigr', 'Bigl', 'Bigr', 'displaystyle',
   'textstyle', 'limits', 'nolimits', '!']);
@@ -430,6 +434,18 @@ function latex(tex, depth = 0) {
       return index ? wrap(radicand) + '^(1/' + index + ')' : '√' + wrap(radicand);
     }
     if (name === 'mathbb') return [...argument()].map((char) => DOUBLE_STRUCK[char] || char).join('');
+    /* An arrow carrying a condition reads as in \ce, the condition over
+       it in brackets: \xrightarrow{\Delta} is →[Δ]. */
+    if (Object.hasOwn(LABELLED_ARROWS, name)) {
+      let below = '';
+      if (tex[at] === '[') {
+        const end = tex.indexOf(']', at);
+        below = latex(tex.slice(at + 1, end < 0 ? tex.length : end), level + 1).trim();
+        at = end < 0 ? tex.length : end + 1;
+      }
+      const above = argument().trim();
+      return LABELLED_ARROWS[name] + [above, below].filter(Boolean).map((label) => '[' + label + ']').join('');
+    }
     if (name === 'ce') return chemistry(raw());
     if (name === 'chemfig') {
       const begin = at - name.length - 1;
