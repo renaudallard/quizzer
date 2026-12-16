@@ -37,7 +37,7 @@ export const TYPED = [
   ['a/b', 'a ÷ b'], ['x<=1', 'x ≤ 1'], ['x!=0', 'x ≠ 0'], ['+-1', '±1'],
   ['x~=y', 'x ≈ y'], ['sqrt(2)', '√2'], ['1/2', '½'], ['inf', '∞'],
   ['x in R', 'x ∈ ℝ'], ['alpha+beta', 'α + β'], ['sin x', 'sin(x)'],
-  ["u'/u", 'u′/u'], ['mol.L^-1', 'mol·L⁻¹'], ['x^(n-1)', 'xⁿ⁻¹'],
+  ["u'/u", 'u′/u'], ['mol.L^-1', 'mol·L⁻¹'], ['NH3.H2O', 'NH₃·H₂O'], ['x^(n-1)', 'xⁿ⁻¹'],
   ['Na+ + Cl- -> NaCl', 'Na⁺ + Cl⁻ → NaCl'], ['Fe^3+', 'Fe³⁺'], ['N#N', 'N≡N'],
   ['CO2 ^', 'CO₂↑'], ['AgCl v', 'AgCl↓'], ['5 mumol', '5 µmol'],
   ['cheval -> chevaux', 'cheval → chevaux'],

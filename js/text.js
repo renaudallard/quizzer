@@ -139,9 +139,9 @@ const SOLID_CHARGE = /((?:\p{L}|[)\]])(?:\s*(?:_\s*)?\d)*)\s*(?:\^\s*(?:\(\s*((?
    comma and the signs spelled as they are typed. Brackets around a single
    term after a function name, a caret or an underscore may go, so sin(x)
    is sin x, x^(2) is x² and 10^(-3) is 10⁻³. An index made of digits
-   needs no underscore, as in H2O. A star or a point between letters, and
-   a star between anything but two digits, is a product that may as well
-   be left out: 2*x is 2x and mol.L is mol·L. */
+   needs no underscore, as in H2O. A star between anything but two digits,
+   and a point before a letter, is a product that may as well be left out:
+   2*x is 2x, mol.L is mol·L and NH3.H2O is NH₃·H₂O. */
 function formula(text) {
   const out = String(text).normalize('NFC')
     .toLowerCase()
@@ -164,8 +164,10 @@ function formula(text) {
     })
     .replace(BARE_CHARGE, '$1^$2')
     .replace(/(\d),(?=\d)/g, '$1.')
-    .replace(/(\p{L})\.(?=\p{L})/gu, '$1*')
     .replace(/\s+/g, '')
+    /* A point before a letter or a bracket is a product, as in mol.L,
+       NH3.H2O or J.mol^-1.K^-1, after a letter, a digit or a bracket. */
+    .replace(/([\p{L}\d)\]])\.(?=[\p{L}([])/gu, '$1*')
     /* The equilibrium \ce writes <=>>, which reads ⇌, is typed either way. */
     .replace(/<=>>/g, '<=>')
     /* A point that starts a number stands for 0.5, as in x = .5. */
@@ -211,9 +213,10 @@ function notation(text) {
    CuSO4.5H2O, Fe^3+ or Na+: elements or brackets with their numbers, a
    point between digits joining a hydrate, which may start with a decimal
    number as in CaSO4.0.5H2O or CaSO4.0,5H2O, or with a letter as in
-   CuSO4.nH2O, a charge at the end. */
+   CuSO4.nH2O, a point also joining a part that holds an index, as in
+   NH3.H2O, a charge at the end. */
 const CHEMICAL_PART = '\\d*(?:[A-Z][a-z]?|[()[\\]])(?:[A-Z][a-z]?|[()[\\]]|\\d)*';
-const CHEMICAL_WORD = new RegExp('(?<![\\p{L}\\d_^\\\\])' + CHEMICAL_PART + '(?:(?:\\.(?=\\d|[a-z][A-Z])|·)(?:\\d+[.,]|[a-z](?=[A-Z]))?' + CHEMICAL_PART + ')*'
+const CHEMICAL_WORD = new RegExp('(?<![\\p{L}\\d_^\\\\])' + CHEMICAL_PART + '(?:(?:\\.(?=\\d|[a-z][A-Z]|[([]*[A-Z][a-z]?(?:[A-Z][a-z]?|[()[\\]])*\\d)|·)(?:\\d+[.,]|[a-z](?=[A-Z]))?' + CHEMICAL_PART + ')*'
   + '(?:\\^\\d*[+\\-−]|[+\\-−](?=$|[\\s,;:.!?…)\\]*/»”"\'’]|' + STATE + '))?(?![\\p{L}\\d])', 'gu');
 
 /* Its indices and its charge written as mhchem draws them, digits after

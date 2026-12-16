@@ -334,8 +334,8 @@ around it by a space.
 "Jeu de chimie", among the settings of a set, writes the formulas of its
 cards with their indices and charges once a field is left, as mhchem would
 draw them: `H2SO4` becomes `H₂SO₄`, `(NH4)2SO4` becomes `(NH₄)₂SO₄`,
-`CuSO4.5H2O` becomes `CuSO₄·5H₂O`, `CuSO4.nH2O` becomes `CuSO₄·nH₂O` and
-`Na+ + Cl-` becomes `Na⁺ + Cl⁻`. As in
+`CuSO4.5H2O` becomes `CuSO₄·5H₂O`, `CuSO4.nH2O` becomes `CuSO₄·nH₂O`,
+`NH3.H2O` becomes `NH₃·H₂O` and `Na+ + Cl-` becomes `Na⁺ + Cl⁻`. As in
 `\ce{}`, the digits after an element are its index, so `Mg2+` gives `Mg₂⁺`
 and the magnesium ion is written `Mg^2+`. Every word made of capitals,
 each with at most one small letter after it, brackets and digits, that
@@ -512,8 +512,9 @@ and `<=>` for `→`, `⇒`, `↔` and `⇌` or `⇔`, `<-->` and `<<=>` for `⇄
 for `∈`, `R` for `ℝ` and the like, and `pi`, `alpha`, `theta` and the other
 Greek letters by name. The micro sign `µ` of a keyboard is the letter `μ`, so
 `5 µmol` and `5 mumol` are both right for `5 μmol`. A star between anything but
-two digits may be left out, so `2*x` is `2x`, and so may a point between two
-letters, so `mol.L^-1` is `mol·L⁻¹`. After a function name the brackets
+two digits may be left out, so `2*x` is `2x`, and so may a point before a
+letter, so `mol.L^-1` is `mol·L⁻¹`, `J.mol^-1.K^-1` is `J·mol⁻¹·K⁻¹` and
+`NH3.H2O` is `NH₃·H₂O`. After a function name the brackets
 around a single term may be left out too, so `sin x` is `sin(x)`, and a
 straight quote `'` stands for the prime `′`. An exponent is typed after a
 caret, letters included, `e^x` for `eˣ`, and an index after an underscore,

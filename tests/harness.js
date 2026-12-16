@@ -194,6 +194,8 @@ async function run() {
     assert(text.grade('ab/c', 'a - b / c').verdict === 'wrong', 'formule écrite avec des espaces');
     assert(text.grade('x^(n-1)', 'xⁿ⁻¹').verdict === 'correct', 'exposant entre parenthèses');
     assert(text.grade('x^n-1', 'xⁿ⁻¹').verdict === 'wrong', 'exposant sans parenthèses');
+    assert(text.grade('J.mol^-1.K^-1', 'J·mol⁻¹·K⁻¹').verdict === 'correct' && text.grade('NH3 . H2O', '$\\ce{NH3.H2O}$').verdict === 'correct'
+      && text.typeset('H2O.Le sel', true) === 'H₂O.Le sel' && text.typeset('Fe.)5H2O', true) === 'Fe.)₅H₂O' && text.grade('1.5x', '15x').verdict === 'wrong', 'point de produit après un chiffre');
     for (const [typed, expected, verdict] of [['0.5', '.5', 'correct'], ['5', '.5', 'wrong'], ['0,5', '.5', 'correct'], ['-0.5', '-.5', 'correct'], ['5', '-.5', 'wrong'],
       ['x = 0.5', 'x = .5', 'correct'], ['x = 5', 'x = .5', 'wrong'], ['art.5', 'art. 5', 'correct'], ['0.5, 0.25', '.5, .25', 'correct'], [' - .5', '-.5', 'correct'], ['. 5', '.5', 'correct'], ['5', '. 5', 'wrong']]) {
       assert(text.grade(typed, expected).verdict === verdict, 'point en tête d’un nombre: ' + typed + ' pour ' + expected);
@@ -300,7 +302,8 @@ async function run() {
       assert(text.grade(typed, expected).verdict === 'correct', 'la casse compte avant un état: ' + typed);
     }
     for (const typed of ['Na+ et Cl-', 'Na+, K+', '[H+]', 'Fe^3+ et Fe^2+', 'CuSO4.5H2O', 'SO4^2- ion', 'Na+ [aq]', 'Na+ «ion»', 'Na+ & K+',
-      'Fe^(3+) et CuSO4.5H2O', 'Fe^3+ et CuSO4·5H2O', 'Na⁺ et CuSO4.5H2O', 'CuSO4.nH2O', 'Fe2O3.xH2O et Na+']) {
+      'Fe^(3+) et CuSO4.5H2O', 'Fe^3+ et CuSO4·5H2O', 'Na⁺ et CuSO4.5H2O', 'CuSO4.nH2O', 'Fe2O3.xH2O et Na+',
+      'NH3.H2O', 'KCl.MgCl2.6H2O', 'CuSO4.(NH4)2SO4.6H2O']) {
       assert(text.grade(typed, text.typeset(typed, true)).verdict === 'correct', 'texte d’origine d’une carte de chimie: ' + typed);
       assert(text.grade(typed.toLowerCase().replace(/ /g, ''), text.typeset(typed, true)).verdict === 'correct', 'casse ou espaces dans le texte d’origine: ' + typed);
     }
@@ -333,7 +336,7 @@ async function run() {
         ['\\SI{2}{\\femto\\second}', '2 fs'], ['\\SI{3}{\\mole\\per\\day}', '3 mol/d'], ['\\SI{2}{\\milli\\furlong\\cubed}', '2 mfurlong³'],
         ['\\SI{3}{\\mole\\per}', '3 mol'], ['\\SI{6}{\\text{entités}\\per\\mole}', '6 entités/mol'], ['\\SI{1}{\\highlight{red}\\metre}', '1 m'],
         ["\\SI{6.02e23}{entit\\'es}", '6.02×10²³ entités'], ["\\SI{6}{entit\\'es\\per\\mole}", '6 entités/mol'], ['\\SI{1}{\\oe uf\\per\\day}', '1 œuf/d'],
-        ['\\SI{2}{\\l}', '2 L']]) {
+        ['\\SI{2}{\\l}', '2 L'], ['\\si{J.mol^{-1}.K^{-1}}', 'J·mol⁻¹·K⁻¹']]) {
         assert(read(source) === line, source + ' donne ' + read(source));
       }
       /* A run of spaces after a caret is no reason to read slowly. */

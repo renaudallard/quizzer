@@ -246,7 +246,7 @@ function quantity(source, chemText, depth) {
    and its points: m/s², m·s⁻¹. */
 function literalUnit(text) {
   return text.replace(/\^\s*(?:\{\s*)?([-+]?\d+)\s*\}?/g, (found, power) => raised('^', power.replace(/^\+/, '')))
-    .replace(/(?<=\p{L})\.(?=\p{L})/gu, '·');
+    .replace(/(?<=[\p{L}⁰¹²³⁴-⁹⁺⁻])\.(?=\p{L})/gu, '·');
 }
 
 function units(written, chemText, depth) {
