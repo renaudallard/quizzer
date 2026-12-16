@@ -521,8 +521,9 @@ a letter or a bracket: `Na+ + Cl- -> NaCl` is right for
 `Na⁺ + Cl⁻ → NaCl`, `SO4^2-` for `SO₄²⁻` and `Cu^2+(aq)` for `Cu²⁺(aq)`. A
 charge of more than one needs its caret, since `Fe3+` could be read as an
 index: `Fe^3+` is right for `Fe³⁺`. Where a chemistry set raised a sign that a
-typed one would not read as a charge, before a word, a number or a comma,
-the answer may be typed as it was written: `Na+ et Cl-` is right for
+typed one would not read as a charge, before anything but the end, an
+operator, a state or another raised sign, the answer may be typed as it was
+written: `Na+ et Cl-` is right for
 `Na⁺ et Cl⁻`, and `CuSO4.5H2O` for `CuSO₄·5H₂O`. Arrows and the signs of sets
 and logic, such as `∈` or `∪`, make a formula only when no word sits in the
 answer, so `x → 0` is a formula and `cheval → chevaux` is text.
