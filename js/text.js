@@ -28,10 +28,12 @@ const LEADING_POINT = /^([-–−+]?)\s*([.,])\s*(?=\d)/;
    precipitate are typed as in \ce, as in AgCl v for AgCl↓, the micro
    sign of a keyboard is the Greek letter, and the signs the editor writes,
    as → for ->, are right as they were typed, <=> for ⇔ as for ⇌, and
-   K_{sp} for the Kₛₚ it wrote. */
+   K_{sp} for the Kₛₚ it wrote. A lowered digit is a digit, so H₂O is
+   right for a card that writes H2O. */
 export function normalize(text, stripAccents = true) {
   let out = String(text).normalize('NFC').toLowerCase().trim();
   out = out.replace(/\p{Lm}/gu, (char) => char.normalize('NFKC')).replace(/[↑↓←]/g, (char) => SPELLED[char]).replace(/µ/g, 'μ')
+    .replace(/[₀-₉]/g, (digit) => SUBSCRIPTS[digit])
     .replace(TYPED_SIGN, (found) => TYPED[found]).replace(/⇔/g, '⇌').replace(/_(?=\{)/g, '');
   out = out.replace(/[œæß]/g, (char) => LIGATURES[char]);
   if (stripAccents) out = out.normalize('NFD').replace(DIACRITICS, '').replace(/[øłđı]/g, (char) => STROKES[char]);
