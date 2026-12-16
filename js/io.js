@@ -75,26 +75,37 @@ function parseRows(text, delimiter) {
   const rows = [];
   let row = [];
   let field = '';
+  /* Whether the field holds only spaces so far, kept as it grows: trimming
+     it at every quote or "#" would read a long field again each time. */
+  let blank = true;
   let quoted = false;
+  const add = (char) => {
+    field += char;
+    if (blank && char.trim()) blank = false;
+  };
+  const clear = () => {
+    field = '';
+    blank = true;
+  };
 
   for (let i = 0; i < text.length; i++) {
     const char = text[i];
     if (quoted) {
       if (char === QUOTE) {
-        if (text[i + 1] === QUOTE) { field += QUOTE; i++; }
+        if (text[i + 1] === QUOTE) { add(QUOTE); i++; }
         else quoted = false;
-      } else field += char;
+      } else add(char);
       continue;
     }
-    if (char === QUOTE && !field.trim()) { field = ''; quoted = true; continue; }
-    if (char === '#' && !row.length && !field.trim()) {
+    if (char === QUOTE && blank) { clear(); quoted = true; continue; }
+    if (char === '#' && !row.length && blank) {
       while (i < text.length && text[i] !== '\n') i++;
-      field = '';
+      clear();
       continue;
     }
-    if (char === delimiter) { row.push(field); field = ''; continue; }
-    if (char === '\n') { row.push(field); rows.push(row); row = []; field = ''; continue; }
-    field += char;
+    if (char === delimiter) { row.push(field); clear(); continue; }
+    if (char === '\n') { row.push(field); rows.push(row); row = []; clear(); continue; }
+    add(char);
   }
   row.push(field);
   rows.push(row);

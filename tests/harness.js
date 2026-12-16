@@ -258,6 +258,10 @@ async function run() {
     assert(text.grade(list.join(', '), list.join(', ')).verdict === 'correct' && text.grade(list.slice().reverse().join(', '), list.join(', ')).verdict === 'wrong'
       && text.grade(list.slice(0, 40).reverse().join(', '), list.slice(0, 40).join(', ')).verdict === 'correct', 'longues listes');
     assert(performance.now() - listed < 2000, 'deux longues listes corrigées en ' + Math.round(performance.now() - listed) + ' ms');
+    /* Nor a field full of signs that could start a comment or a quote. */
+    const signs = performance.now();
+    assert(io.parseCards('A' + '#'.repeat(150000) + ',b\nc' + '"'.repeat(150000) + ',d').length === 2, 'longs champs de signes');
+    assert(performance.now() - signs < 2000, 'de longs champs de signes lus en ' + Math.round(performance.now() - signs) + ' ms');
     /* A long run of spaces is no reason to grade slowly. */
     const started = performance.now();
     text.grade('a', 'a' + ' '.repeat(20000) + 'x');
