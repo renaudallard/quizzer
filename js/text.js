@@ -772,16 +772,16 @@ const WRONG = Object.freeze({ verdict: 'wrong', accent: false });
    charge. What it rewrote may still be typed as it was written: a raised
    sign after a letter or a bracket, before a word, a number, a sign of
    punctuation or a bracket that is no state, is also right as typed,
-   Fe³⁺ et as Fe^3+ et, and so is the point of a hydrate, CuSO₄·5H₂O as
-   CuSO4.5H2O. Only the expected answer is written this way, so that case
-   and spaces still do not count in what is typed. e⁻ˣ stays an exponent,
-   as a raised letter follows. */
+   Fe³⁺ et as Fe^3+ et, and so is the point of a hydrate, CuSO₄·5H₂O or
+   CuSO₄ · 5H₂O as CuSO4.5H2O. Only the expected answer is written this
+   way, so that case and spaces still do not count in what is typed. e⁻ˣ
+   stays an exponent, as a raised letter follows. */
 const RAISED_LOOSE = /((?:\p{L}|[)\]])[\d₀-₉]*)([⁰¹²³⁴⁵⁶⁷⁸⁹]*)([⁺⁻])(?=\s*(?:(?!\p{Lm})[\p{L}\d]|[,;:.!?…)\]/»”"'’]|\((?!(?:aq|s|l|g)\))))/gu;
 
 function asTyped(text) {
   return text.replace(RAISED_LOOSE, (found, base, digits, sign) => base
     + (digits ? '^' + [...digits].map((char) => SUPERSCRIPTS[char]).join('') : '') + (sign === '⁺' ? '+' : '-'))
-    .replace(/([\p{L}\d₀-₉)\]])·(?=\d+[\p{Lu}(])/gu, '$1.');
+    .replace(/([\p{L}\d₀-₉)\]])\s*·\s*(?=\d+[\p{Lu}(])/gu, '$1.');
 }
 
 /* Grades a typed answer against one text, taken whole. */
