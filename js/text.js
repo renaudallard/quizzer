@@ -113,13 +113,6 @@ function script(mark, plain) {
   return mark + (/.[-+=]/.test(plain) && !plain.startsWith('(') ? '(' + plain + ')' : plain);
 }
 
-/* A formula is compared as written, apart from case, spaces, a decimal
-   comma and the signs spelled as they are typed. Brackets around a single
-   term after a function name, a caret or an underscore may go, so sin(x)
-   is sin x and x^(2) is x². An index made of digits needs no underscore,
-   as in H2O. A star or a point between letters, and a star between
-   anything but two digits, is a product that may as well be left out: 2*x
-   is 2x and mol.L is mol·L. */
 /* A charge before a state other than that of a solution, as in Na+(g)
    or Cu^2+(s), read as \ce reads it. Only a sign after a capital or a
    bracket counts, as the case still tells them apart here: x-(s) stays a
@@ -146,6 +139,13 @@ const LOOSE_CHARGE = new RegExp('((?:\\p{L}|[)\\]])(?:\\s*[\\d₀-₉])*)\\s*(?:
    It follows an element or a bracket, so that a number as 0.5M keeps it. */
 const HYDRATE = /((?:[A-Z][a-z]?|[)\]])\d*)\.(?=\d+[A-Z(])/g;
 
+/* A formula is compared as written, apart from case, spaces, a decimal
+   comma and the signs spelled as they are typed. Brackets around a single
+   term after a function name, a caret or an underscore may go, so sin(x)
+   is sin x and x^(2) is x². An index made of digits needs no underscore,
+   as in H2O. A star or a point between letters, and a star between
+   anything but two digits, is a product that may as well be left out: 2*x
+   is 2x and mol.L is mol·L. */
 function formula(text) {
   const out = String(text).normalize('NFC').replace(HYDRATE, '$1*')
     .replace(SOLID_CHARGE, (found, base, raised, sign) => (base + script('^', raised ?? sign)).replace(/\s+/g, ''))
