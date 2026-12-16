@@ -219,21 +219,31 @@ const NUMBER_SIGNS = { pm: '±', mp: '∓', times: '×', cdot: '·' };
 /* A number of siunitx, 6.02e23 or 6.02 \times 10^{23} written 6.02×10²³. */
 function quantity(source, chemText, depth) {
   const text = source.replace(/\\(pm|mp|times|cdot)(?![a-zA-Z])/g, (found, name) => ' ' + NUMBER_SIGNS[name] + ' ')
-    .replace(/(\d)[eE]([-+]?\d+)/g, (found, digit, power) => digit + '×10^' + power)
+    .replace(/(\d)[eE]\+?(-?\d+)/g, (found, digit, power) => digit + '×10^' + power)
     .replace(/\^\s*\{?\s*([-+]?\d+)\s*\}?/g, (found, power) => raised('^', power));
   return cardText(text, chemText, depth).replace(/\s+/g, ' ').trim();
 }
 
+/* A unit written as it is printed, as m/s^2 or m.s^{-1}, gets its powers
+   and its points: m/s², m·s⁻¹. */
+function literalUnit(text) {
+  return text.replace(/\^\s*\{?\s*([-+]?\d+)\s*\}?/g, (found, power) => raised('^', power.replace(/^\+/, '')))
+    .replace(/(?<=\p{L})\.(?=\p{L})/gu, '·');
+}
+
 function units(source, chemText, depth) {
-  if (!source.includes('\\')) return cardText(source, chemText, depth);
+  if (!source.includes('\\')) return literalUnit(cardText(source, chemText, depth));
   let out = '';
   let joined = true;
   let power = '';
+  /* A prefix waits for its unit, and goes with it when none follows. */
+  let prefix = '';
   /* A unit that starts with \per is an inverse, as mol⁻¹ or m⁻². */
   let inverse = false;
   let inverted = false;
   const add = (unit) => {
-    out += (joined ? '' : '·') + unit + (inverse ? '⁻' + (power || '¹') : power);
+    out += (joined ? '' : '·') + prefix + unit + (inverse ? '⁻' + (power || '¹') : power);
+    prefix = '';
     joined = false;
     inverted = inverse;
     inverse = false;
@@ -247,7 +257,7 @@ function units(source, chemText, depth) {
   for (const [, name, argument, literal] of source.matchAll(/\\([a-zA-Z]+)(?:\s*\{([^{}]*)\})?|([^\\]+)/g)) {
     if (literal !== undefined) {
       const letters = literal.replace(/[\s{}]+/g, '');
-      if (letters) add(letters.replace(/\./g, '·'));
+      if (letters) add(literalUnit(letters));
     } else if (name === 'per') {
       if (out) out += '/';
       else inverse = true;
@@ -261,10 +271,11 @@ function units(source, chemText, depth) {
       if (name === 'tothe') after(raise);
       else power = raise;
     } else if (Object.hasOwn(PREFIXES, name)) {
-      out += (joined ? '' : '·') + PREFIXES[name];
-      joined = true;
+      prefix += PREFIXES[name];
     } else if (Object.hasOwn(UNITS, name)) {
       add(UNITS[name]);
+    } else {
+      prefix = '';
     }
   }
   return out;
