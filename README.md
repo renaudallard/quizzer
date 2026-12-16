@@ -791,7 +791,10 @@ the storage figure in the settings counts it.
   or `\ss` become letters, `\textsuperscript` and `\textsubscript` the raised
   or lowered signs Unicode has, as in `CO₂` or `XIXᵉ`, or plain letters where
   it has none, as in `1er`, `--`, `---` and the TeX quotes become dashes and
-  quotes, `\multicolumn` and other commands give their last argument, and
+  quotes, siunitx's `\SI{3}{\mole\per\litre}` or `\qty` and `\si` or `\unit`
+  give `3 mol/L` and their unit, the usual prefixes and units and `\per`,
+  `\squared` or `\cubic` read, other unit commands dropped,
+  `\multicolumn` and other commands give their last argument, and
   `\label`, `\cite`, `\footnote`, colours and vertical spacing are dropped,
   `\quad` and `\hspace` give a space. Math stays LaTeX between dollars,
   `\(…\)` and `\[…\]` included, without the spaces just inside its dollars,

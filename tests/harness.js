@@ -293,6 +293,8 @@ async function run() {
     }
     {
       const read = (tex) => io.parseCards('\\begin{description}\\item[a] ' + tex + '\\end{description}')[0].def;
+      assert(read('\\SI{3}{mol} et \\si{\\mole\\per\\litre}') === '3 mol et mol/L' && read('\\qty{9.81}{\\metre\\per\\second\\squared}') === '9.81 m/s²'
+        && read('\\SI{1}{\\cubic\\centi\\metre}') === '1 cm³' && read('\\si{\\newton\\metre}') === 'N·m', 'unités de siunitx');
       assert(read('x%\n\ny') === 'x\ny' && read('x%\n  \n y') === 'x\ny' && read('hydro%\n  gen') === 'hydrogen'
         && read('x\n% c\n\ny') === 'x\ny' && read('x\n% c\ny') === 'x y', 'commentaire avant une ligne vide');
     }

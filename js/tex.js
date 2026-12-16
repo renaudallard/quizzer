@@ -197,7 +197,43 @@ const MARKS = { textbf: '**', emph: '*', textit: '*', textsl: '*' };
 /* How many arguments in braces a command takes, its options in square
    brackets aside. A group after them is text again, as in \emph{a} {b}
    or \color{red}{cat}. A command not listed takes one. */
-const ARITY = { textcolor: 2, colorbox: 2, href: 2, setlength: 2, rule: 2, parbox: 2, raisebox: 2, multicolumn: 3, multirow: 3 };
+const ARITY = { textcolor: 2, colorbox: 2, href: 2, setlength: 2, rule: 2, parbox: 2, raisebox: 2, multicolumn: 3, multirow: 3,
+  SI: 2, qty: 2 };
+/* The units of siunitx, as \SI{3}{\mole\per\litre} or \qty{3}{\mole}
+   reads 3 mol/L. Other unit commands are dropped. */
+const UNITS = {
+  metre: 'm', meter: 'm', gram: 'g', second: 's', mole: 'mol', litre: 'L', liter: 'L', kelvin: 'K',
+  celsius: '°C', degreeCelsius: '°C', joule: 'J', pascal: 'Pa', newton: 'N', watt: 'W', volt: 'V',
+  ampere: 'A', hertz: 'Hz', coulomb: 'C', ohm: 'Ω', molar: 'M', bar: 'bar', hour: 'h', minute: 'min',
+  percent: '%', degree: '°', electronvolt: 'eV', dalton: 'Da', tonne: 't',
+};
+const PREFIXES = { giga: 'G', mega: 'M', kilo: 'k', hecto: 'h', deci: 'd', centi: 'c', milli: 'm', micro: 'µ', nano: 'n', pico: 'p' };
+const POWERS = { squared: '²', cubed: '³', square: '²', cubic: '³' };
+
+function units(source, chemText, depth) {
+  if (!source.includes('\\')) return cardText(source, chemText, depth);
+  let out = '';
+  let joined = true;
+  let power = '';
+  for (const [, name] of source.matchAll(/\\([a-zA-Z]+)/g)) {
+    if (name === 'per') {
+      out += '/';
+      joined = true;
+    } else if (name === 'squared' || name === 'cubed') {
+      out += POWERS[name];
+    } else if (name === 'square' || name === 'cubic') {
+      power = POWERS[name];
+    } else if (Object.hasOwn(PREFIXES, name) || Object.hasOwn(UNITS, name)) {
+      out += (joined ? '' : '·') + (PREFIXES[name] ?? UNITS[name]);
+      joined = Object.hasOwn(PREFIXES, name);
+      if (!joined) {
+        out += power;
+        power = '';
+      }
+    }
+  }
+  return out;
+}
 /* Commands with a starred form, which is read as the command: after any
    other command a star is text, as in \textbackslash*. */
 const STARRED = new Set(['hspace', 'vspace', 'part', 'chapter', 'section', 'subsection', 'subsubsection',
@@ -469,6 +505,11 @@ function cardText(source, chemText, depth = 0) {
         continue;
       }
       if (DROPPED.has(name) || !args.length) continue;
+      if (name === 'SI' || name === 'qty' || name === 'si' || name === 'unit') {
+        const unit = units(args[args.length - 1], chemText, depth + 1);
+        emit(args.length > 1 ? cardText(args[0], chemText, depth + 1) + (unit ? ' ' + unit : '') : unit, at);
+        continue;
+      }
       /* The last argument is the text, as in \textcolor{red}{word} or
          \multicolumn{2}{c}{word}. */
       const inner = cardText(args[args.length - 1], chemText, depth + 1);
