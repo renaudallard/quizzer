@@ -115,8 +115,9 @@ const SPELLED_SIGN = new RegExp('[' + Object.keys(SPELLED).join('') + ']', 'g');
 const STATE = '\\((?:aq|s|l|g)\\)';
 const NOT_ARROW = '(?!>|(?<=\\s[\\-−])\\s+>)';
 const CHARGE = '(?:\\+|[\\-−]' + NOT_ARROW + ')(?=\\s*(?:$|[+\\-−=<>→⇌⇄⇋⇔↔]|\\(\\s*a\\s*q\\s*\\)))';
-/* The digits of a charge may sit in brackets, as in Mg^{2}+. */
-const EXPONENT_CHARGE = new RegExp('\\^\\s*(?:\\(\\s*((?:\\d\\s*)+)\\)\\s*|((?:\\d\\s*)*))(' + CHARGE + ')', 'gu');
+/* The digits of a charge may sit in brackets, as in Mg^{2}+, and a
+   letter may stand for them, as in M^n+. */
+const EXPONENT_CHARGE = new RegExp('\\^\\s*(?:\\(\\s*((?:\\d\\s*)+)\\)\\s*|((?:\\d\\s*)*|\\p{L}\\s*))(' + CHARGE + ')', 'gu');
 const BARE_CHARGE = new RegExp('([\\p{L}\\d)\\]])\\s*(' + CHARGE + ')', 'gu');
 
 /* A run of superscripts or subscripts as it is typed after its caret or
@@ -175,7 +176,7 @@ function formula(text) {
     /* A point that starts a number stands for 0.5, as in x = .5. */
     .replace(/(^|[^\p{L}\d.,)\]])\.(?=\d)/gu, '$10.');
   return out.replace(/\*/g, (star, at) => (/\d/.test(out[at - 1] || '') && /\d/.test(out[at + 1] || '') ? star : ''))
-    .replace(/([\^_])\(([+-]?[\p{L}\d]+)\)/gu, '$1$2')
+    .replace(/([\^_])\(([+-]?[\p{L}\d]+|[+-])\)/gu, '$1$2')
     .replace(/_(?=\d)/g, '')
     .replace(FUNCTION_CALL, '$1$2$3');
 }

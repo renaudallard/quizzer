@@ -531,8 +531,9 @@ a letter or a bracket and its index, also `Cr_2O_7^2-(s)` or `NH₄+(l)`:
 minus before `>` is a charge too, as in `F- > Cl-`, unless it touches the `>`
 or has a space on both sides, as in `x - > 0`, an arrow. A
 charge of more than one needs its caret, since `Fe3+` could be read as an
-index: `Fe^3+` is right for `Fe³⁺`, and so is `Fe^{3}+` or `Fe^(3)+`. Where a
-chemistry set raised a sign that a typed one would not read as a charge, before anything but the end, an
+index: `Fe^3+` is right for `Fe³⁺`, and so is `Fe^{3}+` or `Fe^(3)+`, as
+`OH^{-}` is for `OH⁻` and `M^n+` for `Mⁿ⁺`. Where a chemistry set raised a
+sign that a typed one would not read as a charge, before anything but the end, an
 operator, a state or another raised sign, the answer may be typed as it was
 written: `Na+ et Cl-` is right for `Na⁺ et Cl⁻`, `CuSO4.5H2O` for
 `CuSO₄·5H₂O` and `CuSO4.nH2O` for `CuSO₄·nH₂O`. Arrows and the signs of sets

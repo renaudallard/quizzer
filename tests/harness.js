@@ -193,7 +193,7 @@ async function run() {
     assert(text.grade('u', 'u/v').verdict === 'wrong', 'division prise pour des variantes');
     assert(text.grade('ab/c', 'a - b / c').verdict === 'wrong', 'formule écrite avec des espaces');
     assert(text.grade('x^(n-1)', 'xⁿ⁻¹').verdict === 'correct', 'exposant entre parenthèses');
-    assert(text.grade('x^n-1', 'xⁿ⁻¹').verdict === 'wrong', 'exposant sans parenthèses');
+    assert(text.grade('x^n-1', 'xⁿ⁻¹').verdict === 'wrong' && text.grade('x^n+1', 'xⁿ⁺¹').verdict === 'wrong', 'exposant sans parenthèses');
     assert(text.grade('J.mol^-1.K^-1', 'J·mol⁻¹·K⁻¹').verdict === 'correct' && text.grade('NH3 . H2O', '$\\ce{NH3.H2O}$').verdict === 'correct'
       && text.typeset('H2O.Le sel', true) === 'H₂O.Le sel' && text.typeset('Fe.)5H2O', true) === 'Fe.)₅H₂O' && text.grade('1.5x', '15x').verdict === 'wrong', 'point de produit après un chiffre');
     for (const [typed, expected, verdict] of [['0.5', '.5', 'correct'], ['5', '.5', 'wrong'], ['0,5', '.5', 'correct'], ['-0.5', '-.5', 'correct'], ['5', '-.5', 'wrong'],
@@ -381,7 +381,7 @@ async function run() {
       ['O^2- > F^-', 'O²⁻ > F⁻'], ['x - > 0', 'x - > 0'], ['10^3+/-5', '10³+/-5'], ['2^3-.1', '2³-.1'], ['Fe^3+/Fe^2+', 'Fe³⁺/Fe²⁺']]) {
       assert(text.typeset(typed) === written && text.grade(typed, written).verdict === 'correct', typed + ' écrit ' + text.typeset(typed));
     }
-    for (const [typed, expected] of [['Mg^{2}+', '$\\ce{Mg^{2}+}$'], ['SO4^{2}-', '$\\ce{SO4^{2}-}$'], ['Mg^(2)+', 'Mg²⁺'], ['Fe^{3}+ + 3OH-', 'Fe³⁺ + 3OH⁻'], ['Mg^{2}+(aq)', 'Mg²⁺(aq)']]) {
+    for (const [typed, expected] of [['Na^{+}', 'Na⁺'], ['OH^(-)', 'OH⁻'], ['M^n+', 'Mⁿ⁺'], ['M -> M^n+ + n e-', 'M → Mⁿ⁺ + n e-'], ['Mg^{2}+', '$\\ce{Mg^{2}+}$'], ['SO4^{2}-', '$\\ce{SO4^{2}-}$'], ['Mg^(2)+', 'Mg²⁺'], ['Fe^{3}+ + 3OH-', 'Fe³⁺ + 3OH⁻'], ['Mg^{2}+(aq)', 'Mg²⁺(aq)']]) {
       assert(text.grade(typed, expected).verdict === 'correct', 'charge après des chiffres entre accolades: ' + typed);
     }
     assert(text.plain('$\\ce{SO4^{2}-}$') === 'SO₄²-' && text.plain('$\\ce{Mg^{2}+}$') === 'Mg²⁺' && text.chemicalFormula('Mg^2+(s) + H_2O').text === 'Mg²⁺(s) + H₂O', 'charge après des accolades');
