@@ -433,9 +433,12 @@ function hydrate(piece) {
 }
 
 function chemistry(source) {
-  return source.trim().split(/\s+/)
-    /* The condition over an arrow may be LaTeX, as \Delta in ->[\Delta]. */
-    .map((part) => (CONDITION.test(part) ? part.replace(/\[([^[\]]*)\]/g, (found, inner) => (inner.includes('\\') ? '[' + latex(inner) + ']' : found)) : part))
+  /* The conditions over and under an arrow may be LaTeX, as \Delta in
+     ->[\Delta], and hold spaces, as in ->[\text{T = 300 K}]: they are
+     read before the formula is cut at its spaces. */
+  return source.replace(CONDITIONS, (found, arrow, conditions) => arrow
+    + conditions.replace(/\[([^[\]]*)\]/g, (held, inner) => (inner.includes('\\') ? '[' + latex(inner).trim() + ']' : held)))
+    .trim().split(/\s+/)
     .map((part) => (Object.hasOwn(CHEMISTRY_SIGNS, part) ? CHEMISTRY_SIGNS[part]
       : part.split(/([/,;])/).map((piece, i) => (i % 2 ? piece
         : piece === '^' || piece === 'v' ? CHEMISTRY_SIGNS[piece] : hydrate(piece).map(molecule).join('·'))).join('')))
@@ -499,7 +502,9 @@ function mhchem(text) {
 /* An mhchem arrow that carries a condition, as ->[\Delta] or <=>[H+],
    holds it right after it, a space would part them: such a formula is
    mhchem's own and goes into \ce as written. */
-const CONDITION = /(?:->|<-|<->|<-->|<=>|<=>>|<<=>)\[/;
+const ARROW = '(?:->|<-|<->|<-->|<=>|<=>>|<<=>)';
+const CONDITION = new RegExp(ARROW + '\\[');
+const CONDITIONS = new RegExp('(' + ARROW + ')((?:\\[[^[\\]]*\\]){1,2})', 'g');
 
 /* A chemical formula given in any of the ways a learner may have it, for
    a card: typed as mhchem reads it, H2SO4, Fe^3+ or CuSO4.5H2O, in the

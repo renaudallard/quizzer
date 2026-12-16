@@ -286,7 +286,8 @@ A caret or an underscore takes a group in brackets or braces, or else a
 number, a single letter with no letter or digit after it, and a closing
 charge sign, also before a state, a comma, or a slash that a capital follows,
 as in `Cu^2+(s)` or `Cu^2+/Cu`, so `is_set`, `e^xy` and the sign of
-`10^3+/-5` stay as they are, while `e^(xy)` gives eˣʸ. Unicode has no superscript or subscript form of some letters,
+`10^3+/-5` stay as they are, while `e^(xy)` gives eˣʸ. Unicode has no
+superscript or subscript form of some letters,
 such as q, and of signs such as `/`: those stay as typed, `x^q` or
 `x^(1/2)`, which the grading reads just as well. The title and the
 description are never changed, and neither is a LaTeX document pasted in the
@@ -553,10 +554,12 @@ are its index and a final sign is the charge, as mhchem draws them:
 `$\ce{Fe3+}$` reads `Fe₃⁺`, so write `$\ce{Fe^3+}$` for the iron ion. A state,
 `(aq)`, `(s)`, `(l)` or `(g)`, may follow the charge: `$\ce{Cu^2+(aq)}$` reads
 `Cu²⁺(aq)`, and so does `$\ce{Cu^{2+}_{(aq)}}$`, its state lowered. So may
-a slash, a comma, a semicolon or a closing bracket, as mhchem draws them: `$\ce{Cu^2+/Cu}$` reads `Cu²⁺/Cu` and `$\ce{[H+]}$`
+a slash, a comma, a semicolon or a closing bracket, as mhchem draws them:
+`$\ce{Cu^2+/Cu}$` reads `Cu²⁺/Cu` and `$\ce{[H+]}$`
 `[H⁺]`, but a minus before a round bracket is a bond, as in `$\ce{(OH-)}$`.
 The condition over an arrow is read too, so `$\ce{A ->[\Delta] B}$` reads
-`A →[Δ] B`. A point between digits at the start of a formula is a decimal point:
+`A →[Δ] B` and `->[\text{T = 300 K}]` reads `→[T = 300 K]`. A point between
+digits at the start of a formula is a decimal point:
 `$\ce{0.5 O2}$` reads `0.5 O₂` and `$\ce{CaSO4.0.5H2O}$` `CaSO₄·0.5H₂O`. A
 nuclide starts with its numbers, braced or not: `$\ce{^14_6C}$` reads `¹⁴₆C`.
 An answer may also be typed in LaTeX, with or without its dollars:
@@ -567,8 +570,8 @@ molecular formula, in Hill order: carbon, then hydrogen, then the other
 elements alphabetically, or all of them alphabetically when there is no
 carbon, so `$\chemfig{H-Cl}$` reads `ClH`. Its elements may be typed in any
 order and any case, with their counts, so `HCl`, `NH3` and `CH3CH2OH` are
-right for the molecules drawn, though not with brackets. An empty vertex is a carbon with the hydrogens its
-four bonds leave room for, a vertex of a ring with a circle sharing one
+right for the molecules drawn, though not with brackets. An empty vertex is
+a carbon with the hydrogens its four bonds leave room for, a vertex of a ring with a circle sharing one
 more unless a double bond is written there, and a labelled atom counts as
 written, its charge aside, so a drawn ion is typed without its charge,
 `NH4` for `$\chemfig{NH_4^+}$`, and `C2H6O` is right for
