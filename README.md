@@ -351,7 +351,8 @@ rings `*6(…)`, fused rings and rings with a circle `**6(…)`, hooks `?` that
 join distant atoms, `draw=none` for a bond left undrawn, and the
 `angle increment` option. Groups of atoms are cut into atoms as chemfig
 cuts them, `|` included, and may hold indices, charges, `\oplus`,
-`\ominus`, Greek letters and `\phantom`. The drawing is an SVG in the
+`\ominus`, Greek letters and `\phantom`, which keeps its room but is
+drawn and read as nothing, in a formula too. The drawing is an SVG in the
 colour of the text, sized with it and shrunk to fit a narrow side, and needs
 no KaTeX. Code chemfig has but this does not, such as `\charge`, `\lewis`,
 `\chemabove`, submolecules with `!` or `\setchemfig`, shows in red, as a

@@ -365,6 +365,11 @@ async function run() {
       && !chemfig.layout('\\chemfig{{\\alpha}-H_{\\mathrm{2}}}').error, 'commande non prise en charge entre accolades');
     assert(text.textKey('**Éthanol** $\\chemfig{-[:30]-[:-30]OH}$') === text.textKey('éthanol $\\chemfig{-[:30]-[:-30]OH}$'), 'gras autour d’une molécule');
     assert(text.plain('$\\chemfig{\\alpha-\\beta}$') === 'α β' && text.grade('e-', '$\\chemfig{e^-}$').verdict === 'correct', 'molécule sans élément');
+    /* \phantom draws nothing, and reads as nothing. */
+    assert(text.plain('$\\chemfig{\\phantom{X}}$') === '' && text.plain('$\\chemfig{\\phantom{X}-\\alpha}$') === 'α'
+      && text.plain('$a\\phantom{b}c$') === 'ac', 'fantôme lu');
+    const ghost = cardText('$\\chemfig{\\phantom{X}-O-H\\phantom{2}}$').querySelectorAll('text');
+    assert([...ghost].map((node) => node.textContent).join(' ') === 'O H', 'fantôme dessiné: ' + [...ghost].map((node) => node.textContent).join(' '));
     return formulas.length + ' molécules';
   });
 

@@ -280,6 +280,8 @@ const LATEX_DROP = new Set(['big', 'Big', 'bigg', 'Bigg', 'bigl', 'bigr', 'Bigl'
 const LATEX_CONTENT = new Set(['text', 'textrm', 'textit', 'textbf', 'textnormal', 'mathrm', 'mathit',
   'mathbf', 'mathsf', 'mathtt', 'mathcal', 'boldsymbol', 'operatorname', 'mbox', 'vec', 'overline',
   'underline', 'hat', 'bar', 'tilde', 'dot', 'ddot', 'widehat', 'overrightarrow', 'pu']);
+/* What is drawn as nothing reads as nothing. */
+const LATEX_HIDDEN = new Set(['phantom', 'hphantom', 'vphantom']);
 const LATEX_FRACTIONS = new Set(['frac', 'dfrac', 'tfrac', 'cfrac']);
 const DOUBLE_STRUCK = { N: 'ℕ', Z: 'ℤ', Q: 'ℚ', R: 'ℝ', C: 'ℂ' };
 
@@ -323,6 +325,10 @@ function latex(tex, depth = 0) {
     if (Object.hasOwn(LATEX, name)) return LATEX[name];
     if (LATEX_SPACE.has(name)) return ' ';
     if (LATEX_DROP.has(name)) return '';
+    if (LATEX_HIDDEN.has(name)) {
+      raw();
+      return '';
+    }
     if (name === 'left' || name === 'right') {
       if (tex[at] === '.') at++;
       return '';
@@ -359,9 +365,9 @@ function latex(tex, depth = 0) {
       const source = tex.slice(begin, at);
       const formula = molecularFormula(source);
       if (formula) return formula;
-      /* With no element in it, a molecule reads as its labels. */
-      const labels = formula === '' ? latex(atomLabels(source), level + 1).trim() : '';
-      return labels || code;
+      /* With no element in it, a molecule reads as its labels, and as
+         nothing when none of them shows. */
+      return formula === '' ? latex(atomLabels(source), level + 1).trim() : code;
     }
     return name;
   }

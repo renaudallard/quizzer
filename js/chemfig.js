@@ -191,7 +191,7 @@ function parse(code, step) {
     atomCount += list.length;
     if (atomCount > MAX_ATOMS) fail('too many atoms');
     const made = {
-      atoms: list.map((raw) => ({ raw, w: width(raw), hidden: /^\\phantom\{/.test(raw) })),
+      atoms: list.map((raw) => ({ raw, w: width(raw) })),
       empty: !atoms.length, x, y, ref: Math.min(ref, list.length - 1), arrival: undefined, aromatic: false,
     };
     nodes.push(made);
@@ -538,7 +538,7 @@ export function layout(tex) {
   const atoms = [];
   for (const made of nodes) {
     made.atoms.forEach((atom, i) => {
-      if (!made.empty) atoms.push({ ...centre(made, i), raw: atom.raw, w: atom.w, hidden: atom.hidden });
+      if (!made.empty) atoms.push({ ...centre(made, i), raw: atom.raw, w: atom.w });
     });
   }
   const lines = [];

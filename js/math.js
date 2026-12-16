@@ -158,8 +158,10 @@ function molecule({ tex, display, raw }) {
   for (const atom of drawn.atoms) {
     reach(atom.x - atom.w / 2, atom.y + 0.5);
     reach(atom.x + atom.w / 2, atom.y - 0.5);
-    if (atom.hidden) continue;
-    shapes.push(svg('text', { x: atom.x * UNIT, y: (-atom.y + 0.35) * UNIT }, plain('$' + atom.raw + '$')));
+    /* An atom that reads as nothing, as \phantom{X}, takes its room but
+       is not drawn. */
+    const label = plain('$' + atom.raw + '$');
+    if (label) shapes.push(svg('text', { x: atom.x * UNIT, y: (-atom.y + 0.35) * UNIT }, label));
   }
   if (!shapes.length) reach(0, 0, ATOM_SEP / 4);
   const pad = 0.15;
