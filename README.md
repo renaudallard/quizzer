@@ -825,7 +825,9 @@ the storage figure in the settings counts it.
   it has none, as in `1er`, `--`, `---` and the TeX quotes become dashes and
   quotes, siunitx's `\SI{3}{\mole\per\litre}` or `\qty` and `\si` or `\unit`
   give `3 mol/L` and their unit, `\num{6.02e23}` gives `6.02×10²³`,
-  `\num{3.0 +- 0.1}` gives `3.0 ± 0.1` and `\num{2x3}` gives `2 × 3`,
+  `\num{3.0 +- 0.1}` gives `3.0 ± 0.1`, `\num{2x3}` gives `2 × 3` and
+  `\num{.5}` gives `0.5`, `\of{Hg}` gives `(Hg)` after its unit, a `\ce`
+  formula in a unit is written as text,
   `\SIrange`, `\SIlist` and `\ang` give `1–2 m`, `1 m, 2 m` and `90°`, with
   the usual prefixes, units and short forms such as `\kg`, and `\per`,
   `\squared`, `\cubic`, `\tothe`, `\pm` or `\times` read, `\text{…}` read

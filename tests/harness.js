@@ -350,7 +350,8 @@ async function run() {
         ['\\SI{2}{\\femto\\second}', '2 fs'], ['\\SI{3}{\\mole\\per\\day}', '3 mol/d'], ['\\SI{2}{\\milli\\furlong\\cubed}', '2 mfurlong³'],
         ['\\SI{3}{\\mole\\per}', '3 mol'], ['\\SI{6}{\\text{entités}\\per\\mole}', '6 entités/mol'], ['\\SI{1}{\\highlight{red}\\metre}', '1 m'],
         ["\\SI{6.02e23}{entit\\'es}", '6.02×10²³ entités'], ["\\SI{6}{entit\\'es\\per\\mole}", '6 entités/mol'], ['\\SI{1}{\\oe uf\\per\\day}', '1 œuf/d'],
-        ['\\SI{2}{\\l}', '2 L'], ['\\num{3.0 +- 0.1}', '3.0 ± 0.1'], ['\\num{2x3}', '2 × 3'], ['\\num{e3}', '10³'], ['\\SI{5}{\\$}', '5 \\$'], ['\\si{J.mol^{-1}.K^{-1}}', 'J·mol⁻¹·K⁻¹']]) {
+        ['\\SI{2}{\\l}', '2 L'], ['\\num{3.0 +- 0.1}', '3.0 ± 0.1'], ['\\num{2x3}', '2 × 3'], ['\\num{e3}', '10³'], ['\\SI{5}{\\$}', '5 \\$'],
+        ['\\si{\\milli\\metre\\of{Hg}}', 'mm(Hg)'], ['\\SI{3}{\\gram\\of{\\ce{H2O}}}', '3 g(H₂O)'], ['\\SI{3}{\\ce{H2O}}', '3 H₂O'], ['\\num{6.022 140 76 e23}', '6.022 140 76×10²³'], ['\\num{.5}', '0.5'], ['\\si{J.mol^{-1}.K^{-1}}', 'J·mol⁻¹·K⁻¹']]) {
         assert(read(source) === line, source + ' donne ' + read(source));
       }
       /* A run of spaces after a caret is no reason to read slowly. */

@@ -235,13 +235,16 @@ const POWERS = { squared: '²', cubed: '³', square: '²', cubic: '³' };
 const NUMBER_SIGNS = { pm: '±', mp: '∓', times: '×', cdot: '·' };
 
 /* A number of siunitx, 6.02e23 or 6.02 \times 10^{23} written 6.02×10²³,
-   with its short forms: +- for ±, x for × and e3 alone for 10³. */
+   with its short forms: +- for ±, x for × and e3 alone for 10³, and the
+   zero of .5 written. */
 function quantity(source, chemText, depth) {
   const text = source.replace(/\\(pm|mp|times|cdot)(?![a-zA-Z])/g, (found, name) => ' ' + NUMBER_SIGNS[name] + ' ')
     .replace(/\+-|-\+/g, (found) => ' ' + (found === '+-' ? '±' : '∓') + ' ')
     .replace(/(\d)\s*x\s*(?=\d)/g, '$1 × ')
     .replace(/^\s*[eE]\+?(-?\d+)/, '10^$1')
-    .replace(/(\d)[eE]\+?(-?\d+)/g, (found, digit, power) => digit + '×10^' + power)
+    .replace(/(\d)\s*[eE]\+?(-?\d+)/g, (found, digit, power) => digit + '×10^' + power)
+    /* A number that starts with its point has its zero, as siunitx prints it. */
+    .replace(/(?=[.,]\d)(?<!\d\s*)/g, '0')
     .replace(/\^\s*(?:\{\s*)?([-+]?\d+)\s*\}?/g, (found, power) => raised('^', power));
   return cardText(text, chemText, depth).replace(/\s+/g, ' ').trim();
 }
@@ -277,7 +280,8 @@ function units(written, chemText, depth) {
     else out += raise;
     inverted = false;
   };
-  for (const [, name, argument, literal] of source.matchAll(/\\([a-zA-Z]+)(?:\s*\{([^{}]*)\})?|([^\\]+)/g)) {
+  /* An argument may hold one group of braces, as in \of{\ce{H2O}}. */
+  for (const [, name, argument, literal] of source.matchAll(/\\([a-zA-Z]+)(?:\s*\{((?:[^{}]|\{[^{}]*\})*)\})?|([^\\]+)/g)) {
     if (literal !== undefined) {
       /* Written among the commands, a power or a slash is one, as in
          \metre^{2} or \metre/\second. */
@@ -304,9 +308,15 @@ function units(written, chemText, depth) {
       prefix += PREFIXES[name];
     } else if (Object.hasOwn(UNITS, name)) {
       add(UNITS[name]);
-    } else if (name === 'text' || name === 'mathrm') {
-      const written = literalUnit(cardText(argument ?? '', chemText, depth)).trim();
+    } else if (name === 'text' || name === 'mathrm' || name === 'ce') {
+      /* A formula of \ce in a unit is written as text, as in \gram\of{\ce{H2O}}. */
+      const source = name === 'ce' ? '\\ce{' + (argument ?? '') + '}' : argument ?? '';
+      const written = literalUnit(cardText(source, true, depth)).trim();
       if (written) add(written);
+    } else if (name === 'of') {
+      /* A qualifier goes in brackets after its unit, as mm(Hg). */
+      const written = cardText(argument ?? '', true, depth).trim();
+      if (written) out += '(' + written + ')';
     } else if (!UNIT_LOOKS.has(name)) {
       add(name);
     }
