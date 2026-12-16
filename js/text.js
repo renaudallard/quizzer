@@ -432,8 +432,9 @@ function latex(tex, depth = 0) {
 /* Chemistry as mhchem writes it in \ce{}: the digits after an element or a
    bracket are its index, a final sign or a caret starts the charge, as in
    SO4^2- or NO3-, a point joins a hydrate, and ^ or v alone is a gas given
-   off or a precipitate, before a comma too. A slash, a comma or a
-   semicolon ends a formula, as in Cu^2+/Cu, and # is a triple bond. */
+   off or a precipitate, before a comma too. A slash, a comma, a
+   semicolon or a bar ends a formula, as in Cu^2+/Cu or Zn|Zn^2+, and # is
+   a triple bond. */
 const CHEMISTRY_SIGNS = { '->': '→', '<-': '←', '<->': '↔', '<-->': '⇄', '<=>': '⇌', '<=>>': '⇌', '<<=>': '⇋', '^': '↑', v: '↓' };
 
 /* The parts of a hydrate, joined by a point or a star. A part may start
@@ -471,7 +472,7 @@ function chemistry(source) {
     .replace(/\\[a-zA-Z]+(?:\{[^{}]*\})*/g, (command) => latex(command))
     .trim().split(/\s+/)
     .map((part) => (Object.hasOwn(CHEMISTRY_SIGNS, part) ? CHEMISTRY_SIGNS[part]
-      : part.split(/([/,;])/).map((piece, i) => (i % 2 ? piece
+      : part.split(/([/,;|])/).map((piece, i) => (i % 2 ? piece
         : piece === '^' || piece === 'v' ? CHEMISTRY_SIGNS[piece] : hydrate(piece).map(molecule).join('·'))).join('')))
     .join(' ')
     .replaceAll(HELD, () => held[next++]);
