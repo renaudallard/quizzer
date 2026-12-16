@@ -296,6 +296,12 @@ async function run() {
       const read = (tex) => io.parseCards('\\begin{description}\\item[a] ' + tex + '\\end{description}')[0].def;
       assert(read('\\SI{3}{mol} et \\si{\\mole\\per\\litre}') === '3 mol et mol/L' && read('\\qty{9.81}{\\metre\\per\\second\\squared}') === '9.81 m/s²'
         && read('\\SI{1}{\\cubic\\centi\\metre}') === '1 cm³' && read('\\si{\\newton\\metre}') === 'N·m', 'unités de siunitx');
+      for (const [source, line] of [['\\SI{5}{\\kilogram}', '5 kg'], ['\\SI{9.81 \\pm 0.01}{\\metre}', '9.81 ± 0.01 m'], ['\\num{6.02e23}', '6.02×10²³'],
+        ['\\SI{6.02 \\times 10^{23}}{\\per\\mole}', '6.02 × 10²³ mol⁻¹'], ['\\SIrange{1}{2}{\\metre}', '1–2 m'], ['\\SIlist{1;2}{\\metre}', '1 m, 2 m'],
+        ['\\SI{3}{\\metre\\tothe{4}}', '3 m⁴'], ['\\SI{3}{\\gram\\per\\mol}', '3 g/mol'], ['\\si{\\kilo m}', 'km'], ['\\ang{90}', '90°'],
+        ['\\SI{2}{\\per\\square\\metre}', '2 m⁻²']]) {
+        assert(read(source) === line, source + ' donne ' + read(source));
+      }
       assert(read('x%\n\ny') === 'x\ny' && read('x%\n  \n y') === 'x\ny' && read('hydro%\n  gen') === 'hydrogen'
         && read('x\n% c\n\ny') === 'x\ny' && read('x\n% c\ny') === 'x y', 'commentaire avant une ligne vide');
     }

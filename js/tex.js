@@ -198,41 +198,99 @@ const MARKS = { textbf: '**', emph: '*', textit: '*', textsl: '*' };
    brackets aside. A group after them is text again, as in \emph{a} {b}
    or \color{red}{cat}. A command not listed takes one. */
 const ARITY = { textcolor: 2, colorbox: 2, href: 2, setlength: 2, rule: 2, parbox: 2, raisebox: 2, multicolumn: 3, multirow: 3,
-  SI: 2, qty: 2 };
+  SI: 2, qty: 2, SIlist: 2, qtylist: 2, SIrange: 3, qtyrange: 3, numrange: 2 };
 /* The units of siunitx, as \SI{3}{\mole\per\litre} or \qty{3}{\mole}
-   reads 3 mol/L. Other unit commands are dropped. */
+   reads 3 mol/L, with their short forms, as \kg. Other unit commands are
+   dropped. */
 const UNITS = {
-  metre: 'm', meter: 'm', gram: 'g', second: 's', mole: 'mol', litre: 'L', liter: 'L', kelvin: 'K',
-  celsius: '°C', degreeCelsius: '°C', joule: 'J', pascal: 'Pa', newton: 'N', watt: 'W', volt: 'V',
-  ampere: 'A', hertz: 'Hz', coulomb: 'C', ohm: 'Ω', molar: 'M', bar: 'bar', hour: 'h', minute: 'min',
-  percent: '%', degree: '°', electronvolt: 'eV', dalton: 'Da', tonne: 't',
+  metre: 'm', meter: 'm', gram: 'g', kilogram: 'kg', second: 's', mole: 'mol', litre: 'L', liter: 'L',
+  kelvin: 'K', celsius: '°C', degreeCelsius: '°C', joule: 'J', pascal: 'Pa', newton: 'N', watt: 'W',
+  volt: 'V', ampere: 'A', hertz: 'Hz', coulomb: 'C', ohm: 'Ω', molar: 'M', bar: 'bar', hour: 'h',
+  minute: 'min', percent: '%', degree: '°', electronvolt: 'eV', dalton: 'Da', tonne: 't',
+  kg: 'kg', g: 'g', mg: 'mg', mol: 'mol', mmol: 'mmol', L: 'L', mL: 'mL', m: 'm', cm: 'cm', mm: 'mm',
+  km: 'km', s: 's', ms: 'ms', K: 'K', J: 'J', kJ: 'kJ', Pa: 'Pa', kPa: 'kPa', hPa: 'hPa', Hz: 'Hz',
+  N: 'N', V: 'V', W: 'W', A: 'A',
 };
 const PREFIXES = { giga: 'G', mega: 'M', kilo: 'k', hecto: 'h', deci: 'd', centi: 'c', milli: 'm', micro: 'µ', nano: 'n', pico: 'p' };
 const POWERS = { squared: '²', cubed: '³', square: '²', cubic: '³' };
+/* The signs of a number in siunitx, as in \num{9.81 \pm 0.01}. */
+const NUMBER_SIGNS = { pm: '±', mp: '∓', times: '×', cdot: '·' };
+
+/* A number of siunitx, 6.02e23 or 6.02 \times 10^{23} written 6.02×10²³. */
+function quantity(source, chemText, depth) {
+  const text = source.replace(/\\(pm|mp|times|cdot)(?![a-zA-Z])/g, (found, name) => ' ' + NUMBER_SIGNS[name] + ' ')
+    .replace(/(\d)[eE]([-+]?\d+)/g, (found, digit, power) => digit + '×10^' + power)
+    .replace(/\^\s*\{?\s*([-+]?\d+)\s*\}?/g, (found, power) => raised('^', power));
+  return cardText(text, chemText, depth).replace(/\s+/g, ' ').trim();
+}
 
 function units(source, chemText, depth) {
   if (!source.includes('\\')) return cardText(source, chemText, depth);
   let out = '';
   let joined = true;
   let power = '';
-  for (const [, name] of source.matchAll(/\\([a-zA-Z]+)/g)) {
-    if (name === 'per') {
-      out += '/';
+  /* A unit that starts with \per is an inverse, as mol⁻¹ or m⁻². */
+  let inverse = false;
+  let inverted = false;
+  const add = (unit) => {
+    out += (joined ? '' : '·') + unit + (inverse ? '⁻' + (power || '¹') : power);
+    joined = false;
+    inverted = inverse;
+    inverse = false;
+    power = '';
+  };
+  const after = (raise) => {
+    if (inverted && out.endsWith('⁻¹')) out = out.slice(0, -1) + raise;
+    else out += raise;
+    inverted = false;
+  };
+  for (const [, name, argument, literal] of source.matchAll(/\\([a-zA-Z]+)(?:\s*\{([^{}]*)\})?|([^\\]+)/g)) {
+    if (literal !== undefined) {
+      const letters = literal.replace(/[\s{}]+/g, '');
+      if (letters) add(letters.replace(/\./g, '·'));
+    } else if (name === 'per') {
+      if (out) out += '/';
+      else inverse = true;
       joined = true;
     } else if (name === 'squared' || name === 'cubed') {
-      out += POWERS[name];
+      after(POWERS[name]);
     } else if (name === 'square' || name === 'cubic') {
       power = POWERS[name];
-    } else if (Object.hasOwn(PREFIXES, name) || Object.hasOwn(UNITS, name)) {
-      out += (joined ? '' : '·') + (PREFIXES[name] ?? UNITS[name]);
-      joined = Object.hasOwn(PREFIXES, name);
-      if (!joined) {
-        out += power;
-        power = '';
-      }
+    } else if (name === 'tothe' || name === 'raiseto') {
+      const raise = raised('^', argument ?? '');
+      if (name === 'tothe') after(raise);
+      else power = raise;
+    } else if (Object.hasOwn(PREFIXES, name)) {
+      out += (joined ? '' : '·') + PREFIXES[name];
+      joined = true;
+    } else if (Object.hasOwn(UNITS, name)) {
+      add(UNITS[name]);
     }
   }
   return out;
+}
+
+/* What a siunitx command gives, or null for any other command: \SI{3}{\gram}
+   gives 3 g, \SIrange{1}{2}{\metre} 1–2 m, \SIlist{1;2}{\metre} 1 m, 2 m
+   and \ang{90} 90°. */
+function siunitx(name, args, chemText, depth) {
+  const number = (source) => quantity(source, chemText, depth);
+  const unit = (source) => units(source, chemText, depth);
+  const withUnit = (value, source) => {
+    const written = unit(source);
+    return written ? value + ' ' + written : value;
+  };
+  if (name === 'num') return number(args[0]);
+  if (name === 'si' || name === 'unit') return unit(args[0]);
+  if (name === 'SI' || name === 'qty') return args.length > 1 ? withUnit(number(args[0]), args[1]) : number(args[0]);
+  if (name === 'numrange') return number(args[0]) + '–' + number(args[1] ?? '');
+  if (name === 'SIrange' || name === 'qtyrange') return withUnit(number(args[0]) + '–' + number(args[1] ?? ''), args[2] ?? '');
+  if (name === 'numlist') return args[0].split(';').map(number).join(', ');
+  if (name === 'SIlist' || name === 'qtylist') return args[0].split(';').map((value) => withUnit(number(value), args[1] ?? '')).join(', ');
+  if (name === 'ang') {
+    return args[0].split(';').map((value, i) => (value.trim() ? number(value) + ['°', '′', '″'][i] : '')).join('');
+  }
+  return null;
 }
 /* Commands with a starred form, which is read as the command: after any
    other command a star is text, as in \textbackslash*. */
@@ -505,9 +563,9 @@ function cardText(source, chemText, depth = 0) {
         continue;
       }
       if (DROPPED.has(name) || !args.length) continue;
-      if (name === 'SI' || name === 'qty' || name === 'si' || name === 'unit') {
-        const unit = units(args[args.length - 1], chemText, depth + 1);
-        emit(args.length > 1 ? cardText(args[0], chemText, depth + 1) + (unit ? ' ' + unit : '') : unit, at);
+      const measure = siunitx(name, args, chemText, depth + 1);
+      if (measure !== null) {
+        emit(measure, at);
         continue;
       }
       /* The last argument is the text, as in \textcolor{red}{word} or

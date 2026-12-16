@@ -794,8 +794,11 @@ the storage figure in the settings counts it.
   or lowered signs Unicode has, as in `CO₂` or `XIXᵉ`, or plain letters where
   it has none, as in `1er`, `--`, `---` and the TeX quotes become dashes and
   quotes, siunitx's `\SI{3}{\mole\per\litre}` or `\qty` and `\si` or `\unit`
-  give `3 mol/L` and their unit, the usual prefixes and units and `\per`,
-  `\squared` or `\cubic` read, other unit commands dropped,
+  give `3 mol/L` and their unit, `\num{6.02e23}` gives `6.02×10²³`,
+  `\SIrange`, `\SIlist` and `\ang` give `1–2 m`, `1 m, 2 m` and `90°`, with
+  the usual prefixes, units and short forms such as `\kg`, and `\per`,
+  `\squared`, `\cubic`, `\tothe`, `\pm` or `\times` read, other unit
+  commands dropped,
   `\multicolumn` and other commands give their last argument, and
   `\label`, `\cite`, `\footnote`, colours and vertical spacing are dropped,
   `\quad` and `\hspace` give a space. Math stays LaTeX between dollars,
