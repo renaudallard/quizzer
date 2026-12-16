@@ -382,9 +382,11 @@ async function run() {
       assert(text.grade(typed, '$\\chemfig{' + molecule + '}$').verdict === verdict, typed + ' pour ' + molecule);
     }
     for (const size of [10, 20, 40]) {
-      const begin = performance.now();
-      text.grade('cs'.repeat(size / 2), '$\\chemfig{' + 'C-S-Cs-'.repeat(20) + 'C}$');
-      assert(performance.now() - begin < 500, 'éléments lus en ' + (performance.now() - begin) + ' ms');
+      for (const typed of ['cs'.repeat(size / 2), 'a'.repeat(size - 1) + '!']) {
+        const begin = performance.now();
+        text.grade(typed, '$\\chemfig{' + 'C-S-Cs-'.repeat(20) + 'C}$');
+        assert(performance.now() - begin < 500, 'éléments lus en ' + (performance.now() - begin) + ' ms');
+      }
     }
     assert(text.textKey('$\\chemfig{-[:30]-[:-30]OH}$') !== text.textKey('$\\chemfig{H_3C-O-CH_3}$'), 'isomères confondus');
     assert(text.textKey('Éthanol: $\\chemfig{-[:30]-[:-30]OH}$') === text.textKey('éthanol $\\chemfig{-[:30]-[:-30]OH}$'), 'casse autour d’une molécule');

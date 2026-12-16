@@ -658,7 +658,7 @@ const MAX_ELEMENTS_TEXT = 40;
    elements and their counts is tried, once for each count reached. */
 export function sameElements(text, counts) {
   const value = String(text).normalize('NFKC').toLowerCase().replace(/[\s_]+/g, '');
-  if (value.length > MAX_ELEMENTS_TEXT || !/^(?:[a-z]+\d*)+$/.test(value)) return false;
+  if (value.length > MAX_ELEMENTS_TEXT || !/^[a-z][a-z\d]*$/.test(value)) return false;
   const want = new Map([...counts].map(([symbol, n]) => [symbol.toLowerCase(), n]));
   const have = new Map();
   const tried = new Set();
