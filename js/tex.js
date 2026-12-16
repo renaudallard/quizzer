@@ -235,14 +235,15 @@ const POWERS = { squared: '²', cubed: '³', square: '²', cubic: '³' };
 const NUMBER_SIGNS = { pm: '±', mp: '∓', times: '×', cdot: '·' };
 
 /* A number of siunitx, 6.02e23 or 6.02 \times 10^{23} written 6.02×10²³,
-   with its short forms: +- for ±, x for × and e3 alone for 10³, and the
+   with its short forms: +- for ±, x for × and e3 alone for 10³, an
+   uncertainty in brackets before its exponent, as in 1.23(4)e5, and the
    zero of .5 written. */
 function quantity(source, chemText, depth) {
   const text = source.replace(/\\(pm|mp|times|cdot)(?![a-zA-Z])/g, (found, name) => ' ' + NUMBER_SIGNS[name] + ' ')
     .replace(/\+-|-\+/g, (found) => ' ' + (found === '+-' ? '±' : '∓') + ' ')
     .replace(/(\d)\s*x\s*(?=\d)/g, '$1 × ')
-    .replace(/^\s*[eE]\+?(-?\d+)/, '10^$1')
-    .replace(/(\d)\s*[eE]\+?(-?\d+)/g, (found, digit, power) => digit + '×10^' + power)
+    .replace(/^(\s*[-+−]?)\s*[eE]\+?(-?\d+)/, '$110^$2')
+    .replace(/([\d)])\s*[eE]\+?(-?\d+)/g, (found, digit, power) => digit + '×10^' + power)
     /* A number that starts with its point has its zero, as siunitx prints it. */
     .replace(/(?=[.,]\d)(?<!\d\s*)/g, '0')
     .replace(/\^\s*(?:\{\s*)?([-+]?\d+)\s*\}?/g, (found, power) => raised('^', power));
