@@ -451,17 +451,30 @@ function hydrate(piece) {
   }
 }
 
+/* Stands for a condition held aside while its formula is read. */
+const HELD = '\uE000';
+
 function chemistry(source) {
-  /* The conditions over and under an arrow may be LaTeX, as \Delta in
-     ->[\Delta], and hold spaces, as in ->[\text{T = 300 K}]: they are
-     read before the formula is cut at its spaces. */
-  return source.replace(CONDITIONS, (found, arrow, conditions) => arrow.replace('<=>>', '<=>')
-    + conditions.replace(/\[([^[\]]*)\]/g, (held, inner) => (inner.includes('\\') ? '[' + latex(inner).trim() + ']' : held)))
+  /* A condition over or under an arrow that holds LaTeX, as ->[\Delta]
+     or ->[\text{cat. Pt}], stays as LaTeX reads it, its spaces and its
+     points included: it is held aside while the formula is cut. */
+  const held = [];
+  let next = 0;
+  return source.replaceAll(HELD, '')
+    .replace(CONDITIONS, (found, arrow, conditions) => arrow.replace('<=>>', '<=>')
+      + conditions.replace(/\[([^[\]]*)\]/g, (kept, inner) => {
+        if (!inner.includes('\\')) return kept;
+        held.push(latex(inner).trim());
+        return '[' + HELD + ']';
+      }))
+    /* Elsewhere a command stands for its sign, as \alpha in ^4_2\alpha. */
+    .replace(/\\[a-zA-Z]+(?:\{[^{}]*\})*/g, (command) => latex(command))
     .trim().split(/\s+/)
     .map((part) => (Object.hasOwn(CHEMISTRY_SIGNS, part) ? CHEMISTRY_SIGNS[part]
       : part.split(/([/,;])/).map((piece, i) => (i % 2 ? piece
         : piece === '^' || piece === 'v' ? CHEMISTRY_SIGNS[piece] : hydrate(piece).map(molecule).join('·'))).join('')))
-    .join(' ');
+    .join(' ')
+    .replaceAll(HELD, () => held[next++]);
 }
 
 const STATE_END = new RegExp(STATE + '$');

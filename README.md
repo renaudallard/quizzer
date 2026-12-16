@@ -562,8 +562,9 @@ a slash, a comma, a semicolon or a closing bracket, as mhchem draws them:
 `$\ce{Cu^2+/Cu}$` reads `Cu²⁺/Cu` and `$\ce{[H+]}$`
 `[H⁺]`, but a minus before a round bracket is a bond, as in `$\ce{(OH-)}$`.
 The condition over an arrow is read too, so `$\ce{A ->[\Delta] B}$` reads
-`A →[Δ] B` and `->[\text{T = 300 K}]` reads `→[T = 300 K]`. A point between
-digits at the start of a formula is a decimal point:
+`A →[Δ] B` and `->[\text{T = 300 K}]` reads `→[T = 300 K]`. A command
+elsewhere stands for its sign, as in `$\ce{^4_2\alpha}$`, read `⁴₂α`. A point
+between digits at the start of a formula is a decimal point:
 `$\ce{0.5 O2}$` reads `0.5 O₂` and `$\ce{CaSO4.0.5H2O}$` `CaSO₄·0.5H₂O`. A
 nuclide starts with its numbers, braced or not: `$\ce{^14_6C}$` reads `¹⁴₆C`,
 for which `^14_6C` and `_6^14C` are both right.
