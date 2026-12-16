@@ -487,11 +487,11 @@ or `exp` counting as one letter, keeps its brackets, minus signs and primes:
 `2x+1` is wrong for `2(x+1)`, `xy` is wrong for `x-y`, `sin(x)` is wrong for
 `-sin(x)` and `u/u` is wrong for `u'/u`. Only case, spaces and a decimal
 comma are overlooked, and there is no typo allowance, since one sign more or
-less makes another formula. A formula beside words, as in `eau / H₂O`,
-`sulfate de cuivre (CuSO₄)` or `acide sulfurique, H₂SO₄`, is not taken whole:
-its alternatives, its items and what a bracket after a space leaves are each
-graded as what they are, so `eau` and `H2O` are both right, while `cos` stays
-wrong for `cos(π/6)`. Superscript letters such as `ˣ` or `ᵐ` count as
+less makes another formula. A chemical name written with its indices beside
+a word, as in `eau / H₂O` or `sulfate de cuivre (CuSO₄)`, does not make the
+answer a formula: it is graded as text, so `eau` and `H2O` are both right,
+and the name alone as a formula. A sign beside it keeps the whole a formula,
+as in `Cu²⁺ / Cu` or `v = d / t (vitesse)`. Superscript letters such as `ˣ` or `ᵐ` count as
 maths signs too, as in `eˣ`, `2ⁿ` or `eⁱᵗ`, unless a word sits beside them,
 as in `XIXᵉ siècle`, or they end an abbreviation: two or more of them, or a
 lone `ᵉ`, after a digit or a capital, as in `1ᵉʳ`, `2ᵉ`, `2ⁿᵈ` or `Mᵐᵉ`. In

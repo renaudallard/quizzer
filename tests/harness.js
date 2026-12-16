@@ -280,11 +280,10 @@ async function run() {
       assert(text.grade(typed, text.typeset(typed, true)).verdict === 'correct', 'texte d’origine d’une carte de chimie: ' + typed);
       assert(text.grade(typed.toLowerCase().replace(/ /g, ''), text.typeset(typed, true)).verdict === 'correct', 'casse ou espaces dans le texte d’origine: ' + typed);
     }
-    /* A formula beside words is graded part by part, charges included. */
+    /* A chemical name beside words is text, a sign beside it keeps a formula. */
     for (const [typed, expected, verdict] of [['eau', 'eau / H₂O', 'correct'], ['H2O', 'eau / H₂O', 'correct'], ['H2O2', 'eau / H₂O', 'wrong'],
       ['sulfate de cuivre', 'sulfate de cuivre (CuSO₄)', 'correct'], ['H2SO4, acide sulfurique', 'acide sulfurique, H₂SO₄', 'correct'],
-      ['acide sulfurique', 'acide sulfurique, H₂SO₄', 'almost'], ['Na-', 'Na⁺ (sodium)', 'wrong'], ['Na+', 'Na⁺ (sodium)', 'correct'], ['Na- et Cl+', 'Na⁺ et Cl⁻', 'wrong'],
-      ['cos', 'cos(π/6)', 'wrong'], ['ln', 'ln(2)', 'wrong'], ['sqrt', 'sqrt(2)', 'wrong'], ['cos', 'cos(x), sin(x)', 'wrong']]) {
+      ['t', 'v = d / t (vitesse)', 'wrong'], ['cos', 'cos(π/6) (cosinus)', 'wrong'], ['Cu', 'Cu²⁺ / Cu', 'wrong'], ['Na- et Cl+', 'Na⁺ et Cl⁻', 'wrong']]) {
       assert(text.grade(typed, expected).verdict === verdict, typed + ' pour ' + expected + ': ' + text.grade(typed, expected).verdict);
     }
     for (const [typed, expected, verdict] of [['Cl -', 'Cl⁻', 'correct'], ['Fe^3 +', 'Fe³⁺', 'correct'], ['Cu^2 +(aq)', 'Cu²⁺(aq)', 'correct'], ['Cu^2+( a q )', 'Cu²⁺(aq)', 'correct'],

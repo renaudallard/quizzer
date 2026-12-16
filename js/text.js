@@ -56,8 +56,19 @@ const ABBREVIATION = /(?<=[\d\p{Lu}])(?:\p{Lm}{2,}|ᵉ)(?!\p{Lm})/gu;
    slash or bracket after it would be tried again from each of its spaces. */
 const SET_APART = /(?<!\s)\s+\/\s*|\/\s+|(?<!\s)\s+\([^()]*\)/g;
 
+/* A chemical name written with its indices beside a word, as in
+   eau / H₂O or sulfate de cuivre (CuSO₄), makes no formula of the text:
+   the name alone is one, and is graded as one. A sign beside it, as in
+   Na⁺ et Cl⁻ or Cu²⁺ / Cu, still makes the whole a formula. */
+const CHEMICAL_NAME = /(?<![\p{L}\d])(?:[A-Z][a-z]?|[()[\]])(?:[A-Z][a-z]?|[()[\]]|[₀-₉])*(?![\p{L}\d₀-₉])/gu;
+
+function withoutChemicalNames(text) {
+  const rest = text.replace(CHEMICAL_NAME, ' ');
+  return /\p{Ll}{2}/u.test(rest) ? rest : text;
+}
+
 export function isMath(text) {
-  const value = String(text).replace(ABBREVIATION, '');
+  const value = withoutChemicalNames(String(text).replace(ABBREVIATION, ''));
   if (MATH_SIGN.test(value)) return true;
   const bare = value.replace(FUNCTION_NAME, 'f');
   const chars = [...bare];
@@ -713,24 +724,13 @@ function listItems(text) {
     .map((item) => item.trim()).filter(Boolean);
 }
 
-/* A formula beside words, as in eau / H₂O, sulfate de cuivre (CuSO₄) or
-   acide sulfurique, H₂SO₄, is no formula as a whole: its alternatives, its
-   items and what a bracket after a space leaves are graded each as what it
-   is, so a charge in it still counts. A function name is no word, so
-   cos(π/6) stays whole. */
-function besideWords(text) {
-  const brackets = [...text.matchAll(/\s\(([^()]*)\)/g)].map((found) => found[1]);
-  return [...splitAlternatives(text), ...listItems(text), ...brackets, text.replace(/\s\([^()]*\)/g, ' ')]
-    .some((part) => /\p{L}{2}/u.test(part.replace(FUNCTION_NAME, ' ')) && !isMath(part));
-}
-
 /* A definition may list alternatives with " / " or ";", and may put an
    optional precision in brackets: "voiture / auto (familier)". The whole
    definition is always accepted as well. A formula is taken whole, since
    its slashes divide and its brackets count. */
 export function acceptedAnswers(definition) {
   const whole = plain(definition).trim();
-  if (isMath(whole) && !besideWords(whole)) return [whole];
+  if (isMath(whole)) return [whole];
   const variants = new Set();
   for (const part of [whole, ...splitAlternatives(whole)]) {
     const trimmed = part.trim();
@@ -858,7 +858,7 @@ function compareText(typed, expected, options) {
 function compareList(typed, expected, options) {
   const items = listItems(expected);
   const parts = listItems(typed);
-  if (items.length < 2 || !parts.length || (isMath(expected) && !besideWords(expected))) return WRONG;
+  if (items.length < 2 || !parts.length || isMath(expected)) return WRONG;
   const found = new Set();
   let exact = true;
   let accent = false;
