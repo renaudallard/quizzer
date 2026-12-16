@@ -258,6 +258,10 @@ async function run() {
     assert(text.grade(list.join(', '), list.join(', ')).verdict === 'correct' && text.grade(list.slice().reverse().join(', '), list.join(', ')).verdict === 'wrong'
       && text.grade(list.slice(0, 40).reverse().join(', '), list.slice(0, 40).join(', ')).verdict === 'correct', 'longues listes');
     assert(performance.now() - listed < 2000, 'deux longues listes corrigées en ' + Math.round(performance.now() - listed) + ' ms');
+    /* Nor two long answers a letter apart. */
+    const apart = performance.now();
+    assert(text.grade('mot '.repeat(8000) + 'x', 'mot '.repeat(8000) + 'y').verdict === 'almost' && text.grade('mot '.repeat(8000), 'mot '.repeat(7990)).verdict === 'wrong', 'longues réponses');
+    assert(performance.now() - apart < 2000, 'deux longues réponses corrigées en ' + Math.round(performance.now() - apart) + ' ms');
     /* Nor a field full of signs that could start a comment or a quote. */
     const signs = performance.now();
     assert(io.parseCards('A' + '#'.repeat(150000) + ',b\nc' + '"'.repeat(150000) + ',d').length === 2, 'longs champs de signes');

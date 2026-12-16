@@ -806,18 +806,29 @@ export function acceptedAnswers(definition) {
   return [...variants];
 }
 
-export function levenshtein(a, b) {
+export function levenshtein(a, b, limit = Infinity) {
   if (a === b) return 0;
+  /* Past limit the distance itself is not needed: only the cells within
+     limit of the diagonal can stay under it, so two long texts cost their
+     length, not its square. */
+  if (Math.abs(a.length - b.length) > limit) return limit + 1;
   if (!a.length) return b.length;
   if (!b.length) return a.length;
   let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
   let curr = new Array(b.length + 1);
   for (let i = 1; i <= a.length; i++) {
-    curr[0] = i;
-    for (let j = 1; j <= b.length; j++) {
+    const from = Math.max(1, i - limit);
+    const to = Math.min(b.length, i + limit);
+    curr[from - 1] = from === 1 ? i : Infinity;
+    let least = curr[from - 1];
+    for (let j = from; j <= to; j++) {
       const cost = a[i - 1] === b[j - 1] ? 0 : 1;
-      curr[j] = Math.min(curr[j - 1] + 1, prev[j] + 1, prev[j - 1] + cost);
+      /* The cell above the last one of a row lies outside the band. */
+      const above = j < i + limit ? prev[j] : Infinity;
+      curr[j] = Math.min(curr[j - 1] + 1, above + 1, prev[j - 1] + cost);
+      if (curr[j] < least) least = curr[j];
     }
+    if (least > limit) return limit + 1;
     [prev, curr] = [curr, prev];
   }
   return prev[b.length];
@@ -898,7 +909,7 @@ function compare(typed, expected, options) {
   /* The allowance follows the expected answer, so padding a short answer
      cannot buy a typo and a long answer keeps its slack. */
   if (typos && !NUMBER.test(loose) && numbers(givenLoose) === numbers(loose)
-    && levenshtein(givenLoose, loose) <= typoBudget(loose.length)) {
+    && levenshtein(givenLoose, loose, typoBudget(loose.length)) <= typoBudget(loose.length)) {
     return { verdict: 'almost', accent: false };
   }
   return WRONG;
