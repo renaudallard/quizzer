@@ -129,7 +129,7 @@ const SOLID_CHARGE = /((?:\p{L}|[)\]])(?:\s*(?:_\s*)?\d|\s*[₀-₉])*)\s*(?:\^\
 /* A formula is compared as written, apart from case, spaces, a decimal
    comma and the signs spelled as they are typed. Brackets around a single
    term after a function name, a caret or an underscore may go, so sin(x)
-   is sin x and x^(2) is x². An index made of digits needs no underscore,
+   is sin x, x^(2) is x² and 10^(-3) is 10⁻³. An index made of digits needs no underscore,
    as in H2O. A star or a point between letters, and a star between
    anything but two digits, is a product that may as well be left out: 2*x
    is 2x and mol.L is mol·L. */
@@ -154,7 +154,7 @@ function formula(text) {
     .replace(/(\p{L})\.(?=\p{L})/gu, '$1*')
     .replace(/\s+/g, '');
   return out.replace(/\*/g, (star, at) => (/\d/.test(out[at - 1] || '') && /\d/.test(out[at + 1] || '') ? star : ''))
-    .replace(/([\^_])\(([\p{L}\d]+)\)/gu, '$1$2')
+    .replace(/([\^_])\(([+-]?[\p{L}\d]+)\)/gu, '$1$2')
     .replace(/_(?=\d)/g, '')
     .replace(FUNCTION_CALL, '$1$2$3');
 }

@@ -512,7 +512,8 @@ out too, so `sin x` is `sin(x)`, and a straight quote `'` stands for the prime
 `′`. An exponent is typed after a caret, letters included, `e^x` for `eˣ`, and
 an index after an underscore, `x_1` or `x1` for `x₁`. One with a sign inside
 goes in brackets: `x^(n-1)` is right for `xⁿ⁻¹`, `x^n-1` is not, and `u_(n+1)`
-is right for `uₙ₊₁`.
+is right for `uₙ₊₁`. A sign that comes first needs none: `10^-3` and `10^(-3)`
+are both right for `10⁻³`.
 
 A sign at the end of a chemical formula is its charge when nothing or another
 operator follows it, or a state, `(aq)` always and `(s)`, `(l)` or `(g)` after
