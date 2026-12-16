@@ -489,8 +489,9 @@ or `exp` counting as one letter, keeps its brackets, minus signs and primes:
 comma are overlooked, and there is no typo allowance, since one sign more or
 less makes another formula. A formula beside words, as in `eau / H₂O`,
 `sulfate de cuivre (CuSO₄)` or `acide sulfurique, H₂SO₄`, is not taken whole:
-its alternatives, its items and what its brackets leave are each graded as
-what they are, so `eau` and `H2O` are both right. Superscript letters such as `ˣ` or `ᵐ` count as
+its alternatives, its items and what a bracket after a space leaves are each
+graded as what they are, so `eau` and `H2O` are both right, while `cos` stays
+wrong for `cos(π/6)`. Superscript letters such as `ˣ` or `ᵐ` count as
 maths signs too, as in `eˣ`, `2ⁿ` or `eⁱᵗ`, unless a word sits beside them,
 as in `XIXᵉ siècle`, or they end an abbreviation: two or more of them, or a
 lone `ᵉ`, after a digit or a capital, as in `1ᵉʳ`, `2ᵉ`, `2ⁿᵈ` or `Mᵐᵉ`. In

@@ -714,12 +714,13 @@ function listItems(text) {
 
 /* A formula beside words, as in eau / H₂O, sulfate de cuivre (CuSO₄) or
    acide sulfurique, H₂SO₄, is no formula as a whole: its alternatives, its
-   items and what its brackets leave are graded each as what it is, so a
-   charge in it still counts. */
+   items and what a bracket after a space leaves are graded each as what it
+   is, so a charge in it still counts. A function name is no word, so
+   cos(π/6) stays whole. */
 function besideWords(text) {
   const brackets = [...text.matchAll(/\s\(([^()]*)\)/g)].map((found) => found[1]);
-  return [...splitAlternatives(text), ...listItems(text), ...brackets, text.replace(/\([^()]*\)/g, ' ')]
-    .some((part) => /\p{L}{2}/u.test(part) && !isMath(part));
+  return [...splitAlternatives(text), ...listItems(text), ...brackets, text.replace(/\s\([^()]*\)/g, ' ')]
+    .some((part) => /\p{L}{2}/u.test(part.replace(FUNCTION_NAME, ' ')) && !isMath(part));
 }
 
 /* A definition may list alternatives with " / " or ";", and may put an
