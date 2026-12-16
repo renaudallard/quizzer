@@ -395,21 +395,28 @@ function latex(tex, depth = 0) {
 /* Chemistry as mhchem writes it in \ce{}: the digits after an element or a
    bracket are its index, a final sign or a caret starts the charge, as in
    SO4^2- or NO3-, a point joins a hydrate, and ^ or v alone is a gas given
-   off or a precipitate. */
+   off or a precipitate. A slash, a comma or a semicolon ends a formula, as
+   in Cu^2+/Cu. */
 const CHEMISTRY_SIGNS = { '->': '→', '<-': '←', '<->': '↔', '<=>': '⇌', '^': '↑', v: '↓' };
 
 function chemistry(source) {
   return source.trim().split(/\s+/)
-    .map((part) => (Object.hasOwn(CHEMISTRY_SIGNS, part) ? CHEMISTRY_SIGNS[part] : part.split(/[.*]/).map(molecule).join('·')))
+    .map((part) => (Object.hasOwn(CHEMISTRY_SIGNS, part) ? CHEMISTRY_SIGNS[part]
+      : part.split(/([/,;])/).map((piece, i) => (i % 2 ? piece : piece.split(/[.*]/).map(molecule).join('·'))).join('')))
     .join(' ');
 }
+
+const STATE_END = new RegExp(STATE + '$');
 
 function molecule(part) {
   const [, count, whole] = part.match(/^(\d*(?:\/\d+)?)(.*)$/);
   /* A state comes after the charge, as in Cu^2+(aq). */
-  const state = (whole.match(new RegExp(STATE + '$')) || [''])[0];
+  const state = (whole.match(STATE_END) || [''])[0];
   const rest = whole.slice(0, whole.length - state.length);
-  let body = rest;
+  /* A bracket may close after a charge, as in [Fe^3+] or (H+)2. mhchem
+     reads a bare minus before a round bracket as a bond, as in (OH-). */
+  let body = rest.replace(/\^\{?(\d*[+-])\}?(?=[)\]])|(?<=[\p{L}\d])(?:\+(?=[)\]])|-(?=\]))/gu,
+    (found, charge) => raise('^', charge ?? found));
   let charge = '';
   /* The charge follows the last caret: looking for it after every caret
      would read the rest of the formula again each time. */
@@ -477,8 +484,8 @@ export function chemicalFormula(source) {
   const text = plain(tex);
   if (!text.trim()) return null;
   /* Text writes a bracket, as in [Cu(NH₃)₄]²⁺, but not a condition over
-     an arrow, a charge inside a bracket, as in [H+], which mhchem raises,
-     nor a group or a command it could not read. */
+     an arrow, a sign before a bracket, as the bond in (OH-), nor a group
+     or a command it could not read. */
   return { tex, text: /[\\{}]|[_^]\(|[→←↔⇌]\[|[+\-−][)\]]/.test(text) ? null : text };
 }
 

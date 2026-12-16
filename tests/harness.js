@@ -292,6 +292,11 @@ async function run() {
     assert(text.grade('V = U oplus W', '$V = U \\oplus W$').verdict === 'correct', 'oplus tapé');
     assert(text.grade('XOR', 'XOR / ⊕').verdict === 'correct', 'texte avec ⊕ pris pour une formule');
     assert(text.grade('SO4^2-', '$\\ce{SO4^2-}$').verdict === 'correct', 'ion écrit avec mhchem');
+    for (const [source, line] of [['Cu^2+/Cu', 'Cu²⁺/Cu'], ['Fe^3+, Fe^2+', 'Fe³⁺, Fe²⁺'], ['H3O+/H2O', 'H₃O⁺/H₂O'], ['[H+][OH-]', '[H⁺][OH⁻]'],
+      ['(H+)2', '(H⁺)₂'], ['[Fe^3+]', '[Fe³⁺]'], ['(OH^-)2', '(OH⁻)₂'], ['(OH-)', '(OH-)'], ['1/2O2', '1/2O₂']]) {
+      assert(text.plain('$\\ce{' + source + '}$') === line, source + ' lu ' + text.plain('$\\ce{' + source + '}$'));
+    }
+    assert(text.grade('Cu^2+/Cu', '$\\ce{Cu^2+/Cu}$').verdict === 'correct', 'charge avant une barre oblique');
     assert(text.textKey('$\\frac{1}{2}$') === text.textKey('½'), 'même invite');
     assert(text.typeset('x^2 et $x^2$') === 'x² et $x^2$', 'le LaTeX ne doit pas changer');
     return cases.length + ' cas';
@@ -384,7 +389,8 @@ async function run() {
       ['\\ce{CH4 + 2O2 ->[\\Delta] CO2}', '$\\ce{CH4 + 2O2 ->[\\Delta] CO2}$', null],
       ['CH4 + 2O2 ->[\\Delta] CO2', '$\\ce{CH4 + 2O2 ->[\\Delta] CO2}$', null], ['A →[Δ] B', '$\\ce{A ->[Δ] B}$', null],
       ['[Cu(NH3)4]^2+', '$\\ce{[Cu(NH3)4]^2+}$', '[Cu(NH₃)₄]²⁺'], ['K4[Fe(CN)6]', '$\\ce{K4[Fe(CN)6]}$', 'K₄[Fe(CN)₆]'],
-      ['[H+]', '$\\ce{[H+]}$', null],
+      ['[H+]', '$\\ce{[H+]}$', '[H⁺]'], ['Cu^2+/Cu', '$\\ce{Cu^2+/Cu}$', 'Cu²⁺/Cu'], ['Na+, Cl-', '$\\ce{Na+, Cl-}$', 'Na⁺, Cl⁻'],
+      ['(OH-)2', '$\\ce{(OH-)2}$', null],
       ['Fe^(3+)', '$\\ce{Fe^{3+}}$', 'Fe³⁺'], ['SO4^(2-)', '$\\ce{SO4^{2-}}$', 'SO₄²⁻'],
       ['Na+(aq)', '$\\ce{Na+(aq)}$', 'Na⁺(aq)'], ['Cu^2+(aq)', '$\\ce{Cu^2+(aq)}$', 'Cu²⁺(aq)'],
       ['\\chemfig{H-O-H}', '$\\chemfig{H-O-H}$', null], ['\\ce{A} + \\ce{B}', '$\\ce{A + B}$', 'A + B'],

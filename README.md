@@ -538,7 +538,9 @@ a charge `^\oplus` as `⊕`. In `\ce{}` the digits after an element or a bracket
 are its index and a final sign is the charge, as mhchem draws them:
 `$\ce{Fe3+}$` reads `Fe₃⁺`, so write `$\ce{Fe^3+}$` for the iron ion. A state,
 `(aq)`, `(s)`, `(l)` or `(g)`, may follow the charge: `$\ce{Cu^2+(aq)}$` reads
-`Cu²⁺(aq)`. An answer may also be typed in LaTeX, with or without its dollars:
+`Cu²⁺(aq)`. So may a slash, a comma, a semicolon or a closing bracket, as
+mhchem draws them: `$\ce{Cu^2+/Cu}$` reads `Cu²⁺/Cu` and `$\ce{[H+]}$`
+`[H⁺]`, but a minus before a round bracket is a bond, as in `$\ce{(OH-)}$`. An answer may also be typed in LaTeX, with or without its dollars:
 `\frac{1}{2}` is right for `1/2`.
 
 A molecule drawn with `\chemfig` is read, graded and read aloud as its
