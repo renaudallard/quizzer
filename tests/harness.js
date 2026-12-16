@@ -379,7 +379,8 @@ async function run() {
     assert(dashed < 3000, dashed + ' traits pour une molécule de 1000 caractères');
     assert(text.grade('C2H6O', '$\\chemfig{-[:30]-[:-30]OH}$').verdict === 'correct', 'formule brute refusée');
     for (const [typed, molecule, verdict] of [['HCl', 'H-Cl', 'correct'], ['hcl', 'H-Cl', 'correct'], ['HCl2', 'H-Cl', 'wrong'], ['NH₃', 'N(-[2]H)(-[6]H)-H', 'correct'],
-      ['NH4', 'N(-[2]H)(-[6]H)-H', 'wrong'], ['CH3CH2OH', '-[:30]-[:-30]OH', 'correct'], ['C2H6O2', '-[:30]-[:-30]OH', 'wrong']]) {
+      ['NH4', 'N(-[2]H)(-[6]H)-H', 'wrong'], ['CH3CH2OH', '-[:30]-[:-30]OH', 'correct'], ['C2H6O2', '-[:30]-[:-30]OH', 'wrong'],
+      ['NH³', 'N(-[2]H)(-[6]H)-H', 'wrong'], ['C2H6OH0', '-[:30]-[:-30]OH', 'wrong'], ['C02H6O', '-[:30]-[:-30]OH', 'wrong'], ['C₂H₆O', '-[:30]-[:-30]OH', 'correct']]) {
       assert(text.grade(typed, '$\\chemfig{' + molecule + '}$').verdict === verdict, typed + ' pour ' + molecule);
     }
     for (const size of [10, 20, 40]) {

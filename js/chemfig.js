@@ -654,10 +654,12 @@ const ELEMENTS = new Set(('H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc
 const MAX_ELEMENTS_TEXT = 40;
 
 /* Whether a typed formula holds the elements of counts, in any order and
-   any case: HCl and hcl for ClH, NH3 for H₃N. Each way of reading it as
+   any case: HCl and hcl for ClH, NH3 or NH₃ for H₃N. A count has no
+   leading zero. Each way of reading it as
    elements and their counts is tried, once for each count reached. */
 export function sameElements(text, counts) {
-  const value = String(text).normalize('NFKC').toLowerCase().replace(/[\s_]+/g, '');
+  const value = String(text).toLowerCase().replace(/[\s_]+/g, '')
+    .replace(/[₀-₉]/g, (digit) => String(digit.charCodeAt(0) - 0x2080));
   if (value.length > MAX_ELEMENTS_TEXT || !/^[a-z][a-z\d]*$/.test(value)) return false;
   const want = new Map([...counts].map(([symbol, n]) => [symbol.toLowerCase(), n]));
   const have = new Map();
@@ -671,6 +673,7 @@ export function sameElements(text, counts) {
       const symbol = value.slice(at, at + size);
       if (symbol.length < size || !ELEMENTS.has(symbol) || !want.has(symbol)) continue;
       const digits = value.slice(at + size).match(/^\d*/)[0];
+      if (digits.startsWith('0')) continue;
       const n = digits ? Number(digits) : 1;
       const total = (have.get(symbol) || 0) + n;
       if (total > want.get(symbol)) continue;
