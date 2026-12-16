@@ -228,14 +228,14 @@ const NUMBER_SIGNS = { pm: '±', mp: '∓', times: '×', cdot: '·' };
 function quantity(source, chemText, depth) {
   const text = source.replace(/\\(pm|mp|times|cdot)(?![a-zA-Z])/g, (found, name) => ' ' + NUMBER_SIGNS[name] + ' ')
     .replace(/(\d)[eE]\+?(-?\d+)/g, (found, digit, power) => digit + '×10^' + power)
-    .replace(/\^\s*\{?\s*([-+]?\d+)\s*\}?/g, (found, power) => raised('^', power));
+    .replace(/\^\s*(?:\{\s*)?([-+]?\d+)\s*\}?/g, (found, power) => raised('^', power));
   return cardText(text, chemText, depth).replace(/\s+/g, ' ').trim();
 }
 
 /* A unit written as it is printed, as m/s^2 or m.s^{-1}, gets its powers
    and its points: m/s², m·s⁻¹. */
 function literalUnit(text) {
-  return text.replace(/\^\s*\{?\s*([-+]?\d+)\s*\}?/g, (found, power) => raised('^', power.replace(/^\+/, '')))
+  return text.replace(/\^\s*(?:\{\s*)?([-+]?\d+)\s*\}?/g, (found, power) => raised('^', power.replace(/^\+/, '')))
     .replace(/(?<=\p{L})\.(?=\p{L})/gu, '·');
 }
 
@@ -266,7 +266,7 @@ function units(source, chemText, depth) {
     if (literal !== undefined) {
       /* Written among the commands, a power or a slash is one, as in
          \metre^{2} or \metre/\second. */
-      for (const [, raise, slash, letters] of literal.matchAll(/\^\s*\{?\s*([-+]?\d+)\s*\}?|(\/)|([^\s{}^/]+)/g)) {
+      for (const [, raise, slash, letters] of literal.matchAll(/\^\s*(?:\{\s*)?([-+]?\d+)\s*\}?|(\/)|([^\s{}^/]+)/g)) {
         if (raise !== undefined) after(raised('^', raise.replace(/^\+/, '')));
         else if (slash) {
           out += '/';

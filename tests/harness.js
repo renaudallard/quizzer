@@ -313,6 +313,10 @@ async function run() {
         ['\\SI{3}{\\mole\\per}', '3 mol'], ['\\SI{6}{\\text{entités}\\per\\mole}', '6 entités/mol'], ['\\SI{1}{\\highlight{red}\\metre}', '1 m']]) {
         assert(read(source) === line, source + ' donne ' + read(source));
       }
+      /* A run of spaces after a caret is no reason to read slowly. */
+      const spaced = performance.now();
+      read('\\num{1^' + ' '.repeat(40000) + 'x} \\si{\\metre^' + ' '.repeat(40000) + 'x}');
+      assert(performance.now() - spaced < 2000, 'des espaces après un chapeau lus en ' + Math.round(performance.now() - spaced) + ' ms');
       assert(read('x%\n\ny') === 'x\ny' && read('x%\n  \n y') === 'x\ny' && read('hydro%\n  gen') === 'hydrogen'
         && read('x\n% c\n\ny') === 'x\ny' && read('x\n% c\ny') === 'x y', 'commentaire avant une ligne vide');
     }
