@@ -816,7 +816,10 @@ function listItems(text) {
    optional precision in brackets: "voiture / auto (familier)". The whole
    definition is always accepted as well. A formula is taken whole, since
    its slashes divide and its brackets count. */
-const WORDS = /^[\p{L}\s'’-]*\p{L}{3}[\p{L}\s'’-]*$/u;
+/* Words, one of three letters at least. Two tests, as one pattern would
+   try each place of that word in a long run of letters. */
+const WORDS = /^[\p{L}\s'’-]*$/u;
+const WORD = /\p{L}{3}/u;
 const FUNCTION_ALONE = new RegExp('^(?:' + FUNCTIONS + ')$', 'i');
 
 /* A formula with a precision in brackets at its end, after a space, may
@@ -830,7 +833,7 @@ function withoutPrecision(whole) {
   const inner = whole.slice(open + 1, -1).trim();
   const rest = whole.slice(0, open).trim();
   if (!rest || inner.includes(')')) return null;
-  const words = (part) => WORDS.test(part) && !FUNCTION_ALONE.test(part.trim());
+  const words = (part) => WORDS.test(part) && WORD.test(part) && !FUNCTION_ALONE.test(part.trim());
   return words(inner) || (words(rest) && isMath(inner)) ? rest : null;
 }
 

@@ -267,6 +267,11 @@ async function run() {
     const apart = performance.now();
     assert(text.grade('mot '.repeat(8000) + 'x', 'mot '.repeat(8000) + 'y').verdict === 'almost' && text.grade('mot '.repeat(8000), 'mot '.repeat(7990)).verdict === 'wrong', 'longues réponses');
     assert(performance.now() - apart < 2000, 'deux longues réponses corrigées en ' + Math.round(performance.now() - apart) + ' ms');
+    /* Nor a long word beside a formula. */
+    const worded = performance.now();
+    text.grade('x', 'H' + 'a'.repeat(20000) + '₂ (aq)');
+    text.grade('x', 'H₂O (' + 'a'.repeat(20000) + '1)');
+    assert(performance.now() - worded < 2000, 'un long mot à côté d’une formule corrigé en ' + Math.round(performance.now() - worded) + ' ms');
     /* Nor a field full of signs that could start a comment or a quote. */
     const signs = performance.now();
     assert(io.parseCards('A' + '#'.repeat(150000) + ',b\nc' + '"'.repeat(150000) + ',d').length === 2, 'longs champs de signes');
