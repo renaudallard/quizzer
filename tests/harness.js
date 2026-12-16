@@ -328,6 +328,10 @@ async function run() {
       assert(text.grade(typed, text.typeset(typed, true)).verdict === 'correct', 'texte d’origine d’une carte de chimie: ' + typed);
       assert(text.grade(typed.toLowerCase().replace(/ /g, ''), text.typeset(typed, true)).verdict === 'correct', 'casse ou espaces dans le texte d’origine: ' + typed);
     }
+    for (const typed of ['NO_3-', 'NH_4+', 'H_2PO_4-']) {
+      assert(text.typeset(typed, true) === text.typeset(typed.replace(/_/g, ''), true) && text.grade(typed, text.typeset(typed, true)).verdict === 'correct', 'charge après un indice tapé: ' + typed);
+    }
+    assert(text.chemicalFormula('NO_3-').text === 'NO₃⁻' && text.typeset('x_1', true) === 'x₁', 'indice d’élément tapé avec un tiret bas');
     for (const typed of ['Na+, K⁺ et Cl-', 'Na⁺, K+ et Cl⁻', 'CuSO₄.5H2O et Na+']) {
       assert(text.grade(typed, text.typeset(typed.replace(/⁺/g, '+').replace(/⁻/g, '-').replace(/₄/g, '4'), true)).verdict === 'correct', 'charges tapées et écrites mêlées: ' + typed);
     }
@@ -418,7 +422,7 @@ async function run() {
     assert(text.textKey('$\\frac{1}{2}$') === text.textKey('½'), 'même invite');
     assert(text.typeset('x^2 et $x^2$') === 'x² et $x^2$', 'le LaTeX ne doit pas changer');
     for (const [typed, written] of [['Cu^2+(s)', 'Cu²⁺(s)'], ['Cu^2+, Fe^3+', 'Cu²⁺, Fe³⁺'], ['Cu^2+/Cu', 'Cu²⁺/Cu'], ['x^2-1', 'x²-1'],
-      ['O^2- > F^-', 'O²⁻ > F⁻'], ['x - > 0', 'x - > 0'], ['10^3+/-5', '10³+/-5'], ['2^3-.1', '2³-.1'], ['Fe^3+/Fe^2+', 'Fe³⁺/Fe²⁺']]) {
+      ['NO_3-', 'NO₃-'], ['O^2- > F^-', 'O²⁻ > F⁻'], ['x - > 0', 'x - > 0'], ['10^3+/-5', '10³+/-5'], ['2^3-.1', '2³-.1'], ['Fe^3+/Fe^2+', 'Fe³⁺/Fe²⁺']]) {
       assert(text.typeset(typed) === written && text.grade(typed, written).verdict === 'correct', typed + ' écrit ' + text.typeset(typed));
     }
     for (const [typed, expected] of [['Na^{+}', 'Na⁺'], ['OH^(-)', 'OH⁻'], ['M^n+', 'Mⁿ⁺'], ['M -> M^n+ + n e-', 'M → Mⁿ⁺ + n e-'], ['Mg^{2}+', '$\\ce{Mg^{2}+}$'], ['SO4^{2}-', '$\\ce{SO4^{2}-}$'], ['Mg^(2)+', 'Mg²⁺'], ['Fe^{3}+ + 3OH-', 'Fe³⁺ + 3OH⁻'], ['Mg^{2}+(aq)', 'Mg²⁺(aq)']]) {

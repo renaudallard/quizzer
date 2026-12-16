@@ -224,9 +224,18 @@ function raise(mark, text) {
   return !signs.length || signs.includes(undefined) ? null : signs.join('');
 }
 
+/* A charge ends an exponent, not an index: NO_3- is NO₃-, as mhchem
+   draws NO₃⁻, and not NO₃₋. */
 function notation(text) {
   return text.replace(TYPED_SIGN, (found) => TYPED[found])
-    .replace(SCRIPT, (found, mark, bracketed, braced, bare) => raise(mark, bracketed || braced || bare) || found);
+    .replace(SCRIPT, (found, mark, bracketed, braced, bare) => {
+      if (mark === '_' && bare) {
+        const [, index, sign] = bare.match(/^(.*?)([+\-−]?)$/u);
+        if (sign && (!index || /^[+\-−]$/.test(index))) return found;
+        if (sign) return (raise('_', index) || '_' + index) + sign;
+      }
+      return raise(mark, bracketed || braced || bare) || found;
+    });
 }
 
 /* A word written as a chemical formula, as H2SO4, (NH4)2SO4,
@@ -250,9 +259,13 @@ function chemicalWords(text) {
    get their indices too, read before the keyboard notation, which takes
    a sign before a comma for no charge, as in Fe^3+, and after it, so that
    H_2SO4 is done in one go. */
+/* In chemistry, the digits after an element typed with an underscore are
+   its index all the same, as in NO_3-, so that its charge is raised. */
+const ELEMENT_INDEX = /(?<=[A-Z][a-z]?|[)\]])_(?:\{(\d+)\}|\((\d+)\)|(\d+))(?=[+\-−]?(?![\p{L}\d]))/gu;
+
 export function typeset(text, chemical = false) {
   return segments(text).map((part) => (part.tex === undefined
-    ? (chemical ? chemicalWords(notation(chemicalWords(part.raw))) : notation(part.raw)) : part.raw)).join('');
+    ? (chemical ? chemicalWords(notation(chemicalWords(part.raw.replace(ELEMENT_INDEX, '$1$2$3')))) : notation(part.raw)) : part.raw)).join('');
 }
 
 /* LaTeX sits between dollars, as in "$\frac{1}{2}$", or between double
