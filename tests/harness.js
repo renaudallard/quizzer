@@ -404,6 +404,7 @@ async function run() {
     for (const size of [8000, 32000]) {
       const begin = performance.now();
       text.grade('x', 'mot ' + ' ('.repeat(size / 2));
+      text.chemicalFormula('->['.repeat(size / 3));
       assert(performance.now() - begin < 500, 'parenthèses ouvertes lues en ' + (performance.now() - begin) + ' ms');
     }
     for (const size of [10, 20, 40]) {

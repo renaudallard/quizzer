@@ -440,7 +440,7 @@ function hydrate(piece) {
 function chemistry(source) {
   return source.trim().split(/\s+/)
     /* The condition over an arrow may be LaTeX, as \Delta in ->[\Delta]. */
-    .map((part) => (CONDITION.test(part) ? part.replace(/\[([^\]]*)\]/g, (found, inner) => (inner.includes('\\') ? '[' + latex(inner) + ']' : found)) : part))
+    .map((part) => (CONDITION.test(part) ? part.replace(/\[([^[\]]*)\]/g, (found, inner) => (inner.includes('\\') ? '[' + latex(inner) + ']' : found)) : part))
     .map((part) => (Object.hasOwn(CHEMISTRY_SIGNS, part) ? CHEMISTRY_SIGNS[part]
       : part.split(/([/,;])/).map((piece, i) => (i % 2 ? piece
         : piece === '^' || piece === 'v' ? CHEMISTRY_SIGNS[piece] : hydrate(piece).map(molecule).join('·'))).join('')))
