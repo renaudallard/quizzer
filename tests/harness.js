@@ -373,7 +373,13 @@ async function run() {
       && text.grade('A ->[cat. Pt] B', '$\\ce{A ->[\\text{cat. Pt}] B}$').verdict === 'correct', 'commande dans \\ce');
     assert(text.grade('H2O_{(l)}', '$\\ce{H2O_{(l)}}$').verdict === 'correct' && text.grade('CuSO4.1/2H2O', '$\\ce{CuSO4.1/2H2O}$').verdict === 'correct'
       && text.grade('x_(s)', 'xₛ').verdict === 'correct', 'état abaissé et demi-hydrate tapés');
-    for (const typed of ['_6^14C', '^14_6C', '_{6}^{14}C', '₆¹⁴C', '¹⁴₆C']) assert(text.grade(typed, '$\\ce{_6^14C}$').verdict === 'correct', 'nucléide tapé ' + typed);
+    for (const typed of ['_6^14C', '^14_6C', '_{6}^{14}C', '₆¹⁴C', '¹⁴₆C', '6¹⁴C']) {
+      for (const card of ['$\\ce{_6^14C}$', '$\\ce{^14_6C}$', '¹⁴₆C', '₆¹⁴C']) assert(text.grade(typed, card).verdict === 'correct', 'nucléide tapé ' + typed + ' pour ' + card);
+    }
+    assert(text.grade('^146C', '¹⁴₆C').verdict === 'wrong', 'nombres d’un nucléide collés');
+    for (const [typed, expected] of [['²2 2H', '²22H'], ['2, ²2Na', '2,²2Na'], ['¹ ⁴₆C', '¹⁴₆C'], ['2, ^14_6C', '2,¹⁴₆C']]) {
+      assert(text.grade(typed, expected).verdict === 'correct', 'espaces autour d’un nucléide: ' + typed);
+    }
     assert(text.grade('x_1^2y', 'x²₁y').verdict === 'wrong', 'indice puis exposant hors nucléide');
     assert(text.grade('A <=>> B', '$\\ce{A <=>> B}$').verdict === 'correct' && text.grade('A <=> B', '$\\ce{A <=>> B}$').verdict === 'correct'
       && text.grade('A -> B', '$\\ce{A <=>> B}$').verdict === 'wrong', 'équilibre écrit <=>>');

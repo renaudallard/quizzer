@@ -570,7 +570,8 @@ between digits at the start of a formula is a decimal point:
 `$\ce{0.5 O2}$` reads `0.5 O₂` and `$\ce{CaSO4.0.5H2O}$` `CaSO₄·0.5H₂O`, and
 so is one whose digits are no index, as in `$\ce{x=0.5}$`. A
 nuclide starts with its numbers, braced or not: `$\ce{^14_6C}$` reads `¹⁴₆C`,
-for which `^14_6C` and `_6^14C` are both right.
+for which `^14_6C`, `_6^14C` and `₆¹⁴C` are all right, whichever order the card
+writes its numbers in.
 An answer may also be typed in LaTeX, with or without its dollars:
 `\frac{1}{2}` is right for `1/2`.
 

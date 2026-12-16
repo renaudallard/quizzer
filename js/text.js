@@ -144,11 +144,19 @@ const SOLID_CHARGE = /((?:\p{L}|[)\]])(?:\s*(?:_\s*)?\d)*)\s*(?:\^\s*(?:\(\s*((?
    needs no underscore, as in H2O. A star between anything but two digits,
    and a point before a letter, is a product that may as well be left out:
    2*x is 2x, mol.L is mol·L and NH3.H2O is NH₃·H₂O. */
+const NUCLIDE = '\uE001';
+
 function formula(text) {
-  const out = String(text).normalize('NFC')
+  const out = String(text).normalize('NFC').replaceAll(NUCLIDE, '')
     .toLowerCase()
-    /* A nuclide written with its atomic number first, as ₆¹⁴C, is ¹⁴₆C. */
-    .replace(/(^|[^\p{L}\d)\]])([₀-₉₋]+)([⁰¹²³⁴-⁹]+)(?=\p{L})/gu, '$1$3$2')
+    /* A nuclide is read with its atomic number first, ¹⁴₆C as ₆¹⁴C, so
+       that the order of its numbers does not count, and its atomic number
+       may be typed on the line, as in 6¹⁴C or ¹⁴6C. What stands before it,
+       spaces aside, is no letter, bracket or raised or lowered sign. A
+       mark keeps its number from a comma before it, which would make one
+       decimal number of them, and goes once that is read. */
+    .replace(/(?<![\p{L})\]₀-₉₋⁰¹²³⁴-⁹⁺⁻]\s*)([⁰¹²³⁴-⁹](?:\s*[⁰¹²³⁴-⁹])*)\s*([₀-₉₋](?:\s*[₀-₉₋])*|\d(?:\s*\d)*)(?=\s*\p{L})/gu,
+      (found, raised, lowered) => NUCLIDE + (lowered + raised).replace(/\s+/g, ''))
     .replace(SUPERSCRIPT_RUN, (found) => script('^', [...found].map((char) => SUPERSCRIPTS[char]).join('')))
     .replace(SUBSCRIPT_RUN, (found) => {
       const plain = [...found].map((char) => SUBSCRIPTS[char]).join('');
@@ -159,8 +167,6 @@ function formula(text) {
     .replace(/([\^_])\{([^{}]*)\}/g, '$1($2)')
     /* A state typed lowered, as H2O_{(l)}, is the state. */
     .replace(/_\(\((aq|s|l|g)\)\)/g, '($1)')
-    /* A nuclide typed with its atomic number first, as _6^14C, is ^14_6C. */
-    .replace(/(^|[^\p{L}\d)\]])_\(?(-?\d+)\)?\^\(?(\d+)\)?(?=\p{L})/gu, '$1^$3_$2')
     .replace(SOLID_CHARGE, (found, base, digits, after, raised, sign) => (base + script('^', digits ? digits + after : raised ?? sign)).replace(/\s+/g, ''))
     .replace(EXPONENT_CHARGE, (found, bracketed, raised, sign) => {
       const digits = (bracketed ?? raised).replace(/\s+/g, '');
@@ -168,6 +174,7 @@ function formula(text) {
     })
     .replace(BARE_CHARGE, '$1^$2')
     .replace(/(\d),(?=\d)/g, '$1.')
+    .replaceAll(NUCLIDE, '')
     .replace(/\s+/g, '')
     /* A point before a letter or a bracket is a product, as in mol.L,
        NH3.H2O or J.mol^-1.K^-1, after a letter, a digit or a bracket. */
@@ -178,6 +185,8 @@ function formula(text) {
     .replace(/(^|[^\p{L}\d.,)\]])\.(?=\d)/gu, '$10.');
   return out.replace(/\*/g, (star, at) => (/\d/.test(out[at - 1] || '') && /\d/.test(out[at + 1] || '') ? star : ''))
     .replace(/([\^_])\(([+-]?[\p{L}\d]+|[+-])\)/gu, '$1$2')
+    /* And so is a nuclide typed, ^14_6C as _6^14C. */
+    .replace(/(?<![\p{L})\]])\^(\d+)_(-?\d+)(?=\p{L})/gu, '_$2^$1')
     .replace(/_(?=\d)/g, '')
     .replace(FUNCTION_CALL, '$1$2$3');
 }
