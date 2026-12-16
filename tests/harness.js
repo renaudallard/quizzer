@@ -326,6 +326,11 @@ async function run() {
     for (const typed of ['Na+, K⁺ et Cl-', 'Na⁺, K+ et Cl⁻', 'CuSO₄.5H2O et Na+']) {
       assert(text.grade(typed, text.typeset(typed.replace(/⁺/g, '+').replace(/⁻/g, '-').replace(/₄/g, '4'), true)).verdict === 'correct', 'charges tapées et écrites mêlées: ' + typed);
     }
+    for (const [typed, expected, verdict] of [['acide sulfurique', 'acide sulfurique (H₂SO₄)', 'correct'], ['H2O', 'H₂O (eau)', 'correct'], ['eau', 'H₂O (eau)', 'wrong'],
+      ['acide ethanoique CH3COOH', 'acide éthanoïque CH₃COOH', 'correct'], ["l'eau H2O", 'l’eau H₂O', 'correct'], ['2', '2 (x+1)', 'wrong'], ['acide', 'acide sulfurique (H₂SO₄)', 'wrong']]) {
+      assert(text.grade(typed, expected).verdict === verdict, 'mots à côté d’une formule: ' + typed + ' pour ' + expected + ': ' + text.grade(typed, expected).verdict);
+    }
+    assert(text.grade('acide ethanoique CH3COOH', 'acide éthanoïque CH₃COOH', { accents: false }).verdict === 'almost', 'accents d’une formule sans tolérance');
     /* An index or a charge makes the whole answer a formula, words included. */
     for (const [typed, expected, verdict] of [['eau', 'eau / H₂O', 'wrong'], ['H2O', 'eau / H₂O', 'wrong'], ['H2O2', 'eau / H₂O', 'wrong'],
       ['eau / H2O', 'eau / H₂O', 'correct'], ['acide H2SO4', 'acide H₂SO₄', 'correct'], ['acide H_2SO_4', 'acide H₂SO₄', 'correct'],

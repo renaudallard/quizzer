@@ -814,9 +814,30 @@ function listItems(text) {
    optional precision in brackets: "voiture / auto (familier)". The whole
    definition is always accepted as well. A formula is taken whole, since
    its slashes divide and its brackets count. */
+const WORDS = /^[\p{L}\s'’-]*\p{L}{3}[\p{L}\s'’-]*$/u;
+const FUNCTION_ALONE = new RegExp('^(?:' + FUNCTIONS + ')$', 'i');
+
+/* A formula with a precision in brackets at its end, after a space, may
+   be given without it, as any answer may: H₂O for H₂O (eau), acide
+   sulfurique for acide sulfurique (H₂SO₄). The precision is words, or the
+   formula of the words before it. */
+function withoutPrecision(whole) {
+  if (!whole.endsWith(')')) return null;
+  const open = whole.lastIndexOf('(');
+  if (open < 1 || !/\s/.test(whole[open - 1])) return null;
+  const inner = whole.slice(open + 1, -1).trim();
+  const rest = whole.slice(0, open).trim();
+  if (!rest || inner.includes(')')) return null;
+  const words = (part) => WORDS.test(part) && !FUNCTION_ALONE.test(part.trim());
+  return words(inner) || (words(rest) && isMath(inner)) ? rest : null;
+}
+
 export function acceptedAnswers(definition) {
   const whole = plain(definition).trim();
-  if (isMath(whole)) return [whole];
+  if (isMath(whole)) {
+    const rest = withoutPrecision(whole);
+    return rest ? [whole, rest] : [whole];
+  }
   const variants = new Set();
   for (const part of [whole, ...splitAlternatives(whole)]) {
     const trimmed = part.trim();
@@ -924,8 +945,16 @@ function compare(typed, expected, options) {
   if (isMath(expected)) {
     /* The typed answer is read both ways too, so that a charge typed and
        one written can sit side by side, as in Na+, K⁺ et Cl-. */
-    const keys = new Set([typed, ...asTyped(typed)].map(formula));
-    return [expected, ...asTyped(expected)].some((form) => keys.has(formula(form))) ? { verdict: 'correct', accent: false } : WRONG;
+    const forms = (text) => [text, ...asTyped(text)];
+    const keys = new Set(forms(typed).map(formula));
+    if (forms(expected).some((form) => keys.has(formula(form)))) return { verdict: 'correct', accent: false };
+    /* The accents of words beside a formula are forgiven as in any text,
+       as in acide ethanoique CH3COOH. */
+    if (!/\p{L}{2}/u.test(expected)) return WRONG;
+    const bare = (text) => formula(text.normalize('NFD').replace(DIACRITICS, '').normalize('NFC'));
+    const bareKeys = new Set(forms(typed).map(bare));
+    if (forms(expected).some((form) => bareKeys.has(bare(form)))) return { verdict: accents ? 'correct' : 'almost', accent: true };
+    return WRONG;
   }
   const strict = compact(normalize(expected, false));
   const loose = compact(normalize(expected, true));

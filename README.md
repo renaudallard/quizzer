@@ -341,7 +341,10 @@ and the magnesium ion is written `Mg^2+`. Every word made of capitals,
 each with at most one small letter after it, brackets and digits, that
 holds a digit after a letter or a bracket or ends on a charge changes this
 way, `B12` included, which is why the setting belongs to a set and is off
-by default. LaTeX between dollars, the title and the description are left
+by default. A card that then holds an index or a charge is graded as one
+formula, words included, so a word beside it can no longer be left out,
+unless it is a precision in brackets at the end, as described under
+grading. LaTeX between dollars, the title and the description are left
 alone. The setting travels in backups and share links.
 
 A molecule is drawn from chemfig code between dollars, as in
@@ -493,7 +496,12 @@ or `exp` counting as one letter, keeps its brackets, minus signs and primes:
 comma are overlooked, and there is no typo allowance, since one sign more or
 less makes another formula. An index or a charge makes the whole answer a
 formula, words included: `eau / H2O` is right for `eau / H₂O`, while `eau` or
-`H2O` alone is wrong, and `acide H2SO4` is right for `acide H₂SO₄`.
+`H2O` alone is wrong, and `acide H2SO4` is right for `acide H₂SO₄`. The
+accents of its words are forgiven as in text, so `acide ethanoique CH3COOH` is
+right for `acide éthanoïque CH₃COOH`, and a precision in brackets at its end
+may be left out when it is words, or the formula of the words before it:
+`H2O` is right for `H₂O (eau)` and `acide sulfurique` for
+`acide sulfurique (H₂SO₄)`, while `eau` is wrong for both.
 Superscript letters such as `ˣ` or `ᵐ` count as maths signs too, as in `eˣ`,
 `2ⁿ` or `eⁱᵗ`, unless a word sits beside them, as in `XIXᵉ siècle`, or they
 end an abbreviation: two or more of them, or a lone `ᵉ`, after a digit or a
