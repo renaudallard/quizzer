@@ -401,6 +401,11 @@ async function run() {
       ['NH³', 'N(-[2]H)(-[6]H)-H', 'wrong'], ['C2H6OH0', '-[:30]-[:-30]OH', 'wrong'], ['C02H6O', '-[:30]-[:-30]OH', 'wrong'], ['C₂H₆O', '-[:30]-[:-30]OH', 'correct']]) {
       assert(text.grade(typed, '$\\chemfig{' + molecule + '}$').verdict === verdict, typed + ' pour ' + molecule);
     }
+    for (const size of [8000, 32000]) {
+      const begin = performance.now();
+      text.grade('x', 'mot ' + ' ('.repeat(size / 2));
+      assert(performance.now() - begin < 500, 'parenthèses ouvertes lues en ' + (performance.now() - begin) + ' ms');
+    }
     for (const size of [10, 20, 40]) {
       for (const [typed, molecule] of [['cs'.repeat(size / 2), 'C-S-Cs-'.repeat(20) + 'C'], ['a'.repeat(size - 1) + '!', 'C-S-Cs-'.repeat(20) + 'C'],
         ['spocsnhhnhsbbkhoniposnnhbksikkwnoybucocf'.slice(0, size), 'H-B-C-N-O-F-Si-P-S-K-Sc-Co-Ni-Cu-Y-Nb-In-Sn-Sb-I-Cs-Ho-Yb-Hf-W-Os-Pb-Bi-Po-U-'.repeat(4) + 'H']]) {

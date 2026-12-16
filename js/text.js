@@ -749,7 +749,10 @@ export function acceptedAnswers(definition) {
     const trimmed = part.trim();
     if (!trimmed) continue;
     variants.add(trimmed);
-    const withoutBrackets = trimmed.replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim();
+    /* A bracket opened after the last one closed is left as it is: looking
+       for its end from each of them would read the rest again each time. */
+    const end = trimmed.lastIndexOf(')') + 1;
+    const withoutBrackets = (trimmed.slice(0, end).replace(/\([^)]*\)/g, ' ') + trimmed.slice(end)).replace(/\s+/g, ' ').trim();
     if (withoutBrackets) variants.add(withoutBrackets);
   }
   if (variants.size === 0) variants.add(whole);
