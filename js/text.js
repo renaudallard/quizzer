@@ -470,6 +470,8 @@ function latex(tex, depth = 0) {
    a triple bond. */
 const CHEMISTRY_SIGNS = { '->': '→', '<-': '←', '<->': '↔', '<-->': '⇄', '<=>': '⇌', '<=>>': '⇌', '<<=>': '⇋', '^': '↑', v: '↓',
   '(^)': '↑', '(v)': '↓' };
+/* The bonds of \bond{…}, as mhchem draws them. */
+const BONDS = { '-': '-', 1: '-', '=': '=', 2: '=', '#': '≡', 3: '≡', '...': '⋅⋅⋅', '->': '→', '<-': '←' };
 
 /* The parts of a hydrate, joined by a point or a star. A part may start
    with a decimal number, as in 0.5 O2, CaSO4.0.5H2O or (0.5 O2), and
@@ -508,7 +510,9 @@ function chemistry(source) {
         held.push(latex(inner).trim());
         return '[' + HELD + ']';
       }))
-    /* Elsewhere a command stands for its sign, as \alpha in ^4_2\alpha. */
+    /* A bond stands for its sign, as in A\bond{=}B, and another command
+       elsewhere for its own, as \alpha in ^4_2\alpha. */
+    .replace(/\\bond\{([^{}]*)\}/g, (found, kind) => (Object.hasOwn(BONDS, kind) ? BONDS[kind] : '-'))
     .replace(/\\[a-zA-Z]+(?:\{[^{}]*\})*/g, (command) => latex(command))
     /* An empty group is nothing, as in {}^{14}C, and another group outside
        an exponent or an index is written as it stands, as mhchem does. */

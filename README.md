@@ -573,7 +573,8 @@ are its index and a final sign is the charge, as mhchem draws them:
 a slash, a comma, a semicolon, a bar or a closing bracket, as mhchem draws them:
 `$\ce{Cu^2+/Cu}$` reads `Cu²⁺/Cu` and `$\ce{[H+]}$`
 `[H⁺]`, but a minus before a round bracket is a bond, as in `$\ce{(OH-)}$`.
-`(^)` and `(v)` set apart are a gas and a precipitate, as `^` and `v` are, and
+`\bond{=}` and the other bonds read as their signs. `(^)` and `(v)` set apart
+are a gas and a precipitate, as `^` and `v` are, and
 a card that is a `\ce` formula alone is right typed as its source too.
 The condition over an arrow is read too, so `$\ce{A ->[\Delta] B}$` reads
 `A →[Δ] B` and `->[\text{T = 300 K}]` reads `→[T = 300 K]`. A command
