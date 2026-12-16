@@ -320,9 +320,10 @@ card. Commands that could reach a link, a picture or the page, such as
 "Formule chimique", above the cards, adds a formula where the cursor was in
 a card's field or in a cell of its tables. It takes the formula typed as
 mhchem reads it, `H2SO4`, `Fe^3+`, `CuSO4.5H2O` or `2H2 + O2 -> 2H2O`, in
-the keyboard notation above, `H_2O`, already written, `H₂SO₄`, or pasted in
-LaTeX, `\ce{…}`, `$H_2SO_4$` or `\mathrm{SO_4^{2-}}`, between dollars or
-not, and shows it under the field before it goes in. It goes in as text,
+the keyboard notation above, `H_2O`, already written, `H₂SO₄` or the
+nuclide `¹⁴₆C`, or pasted in LaTeX, `\ce{…}`, `$H_2SO_4$` or
+`\mathrm{SO_4^{2-}}`, between dollars or not, and shows it under the field
+before it goes in. It goes in as text,
 `H₂SO₄`, or as LaTeX, `$\ce{H2SO4}$`, as chosen; a formula that text cannot
 write, such as an arrow carrying a condition, `->[\Delta]`, goes in as LaTeX,
 and so does a `\chemfig` molecule. The formula is set apart from the text

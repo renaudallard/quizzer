@@ -444,9 +444,11 @@ const CE_SIGNS = { '→': ' -> ', '←': ' <- ', '↔': ' <-> ', '⇌': ' <=> ',
 
 function mhchem(text) {
   return text
-    .replace(SUBSCRIPT_RUN, (found) => {
+    .replace(SUBSCRIPT_RUN, (found, at, whole) => {
       const digits = [...found].map((char) => SUBSCRIPTS[char]).join('');
-      return /^\d+$/.test(digits) ? digits : '_{' + digits + '}';
+      /* Digits after an element or a bracket are its index, others keep
+         their underscore, as the atomic number of ¹⁴₆C. */
+      return /^\d+$/.test(digits) && /[\p{L})\]]/u.test(whole[at - 1] || '') ? digits : '_{' + digits + '}';
     })
     .replace(SUPERSCRIPT_RUN, (found) => '^{' + [...found].map((char) => SUPERSCRIPTS[char]).join('') + '}')
     .replace(/[→←↔⇌↑↓·−]/g, (char, at, whole) => (whole[at + 1] === '[' ? CE_SIGNS[char].trimEnd() : CE_SIGNS[char]))
