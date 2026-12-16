@@ -259,26 +259,21 @@ function literalUnit(text) {
 function units(written, chemText, depth) {
   if (!written.includes('\\')) return literalUnit(cardText(written, chemText, depth));
   const source = written.replace(TEXT_LETTER, (found) => cardText(found, chemText, depth));
-  let out = '';
-  let joined = true;
+  /* Each unit with its power, and whether a \per or a slash put it under
+     the line: \per takes the next unit only. */
+  const parts = [];
   let power = '';
   /* A prefix waits for its unit, and goes with it when none follows. */
   let prefix = '';
-  /* A unit that starts with \per is an inverse, as mol⁻¹ or m⁻². */
   let inverse = false;
-  let inverted = false;
   const add = (unit) => {
-    out += (joined ? '' : '·') + prefix + unit + (inverse ? '⁻' + (power || '¹') : power);
+    parts.push({ unit: prefix + unit, power, inverse });
     prefix = '';
-    joined = false;
-    inverted = inverse;
-    inverse = false;
     power = '';
+    inverse = false;
   };
   const after = (raise) => {
-    if (inverted && out.endsWith('⁻¹')) out = out.slice(0, -1) + raise;
-    else out += raise;
-    inverted = false;
+    if (parts.length) parts[parts.length - 1].power = raise;
   };
   /* An argument may hold one group of braces, as in \of{\ce{H2O}}. */
   for (const [, name, argument, literal] of source.matchAll(/\\([a-zA-Z]+)(?:\s*\{((?:[^{}]|\{[^{}]*\})*)\})?|([^\\]+)/g)) {
@@ -287,15 +282,11 @@ function units(written, chemText, depth) {
          \metre^{2} or \metre/\second. */
       for (const [, raise, slash, letters] of literal.matchAll(/\^\s*(?:\{\s*)?([-+]?\d+)\s*\}?|(\/)|([^\s{}^/]+)/g)) {
         if (raise !== undefined) after(raised('^', raise.replace(/^\+/, '')));
-        else if (slash) {
-          out += '/';
-          joined = true;
-        } else add(literalUnit(letters));
+        else if (slash) inverse = true;
+        else add(literalUnit(letters));
       }
     } else if (name === 'per') {
-      if (out) out += '/';
-      else inverse = true;
-      joined = true;
+      inverse = true;
     } else if (name === 'squared' || name === 'cubed') {
       after(POWERS[name]);
     } else if (name === 'square' || name === 'cubic') {
@@ -310,20 +301,29 @@ function units(written, chemText, depth) {
       add(UNITS[name]);
     } else if (name === 'text' || name === 'mathrm' || name === 'ce') {
       /* A formula of \ce in a unit is written as text, as in \gram\of{\ce{H2O}}. */
-      const source = name === 'ce' ? '\\ce{' + (argument ?? '') + '}' : argument ?? '';
-      const written = literalUnit(cardText(source, true, depth)).trim();
-      if (written) add(written);
+      const held = name === 'ce' ? '\\ce{' + (argument ?? '') + '}' : argument ?? '';
+      const read = literalUnit(cardText(held, true, depth)).trim();
+      if (read) add(read);
     } else if (name === 'of') {
       /* A qualifier goes in brackets after its unit, as mm(Hg). */
-      const written = cardText(argument ?? '', true, depth).trim();
-      if (written) out += '(' + written + ')';
+      const read = cardText(argument ?? '', true, depth).trim();
+      if (read && parts.length) parts[parts.length - 1].unit += '(' + read + ')';
     } else if (!UNIT_LOOKS.has(name)) {
       add(name);
     }
   }
-  /* A \per with no unit after it is left out, and a dollar is written
-     as a card needs it, so that it opens no formula. */
-  return out.replace(/\/$/, '').replace(/\$/g, '\\$');
+  /* The units under the line follow a slash when they all come after
+     the others, as in J/mol/K, and otherwise take their power below
+     zero, as in mol⁻¹ or J·mol⁻¹·K, which \joule\per\mole\kelvin is. A
+     \per with no unit after it is left out. */
+  const above = parts.filter((part) => !part.inverse);
+  const slashed = above.length > 0 && parts.findIndex((part) => part.inverse) >= above.length;
+  const out = slashed
+    ? above.map((part) => part.unit + part.power).join('·')
+      + parts.slice(above.length).map((part) => '/' + part.unit + part.power).join('')
+    : parts.map((part) => part.unit + (part.inverse ? '⁻' + (part.power || '¹') : part.power)).join('·');
+  /* A dollar is written as a card needs it, so that it opens no formula. */
+  return out.replace(/\$/g, '\\$');
 }
 
 /* What a siunitx command gives, or null for any other command: \SI{3}{\gram}
