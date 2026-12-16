@@ -195,7 +195,7 @@ async function run() {
     assert(text.grade('x^(n-1)', 'xⁿ⁻¹').verdict === 'correct', 'exposant entre parenthèses');
     assert(text.grade('x^n-1', 'xⁿ⁻¹').verdict === 'wrong', 'exposant sans parenthèses');
     for (const [typed, expected, verdict] of [['0.5', '.5', 'correct'], ['5', '.5', 'wrong'], ['0,5', '.5', 'correct'], ['-0.5', '-.5', 'correct'], ['5', '-.5', 'wrong'],
-      ['x = 0.5', 'x = .5', 'correct'], ['x = 5', 'x = .5', 'wrong'], ['art.5', 'art. 5', 'correct'], ['0.5, 0.25', '.5, .25', 'correct'], [' - .5', '-.5', 'correct']]) {
+      ['x = 0.5', 'x = .5', 'correct'], ['x = 5', 'x = .5', 'wrong'], ['art.5', 'art. 5', 'correct'], ['0.5, 0.25', '.5, .25', 'correct'], [' - .5', '-.5', 'correct'], ['. 5', '.5', 'correct'], ['5', '. 5', 'wrong']]) {
       assert(text.grade(typed, expected).verdict === verdict, 'point en tête d’un nombre: ' + typed + ' pour ' + expected);
     }
     assert(text.grade('Zn ->', 'Zn →').verdict === 'correct' && text.grade('cause => effet', 'cause ⇒ effet').verdict === 'correct'

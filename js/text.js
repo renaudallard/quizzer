@@ -19,7 +19,7 @@ const SIGN = /(^|[^\p{L}\d])[-–](?=\d)/gu;
 const DIGIT_GROUP = /(\d)\s+(?=\d{3}(?!\d))/g;
 /* A number that starts an answer with its point, as .5 or -.5, is 0.5:
    without its zero the punctuation strip would leave 5. */
-const LEADING_POINT = /^([-–−+]?)\s*([.,])(?=\d)/;
+const LEADING_POINT = /^([-–−+]?)\s*([.,])\s*(?=\d)/;
 
 /* Superscript letters are the plain letters of an abbreviation, as in
    "1ᵉʳ" or "Mˡˡᵉ", so they fold to them. The arrows of a gas and of a
