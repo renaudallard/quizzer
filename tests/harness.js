@@ -210,7 +210,8 @@ async function run() {
     assert(text.grade('A\\B', 'A\\B').verdict === 'correct' && text.grade('C:\\Users', 'C:\\Users').verdict === 'correct'
       && text.grade('\\frac{1}{2}', '1/2').verdict === 'correct', 'barre oblique inverse tapée');
     assert(text.plain('$\\pu{8.314 J K-1 mol-1}$') === '8.314 J K⁻¹ mol⁻¹' && text.plain('$\\pu{1.2e3 kJ}$') === '1.2·10³ kJ'
-      && text.grade('8.314 J K^-1 mol^-1', '$\\pu{8.314 J K-1 mol-1}$').verdict === 'correct', 'grandeur de \\pu');
+      && text.grade('8.314 J K^-1 mol^-1', '$\\pu{8.314 J K-1 mol-1}$').verdict === 'correct'
+      && text.grade('8.314 J K-1 mol-1', '$\\pu{8.314 J K-1 mol-1}$').verdict === 'correct', 'grandeur de \\pu');
     assert(text.plain('$A \\longrightarrow B$') === 'A → B' && text.plain('$A \\xrightarrow{\\Delta} B$') === 'A →[Δ] B'
       && text.grade('A ->[Delta] B', '$A \\xrightarrow{\\Delta} B$').verdict === 'correct', 'flèches longues et annotées');
     assert(text.grade('Zn ->', 'Zn →').verdict === 'correct' && text.grade('cause => effet', 'cause ⇒ effet').verdict === 'correct'

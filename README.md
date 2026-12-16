@@ -581,7 +581,8 @@ a slash, a comma, a semicolon, a bar or a closing bracket, as mhchem draws them:
 `[H⁺]`, but a minus before a round bracket is a bond, as in `$\ce{(OH-)}$`.
 `\bond{=}` and the other bonds read as their signs. `(^)` and `(v)` set apart
 are a gas and a precipitate, as `^` and `v` are, and
-a card that is a `\ce` formula alone is right typed as its source too.
+a card that is a `\ce` formula or a `\pu` quantity alone is right typed as its
+source too.
 The condition over an arrow is read too, so `$\ce{A ->[\Delta] B}$` reads
 `A →[Δ] B` and `->[\text{T = 300 K}]` reads `→[T = 300 K]`. A command
 elsewhere stands for its sign, as in `$\ce{^4_2\alpha}$`, read `⁴₂α`, an
