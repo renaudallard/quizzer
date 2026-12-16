@@ -495,7 +495,7 @@ function physicalUnit(source) {
   return source.trim()
     .replace(/(\d)\s*(?:[eE]|\*\s*10\^)\{?([+-]?\d+)\}?/g, (found, digit, exponent) => digit + '·10' + power(exponent.replace(/^\+/, '')))
     .replace(/\^\{?(-?\d+)\}?/g, (found, digits) => power(digits))
-    .replace(/(?<=\p{L})(-?\d+)(?![\p{L}\d.,])/gu, power)
+    .replace(/(?<=\p{L})(-?\d+)(?![\d.,])/gu, power)
     .replace(/\s+/g, ' ');
 }
 
