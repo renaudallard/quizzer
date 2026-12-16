@@ -324,10 +324,11 @@ async function run() {
     }
     for (const typed of ['Na+ et Cl-', 'Na+, K+', '[H+]', 'Fe^3+ et Fe^2+', 'CuSO4.5H2O', 'SO4^2- ion', 'Na+ [aq]', 'Na+ «ion»', 'Na+ & K+',
       'Fe^(3+) et CuSO4.5H2O', 'Fe^3+ et CuSO4·5H2O', 'Na⁺ et CuSO4.5H2O', 'CuSO4.nH2O', 'Fe2O3.xH2O et Na+',
-      'NH3.H2O', 'KCl.MgCl2.6H2O', 'CuSO4.(NH4)2SO4.6H2O']) {
+      'NH3.H2O', 'KCl.MgCl2.6H2O', 'CuSO4.(NH4)2SO4.6H2O', 'CuSO4*5H2O']) {
       assert(text.grade(typed, text.typeset(typed, true)).verdict === 'correct', 'texte d’origine d’une carte de chimie: ' + typed);
       assert(text.grade(typed.toLowerCase().replace(/ /g, ''), text.typeset(typed, true)).verdict === 'correct', 'casse ou espaces dans le texte d’origine: ' + typed);
     }
+    assert(text.typeset('CuSO4*5H2O', true) === 'CuSO₄·5H₂O' && text.typeset('**H2O**', true) === '**H₂O**' && text.grade('CuSO4.5H2O', 'CuSO₄*5H₂O').verdict === 'correct', 'hydrate à l’étoile');
     assert(text.grade('CuSO4.5H2O', '$\\ce{CuSO4 * 5 H2O}$').verdict === 'correct' && text.grade('CuSO4.5H2O', 'CuSO₄·5 H₂O').verdict === 'correct', 'hydrate espacé');
     assert(text.plain('$\\ce{AgCl (v)}$') === 'AgCl ↓' && text.grade('AgCl v', '$\\ce{AgCl (v)}$').verdict === 'correct'
       && text.grade('CO2 (^)', '$\\ce{CO2 (^)}$').verdict === 'correct' && text.grade('Fe3+', '$\\ce{Fe^3+}$').verdict === 'wrong', 'flèche entre parenthèses et source de \\ce');

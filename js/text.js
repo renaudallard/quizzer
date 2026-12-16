@@ -247,9 +247,10 @@ function notation(text) {
    point between digits joining a hydrate, which may start with a decimal
    number as in CaSO4.0.5H2O or CaSO4.0,5H2O, or with a letter as in
    CuSO4.nH2O, a point also joining a part that holds an index, as in
-   NH3.H2O, a charge at the end. */
+   NH3.H2O, a star as well as a point, as in CuSO4*5H2O, a charge at the
+   end. */
 const CHEMICAL_PART = '\\d*(?:[A-Z][a-z]?|[()[\\]])(?:[A-Z][a-z]?|[()[\\]]|\\d)*';
-const CHEMICAL_WORD = new RegExp('(?<![\\p{L}\\d_^\\\\])' + CHEMICAL_PART + '(?:(?:\\.(?=\\d|[a-z][A-Z]|[([]*[A-Z][a-z]?(?:[A-Z][a-z]?|[()[\\]])*\\d)|·)(?:\\d+[.,]|[a-z](?=[A-Z]))?' + CHEMICAL_PART + ')*'
+const CHEMICAL_WORD = new RegExp('(?<![\\p{L}\\d_^\\\\])' + CHEMICAL_PART + '(?:(?:[.*](?=\\d|[a-z][A-Z]|[([]*[A-Z][a-z]?(?:[A-Z][a-z]?|[()[\\]])*\\d)|·)(?:\\d+[.,]|[a-z](?=[A-Z]))?' + CHEMICAL_PART + ')*'
   + '(?:\\^\\d*[+\\-−]|[+\\-−](?=$|[\\s,;:.!?…)\\]*/»”"\'’]|' + STATE + '))?(?![\\p{L}\\d])', 'gu');
 
 /* Its indices and its charge written as mhchem draws them, digits after
@@ -965,7 +966,7 @@ const RAISED_LOOSE = new RegExp('((?:\\p{L}|[)\\]])[\\d₀-₉]*)([⁰¹²³⁴�
 function asTyped(text) {
   const charges = (value) => value.replace(RAISED_LOOSE, (found, base, digits, sign) => base
     + (digits ? '^' + [...digits].map((char) => SUPERSCRIPTS[char]).join('') : '') + (sign === '⁺' ? '+' : '-'));
-  const points = (value) => value.replace(/([\p{L}\d₀-₉)\]])\s*·\s*(?=(?:\d+(?:[.,/]\d+)?\s*|\p{Ll})\p{Lu})/gu, '$1.');
+  const points = (value) => value.replace(/([\p{L}\d₀-₉)\]])\s*[·*]\s*(?=(?:\d+(?:[.,/]\d+)?\s*|\p{Ll})\p{Lu})/gu, '$1.');
   /* Either may have been typed as written, or both. */
   return [charges(text), points(text), points(charges(text))];
 }

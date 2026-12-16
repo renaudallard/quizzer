@@ -336,7 +336,8 @@ around it by a space.
 cards with their indices and charges once a field is left, as mhchem would
 draw them: `H2SO4` becomes `H₂SO₄`, `(NH4)2SO4` becomes `(NH₄)₂SO₄`,
 `CuSO4.5H2O` becomes `CuSO₄·5H₂O`, `CuSO4.nH2O` becomes `CuSO₄·nH₂O`,
-`NH3.H2O` becomes `NH₃·H₂O` and `Na+ + Cl-` becomes `Na⁺ + Cl⁻`. As in
+`NH3.H2O` becomes `NH₃·H₂O`, `CuSO4*5H2O` becomes `CuSO₄·5H₂O` too and
+`Na+ + Cl-` becomes `Na⁺ + Cl⁻`. As in
 `\ce{}`, the digits after an element are its index, so `Mg2+` gives `Mg₂⁺`
 and the magnesium ion is written `Mg^2+`. Every word made of capitals,
 each with at most one small letter after it, brackets and digits, that
