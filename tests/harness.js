@@ -291,7 +291,8 @@ async function run() {
       assert(text.grade(typed, expected).verdict === verdict, typed + ' pour ' + expected + ': ' + text.grade(typed, expected).verdict);
     }
     for (const [typed, expected, verdict] of [['Cl -', 'Cl⁻', 'correct'], ['Fe^3 +', 'Fe³⁺', 'correct'], ['Cu^2 +(aq)', 'Cu²⁺(aq)', 'correct'], ['Cu^2+( a q )', 'Cu²⁺(aq)', 'correct'],
-      ['Na + + Cl - -> NaCl', 'Na⁺ + Cl⁻ → NaCl', 'correct'], ['x  -  >  0', 'x -> 0', 'correct'], ['x^2 - y', 'x²⁻ʸ', 'wrong'], ['e^- x', 'e^-x', 'correct'], ['x^+ y', 'x^+y', 'correct'], ['x⁺ 2', 'x⁺2', 'correct'],
+      ['Na + + Cl - -> NaCl', 'Na⁺ + Cl⁻ → NaCl', 'correct'], ['x  -  >  0', 'x -> 0', 'correct'], ['O^2- > F^- > Na^+ > Mg^2+', 'O²⁻ > F⁻ > Na⁺ > Mg²⁺', 'correct'],
+      ['I- > Br- > Cl- > F-', 'I⁻ > Br⁻ > Cl⁻ > F⁻', 'correct'], ['x^2 - y', 'x²⁻ʸ', 'wrong'], ['e^- x', 'e^-x', 'correct'], ['x^+ y', 'x^+y', 'correct'], ['x⁺ 2', 'x⁺2', 'correct'],
       ['e-x', 'e⁻ˣ', 'wrong'], ['x-1', 'x⁻¹', 'wrong'], ['Na+ (s)', 'Na⁺ (chlorure)', 'wrong'], ['CuSO4.5H2O', 'CuSO₄ · 5H₂O', 'correct'], ['2.3(x+1)', '2·3(x+1)', 'wrong'], ['2,3(x+1)', '2·3(x+1)', 'wrong']]) {
       assert(text.grade(typed, expected).verdict === verdict, typed + ' pour ' + expected + ': ' + text.grade(typed, expected).verdict);
     }
@@ -328,7 +329,8 @@ async function run() {
       && text.grade('CaSO4·0.5H2O', text.typeset('CaSO4.0.5H2O', true)).verdict === 'correct', 'hydrate décimal dans un jeu de chimie');
     assert(text.textKey('$\\frac{1}{2}$') === text.textKey('½'), 'même invite');
     assert(text.typeset('x^2 et $x^2$') === 'x² et $x^2$', 'le LaTeX ne doit pas changer');
-    for (const [typed, written] of [['Cu^2+(s)', 'Cu²⁺(s)'], ['Cu^2+, Fe^3+', 'Cu²⁺, Fe³⁺'], ['Cu^2+/Cu', 'Cu²⁺/Cu'], ['x^2-1', 'x²-1']]) {
+    for (const [typed, written] of [['Cu^2+(s)', 'Cu²⁺(s)'], ['Cu^2+, Fe^3+', 'Cu²⁺, Fe³⁺'], ['Cu^2+/Cu', 'Cu²⁺/Cu'], ['x^2-1', 'x²-1'],
+      ['O^2- > F^-', 'O²⁻ > F⁻'], ['x - > 0', 'x - > 0']]) {
       assert(text.typeset(typed) === written && text.grade(typed, written).verdict === 'correct', typed + ' écrit ' + text.typeset(typed));
     }
     assert(text.plain('$\\ce{SO4^{2}-}$') === 'SO₄²-' && text.plain('$\\ce{Mg^{2}+}$') === 'Mg²⁺' && text.chemicalFormula('Mg^2+(s) + H_2O').text === 'Mg²⁺(s) + H₂O', 'charge après des accolades');

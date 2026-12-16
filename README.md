@@ -520,6 +520,8 @@ A sign at the end of a chemical formula is its charge when nothing or another
 operator follows it, or a state, `(aq)` always and `(s)`, `(l)` or `(g)` after
 a letter or a bracket: `Na+ + Cl- -> NaCl` is right for
 `Na⁺ + Cl⁻ → NaCl`, `SO4^2-` for `SO₄²⁻` and `Cu^2+(aq)` for `Cu²⁺(aq)`. A
+minus before `>` is a charge too, as in `F- > Cl-`, unless it touches the `>`
+or has a space on both sides, as in `x - > 0`, an arrow. A
 charge of more than one needs its caret, since `Fe3+` could be read as an
 index: `Fe^3+` is right for `Fe³⁺`. Where a chemistry set raised a sign that a
 typed one would not read as a charge, before anything but the end, an

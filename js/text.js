@@ -113,12 +113,14 @@ const SPELLED = {
 const SPELLED_SIGN = new RegExp('[' + Object.keys(SPELLED).join('') + ']', 'g');
 /* A sign that ends an exponent or a chemical formula is a charge, as in
    SO4^2- or Na+ + Cl-, spaces aside, when nothing or another operator
-   follows it, or the state of a solution, as in Cu^2+(aq). A minus before
-   >, as in - >, is an arrow. The other states, (s), (l) and (g), could be
-   letters in brackets in maths: only chemistry, in \ce and in a chemistry
-   set, reads them after a charge. */
+   follows it, or the state of a solution, as in Cu^2+(aq). A minus right
+   before >, or with spaces around it before >, as in x - > 0, is an
+   arrow, but F- > Cl- orders two ions. The other states, (s), (l) and
+   (g), could be letters in brackets in maths: only chemistry, in \ce and
+   in a chemistry set, reads them after a charge. */
 const STATE = '\\((?:aq|s|l|g)\\)';
-const CHARGE = '(?:\\+|[\\-−](?!\\s*>))(?=\\s*(?:$|[+\\-−=<>→⇌⇄⇋⇔↔]|\\(\\s*a\\s*q\\s*\\)))';
+const NOT_ARROW = '(?!>|(?<=\\s[\\-−])\\s+>)';
+const CHARGE = '(?:\\+|[\\-−]' + NOT_ARROW + ')(?=\\s*(?:$|[+\\-−=<>→⇌⇄⇋⇔↔]|\\(\\s*a\\s*q\\s*\\)))';
 const EXPONENT_CHARGE = new RegExp('\\^\\s*((?:\\d\\s*)*)(' + CHARGE + ')', 'gu');
 const BARE_CHARGE = new RegExp('([\\p{L}\\d)\\]])\\s*(' + CHARGE + ')', 'gu');
 
@@ -179,7 +181,7 @@ const TYPED_SIGN = /<-->|<<=>|<=>|<->|->|=>|<=|>=|!=/g;
 /* A charge as written also ends before a state, a comma, a semicolon, a
    slash or the point of a hydrate, as in Cu^2+(s), Fe^3+, Fe^2+ or
    Cu^2+/Cu, where mhchem and the grading read one. */
-const WRITTEN_CHARGE = '(?:\\+|[\\-−](?!\\s*>))(?=\\s*(?:$|[+\\-−=<>→⇌⇄⇋⇔↔]|\\(\\s*(?:aq|s|l|g)\\s*\\)|[,;/·]|\\.(?=\\d)))';
+const WRITTEN_CHARGE = '(?:\\+|[\\-−]' + NOT_ARROW + ')(?=\\s*(?:$|[+\\-−=<>→⇌⇄⇋⇔↔]|\\(\\s*(?:aq|s|l|g)\\s*\\)|[,;/·]|\\.(?=\\d)))';
 const SCRIPT = new RegExp('([\\^_])(?:\\(([^()]+)\\)|\\{([^{}]+)\\}|((?:[+\\-−]?(?:\\d+|\\p{L}(?![\\p{L}\\d])))(?:'
   + WRITTEN_CHARGE + ')?|' + WRITTEN_CHARGE + '))', 'gu');
 const invert = (table) => Object.fromEntries(Object.entries(table).map(([sign, plain]) => [plain, sign]));
