@@ -534,7 +534,8 @@ operator, a state or another raised sign, the answer may be typed as it was
 written: `Na+ et Cl-` is right for `Na⁺ et Cl⁻`, `CuSO4.5H2O` for
 `CuSO₄·5H₂O` and `CuSO4.nH2O` for `CuSO₄·nH₂O`. Arrows and the signs of sets
 and logic, such as `∈` or `∪`, make a formula only when no word sits in the
-answer, so `x → 0` is a formula and `cheval → chevaux` is text.
+answer, so `x → 0` is a formula and `cheval → chevaux` is text, for which
+`cheval -> chevaux` is right as well.
 
 Between single letters, a slash with a space beside it and a bracket after a
 space mean what they mean in text: `y / e` lists two answers and `α (Α)`
