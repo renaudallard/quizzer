@@ -66,7 +66,8 @@ const CHEMICAL_NAME = /(?<![\p{L}\d])(?:[A-Z][a-z]?|[()[\]])(?:[A-Z][a-z]?|[()[\
 
 function withoutChemicalNames(text) {
   const rest = text.replace(CHEMICAL_NAME, ' ');
-  return /\p{Ll}{2}/u.test(rest) ? rest : text;
+  /* A state, as (aq), and a function name, as sin, are no words. */
+  return /\p{Ll}{2}/u.test(rest.replace(/\(\s*(?:aq|s|l|g)\s*\)/giu, ' ').replace(FUNCTION_NAME, ' ')) ? rest : text;
 }
 
 export function isMath(text) {
