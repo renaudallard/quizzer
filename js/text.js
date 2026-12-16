@@ -994,7 +994,19 @@ function compareList(typed, expected, options) {
    its diacritics, so the interface can point that out without failing anyone.
    options.lang is the language of the answer, for its articles. */
 export function grade(input, expected, options = {}) {
-  const typed = plainTyped(input).trim();
+  /* A backslash typed may start LaTeX, as in \frac{1}{2}, or be one, as in
+     A\B: both readings are tried. */
+  const read = plainTyped(input).trim();
+  const written = plain(String(input)).trim();
+  if (written !== read && written) {
+    const asLatex = gradeRead(read, expected, options);
+    const asWritten = gradeRead(written, expected, options);
+    return rank(asWritten) > rank(asLatex) ? asWritten : asLatex;
+  }
+  return gradeRead(read, expected, options);
+}
+
+function gradeRead(typed, expected, options) {
   let best = WRONG;
   if (!typed) return { ...best };
   /* A drawn molecule reads in Hill's order, ClH or H₃N, but its elements

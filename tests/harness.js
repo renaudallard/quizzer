@@ -206,6 +206,8 @@ async function run() {
     assert(text.grade('K_{sp}', 'Kₛₚ').verdict === 'correct' && text.grade('Ksp', 'Kₛₚ').verdict === 'correct' && text.grade('Ksq', 'Kₛₚ').verdict === 'wrong', 'lettres abaissées tapées');
     assert(text.grade("f'", 'f′').verdict === 'correct' && text.grade('f', 'f′').verdict === 'wrong' && text.grade("(uv)'", '(uv)′').verdict === 'correct', 'prime seul');
     assert(text.grade('f’(x)', 'f′(x)').verdict === 'correct' && text.grade("l'ion Na+", 'l’ion Na⁺').verdict === 'correct', 'apostrophe courbe dans une formule');
+    assert(text.grade('A\\B', 'A\\B').verdict === 'correct' && text.grade('C:\\Users', 'C:\\Users').verdict === 'correct'
+      && text.grade('\\frac{1}{2}', '1/2').verdict === 'correct', 'barre oblique inverse tapée');
     assert(text.grade('Zn ->', 'Zn →').verdict === 'correct' && text.grade('cause => effet', 'cause ⇒ effet').verdict === 'correct'
       && text.grade('prix >= cent euros', 'prix ≤ cent euros').verdict === 'wrong', 'signe tapé dans un texte');
     assert(text.grade('5 μmol', '5 µmol').verdict === 'correct' && text.grade('5 µmol', '5 μmol').verdict === 'correct'

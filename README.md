@@ -576,7 +576,8 @@ nuclide starts with its numbers, braced or not: `$\ce{^14_6C}$` reads `¹⁴₆C
 for which `^14_6C`, `_6^14C` and `₆¹⁴C` are all right, whichever order the card
 writes its numbers in.
 An answer may also be typed in LaTeX, with or without its dollars:
-`\frac{1}{2}` is right for `1/2`.
+`\frac{1}{2}` is right for `1/2`, while a backslash that the card writes as
+it stands, as in `A\B`, is right typed as it stands too.
 
 A molecule drawn with `\chemfig` is read, graded and read aloud as its
 molecular formula, in Hill order: carbon, then hydrogen, then the other
