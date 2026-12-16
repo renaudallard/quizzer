@@ -6,7 +6,9 @@ import { atomLabels, chemfigCode, molecularFormula, moleculeCounts, sameElements
 /* Punctuation that carries no meaning in an answer, French quotes, dashes and
    hyphens included. Symbols such as # / % & keep their meaning. */
 const PUNCT = /[.,;:!?"'‘’‚‛“”„‟«»‹›()[\]{}¿¡…·‐‑‒–—―-]/g;
-const DIACRITICS = /[\u0300-\u036f]/g;
+/* The slash of ≠, ∉ or ≮ is no accent: it turns the sign into its
+   opposite. */
+const DIACRITICS = /[\u0300-\u0337\u0339-\u036f]/g;
 /* Ligatures are spelling, not accents: "coeur" is how "cœur" is typed. */
 const LIGATURES = { 'œ': 'oe', 'æ': 'ae', 'ß': 'ss' };
 /* Letters that NFD does not split into a base and a mark. */
@@ -52,7 +54,7 @@ export function normalize(text, stripAccents = true) {
    slash with a space beside it and a bracket after a space are no
    operators: they set alternatives and a precision apart, as in any text,
    so "y / e" and "α (Α)" are no formulas, while "u/v" and "f(x)" are. */
-const MATH_SIGN = /[+=<>×÷*^√∑∏∫∬∮±∓≤≥≠≈≡∝∞∂∇⇌⇄⇋′⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿ₀₁₂₃₄₅₆₇₈₉₊₋₌ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓ½¼¾⅓⅔]|\d!|(^|[^\p{Script=Greek}])π(?!\p{Script=Greek})|\p{Script=Greek}[a-z\d]|[a-z\d]\p{Script=Greek}/iu;
+const MATH_SIGN = /[+=<>×÷*^√∑∏∫∬∮±∓≤≥≠≈≡≢∝∞∂∇⇌⇄⇋′∉∄⊄≮≯⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿ₀₁₂₃₄₅₆₇₈₉₊₋₌ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓ½¼¾⅓⅔]|\d!|(^|[^\p{Script=Greek}])π(?!\p{Script=Greek})|\p{Script=Greek}[a-z\d]|[a-z\d]\p{Script=Greek}/iu;
 const FORMULA = /^[\s\p{L}\d.,()[\]{}+\-−*/^_=<>!|'′→←⇒⇔↔∈∉⊂⊆∪∩∀∃¬∧∨⊕⊖]*$/u;
 const OPERATOR = /[-−*/^_=<>()[\]{}!|→←⇒⇔↔∈∉⊂⊆∪∩∀∃¬∧∨⊕⊖]/u;
 const FUNCTIONS = 'arcsin|arccos|arctan|sinh|cosh|tanh|sin|cos|tan|cot|ln|log|exp|sqrt';

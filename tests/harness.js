@@ -331,6 +331,9 @@ async function run() {
       assert(text.grade(typed, expected).verdict === verdict, 'mots à côté d’une formule: ' + typed + ' pour ' + expected + ': ' + text.grade(typed, expected).verdict);
     }
     assert(text.grade('acide ethanoique CH3COOH', 'acide éthanoïque CH₃COOH', { accents: false }).verdict === 'almost', 'accents d’une formule sans tolérance');
+    for (const [typed, expected] of [['pH = 7', 'pH ≠ 7'], ['ΔG = 0', 'ΔG ≠ 0'], ['x ∈ AB', 'x ∉ AB'], ['ab < 1', 'ab ≮ 1']]) {
+      assert(text.grade(typed, expected).verdict === 'wrong', 'signe barré pris pour un accent: ' + typed);
+    }
     /* An index or a charge makes the whole answer a formula, words included. */
     for (const [typed, expected, verdict] of [['eau', 'eau / H₂O', 'wrong'], ['H2O', 'eau / H₂O', 'wrong'], ['H2O2', 'eau / H₂O', 'wrong'],
       ['eau / H2O', 'eau / H₂O', 'correct'], ['acide H2SO4', 'acide H₂SO₄', 'correct'], ['acide H_2SO_4', 'acide H₂SO₄', 'correct'],
