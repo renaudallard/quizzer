@@ -487,17 +487,14 @@ or `exp` counting as one letter, keeps its brackets, minus signs and primes:
 `2x+1` is wrong for `2(x+1)`, `xy` is wrong for `x-y`, `sin(x)` is wrong for
 `-sin(x)` and `u/u` is wrong for `u'/u`. Only case, spaces and a decimal
 comma are overlooked, and there is no typo allowance, since one sign more or
-less makes another formula. A chemical name written with its indices beside
-a word, as in `eau / H₂O` or `sulfate de cuivre (CuSO₄)`, does not make the
-answer a formula: it is graded as text, so `eau` and `H2O` are both right,
-and the name alone as a formula. A sign beside it keeps the whole a formula,
-as in `Cu²⁺ / Cu` or `v = d / t (vitesse)`. Superscript letters such as `ˣ` or `ᵐ` count as
-maths signs too, as in `eˣ`, `2ⁿ` or `eⁱᵗ`, unless a word sits beside them,
-as in `XIXᵉ siècle`, or they end an abbreviation: two or more of them, or a
-lone `ᵉ`, after a digit or a capital, as in `1ᵉʳ`, `2ᵉ`, `2ⁿᵈ` or `Mᵐᵉ`. In
-text they count as their plain letters, so `1er` is right for `1ᵉʳ` and
-`Mlle` for `Mˡˡᵉ`, and lowered digits as digits, so `acide H2SO4` is right
-for `acide H₂SO₄`.
+less makes another formula. An index or a charge makes the whole answer a
+formula, words included: `eau / H2O` is right for `eau / H₂O`, while `eau` or
+`H2O` alone is wrong, and `acide H2SO4` is right for `acide H₂SO₄`.
+Superscript letters such as `ˣ` or `ᵐ` count as maths signs too, as in `eˣ`,
+`2ⁿ` or `eⁱᵗ`, unless a word sits beside them, as in `XIXᵉ siècle`, or they
+end an abbreviation: two or more of them, or a lone `ᵉ`, after a digit or a
+capital, as in `1ᵉʳ`, `2ᵉ`, `2ⁿᵈ` or `Mᵐᵉ`. In text they count as their plain
+letters, so `1er` is right for `1ᵉʳ` and `Mlle` for `Mˡˡᵉ`.
 
 Signs a keyboard lacks are typed the usual way: `x^2` for `x²`, `H2O` or
 `H_2O` for `H₂O`, `x_n` for `xₙ`, `*` for `×` or `·`, `/` for `÷`, `<=`, `>=`

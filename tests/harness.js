@@ -281,10 +281,11 @@ async function run() {
       assert(text.grade(typed, text.typeset(typed, true)).verdict === 'correct', 'texte d’origine d’une carte de chimie: ' + typed);
       assert(text.grade(typed.toLowerCase().replace(/ /g, ''), text.typeset(typed, true)).verdict === 'correct', 'casse ou espaces dans le texte d’origine: ' + typed);
     }
-    /* A chemical name beside words is text, a sign beside it keeps a formula. */
-    for (const [typed, expected, verdict] of [['eau', 'eau / H₂O', 'correct'], ['H2O', 'eau / H₂O', 'correct'], ['H2O2', 'eau / H₂O', 'wrong'],
-      ['sulfate de cuivre', 'sulfate de cuivre (CuSO₄)', 'correct'], ['H2SO4, acide sulfurique', 'acide sulfurique, H₂SO₄', 'correct'],
-      ['acide H2SO4', 'acide H₂SO₄', 'correct'], ['eau / H2O', 'eau / H₂O', 'correct'], ['acide H3SO4', 'acide H₂SO₄', 'wrong'],
+    /* An index or a charge makes the whole answer a formula, words included. */
+    for (const [typed, expected, verdict] of [['eau', 'eau / H₂O', 'wrong'], ['H2O', 'eau / H₂O', 'wrong'], ['H2O2', 'eau / H₂O', 'wrong'],
+      ['eau / H2O', 'eau / H₂O', 'correct'], ['acide H2SO4', 'acide H₂SO₄', 'correct'], ['acide H_2SO_4', 'acide H₂SO₄', 'correct'],
+      ['acide H3SO4', 'acide H₂SO₄', 'wrong'], ['glucose C_6H_12O_6', 'glucose C₆H₁₂O₆', 'correct'], ['le T_1', 'le T₁', 'correct'],
+      ['hydroxyde de calcium (CaOH)2', 'hydroxyde de calcium Ca(OH)₂', 'wrong'], ['sulfate d’ammonium 2SO4', 'sulfate d’ammonium (NH₄)₂SO₄', 'wrong'],
       ['PH3(aq)', 'NH₃(aq)', 'wrong'], ['CuSO4', 'CuSO₄(aq)', 'wrong'], ['CO2 -> CO2', 'CO₂(g) → CO₂(aq)', 'wrong'], ['CO2(g) -> CO2(aq)', 'CO₂(g) → CO₂(aq)', 'correct'],
       ['V0 sin a', 'V₀ sin θ', 'wrong'], ['V0 sin theta', 'V₀ sin θ', 'correct'],
       ['t', 'v = d / t (vitesse)', 'wrong'], ['cos', 'cos(π/6) (cosinus)', 'wrong'], ['Cu', 'Cu²⁺ / Cu', 'wrong'], ['Na- et Cl+', 'Na⁺ et Cl⁻', 'wrong']]) {

@@ -22,9 +22,7 @@ const DIGIT_GROUP = /(\d)\s+(?=\d{3}(?!\d))/g;
    "1ᵉʳ" or "Mˡˡᵉ", so they fold to them. */
 export function normalize(text, stripAccents = true) {
   let out = String(text).normalize('NFC').toLowerCase().trim();
-  /* Raised letters and lowered digits read as written on a keyboard, as
-     1er for 1ᵉʳ and H2O for H₂O in a text. */
-  out = out.replace(/\p{Lm}/gu, (char) => char.normalize('NFKC')).replace(/[₀-₉]/g, (digit) => String(digit.charCodeAt(0) - 0x2080));
+  out = out.replace(/\p{Lm}/gu, (char) => char.normalize('NFKC'));
   out = out.replace(/[œæß]/g, (char) => LIGATURES[char]);
   if (stripAccents) out = out.normalize('NFD').replace(DIACRITICS, '').replace(/[øłđı]/g, (char) => STROKES[char]);
   out = out.replace(SIGN, '$1−').replace(DIGIT_GROUP, '$1').replace(PUNCT, ' ').replace(/\s+/g, ' ').trim();
@@ -58,20 +56,8 @@ const ABBREVIATION = /(?<=[\d\p{Lu}])(?:\p{Lm}{2,}|ᵉ)(?!\p{Lm})/gu;
    slash or bracket after it would be tried again from each of its spaces. */
 const SET_APART = /(?<!\s)\s+\/\s*|\/\s+|(?<!\s)\s+\([^()]*\)/g;
 
-/* A chemical name written with its indices beside a word, as in
-   eau / H₂O or sulfate de cuivre (CuSO₄), makes no formula of the text:
-   the name alone is one, and is graded as one. A sign beside it, as in
-   Na⁺ et Cl⁻ or Cu²⁺ / Cu, still makes the whole a formula. */
-const CHEMICAL_NAME = /(?<![\p{L}\d])(?:[A-Z][a-z]?|[()[\]])(?:[A-Z][a-z]?|[()[\]]|[₀-₉])*(?![\p{L}\d₀-₉])/gu;
-
-function withoutChemicalNames(text) {
-  const rest = text.replace(CHEMICAL_NAME, ' ');
-  /* A state, as (aq), and a function name, as sin, are no words. */
-  return /\p{Ll}{2}/u.test(rest.replace(/\(\s*(?:aq|s|l|g)\s*\)/giu, ' ').replace(FUNCTION_NAME, ' ')) ? rest : text;
-}
-
 export function isMath(text) {
-  const value = withoutChemicalNames(String(text).replace(ABBREVIATION, ''));
+  const value = String(text).replace(ABBREVIATION, '');
   if (MATH_SIGN.test(value)) return true;
   const bare = value.replace(FUNCTION_NAME, 'f');
   const chars = [...bare];
