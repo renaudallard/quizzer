@@ -484,8 +484,8 @@ numbers of a longer answer: `14 juilet 1789` is "presque" for
 `14 juillet 1789`, `14 juillet 1790` is wrong.
 
 Formulas are graded as formulas. An answer that holds an operator or a maths
-sign, such as `+`, `=`, `×`, `^`, `√`, `≤` or `²`, a factorial such as `5!`,
-or that is built only from single letters, digits, operators and primes,
+sign, such as `+`, `=`, `×`, `^`, `√`, `≤`, `²` or the prime `′`, a factorial
+such as `5!`, or that is built only from single letters, digits, operators and primes,
 such as `x-y`, `f(x)` or `u'/u`, a function name such as `sin`, `cos`, `ln`
 or `exp` counting as one letter, keeps its brackets, minus signs and primes:
 `2x+1` is wrong for `2(x+1)`, `xy` is wrong for `x-y`, `sin(x)` is wrong for
