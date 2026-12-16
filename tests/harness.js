@@ -323,6 +323,8 @@ async function run() {
       assert(text.plain('$\\ce{' + source + '}$') === line, source + ' lu ' + text.plain('$\\ce{' + source + '}$'));
     }
     assert(text.grade('Cu^2+/Cu', '$\\ce{Cu^2+/Cu}$').verdict === 'correct', 'charge avant une barre oblique');
+    assert(text.grade('CaCO3 -> CaO + CO2 ^', '$\\ce{CaCO3 -> CaO + CO2 ^}$').verdict === 'correct'
+      && text.grade('CaCO3 -> CaO + CO2', '$\\ce{CaCO3 -> CaO + CO2 ^}$').verdict === 'wrong', 'flèche d’un gaz tapée ^');
     for (const typed of ['C2H6 + 3.5 O2 -> 2CO2 + 3H2O', 'C2H6 + 3,5 O2 -> 2CO2 + 3H2O']) {
       assert(text.grade(typed, '$\\ce{C2H6 + 3.5 O2 -> 2CO2 + 3H2O}$').verdict === 'correct', 'coefficient décimal: ' + typed);
     }

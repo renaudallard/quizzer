@@ -500,7 +500,8 @@ Signs a keyboard lacks are typed the usual way: `x^2` for `x²`, `H2O` or
 `H_2O` for `H₂O`, `x_n` for `xₙ`, `*` for `×` or `·`, `/` for `÷`, `<=`, `>=`
 and `!=` for `≤`, `≥` and `≠`, `+-` for `±`, `~=` for `≈`, `->`, `=>`, `<->`
 and `<=>` for `→`, `⇒`, `↔` and `⇌` or `⇔`, `<-->` and `<<=>` for `⇄` and `⇋`,
-`#` for the triple bond `≡`, `sqrt2` or `sqrt(2)` for `√2`,
+`#` for the triple bond `≡`, `^` and `v` for the gas and precipitate arrows
+`↑` and `↓`, as in `CO2 ^` and `AgCl v`, `sqrt2` or `sqrt(2)` for `√2`,
 `1/2` for `½`, `inf` or `infinity` for `∞`, `int`, `sum`, `prod`, `partial`,
 `nabla`, `oplus` and `ominus` for `∫`, `∑`, `∏`, `∂`, `∇`, `⊕` and `⊖`, `in`
 for `∈`, `R` for `ℝ` and the like, and `pi`, `alpha`, `theta` and the other

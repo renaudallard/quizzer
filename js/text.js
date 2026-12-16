@@ -19,10 +19,11 @@ const SIGN = /(^|[^\p{L}\d])[-–](?=\d)/gu;
 const DIGIT_GROUP = /(\d)\s+(?=\d{3}(?!\d))/g;
 
 /* Superscript letters are the plain letters of an abbreviation, as in
-   "1ᵉʳ" or "Mˡˡᵉ", so they fold to them. */
+   "1ᵉʳ" or "Mˡˡᵉ", so they fold to them. The arrows of a gas and of a
+   precipitate are typed as in \ce, as in AgCl v for AgCl↓. */
 export function normalize(text, stripAccents = true) {
   let out = String(text).normalize('NFC').toLowerCase().trim();
-  out = out.replace(/\p{Lm}/gu, (char) => char.normalize('NFKC'));
+  out = out.replace(/\p{Lm}/gu, (char) => char.normalize('NFKC')).replace(/[↑↓]/g, (char) => SPELLED[char]);
   out = out.replace(/[œæß]/g, (char) => LIGATURES[char]);
   if (stripAccents) out = out.normalize('NFD').replace(DIACRITICS, '').replace(/[øłđı]/g, (char) => STROKES[char]);
   out = out.replace(SIGN, '$1−').replace(DIGIT_GROUP, '$1').replace(PUNCT, ' ').replace(/\s+/g, ' ').trim();
@@ -89,6 +90,7 @@ const SUBSCRIPT_RUN = run(SUBSCRIPTS);
 const SPELLED = {
   '×': '*', '·': '*', '÷': '/', '⁄': '/', '−': '-', '–': '-', '≤': '<=', '≥': '>=', '≠': '!=', '√': 'sqrt', '′': "'",
   '±': '+-', '≈': '~=', '→': '->', '⇒': '=>', '⇌': '<=>', '⇔': '<=>', '↔': '<->', '⇄': '<-->', '⇋': '<<=>', '≡': '#',
+  '↑': '^', '↓': 'v',
   '∞': 'inf', '∫': 'int', '∑': 'sum', '∏': 'prod', '∂': 'partial', '∇': 'nabla', '⊕': 'oplus', '⊖': 'ominus', '∈': 'in', 'ℕ': 'n', 'ℤ': 'z', 'ℚ': 'q', 'ℝ': 'r', 'ℂ': 'c',
   '½': '1/2', '¼': '1/4', '¾': '3/4', '⅓': '1/3', '⅔': '2/3',
   'α': 'alpha', 'β': 'beta', 'γ': 'gamma', 'δ': 'delta', 'ε': 'epsilon', 'ζ': 'zeta', 'η': 'eta',
