@@ -422,6 +422,59 @@ function argumentsAt(text, at, close, count) {
 /* Math as it goes on the card: LaTeX between dollars with no space
    inside them, as a card reads it, or with chemText a \ce formula alone
    between its dollars as text, when text can write it. */
+/* The commands of siunitx, which KaTeX does not know, as their text in
+   math: $v = \SI{3}{\metre\per\second}$ is $v = \text{3 m/s}$. An
+   argument left open ends the reading, so that nothing is read twice. */
+const MEASURE = /^\\(SIrange|qtyrange|numrange|SIlist|qtylist|numlist|SI|si|qty|unit|num|ang)(?![a-zA-Z])/;
+
+function measuresInMath(math, chemText) {
+  if (!math.includes('\\')) return math;
+  let out = '';
+  for (let at = 0; at < math.length;) {
+    if (math[at] !== '\\') {
+      out += math[at++];
+      continue;
+    }
+    const found = math.slice(at, at + 10).match(MEASURE);
+    if (!found) {
+      out += math.slice(at, at + 2);
+      at += 2;
+      continue;
+    }
+    const name = found[1];
+    let next = at + found[0].length;
+    const blank = () => {
+      while (/\s/.test(math[next] || '')) next++;
+    };
+    blank();
+    if (math[next] === '[') {
+      const end = math.indexOf(']', next);
+      if (end < 0) return out + math.slice(at);
+      next = end + 1;
+    }
+    const args = [];
+    while (args.length < (ARITY[name] || 1)) {
+      blank();
+      if (math[next] !== '{') break;
+      let depth = 0;
+      let end = next;
+      for (; end < math.length; end++) {
+        if (math[end] === '\\') end++;
+        else if (math[end] === '{') depth++;
+        else if (math[end] === '}' && --depth === 0) break;
+      }
+      if (end >= math.length) return out + math.slice(at);
+      args.push(math.slice(next + 1, end));
+      next = end + 1;
+    }
+    const measure = args.length ? siunitx(name, args, chemText, 1) : null;
+    out += measure === null ? math.slice(at, next)
+      : '\\text{' + measure.replace(/\\\$/g, '$').replace(/[\\%#&_{}$]/g, (char) => (char === '\\' ? '\\textbackslash{}' : '\\' + char)) + '}';
+    at = next;
+  }
+  return out;
+}
+
 function formula(math, chemText) {
   const display = math.startsWith('$$') || math.startsWith('\\[');
   const fence = display ? '$$' : '$';
@@ -439,6 +492,7 @@ function formula(math, chemText) {
     inner = inner.slice(0, -1).trimEnd();
   }
   if (!inner) return '';
+  inner = measuresInMath(inner, chemText);
   if (chemText && soleCommand(inner, 'ce')) {
     const found = chemicalFormula(inner);
     if (found && found.text !== null) return found.text;

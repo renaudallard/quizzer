@@ -861,7 +861,9 @@ the storage figure in the settings counts it.
   raised and its accents read,
   `\multicolumn` and other commands give their last argument, and
   `\label`, `\cite`, `\footnote`, colours and vertical spacing are dropped,
-  `\quad` and `\hspace` give a space. Math stays LaTeX between dollars,
+  `\quad` and `\hspace` give a space. Math stays LaTeX between dollars, a
+siunitx command inside it, which KaTeX does not know, written as its text,
+as `$v = \SI{3}{\metre\per\second}$` gives `$v = \text{3 m/s}$`,
   `\(…\)` and `\[…\]` included, without the spaces just inside its dollars,
   which a card would not read as LaTeX, and with a space before a digit that
   follows it. So do `\ce` and `\chemfig` written in the text, with the same
