@@ -272,6 +272,8 @@ async function run() {
     assert(text.grade('x - (s)', 'x-(s)').verdict === 'correct', '(s) pris pour un état en maths');
     assert(text.grade('Na+(g)', '$\\ce{Na+(g)}$').verdict === 'correct', 'charge suivie de (g)');
     assert(text.grade('Cu^2+(s)', 'Cu²⁺(s)').verdict === 'correct', 'charge suivie de (s)');
+    for (const typed of ['Cr_2O_7^2-(s)', 'Cr2O7^2-(s)', 'Cr₂O₇^2-(s)']) assert(text.grade(typed, 'Cr₂O₇²⁻(s)').verdict === 'correct', 'indice abaissé avant (s): ' + typed);
+    assert(text.grade('NH₄+(l)', 'NH₄⁺(l)').verdict === 'correct' && text.grade('NH_4+(l)', 'NH₄⁺(l)').verdict === 'correct', 'indice abaissé avant (l)');
     assert(text.grade('(a+b) - (s)', '(a+b)-(s)').verdict === 'correct', 'espaces autour d’une différence avant (s)');
     for (const [typed, expected] of [['na+(s)', 'Na⁺(s)'], ['NA+(S)', 'Na⁺(s)'], ['cu^2+(s)', 'Cu²⁺(s)'], ['x-(s)', 'X-(s)']]) {
       assert(text.grade(typed, expected).verdict === 'correct', 'la casse compte avant un état: ' + typed);

@@ -121,9 +121,10 @@ function script(mark, plain) {
 /* A charge before a state other than that of a solution, as in Na+(g)
    or Cu^2+(s), read as \ce reads it. It follows a letter or a bracket,
    in any case and spaces aside, as both sides must read alike: x-(s)
-   then reads as a charge too. Each space sits in a group that needs a
+   then reads as a charge too. Its indices may be lowered, as in NH₄+(l)
+   or Cr_2O_7^2-(s). Each space sits in a group that needs a digit or a
    sign after it, so that a long run of them is not tried in many ways. */
-const SOLID_CHARGE = /((?:\p{L}|[)\]])(?:\s*\d)*)\s*(?:\^\s*((?:\d\s*)*[+\-−])|([+\-−]))(?=\s*\(\s*[slgSLG]\s*\))/gu;
+const SOLID_CHARGE = /((?:\p{L}|[)\]])(?:\s*(?:_\s*)?\d|\s*[₀-₉])*)\s*(?:\^\s*((?:\d\s*)*[+\-−])|([+\-−]))(?=\s*\(\s*[slgSLG]\s*\))/gu;
 
 /* A formula is compared as written, apart from case, spaces, a decimal
    comma and the signs spelled as they are typed. Brackets around a single
