@@ -329,7 +329,7 @@ async function run() {
     for (const [typed, written] of [['Cu^2+(s)', 'Cu²⁺(s)'], ['Cu^2+, Fe^3+', 'Cu²⁺, Fe³⁺'], ['Cu^2+/Cu', 'Cu²⁺/Cu'], ['x^2-1', 'x²-1']]) {
       assert(text.typeset(typed) === written && text.grade(typed, written).verdict === 'correct', typed + ' écrit ' + text.typeset(typed));
     }
-    assert(text.plain('$\\ce{Mg^{2}+}$') === 'Mg²⁺' && text.chemicalFormula('Mg^2+(s) + H_2O').text === 'Mg²⁺(s) + H₂O', 'charge après des accolades');
+    assert(text.plain('$\\ce{SO4^{2}-}$') === 'SO₄²-' && text.plain('$\\ce{Mg^{2}+}$') === 'Mg²⁺' && text.chemicalFormula('Mg^2+(s) + H_2O').text === 'Mg²⁺(s) + H₂O', 'charge après des accolades');
     return cases.length + ' cas';
   });
 

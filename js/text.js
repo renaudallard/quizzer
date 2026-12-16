@@ -460,8 +460,9 @@ function molecule(part) {
   /* The charge follows the last caret: looking for it after every caret
      would read the rest of the formula again each time. */
   const caret = body.lastIndexOf('^');
-  /* A sign may follow the braces, as in Mg^{2}+. */
-  const explicit = caret < 0 ? null : body.slice(caret).match(/^\^(?:\{([^{}]*)\}([+-]*)|([^{}]*))$/);
+  /* A plus may follow the braces, as in Mg^{2}+, which mhchem raises. It
+     leaves a minus there on the line, as in SO4^{2}-. */
+  const explicit = caret < 0 ? null : body.slice(caret).match(/^\^(?:\{([^{}]*)\}(\+*)|([^{}]*))$/);
   const bare = body.match(/(?<=[\p{L})\]\d])[+-]$/u);
   if (explicit) {
     charge = explicit[3] ?? explicit[1] + explicit[2];
