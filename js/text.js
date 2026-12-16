@@ -98,14 +98,15 @@ const SPELLED = {
 };
 const SPELLED_SIGN = new RegExp('[' + Object.keys(SPELLED).join('') + ']', 'g');
 /* A sign that ends an exponent or a chemical formula is a charge, as in
-   SO4^2- or Na+ + Cl-, when nothing or another operator follows it, or
-   the state of a solution, as in Cu^2+(aq). The other states, (s), (l)
-   and (g), could be letters in brackets in maths: only chemistry, in \ce
-   and in a chemistry set, reads them after a charge. */
+   SO4^2- or Na+ + Cl-, spaces aside, when nothing or another operator
+   follows it, or the state of a solution, as in Cu^2+(aq). A minus before
+   >, as in - >, is an arrow. The other states, (s), (l) and (g), could be
+   letters in brackets in maths: only chemistry, in \ce and in a chemistry
+   set, reads them after a charge. */
 const STATE = '\\((?:aq|s|l|g)\\)';
-const CHARGE = '[+\\-−](?!>)(?=\\s*(?:$|[+\\-−=<>→⇌⇔↔]|\\(aq\\)))';
-const EXPONENT_CHARGE = new RegExp('\\^(\\d*)(' + CHARGE + ')', 'gu');
-const BARE_CHARGE = new RegExp('([\\p{L}\\d)\\]])(' + CHARGE + ')', 'gu');
+const CHARGE = '(?:\\+|[\\-−](?!\\s*>))(?=\\s*(?:$|[+\\-−=<>→⇌⇔↔]|\\(aq\\)))';
+const EXPONENT_CHARGE = new RegExp('\\^\\s*((?:\\d\\s*)*)(' + CHARGE + ')', 'gu');
+const BARE_CHARGE = new RegExp('([\\p{L}\\d)\\]])\\s*(' + CHARGE + ')', 'gu');
 
 /* A run of superscripts or subscripts as it is typed after its caret or
    underscore, in brackets when it holds a sign after its first character. */
@@ -139,7 +140,10 @@ function formula(text) {
     .replace(SPELLED_SIGN, (char) => SPELLED[char])
     .replace(/infinity/g, 'inf')
     .replace(/([\^_])\{([^{}]*)\}/g, '$1($2)')
-    .replace(EXPONENT_CHARGE, (found, digits, sign) => (digits ? '^(' + digits + sign + ')' : '^' + sign))
+    .replace(EXPONENT_CHARGE, (found, raised, sign) => {
+      const digits = raised.replace(/\s+/g, '');
+      return digits ? '^(' + digits + sign + ')' : '^' + sign;
+    })
     .replace(BARE_CHARGE, '$1^$2')
     .replace(/(\d),(?=\d)/g, '$1.')
     .replace(/(\p{L})\.(?=\p{L})/gu, '$1*')
