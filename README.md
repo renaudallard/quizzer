@@ -601,10 +601,11 @@ optional precision: `collègue` is right, `m` alone is not.
 A comma separates the items of a list, which all belong in the answer:
 `heureux, heureusement` is right with both items, in either order, and one
 item alone gives "presque", which counts as right just as a typo does. Each
-item gets its own accent and typo allowance. A comma between two digits is a
-decimal comma and separates nothing. In the samples this also applies to
-the irregular verbs, where `was` alone is "presque" for `was, been`, and to
-phrases such as `bien, merci`.
+item gets its own accent and typo allowance. Two lists of more than a hundred
+items each are compared whole, in their order, so that grading stays fast.
+A comma between two digits is a decimal comma and separates nothing. In the
+samples this also applies to the irregular verbs, where `was` alone is
+"presque" for `was, been`, and to phrases such as `bien, merci`.
 
 The definite article may be left out, or added, in French and English:
 `Maroc` is right for `Le Maroc`, `eau` for `l'eau` and `moon` for

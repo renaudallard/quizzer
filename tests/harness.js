@@ -247,6 +247,12 @@ async function run() {
     const carets = performance.now();
     text.plain('$\\ce{' + '^'.repeat(30000) + '{}}$');
     assert(performance.now() - carets < 2000, 'une formule de chapeaux lue en ' + Math.round(performance.now() - carets) + ' ms');
+    /* Nor two long lists: past a hundred items each they are compared whole. */
+    const listed = performance.now();
+    const list = Array.from({ length: 600 }, (item, i) => 'mot' + i);
+    assert(text.grade(list.join(', '), list.join(', ')).verdict === 'correct' && text.grade(list.slice().reverse().join(', '), list.join(', ')).verdict === 'wrong'
+      && text.grade(list.slice(0, 40).reverse().join(', '), list.slice(0, 40).join(', ')).verdict === 'correct', 'longues listes');
+    assert(performance.now() - listed < 2000, 'deux longues listes corrigées en ' + Math.round(performance.now() - listed) + ' ms');
     /* A long run of spaces is no reason to grade slowly. */
     const started = performance.now();
     text.grade('a', 'a' + ' '.repeat(20000) + 'x');

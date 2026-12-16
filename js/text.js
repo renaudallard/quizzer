@@ -889,11 +889,16 @@ function compareText(typed, expected, options) {
 
 /* A definition may list several answers separated by commas, as in
    "heureux, heureusement". All of them, in any order, are right, and
-   only some of them is almost right. */
+   only some of them is almost right. Each typed item is held against
+   each expected one: two lists too long for that are compared whole
+   only, as written. */
+const MAX_LIST_PAIRS = 10000;
+
 function compareList(typed, expected, options) {
   const items = listItems(expected);
   const parts = listItems(typed);
   if (items.length < 2 || !parts.length || isMath(expected)) return WRONG;
+  if (items.length * parts.length > MAX_LIST_PAIRS) return WRONG;
   const found = new Set();
   let exact = true;
   let accent = false;
