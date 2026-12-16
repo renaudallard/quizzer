@@ -170,8 +170,10 @@ const TYPED = { '<-->': '⇄', '<<=>': '⇋', '<=>': '⇌', '<->': '↔', '->': 
 const TYPED_SIGN = /<-->|<<=>|<=>|<->|->|=>|<=|>=|!=/g;
 /* A charge as written also ends before a state, a comma, a semicolon, a
    slash or the point of a hydrate, as in Cu^2+(s), Fe^3+, Fe^2+ or
-   Cu^2+/Cu, where mhchem and the grading read one. */
-const WRITTEN_CHARGE = '(?:\\+|[\\-−]' + NOT_ARROW + ')(?=\\s*(?:$|[+\\-−=<>→⇌⇄⇋⇔↔]|\\(\\s*(?:aq|s|l|g)\\s*\\)|[,;/·]|\\.(?=\\d)))';
+   Cu^2+/Cu, where mhchem and the grading read one. The slash and the
+   point need a capital or a number and a capital after them, since
+   10^3+/-5 and 2^3-.1 hold no charge. */
+const WRITTEN_CHARGE = '(?:\\+|[\\-−]' + NOT_ARROW + ')(?=\\s*(?:$|[+\\-−=<>→⇌⇄⇋⇔↔]|\\(\\s*(?:aq|s|l|g)\\s*\\)|[,;·]|/\\s*[\\p{Lu}([]|\\.\\d+(?:[.,]\\d+)?\\p{Lu}))';
 const SCRIPT = new RegExp('([\\^_])(?:\\(([^()]+)\\)|\\{([^{}]+)\\}|((?:[+\\-−]?(?:\\d+|\\p{L}(?![\\p{L}\\d])))(?:'
   + WRITTEN_CHARGE + ')?|' + WRITTEN_CHARGE + '))', 'gu');
 const invert = (table) => Object.fromEntries(Object.entries(table).map(([sign, plain]) => [plain, sign]));

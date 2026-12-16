@@ -284,8 +284,9 @@ take their real shape:
 
 A caret or an underscore takes a group in brackets or braces, or else a
 number, a single letter with no letter or digit after it, and a closing
-charge sign, also before a state, a comma or a slash as in `Cu^2+(s)`, so `is_set` and `e^xy` stay as they are, while `e^(xy)`
-gives eˣʸ. Unicode has no superscript or subscript form of some letters,
+charge sign, also before a state, a comma, or a slash that a capital follows,
+as in `Cu^2+(s)` or `Cu^2+/Cu`, so `is_set`, `e^xy` and the sign of
+`10^3+/-5` stay as they are, while `e^(xy)` gives eˣʸ. Unicode has no superscript or subscript form of some letters,
 such as q, and of signs such as `/`: those stay as typed, `x^q` or
 `x^(1/2)`, which the grading reads just as well. The title and the
 description are never changed, and neither is a LaTeX document pasted in the
