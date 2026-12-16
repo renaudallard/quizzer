@@ -173,8 +173,12 @@ function formula(text) {
    and subscript letters, such as q: what has no such sign is left alone. */
 const TYPED = { '<-->': '⇄', '<<=>': '⇋', '<=>': '⇌', '<->': '↔', '->': '→', '=>': '⇒', '<=': '≤', '>=': '≥', '!=': '≠' };
 const TYPED_SIGN = /<-->|<<=>|<=>|<->|->|=>|<=|>=|!=/g;
+/* A charge as written also ends before a state, a comma, a semicolon, a
+   slash or the point of a hydrate, as in Cu^2+(s), Fe^3+, Fe^2+ or
+   Cu^2+/Cu, where mhchem and the grading read one. */
+const WRITTEN_CHARGE = '(?:\\+|[\\-−](?!\\s*>))(?=\\s*(?:$|[+\\-−=<>→⇌⇄⇋⇔↔]|\\(\\s*(?:aq|s|l|g)\\s*\\)|[,;/·]|\\.(?=\\d)))';
 const SCRIPT = new RegExp('([\\^_])(?:\\(([^()]+)\\)|\\{([^{}]+)\\}|((?:[+\\-−]?(?:\\d+|\\p{L}(?![\\p{L}\\d])))(?:'
-  + CHARGE + ')?|' + CHARGE + '))', 'gu');
+  + WRITTEN_CHARGE + ')?|' + WRITTEN_CHARGE + '))', 'gu');
 const invert = (table) => Object.fromEntries(Object.entries(table).map(([sign, plain]) => [plain, sign]));
 const SCRIPTS = { '^': invert(SUPERSCRIPTS), '_': invert(SUBSCRIPTS) };
 
@@ -452,10 +456,11 @@ function molecule(part) {
   /* The charge follows the last caret: looking for it after every caret
      would read the rest of the formula again each time. */
   const caret = body.lastIndexOf('^');
-  const explicit = caret < 0 ? null : body.slice(caret).match(/^\^\{?([^{}]*)\}?$/);
+  /* A sign may follow the braces, as in Mg^{2}+. */
+  const explicit = caret < 0 ? null : body.slice(caret).match(/^\^(?:\{([^{}]*)\}([+-]*)|([^{}]*))$/);
   const bare = body.match(/(?<=[\p{L})\]\d])[+-]$/u);
   if (explicit) {
-    charge = explicit[1];
+    charge = explicit[3] ?? explicit[1] + explicit[2];
     body = body.slice(0, caret);
   } else if (bare) {
     charge = bare[0];

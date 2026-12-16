@@ -321,6 +321,10 @@ async function run() {
       && text.grade('CaSO4·0.5H2O', text.typeset('CaSO4.0.5H2O', true)).verdict === 'correct', 'hydrate décimal dans un jeu de chimie');
     assert(text.textKey('$\\frac{1}{2}$') === text.textKey('½'), 'même invite');
     assert(text.typeset('x^2 et $x^2$') === 'x² et $x^2$', 'le LaTeX ne doit pas changer');
+    for (const [typed, written] of [['Cu^2+(s)', 'Cu²⁺(s)'], ['Cu^2+, Fe^3+', 'Cu²⁺, Fe³⁺'], ['Cu^2+/Cu', 'Cu²⁺/Cu'], ['x^2-1', 'x²-1']]) {
+      assert(text.typeset(typed) === written && text.grade(typed, written).verdict === 'correct', typed + ' écrit ' + text.typeset(typed));
+    }
+    assert(text.plain('$\\ce{Mg^{2}+}$') === 'Mg²⁺' && text.chemicalFormula('Mg^2+(s) + H_2O').text === 'Mg²⁺(s) + H₂O', 'charge après des accolades');
     return cases.length + ' cas';
   });
 
