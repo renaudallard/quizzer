@@ -25,11 +25,12 @@ const LEADING_POINT = /^([-–−+]?)\s*([.,])\s*(?=\d)/;
    "1ᵉʳ" or "Mˡˡᵉ", so they fold to them. The arrows of a gas and of a
    precipitate are typed as in \ce, as in AgCl v for AgCl↓, the micro
    sign of a keyboard is the Greek letter, and the signs the editor writes,
-   as → for ->, are right as they were typed, <=> for ⇔ as for ⇌. */
+   as → for ->, are right as they were typed, <=> for ⇔ as for ⇌, and
+   K_{sp} for the Kₛₚ it wrote. */
 export function normalize(text, stripAccents = true) {
   let out = String(text).normalize('NFC').toLowerCase().trim();
   out = out.replace(/\p{Lm}/gu, (char) => char.normalize('NFKC')).replace(/[↑↓←]/g, (char) => SPELLED[char]).replace(/µ/g, 'μ')
-    .replace(TYPED_SIGN, (found) => TYPED[found]).replace(/⇔/g, '⇌');
+    .replace(TYPED_SIGN, (found) => TYPED[found]).replace(/⇔/g, '⇌').replace(/_(?=\{)/g, '');
   out = out.replace(/[œæß]/g, (char) => LIGATURES[char]);
   if (stripAccents) out = out.normalize('NFD').replace(DIACRITICS, '').replace(/[øłđı]/g, (char) => STROKES[char]);
   out = out.replace(LEADING_POINT, '$10$2').replace(SIGN, '$1−').replace(DIGIT_GROUP, '$1').replace(PUNCT, ' ').replace(/\s+/g, ' ').trim();

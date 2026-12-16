@@ -202,6 +202,7 @@ async function run() {
     }
     assert(text.grade('A <- B', '$\\ce{A <- B}$').verdict === 'correct' && text.grade('A <-[T] B', '$\\ce{A <-[T] B}$').verdict === 'correct'
       && text.grade('chaud <=> froid', 'chaud ⇔ froid').verdict === 'correct' && text.grade('A -> B', 'A ← B').verdict === 'wrong', 'flèche vers la gauche');
+    assert(text.grade('K_{sp}', 'Kₛₚ').verdict === 'correct' && text.grade('Ksp', 'Kₛₚ').verdict === 'correct' && text.grade('Ksq', 'Kₛₚ').verdict === 'wrong', 'lettres abaissées tapées');
     assert(text.grade('Zn ->', 'Zn →').verdict === 'correct' && text.grade('cause => effet', 'cause ⇒ effet').verdict === 'correct'
       && text.grade('prix >= cent euros', 'prix ≤ cent euros').verdict === 'wrong', 'signe tapé dans un texte');
     assert(text.grade('5 μmol', '5 µmol').verdict === 'correct' && text.grade('5 µmol', '5 μmol').verdict === 'correct'
