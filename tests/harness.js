@@ -194,6 +194,8 @@ async function run() {
     assert(text.grade('ab/c', 'a - b / c').verdict === 'wrong', 'formule écrite avec des espaces');
     assert(text.grade('x^(n-1)', 'xⁿ⁻¹').verdict === 'correct', 'exposant entre parenthèses');
     assert(text.grade('x^n-1', 'xⁿ⁻¹').verdict === 'wrong', 'exposant sans parenthèses');
+    assert(text.grade('5 μmol', '5 µmol').verdict === 'correct' && text.grade('5 µmol', '5 μmol').verdict === 'correct'
+      && text.grade('5 mmol', '5 µmol').verdict === 'wrong' && text.textKey('5 µmol') === text.textKey('5 μmol'), 'signe micro et lettre mu');
     for (const [typed, expected] of [['10^(-3)', '10⁻³'], ['10^-3', '10⁻³'], ['10^{-3}', '$10^{-3}$'], ['e^(-x)', 'e⁻ˣ'], ['u_(-1)', 'u₋₁']]) {
       assert(text.grade(typed, expected).verdict === 'correct', 'signe en tête entre parenthèses: ' + typed);
     }

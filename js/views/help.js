@@ -39,7 +39,7 @@ export const TYPED = [
   ['x in R', 'x ∈ ℝ'], ['alpha+beta', 'α + β'], ['sin x', 'sin(x)'],
   ["u'/u", 'u′/u'], ['mol.L^-1', 'mol·L⁻¹'], ['x^(n-1)', 'xⁿ⁻¹'],
   ['Na+ + Cl- -> NaCl', 'Na⁺ + Cl⁻ → NaCl'], ['Fe^3+', 'Fe³⁺'], ['N#N', 'N≡N'],
-  ['CO2 ^', 'CO₂↑'], ['AgCl v', 'AgCl↓'],
+  ['CO2 ^', 'CO₂↑'], ['AgCl v', 'AgCl↓'], ['5 mumol', '5 µmol'],
   ['(x+1)/2', '$\\frac{x+1}{2}$'], ['\\frac{1}{2}', '1/2'],
 ];
 
