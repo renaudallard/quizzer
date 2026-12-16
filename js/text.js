@@ -957,10 +957,15 @@ export function grade(input, expected, options = {}) {
   let best = WRONG;
   if (!typed) return { ...best };
   /* A drawn molecule reads in Hill's order, ClH or H₃N, but its elements
-     may be typed in any order, HCl or NH3. */
-  const molecule = String(expected).trim().match(/^\$(\$?)([^$]+)\1\$$/);
+     may be typed in any order, HCl or NH3. A precision in brackets after
+     it, as (gaz), may be typed too or left out. */
+  const molecule = String(expected).trim().match(/^\$(\$?)([^$]+)\1\$(?:\s*\(([^()]*)\))?$/);
   const counts = molecule && chemfigCode(molecule[2]) ? moleculeCounts(molecule[2]) : null;
-  if (counts && sameElements(typed, counts)) return { verdict: 'correct', accent: false };
+  if (counts) {
+    const open = molecule[3] !== undefined && typed.endsWith(')') ? typed.lastIndexOf('(') : -1;
+    const noted = open < 0 || normalize(typed.slice(open + 1, -1)) === normalize(molecule[3]);
+    if (noted && sameElements(open < 0 ? typed : typed.slice(0, open), counts)) return { verdict: 'correct', accent: false };
+  }
   for (const variant of acceptedAnswers(expected)) {
     for (const result of [compareText(typed, variant, options), compareList(typed, variant, options)]) {
       if (rank(result) > rank(best)) best = result;

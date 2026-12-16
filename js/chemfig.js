@@ -645,10 +645,6 @@ export function moleculeCounts(tex) {
   return counts;
 }
 
-const ELEMENTS = new Set(('H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se '
-  + 'Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta '
-  + 'W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr Rf Db Sg Bh Hs Mt Ds Rg Cn '
-  + 'Nh Fl Mc Lv Ts Og').toLowerCase().split(' '));
 /* Longer answers are not tried, as an answer read in any case may split
    into elements in many ways, and the search gives up after so many of
    them, the answer then being graded as written. */
@@ -656,12 +652,15 @@ const MAX_ELEMENTS_TEXT = 40;
 const MAX_ELEMENT_STEPS = 1000;
 
 /* Whether a typed formula holds the elements of counts, in any order and
-   any case: HCl and hcl for ClH, NH3 or NH₃ for H₃N. A count has no
-   leading zero. Each way of reading it as
-   elements and their counts is tried, once for each count reached. */
+   any case: HCl and hcl for ClH, NH3 or NH₃ for H₃N. A group the molecule
+   is drawn with, as R, counts as an element, and a bond typed between
+   two atoms, as in CH3-CH2-OH, is left out. A count has no leading zero.
+   Each way of reading it as elements and their counts is tried, once
+   for each count reached. */
 export function sameElements(text, counts) {
   const value = String(text).toLowerCase().replace(/[\s_]+/g, '')
-    .replace(/[₀-₉]/g, (digit) => String(digit.charCodeAt(0) - 0x2080));
+    .replace(/[₀-₉]/g, (digit) => String(digit.charCodeAt(0) - 0x2080))
+    .replace(/(?<=[a-z\d])[-=≡#](?=[a-z])/g, '');
   if (value.length > MAX_ELEMENTS_TEXT || !/^[a-z][a-z\d]*$/.test(value)) return false;
   const want = new Map([...counts].map(([symbol, n]) => [symbol.toLowerCase(), n]));
   const have = new Map();
@@ -673,7 +672,7 @@ export function sameElements(text, counts) {
     tried.add(key);
     for (const size of [1, 2]) {
       const symbol = value.slice(at, at + size);
-      if (symbol.length < size || !ELEMENTS.has(symbol) || !want.has(symbol)) continue;
+      if (symbol.length < size || !want.has(symbol)) continue;
       const digits = value.slice(at + size).match(/^\d*/)[0];
       if (digits.startsWith('0')) continue;
       const n = digits ? Number(digits) : 1;

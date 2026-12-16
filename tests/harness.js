@@ -474,6 +474,11 @@ async function run() {
     assert(chemfig.layout('\\chemfig{{\\lewis{2:,X}}}').error && chemfig.layout('\\chemfig{A^{\\charge{90=-}{O}}}').error
       && !chemfig.layout('\\chemfig{{\\alpha}-H_{\\mathrm{2}}}').error, 'commande non prise en charge entre accolades');
     assert(text.textKey('**Éthanol** $\\chemfig{-[:30]-[:-30]OH}$') === text.textKey('éthanol $\\chemfig{-[:30]-[:-30]OH}$'), 'gras autour d’une molécule');
+    for (const [typed, drawn, verdict] of [['ROH', '$\\chemfig{R-OH}$', 'correct'], ['R-OH', '$\\chemfig{R-OH}$', 'correct'], ['XOH', '$\\chemfig{R-OH}$', 'wrong'],
+      ['CH3-CH2-OH', '$\\chemfig{-[:30]-[:-30]OH}$', 'correct'], ['HCl', '$\\chemfig{H-Cl}$ (gaz)', 'correct'], ['HCl (gaz)', '$\\chemfig{H-Cl}$ (gaz)', 'correct'],
+      ['HCl (liquide)', '$\\chemfig{H-Cl}$ (gaz)', 'wrong'], ['HBr', '$\\chemfig{H-Cl}$ (gaz)', 'wrong'], ['NH4-', '$\\chemfig{NH_4^+}$', 'wrong']]) {
+      assert(text.grade(typed, drawn).verdict === verdict, 'molécule tapée ' + typed + ' pour ' + drawn);
+    }
     assert(text.plain('$\\chemfig{\\alpha-\\beta}$') === 'α β' && text.grade('e-', '$\\chemfig{e^-}$').verdict === 'correct', 'molécule sans élément');
     /* \phantom draws nothing, and reads as nothing. */
     assert(text.plain('$\\chemfig{\\phantom{X}}$') === '' && text.plain('$\\chemfig{\\phantom{X}-\\alpha}$') === 'α'

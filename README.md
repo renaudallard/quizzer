@@ -577,9 +577,12 @@ molecular formula, in Hill order: carbon, then hydrogen, then the other
 elements alphabetically, or all of them alphabetically when there is no
 carbon, so `$\chemfig{H-Cl}$` reads `ClH`. Its elements may be typed in any
 order and any case, with their counts, so `HCl`, `NH3` and `CH3CH2OH` are
-right for the molecules drawn, though not with brackets. An empty vertex is
-a carbon with the hydrogens its four bonds leave room for, a vertex of a ring with a circle sharing one
-more unless a double bond is written there, and a labelled atom counts as
+right for the molecules drawn, though not with brackets. A bond typed between
+two atoms is left out and a group the molecule is drawn with counts as an
+element, so `CH3-CH2-OH` and `R-OH` are right as well, and a precision in
+brackets after the drawing, as `(gaz)`, may be typed or left out. An empty
+vertex is a carbon with the hydrogens its four bonds leave room for, a
+vertex of a ring with a circle sharing one more unless a double bond is written there, and a labelled atom counts as
 written, its charge aside, so a drawn ion is typed without its charge,
 `NH4` for `$\chemfig{NH_4^+}$`, and `C2H6O` is right for
 `$\chemfig{-[:30]-[:-30]OH}$`. Two isomers share their formula, but a
