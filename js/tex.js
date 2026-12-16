@@ -209,7 +209,8 @@ const UNITS = {
   minute: 'min', percent: '%', degree: '°', electronvolt: 'eV', dalton: 'Da', tonne: 't',
   kg: 'kg', g: 'g', mg: 'mg', mol: 'mol', mmol: 'mmol', L: 'L', mL: 'mL', m: 'm', cm: 'cm', mm: 'mm',
   km: 'km', s: 's', ms: 'ms', K: 'K', J: 'J', kJ: 'kJ', Pa: 'Pa', kPa: 'kPa', hPa: 'hPa', Hz: 'Hz',
-  N: 'N', V: 'V', W: 'W', A: 'A',
+  N: 'N', V: 'V', W: 'W', A: 'A', dm: 'dm', nm: 'nm', um: 'µm', pm: 'pm', l: 'L', ml: 'mL', ul: 'µL',
+  umol: 'µmol', arcminute: '′', arcsecond: '″',
 };
 const PREFIXES = { giga: 'G', mega: 'M', kilo: 'k', hecto: 'h', deci: 'd', centi: 'c', milli: 'm', micro: 'µ', nano: 'n', pico: 'p' };
 const POWERS = { squared: '²', cubed: '³', square: '²', cubic: '³' };
@@ -241,23 +242,34 @@ function units(source, chemText, depth) {
   /* A unit that starts with \per is an inverse, as mol⁻¹ or m⁻². */
   let inverse = false;
   let inverted = false;
+  /* A power after a unit that was dropped goes with it. */
+  let dropped = false;
   const add = (unit) => {
     out += (joined ? '' : '·') + prefix + unit + (inverse ? '⁻' + (power || '¹') : power);
     prefix = '';
+    dropped = false;
     joined = false;
     inverted = inverse;
     inverse = false;
     power = '';
   };
   const after = (raise) => {
+    if (dropped) return;
     if (inverted && out.endsWith('⁻¹')) out = out.slice(0, -1) + raise;
     else out += raise;
     inverted = false;
   };
   for (const [, name, argument, literal] of source.matchAll(/\\([a-zA-Z]+)(?:\s*\{([^{}]*)\})?|([^\\]+)/g)) {
     if (literal !== undefined) {
-      const letters = literal.replace(/[\s{}]+/g, '');
-      if (letters) add(literalUnit(letters));
+      /* Written among the commands, a power or a slash is one, as in
+         \metre^{2} or \metre/\second. */
+      for (const [, raise, slash, letters] of literal.matchAll(/\^\s*\{?\s*([-+]?\d+)\s*\}?|(\/)|([^\s{}^/]+)/g)) {
+        if (raise !== undefined) after(raised('^', raise.replace(/^\+/, '')));
+        else if (slash) {
+          out += '/';
+          joined = true;
+        } else add(literalUnit(letters));
+      }
     } else if (name === 'per') {
       if (out) out += '/';
       else inverse = true;
@@ -276,6 +288,8 @@ function units(source, chemText, depth) {
       add(UNITS[name]);
     } else {
       prefix = '';
+      power = '';
+      dropped = true;
     }
   }
   return out;
@@ -287,9 +301,10 @@ function units(source, chemText, depth) {
 function siunitx(name, args, chemText, depth) {
   const number = (source) => quantity(source, chemText, depth);
   const unit = (source) => units(source, chemText, depth);
+  /* An angle's unit sits against its number, as 90°. */
   const withUnit = (value, source) => {
     const written = unit(source);
-    return written ? value + ' ' + written : value;
+    return written ? value + (/^[°′″]$/.test(written) ? '' : ' ') + written : value;
   };
   if (name === 'num') return number(args[0]);
   if (name === 'si' || name === 'unit') return unit(args[0]);
