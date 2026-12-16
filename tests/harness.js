@@ -278,6 +278,11 @@ async function run() {
     }
     for (const typed of ['Na+ et Cl-', 'Na+, K+', '[H+]', 'Fe^3+ et Fe^2+', 'CuSO4.5H2O', 'SO4^2- ion']) {
       assert(text.grade(typed, text.typeset(typed, true)).verdict === 'correct', 'texte d’origine d’une carte de chimie: ' + typed);
+      assert(text.grade(typed.toLowerCase().replace(/ /g, ''), text.typeset(typed, true)).verdict === 'correct', 'casse ou espaces dans le texte d’origine: ' + typed);
+    }
+    for (const [typed, expected, verdict] of [['e^- x', 'e^-x', 'correct'], ['x^+ y', 'x^+y', 'correct'], ['x⁺ 2', 'x⁺2', 'correct'],
+      ['e-x', 'e⁻ˣ', 'wrong'], ['x-1', 'x⁻¹', 'wrong'], ['Na+ (s)', 'Na⁺ (chlorure)', 'wrong']]) {
+      assert(text.grade(typed, expected).verdict === verdict, typed + ' pour ' + expected + ': ' + text.grade(typed, expected).verdict);
     }
     {
       const read = (tex) => io.parseCards('\\begin{description}\\item[a] ' + tex + '\\end{description}')[0].def;
