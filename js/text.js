@@ -151,6 +151,8 @@ const NUCLIDE = '\uE001';
 function formula(text) {
   const out = String(text).normalize('NFC').replaceAll(NUCLIDE, '')
     .toLowerCase()
+    /* Ligatures are spelling, typed as a keyboard does: oeuf for œuf. */
+    .replace(/[œæß]/g, (char) => LIGATURES[char])
     /* A nuclide is read with its atomic number first, ¹⁴₆C as ₆¹⁴C, so
        that the order of its numbers does not count, and its atomic number
        may be typed on the line, as in 6¹⁴C or ¹⁴6C. What stands before it,

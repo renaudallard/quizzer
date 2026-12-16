@@ -344,6 +344,7 @@ async function run() {
       assert(text.grade(typed, expected).verdict === verdict, 'mots à côté d’une formule: ' + typed + ' pour ' + expected + ': ' + text.grade(typed, expected).verdict);
     }
     assert(text.grade('acide ethanoique CH3COOH', 'acide éthanoïque CH₃COOH', { accents: false }).verdict === 'almost', 'accents d’une formule sans tolérance');
+    assert(text.grade('oeuf H2O', 'œuf H₂O', { accents: false }).verdict === 'correct', 'ligature à côté d’une formule');
     for (const [typed, expected] of [['pH = 7', 'pH ≠ 7'], ['ΔG = 0', 'ΔG ≠ 0'], ['x ∈ AB', 'x ∉ AB'], ['ab < 1', 'ab ≮ 1']]) {
       assert(text.grade(typed, expected).verdict === 'wrong', 'signe barré pris pour un accent: ' + typed);
     }
