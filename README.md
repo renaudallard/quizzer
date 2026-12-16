@@ -565,7 +565,8 @@ The condition over an arrow is read too, so `$\ce{A ->[\Delta] B}$` reads
 `A →[Δ] B` and `->[\text{T = 300 K}]` reads `→[T = 300 K]`. A command
 elsewhere stands for its sign, as in `$\ce{^4_2\alpha}$`, read `⁴₂α`. A point
 between digits at the start of a formula is a decimal point:
-`$\ce{0.5 O2}$` reads `0.5 O₂` and `$\ce{CaSO4.0.5H2O}$` `CaSO₄·0.5H₂O`. A
+`$\ce{0.5 O2}$` reads `0.5 O₂` and `$\ce{CaSO4.0.5H2O}$` `CaSO₄·0.5H₂O`, and
+so is one whose digits are no index, as in `$\ce{x=0.5}$`. A
 nuclide starts with its numbers, braced or not: `$\ce{^14_6C}$` reads `¹⁴₆C`,
 for which `^14_6C` and `_6^14C` are both right.
 An answer may also be typed in LaTeX, with or without its dollars:
