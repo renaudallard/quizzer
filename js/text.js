@@ -821,7 +821,7 @@ const RAISED_LOOSE = new RegExp('((?:\\p{L}|[)\\]])[\\d₀-₉]*)([⁰¹²³⁴�
 function asTyped(text) {
   return text.replace(RAISED_LOOSE, (found, base, digits, sign) => base
     + (digits ? '^' + [...digits].map((char) => SUPERSCRIPTS[char]).join('') : '') + (sign === '⁺' ? '+' : '-'))
-    .replace(/([\p{L}\d₀-₉)\]])\s*·\s*(?=\d+(?:[.,]\d+)?[\p{Lu}(])/gu, '$1.');
+    .replace(/([\p{L}\d₀-₉)\]])\s*·\s*(?=\d+(?:[.,]\d+)?\p{Lu})/gu, '$1.');
 }
 
 /* Grades a typed answer against one text, taken whole. */

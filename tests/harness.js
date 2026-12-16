@@ -291,7 +291,7 @@ async function run() {
     }
     for (const [typed, expected, verdict] of [['Cl -', 'Cl⁻', 'correct'], ['Fe^3 +', 'Fe³⁺', 'correct'], ['Cu^2 +(aq)', 'Cu²⁺(aq)', 'correct'], ['Cu^2+( a q )', 'Cu²⁺(aq)', 'correct'],
       ['Na + + Cl - -> NaCl', 'Na⁺ + Cl⁻ → NaCl', 'correct'], ['x  -  >  0', 'x -> 0', 'correct'], ['x^2 - y', 'x²⁻ʸ', 'wrong'], ['e^- x', 'e^-x', 'correct'], ['x^+ y', 'x^+y', 'correct'], ['x⁺ 2', 'x⁺2', 'correct'],
-      ['e-x', 'e⁻ˣ', 'wrong'], ['x-1', 'x⁻¹', 'wrong'], ['Na+ (s)', 'Na⁺ (chlorure)', 'wrong'], ['CuSO4.5H2O', 'CuSO₄ · 5H₂O', 'correct']]) {
+      ['e-x', 'e⁻ˣ', 'wrong'], ['x-1', 'x⁻¹', 'wrong'], ['Na+ (s)', 'Na⁺ (chlorure)', 'wrong'], ['CuSO4.5H2O', 'CuSO₄ · 5H₂O', 'correct'], ['2.3(x+1)', '2·3(x+1)', 'wrong'], ['2,3(x+1)', '2·3(x+1)', 'wrong']]) {
       assert(text.grade(typed, expected).verdict === verdict, typed + ' pour ' + expected + ': ' + text.grade(typed, expected).verdict);
     }
     {
