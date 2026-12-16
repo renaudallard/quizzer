@@ -104,7 +104,7 @@ const SPELLED_SIGN = new RegExp('[' + Object.keys(SPELLED).join('') + ']', 'g');
    letters in brackets in maths: only chemistry, in \ce and in a chemistry
    set, reads them after a charge. */
 const STATE = '\\((?:aq|s|l|g)\\)';
-const CHARGE = '(?:\\+|[\\-−](?!\\s*>))(?=\\s*(?:$|[+\\-−=<>→⇌⇔↔]|\\(aq\\)))';
+const CHARGE = '(?:\\+|[\\-−](?!\\s*>))(?=\\s*(?:$|[+\\-−=<>→⇌⇔↔]|\\(\\s*a\\s*q\\s*\\)))';
 const EXPONENT_CHARGE = new RegExp('\\^\\s*((?:\\d\\s*)*)(' + CHARGE + ')', 'gu');
 const BARE_CHARGE = new RegExp('([\\p{L}\\d)\\]])\\s*(' + CHARGE + ')', 'gu');
 
