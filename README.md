@@ -502,7 +502,8 @@ formula, words included: `eau / H2O` is right for `eau / H₂O`, while `eau` or
 accents of its words are forgiven as in text, and its ligatures typed, so
 `acide ethanoique CH3COOH` is right for `acide éthanoïque CH₃COOH` and
 `oeuf H2O` for `œuf H₂O`, and a precision in brackets at its end
-may be left out when it is words, or the formula of the words before it:
+may be left out when it is words, commas included, or the formula of the
+words before it:
 `H2O` is right for `H₂O (eau)` and `acide sulfurique` for
 `acide sulfurique (H₂SO₄)`, while `eau` is wrong for both.
 Superscript letters such as `ˣ` or `ᵐ` count as maths signs too, as in `eˣ`,

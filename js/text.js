@@ -843,7 +843,7 @@ function listItems(text) {
    its slashes divide and its brackets count. */
 /* Words, one of three letters at least. Two tests, as one pattern would
    try each place of that word in a long run of letters. */
-const WORDS = /^[\p{L}\s'’-]*$/u;
+const WORDS = /^[\p{L}\s'’,-]*$/u;
 const WORD = /\p{L}{3}/u;
 const FUNCTION_ALONE = new RegExp('^(?:' + FUNCTIONS + ')$', 'i');
 

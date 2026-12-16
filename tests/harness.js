@@ -340,7 +340,8 @@ async function run() {
       assert(text.grade(typed, text.typeset(typed.replace(/⁺/g, '+').replace(/⁻/g, '-').replace(/₄/g, '4'), true)).verdict === 'correct', 'charges tapées et écrites mêlées: ' + typed);
     }
     for (const [typed, expected, verdict] of [['acide sulfurique', 'acide sulfurique (H₂SO₄)', 'correct'], ['H2O', 'H₂O (eau)', 'correct'], ['eau', 'H₂O (eau)', 'wrong'],
-      ['acide ethanoique CH3COOH', 'acide éthanoïque CH₃COOH', 'correct'], ["l'eau H2O", 'l’eau H₂O', 'correct'], ['2', '2 (x+1)', 'wrong'], ['acide', 'acide sulfurique (H₂SO₄)', 'wrong']]) {
+      ['acide ethanoique CH3COOH', 'acide éthanoïque CH₃COOH', 'correct'], ["l'eau H2O", 'l’eau H₂O', 'correct'], ['2', '2 (x+1)', 'wrong'], ['acide', 'acide sulfurique (H₂SO₄)', 'wrong'],
+      ['H2O', 'H₂O (eau, liquide)', 'correct'], ['F = ma', 'F = ma (2e loi de Newton)', 'wrong']]) {
       assert(text.grade(typed, expected).verdict === verdict, 'mots à côté d’une formule: ' + typed + ' pour ' + expected + ': ' + text.grade(typed, expected).verdict);
     }
     assert(text.grade('acide ethanoique CH3COOH', 'acide éthanoïque CH₃COOH', { accents: false }).verdict === 'almost', 'accents d’une formule sans tolérance');
