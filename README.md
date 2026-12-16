@@ -551,7 +551,9 @@ mhchem draws them: `$\ce{Cu^2+/Cu}$` reads `Cu²⁺/Cu` and `$\ce{[H+]}$`
 `[H⁺]`, but a minus before a round bracket is a bond, as in `$\ce{(OH-)}$`.
 The condition over an arrow is read too, so `$\ce{A ->[\Delta] B}$` reads
 `A →[Δ] B`. A point between digits at the start of a formula is a decimal point:
-`$\ce{0.5 O2}$` reads `0.5 O₂` and `$\ce{CaSO4.0.5H2O}$` `CaSO₄·0.5H₂O`. An answer may also be typed in LaTeX, with or without its dollars:
+`$\ce{0.5 O2}$` reads `0.5 O₂` and `$\ce{CaSO4.0.5H2O}$` `CaSO₄·0.5H₂O`. A
+nuclide starts with its numbers, braced or not: `$\ce{^14_6C}$` reads `¹⁴₆C`.
+An answer may also be typed in LaTeX, with or without its dollars:
 `\frac{1}{2}` is right for `1/2`.
 
 A molecule drawn with `\chemfig` is read, graded and read aloud as its

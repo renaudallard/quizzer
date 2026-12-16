@@ -440,7 +440,11 @@ function chemistry(source) {
 const STATE_END = new RegExp(STATE + '$');
 
 function molecule(part) {
-  const [, count, whole] = part.match(/^(\d*(?:[./]\d+)?)(.*)$/);
+  const [, count, written] = part.match(/^(\d*(?:[./]\d+)?)(.*)$/);
+  /* A nuclide opens on its mass number and its atomic number, in either
+     order, as in ^14_6C or _6^14C, which braces keep from the charge. */
+  const whole = written.replace(/^(?:\^(\d+)(?:_(-?\d+))?|_(-?\d+)\^(\d+))(?=\p{L})/u,
+    (found, mass, number, before, after) => '^{' + (mass ?? after) + '}' + (number ?? before ? '_{' + (number ?? before) + '}' : ''));
   /* A state comes after the charge, as in Cu^2+(aq). */
   const state = (whole.match(STATE_END) || [''])[0];
   const rest = whole.slice(0, whole.length - state.length);
