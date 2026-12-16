@@ -310,7 +310,9 @@ async function run() {
         ['\\si{m.s^{-1}}', 'm·s⁻¹'], ['\\SI{2.5e+3}{\\gram}', '2.5×10³ g'], ['\\si{\\metre^{2}}', 'm²'], ['\\si{\\metre/\\second}', 'm/s'],
         ['\\SI{2}{\\dm\\cubed}', '2 dm³'], ['\\SI{2}{\\tesla\\cubed}', '2 T³'], ['\\SI{90}{\\degree}', '90°'], ['\\SI{25}{\\celsius}', '25 °C'],
         ['\\SI{2}{\\femto\\second}', '2 fs'], ['\\SI{3}{\\mole\\per\\day}', '3 mol/d'], ['\\SI{2}{\\milli\\furlong\\cubed}', '2 mfurlong³'],
-        ['\\SI{3}{\\mole\\per}', '3 mol'], ['\\SI{6}{\\text{entités}\\per\\mole}', '6 entités/mol'], ['\\SI{1}{\\highlight{red}\\metre}', '1 m']]) {
+        ['\\SI{3}{\\mole\\per}', '3 mol'], ['\\SI{6}{\\text{entités}\\per\\mole}', '6 entités/mol'], ['\\SI{1}{\\highlight{red}\\metre}', '1 m'],
+        ["\\SI{6.02e23}{entit\\'es}", '6.02×10²³ entités'], ["\\SI{6}{entit\\'es\\per\\mole}", '6 entités/mol'], ['\\SI{1}{\\oe uf\\per\\day}', '1 œuf/d'],
+        ['\\SI{2}{\\l}', '2 L']]) {
         assert(read(source) === line, source + ' donne ' + read(source));
       }
       /* A run of spaces after a caret is no reason to read slowly. */

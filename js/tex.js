@@ -220,6 +220,16 @@ const PREFIXES = {
 };
 /* Commands of a unit that only change how it is printed. */
 const UNIT_LOOKS = new Set(['highlight', 'cancel']);
+/* The accents and letters of a unit written out, as entit\'es, which are
+   read as in text, but for \l and \L, the litre. */
+const escaped = (name) => name.replace(/[\\^\]\-.]/g, '\\$&');
+const TEXT_LETTER = new RegExp('\\\\(?:['
+  + Object.keys(ACCENTS).filter((name) => !/[a-z]/i.test(name)).map(escaped).join('')
+  + '](?:\\{[^{}]*\\}|\\\\[ij](?![a-zA-Z])|[^\\\\{}])|(?:'
+  + Object.keys(ACCENTS).filter((name) => /[a-z]/i.test(name)).join('|')
+  + ')(?![a-zA-Z])\\s*(?:\\{[^{}]*\\}|[^\\\\{}\\s])|(?:'
+  + Object.keys(LETTERS).filter((name) => !Object.hasOwn(UNITS, name)).join('|')
+  + ')(?![a-zA-Z]) *)', 'g');
 const POWERS = { squared: '²', cubed: '³', square: '²', cubic: '³' };
 /* The signs of a number in siunitx, as in \num{9.81 \pm 0.01}. */
 const NUMBER_SIGNS = { pm: '±', mp: '∓', times: '×', cdot: '·' };
@@ -239,8 +249,9 @@ function literalUnit(text) {
     .replace(/(?<=\p{L})\.(?=\p{L})/gu, '·');
 }
 
-function units(source, chemText, depth) {
-  if (!source.includes('\\')) return literalUnit(cardText(source, chemText, depth));
+function units(written, chemText, depth) {
+  if (!written.includes('\\')) return literalUnit(cardText(written, chemText, depth));
+  const source = written.replace(TEXT_LETTER, (found) => cardText(found, chemText, depth));
   let out = '';
   let joined = true;
   let power = '';

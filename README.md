@@ -805,7 +805,8 @@ the storage figure in the settings counts it.
   the usual prefixes, units and short forms such as `\kg`, and `\per`,
   `\squared`, `\cubic`, `\tothe`, `\pm` or `\times` read, `\text{…}` read
   as text, another unit command kept by its name, as `\furlong` gives
-  `furlong`, a unit written out, as `m/s^2`, with its powers raised,
+  `furlong`, a unit written out, as `m/s^2` or `entit\'es`, with its powers
+  raised and its accents read,
   `\multicolumn` and other commands give their last argument, and
   `\label`, `\cite`, `\footnote`, colours and vertical spacing are dropped,
   `\quad` and `\hspace` give a space. Math stays LaTeX between dollars,
