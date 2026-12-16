@@ -560,7 +560,8 @@ order and any case, with their counts, so `HCl`, `NH3` and `CH3CH2OH` are
 right for the molecules drawn, though not with brackets. An empty vertex is a carbon with the hydrogens its
 four bonds leave room for, a vertex of a ring with a circle sharing one
 more unless a double bond is written there, and a labelled atom counts as
-written, its charge aside, so `C2H6O` is right for
+written, its charge aside, so a drawn ion is typed without its charge,
+`NH4` for `$\chemfig{NH_4^+}$`, and `C2H6O` is right for
 `$\chemfig{-[:30]-[:-30]OH}$`. Two isomers share their formula, but a
 multiple choice and a match tell them apart by how they are drawn.
 
