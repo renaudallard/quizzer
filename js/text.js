@@ -403,17 +403,32 @@ function latex(tex, depth = 0) {
    in Cu^2+/Cu, and # is a triple bond. */
 const CHEMISTRY_SIGNS = { '->': '→', '<-': '←', '<->': '↔', '<-->': '⇄', '<=>': '⇌', '<=>>': '⇌', '<<=>': '⇋', '^': '↑', v: '↓' };
 
+/* The parts of a hydrate, joined by a point or a star. A part may start
+   with a decimal number, as in 0.5 O2 or CaSO4.0.5H2O. */
+const HYDRATE_PART = /(?:\d+\.\d+)?[^.*]*/y;
+
+function hydrate(piece) {
+  const parts = [];
+  for (let at = 0; ;) {
+    HYDRATE_PART.lastIndex = at;
+    const [found] = HYDRATE_PART.exec(piece);
+    parts.push(found);
+    at += found.length + 1;
+    if (at > piece.length) return parts;
+  }
+}
+
 function chemistry(source) {
   return source.trim().split(/\s+/)
     .map((part) => (Object.hasOwn(CHEMISTRY_SIGNS, part) ? CHEMISTRY_SIGNS[part]
-      : part.split(/([/,;])/).map((piece, i) => (i % 2 ? piece : piece.split(/[.*]/).map(molecule).join('·'))).join('')))
+      : part.split(/([/,;])/).map((piece, i) => (i % 2 ? piece : hydrate(piece).map(molecule).join('·'))).join('')))
     .join(' ');
 }
 
 const STATE_END = new RegExp(STATE + '$');
 
 function molecule(part) {
-  const [, count, whole] = part.match(/^(\d*(?:\/\d+)?)(.*)$/);
+  const [, count, whole] = part.match(/^(\d*(?:[./]\d+)?)(.*)$/);
   /* A state comes after the charge, as in Cu^2+(aq). */
   const state = (whole.match(STATE_END) || [''])[0];
   const rest = whole.slice(0, whole.length - state.length);
@@ -783,7 +798,7 @@ const RAISED_LOOSE = /((?:\p{L}|[)\]])[\d₀-₉]*)([⁰¹²³⁴⁵⁶⁷⁸⁹
 function asTyped(text) {
   return text.replace(RAISED_LOOSE, (found, base, digits, sign) => base
     + (digits ? '^' + [...digits].map((char) => SUPERSCRIPTS[char]).join('') : '') + (sign === '⁺' ? '+' : '-'))
-    .replace(/([\p{L}\d₀-₉)\]])\s*·\s*(?=\d+[\p{Lu}(])/gu, '$1.');
+    .replace(/([\p{L}\d₀-₉)\]])\s*·\s*(?=\d+(?:\.\d+)?[\p{Lu}(])/gu, '$1.');
 }
 
 /* Grades a typed answer against one text, taken whole. */

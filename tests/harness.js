@@ -294,10 +294,15 @@ async function run() {
     assert(text.grade('XOR', 'XOR / ⊕').verdict === 'correct', 'texte avec ⊕ pris pour une formule');
     assert(text.grade('SO4^2-', '$\\ce{SO4^2-}$').verdict === 'correct', 'ion écrit avec mhchem');
     for (const [source, line] of [['Cu^2+/Cu', 'Cu²⁺/Cu'], ['Fe^3+, Fe^2+', 'Fe³⁺, Fe²⁺'], ['H3O+/H2O', 'H₃O⁺/H₂O'], ['[H+][OH-]', '[H⁺][OH⁻]'],
-      ['(H+)2', '(H⁺)₂'], ['[Fe^3+]', '[Fe³⁺]'], ['(OH^-)2', '(OH⁻)₂'], ['(OH-)', '(OH-)'], ['1/2O2', '1/2O₂']]) {
+      ['(H+)2', '(H⁺)₂'], ['[Fe^3+]', '[Fe³⁺]'], ['(OH^-)2', '(OH⁻)₂'], ['(OH-)', '(OH-)'], ['1/2O2', '1/2O₂'],
+      ['0.5 O2', '0.5 O₂'], ['CaSO4.0.5H2O', 'CaSO₄·0.5H₂O'], ['12.34.56', '12.34·56'], ['CuSO4*5H2O', 'CuSO₄·5H₂O']]) {
       assert(text.plain('$\\ce{' + source + '}$') === line, source + ' lu ' + text.plain('$\\ce{' + source + '}$'));
     }
     assert(text.grade('Cu^2+/Cu', '$\\ce{Cu^2+/Cu}$').verdict === 'correct', 'charge avant une barre oblique');
+    for (const typed of ['C2H6 + 3.5 O2 -> 2CO2 + 3H2O', 'C2H6 + 3,5 O2 -> 2CO2 + 3H2O']) {
+      assert(text.grade(typed, '$\\ce{C2H6 + 3.5 O2 -> 2CO2 + 3H2O}$').verdict === 'correct', 'coefficient décimal: ' + typed);
+    }
+    assert(text.grade('CaSO4.0.5H2O', '$\\ce{CaSO4.0.5H2O}$').verdict === 'correct', 'hydrate à coefficient décimal');
     assert(text.textKey('$\\frac{1}{2}$') === text.textKey('½'), 'même invite');
     assert(text.typeset('x^2 et $x^2$') === 'x² et $x^2$', 'le LaTeX ne doit pas changer');
     return cases.length + ' cas';

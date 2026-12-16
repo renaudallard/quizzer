@@ -542,7 +542,9 @@ are its index and a final sign is the charge, as mhchem draws them:
 `(aq)`, `(s)`, `(l)` or `(g)`, may follow the charge: `$\ce{Cu^2+(aq)}$` reads
 `Cu²⁺(aq)`. So may a slash, a comma, a semicolon or a closing bracket, as
 mhchem draws them: `$\ce{Cu^2+/Cu}$` reads `Cu²⁺/Cu` and `$\ce{[H+]}$`
-`[H⁺]`, but a minus before a round bracket is a bond, as in `$\ce{(OH-)}$`. An answer may also be typed in LaTeX, with or without its dollars:
+`[H⁺]`, but a minus before a round bracket is a bond, as in `$\ce{(OH-)}$`.
+A point between digits at the start of a formula is a decimal point:
+`$\ce{0.5 O2}$` reads `0.5 O₂` and `$\ce{CaSO4.0.5H2O}$` `CaSO₄·0.5H₂O`. An answer may also be typed in LaTeX, with or without its dollars:
 `\frac{1}{2}` is right for `1/2`.
 
 A molecule drawn with `\chemfig` is read, graded and read aloud as its
