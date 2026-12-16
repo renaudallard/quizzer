@@ -593,6 +593,9 @@ so is one whose digits are no index, as in `$\ce{x=0.5}$`. A
 nuclide starts with its numbers, braced or not: `$\ce{^14_6C}$` reads `¹⁴₆C`,
 for which `^14_6C`, `_6^14C` and `₆¹⁴C` are all right, whichever order the card
 writes its numbers in.
+A quantity in `\pu{}` reads as mhchem draws it, its exponent as a power of ten
+and the signed number after a unit as its power: `$\pu{1.2e3 kJ}$` reads
+`1.2·10³ kJ` and `$\pu{8.314 J K-1 mol-1}$` reads `8.314 J K⁻¹ mol⁻¹`.
 An answer may also be typed in LaTeX, with or without its dollars:
 `\frac{1}{2}` is right for `1/2`, while a backslash that the card writes as
 it stands, as in `A\B`, is right typed as it stands too.

@@ -362,7 +362,7 @@ const LATEX_DROP = new Set(['big', 'Big', 'bigg', 'Bigg', 'bigl', 'bigr', 'Bigl'
   'textstyle', 'limits', 'nolimits', '!']);
 const LATEX_CONTENT = new Set(['text', 'textrm', 'textit', 'textbf', 'textnormal', 'mathrm', 'mathit',
   'mathbf', 'mathsf', 'mathtt', 'mathcal', 'boldsymbol', 'operatorname', 'mbox', 'vec', 'overline',
-  'underline', 'hat', 'bar', 'tilde', 'dot', 'ddot', 'widehat', 'overrightarrow', 'pu']);
+  'underline', 'hat', 'bar', 'tilde', 'dot', 'ddot', 'widehat', 'overrightarrow']);
 /* What is drawn as nothing reads as nothing. */
 const LATEX_HIDDEN = new Set(['phantom', 'hphantom', 'vphantom']);
 const LATEX_FRACTIONS = new Set(['frac', 'dfrac', 'tfrac', 'cfrac']);
@@ -449,6 +449,7 @@ function latex(tex, depth = 0) {
       return LABELLED_ARROWS[name] + [above, below].filter(Boolean).map((label) => '[' + label + ']').join('');
     }
     if (name === 'ce') return chemistry(raw());
+    if (name === 'pu') return physicalUnit(raw());
     if (name === 'chemfig') {
       const begin = at - name.length - 1;
       while (/\s/.test(tex[at] || '')) at++;
@@ -485,6 +486,17 @@ function latex(tex, depth = 0) {
     }
   }
   return out;
+}
+
+/* A quantity as mhchem writes it in \pu{}: 1.2e3 kJ is 1.2·10³ kJ, and
+   the signed number after a unit its power, K-1 as K⁻¹ or m2 as m². */
+function physicalUnit(source) {
+  const power = (digits) => raise('^', digits) || '^(' + digits + ')';
+  return source.trim()
+    .replace(/(\d)\s*(?:[eE]|\*\s*10\^)\{?([+-]?\d+)\}?/g, (found, digit, exponent) => digit + '·10' + power(exponent.replace(/^\+/, '')))
+    .replace(/\^\{?(-?\d+)\}?/g, (found, digits) => power(digits))
+    .replace(/(?<=\p{L})(-?\d+)(?![\p{L}\d.,])/gu, power)
+    .replace(/\s+/g, ' ');
 }
 
 /* Chemistry as mhchem writes it in \ce{}: the digits after an element or a
