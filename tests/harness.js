@@ -197,7 +197,8 @@ async function run() {
     assert(text.grade('J.mol^-1.K^-1', 'J·mol⁻¹·K⁻¹').verdict === 'correct' && text.grade('NH3 . H2O', '$\\ce{NH3.H2O}$').verdict === 'correct'
       && text.typeset('H2O.Le sel', true) === 'H₂O.Le sel' && text.typeset('Fe.)5H2O', true) === 'Fe.)₅H₂O' && text.grade('1.5x', '15x').verdict === 'wrong', 'point de produit après un chiffre');
     for (const [typed, expected, verdict] of [['0.5', '.5', 'correct'], ['5', '.5', 'wrong'], ['0,5', '.5', 'correct'], ['-0.5', '-.5', 'correct'], ['5', '-.5', 'wrong'],
-      ['x = 0.5', 'x = .5', 'correct'], ['x = 5', 'x = .5', 'wrong'], ['art.5', 'art. 5', 'correct'], ['0.5, 0.25', '.5, .25', 'correct'], [' - .5', '-.5', 'correct'], ['. 5', '.5', 'correct'], ['5', '. 5', 'wrong']]) {
+      ['x = 0.5', 'x = .5', 'correct'], ['x = 5', 'x = .5', 'wrong'], ['art.5', 'art. 5', 'correct'], ['0.5, 0.25', '.5, .25', 'correct'], [' - .5', '-.5', 'correct'], ['. 5', '.5', 'correct'], ['5', '. 5', 'wrong'],
+      ['x = ,5', 'x = 0,5', 'correct'], ['x = 5', 'x = ,5', 'wrong']]) {
       assert(text.grade(typed, expected).verdict === verdict, 'point en tête d’un nombre: ' + typed + ' pour ' + expected);
     }
     assert(text.grade('A <- B', '$\\ce{A <- B}$').verdict === 'correct' && text.grade('A <-[T] B', '$\\ce{A <-[T] B}$').verdict === 'correct'

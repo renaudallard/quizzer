@@ -181,8 +181,9 @@ function formula(text) {
     .replace(/([\p{L}\d)\]])\.(?=[\p{L}([])/gu, '$1*')
     /* The equilibrium \ce writes <=>>, which reads ⇌, is typed either way. */
     .replace(/<=>>/g, '<=>')
-    /* A point that starts a number stands for 0.5, as in x = .5. */
-    .replace(/(^|[^\p{L}\d.,)\]])\.(?=\d)/gu, '$10.');
+    /* A point that starts a number stands for 0.5, as in x = .5, and so
+       does a comma, read as a point above, as in x = ,5. */
+    .replace(/(^|[^\p{L}\d.,)\]])[.,](?=\d)/gu, '$10.');
   return out.replace(/\*/g, (star, at) => (/\d/.test(out[at - 1] || '') && /\d/.test(out[at + 1] || '') ? star : ''))
     .replace(/([\^_])\(([+-]?[\p{L}\d]+|[+-])\)/gu, '$1$2')
     /* And so is a nuclide typed, ^14_6C as _6^14C. */
