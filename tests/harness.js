@@ -366,7 +366,7 @@ async function run() {
     for (const [source, line] of [['Cu^2+/Cu', 'Cu²⁺/Cu'], ['Fe^3+, Fe^2+', 'Fe³⁺, Fe²⁺'], ['H3O+/H2O', 'H₃O⁺/H₂O'], ['[H+][OH-]', '[H⁺][OH⁻]'],
       ['(H+)2', '(H⁺)₂'], ['[Fe^3+]', '[Fe³⁺]'], ['(OH^-)2', '(OH⁻)₂'], ['(OH-)', '(OH-)'], ['1/2O2', '1/2O₂'],
       ['0.5 O2', '0.5 O₂'], ['A ->[\\Delta] B', 'A →[Δ] B'], ['A ->[\\text{T = 300 K}] B', 'A →[T = 300 K] B'], ['A ->[\\text{cat. Pt}] B', 'A →[cat. Pt] B'],
-      ['^{234}_{90}Th + ^4_2\\alpha', '²³⁴₉₀Th + ⁴₂α'], ['x=0.5', 'x=0.5'], ['[H+]=0.1', '[H⁺]=0.1'], ['(NH4)2.5H2O', '(NH₄)₂·5H₂O'], ['x^n-1', 'xⁿ-1'], ['A^2n', 'A²n'], ['M^n+', 'Mⁿ⁺'], ['Zn|Zn^2+||Cu^2+|Cu', 'Zn|Zn²⁺||Cu²⁺|Cu'], ['\\mu-Cl', 'μ-Cl'], ['e^- + \\nu_e', 'e⁻ + νₑ'], ['A <=>>[T] B', 'A ⇌[T] B'], ['A ->[H2O][\\Delta T] B', 'A →[H₂O][Δ T] B'], ['(0.5 O2)', '(0.5 O₂)'], ['CO2 ^, O2 ^', 'CO₂ ↑, O₂ ↑'], ['AgCl v, BaSO4 v', 'AgCl ↓, BaSO₄ ↓'], ['CaSO4.0.5H2O', 'CaSO₄·0.5H₂O'], ['12.34.56', '12.34·56'], ['CuSO4*5H2O', 'CuSO₄·5H₂O'],
+      ['^{234}_{90}Th + ^4_2\\alpha', '²³⁴₉₀Th + ⁴₂α'], ['x=0.5', 'x=0.5'], ['[H+]=0.1', '[H⁺]=0.1'], ['(NH4)2.5H2O', '(NH₄)₂·5H₂O'], ['x^n-1', 'xⁿ-1'], ['A^2n', 'A²n'], ['M^n+', 'Mⁿ⁺'], ['{}^{14}C', '¹⁴C'], ['{(NH4)2}SO4', '(NH4)2SO₄'], ['{Fe}^{3+}', 'Fe³⁺'], ['Zn|Zn^2+||Cu^2+|Cu', 'Zn|Zn²⁺||Cu²⁺|Cu'], ['\\mu-Cl', 'μ-Cl'], ['e^- + \\nu_e', 'e⁻ + νₑ'], ['A <=>>[T] B', 'A ⇌[T] B'], ['A ->[H2O][\\Delta T] B', 'A →[H₂O][Δ T] B'], ['(0.5 O2)', '(0.5 O₂)'], ['CO2 ^, O2 ^', 'CO₂ ↑, O₂ ↑'], ['AgCl v, BaSO4 v', 'AgCl ↓, BaSO₄ ↓'], ['CaSO4.0.5H2O', 'CaSO₄·0.5H₂O'], ['12.34.56', '12.34·56'], ['CuSO4*5H2O', 'CuSO₄·5H₂O'],
       ['Cu^{2+}_{(aq)}', 'Cu²⁺(aq)'], ['H2O_{(l)}', 'H₂O(l)'], ['Fe_{(s)} + Cu^2+_(aq)', 'Fe(s) + Cu²⁺(aq)'],
       ['^14_6C', '¹⁴₆C'], ['_6^14C', '¹⁴₆C'], ['^14C^2+', '¹⁴C²⁺'], ['^0_-1e', '⁰₋₁e'], ['2^1H', '2¹H']]) {
       assert(text.plain('$\\ce{' + source + '}$') === line, source + ' lu ' + text.plain('$\\ce{' + source + '}$'));
@@ -376,6 +376,7 @@ async function run() {
       && text.grade('A ->[cat. Pt] B', '$\\ce{A ->[\\text{cat. Pt}] B}$').verdict === 'correct', 'commande dans \\ce');
     assert(text.grade('H2O_{(l)}', '$\\ce{H2O_{(l)}}$').verdict === 'correct' && text.grade('CuSO4.1/2H2O', '$\\ce{CuSO4.1/2H2O}$').verdict === 'correct'
       && text.grade('x_(s)', 'xₛ').verdict === 'correct', 'état abaissé et demi-hydrate tapés');
+    assert(text.grade('^14C', '$\\ce{{}^{14}C}$').verdict === 'correct' && text.grade('{}^{14}C', '$\\ce{{}^{14}C}$').verdict === 'correct', 'groupe vide dans \\ce');
     for (const typed of ['_6^14C', '^14_6C', '_{6}^{14}C', '₆¹⁴C', '¹⁴₆C', '6¹⁴C']) {
       for (const card of ['$\\ce{_6^14C}$', '$\\ce{^14_6C}$', '¹⁴₆C', '₆¹⁴C']) assert(text.grade(typed, card).verdict === 'correct', 'nucléide tapé ' + typed + ' pour ' + card);
     }

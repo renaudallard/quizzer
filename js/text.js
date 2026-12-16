@@ -164,6 +164,10 @@ function formula(text) {
     })
     .replace(SPELLED_SIGN, (char) => SPELLED[char])
     .replace(/infinity/g, 'inf')
+    /* An empty group is nothing and a group of a name alone is the name,
+       as in {}^{14}C or {Fe}^{3+}, as \ce reads them. */
+    .replace(/\{\s*\}/g, '')
+    .replace(/(?<![\^_]\s*)\{([\p{L}\d()[\]\s]+)\}/gu, '$1')
     .replace(/([\^_])\{([^{}]*)\}/g, '$1($2)')
     /* A state typed lowered, as H2O_{(l)}, is the state. */
     .replace(/_\(\((aq|s|l|g)\)\)/g, '($1)')
@@ -468,16 +472,20 @@ function hydrate(piece) {
   }
 }
 
-/* Stands for a condition held aside while its formula is read. */
+/* Stand for a condition and for a group in braces held aside while
+   their formula is read. */
 const HELD = '\uE000';
+const LITERAL = '\uE002';
 
 function chemistry(source) {
   /* A condition over or under an arrow that holds LaTeX, as ->[\Delta]
      or ->[\text{cat. Pt}], stays as LaTeX reads it, its spaces and its
      points included: it is held aside while the formula is cut. */
   const held = [];
+  const literal = [];
   let next = 0;
-  return source.replaceAll(HELD, '')
+  let nextLiteral = 0;
+  return source.replaceAll(HELD, '').replaceAll(LITERAL, '')
     .replace(CONDITIONS, (found, arrow, conditions) => (arrow === '<-' ? CHEMISTRY_SIGNS[arrow] : arrow.replace('<=>>', '<=>'))
       + conditions.replace(/\[([^[\]]*)\]/g, (kept, inner) => {
         if (!inner.includes('\\')) return kept;
@@ -486,12 +494,20 @@ function chemistry(source) {
       }))
     /* Elsewhere a command stands for its sign, as \alpha in ^4_2\alpha. */
     .replace(/\\[a-zA-Z]+(?:\{[^{}]*\})*/g, (command) => latex(command))
+    /* An empty group is nothing, as in {}^{14}C, and another group outside
+       an exponent or an index is written as it stands, as mhchem does. */
+    .replace(/\{\}/g, '')
+    .replace(/(?<![\^_])\{([^{}]*)\}/g, (found, inner) => {
+      literal.push(inner);
+      return LITERAL;
+    })
     .trim().split(/\s+/)
     .map((part) => (Object.hasOwn(CHEMISTRY_SIGNS, part) ? CHEMISTRY_SIGNS[part]
       : part.split(/([/,;|])/).map((piece, i) => (i % 2 ? piece
         : piece === '^' || piece === 'v' ? CHEMISTRY_SIGNS[piece] : hydrate(piece).map(molecule).join('·'))).join('')))
     .join(' ')
-    .replaceAll(HELD, () => held[next++]);
+    .replaceAll(HELD, () => held[next++])
+    .replaceAll(LITERAL, () => literal[nextLiteral++]);
 }
 
 const STATE_END = new RegExp(STATE + '$');
