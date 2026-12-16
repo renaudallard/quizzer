@@ -126,23 +126,24 @@ function script(mark, plain) {
 }
 
 /* A charge before a state other than that of a solution, as in Na+(g)
-   or Cu^2+(s), read as \ce reads it. It follows a letter or a bracket,
-   in any case and spaces aside, as both sides must read alike: x-(s)
-   then reads as a charge too. Its indices may be lowered, as in NH₄+(l)
-   or Cr_2O_7^2-(s). Each space sits in a group that needs a digit or a
-   sign after it, so that a long run of them is not tried in many ways. */
-const SOLID_CHARGE = /((?:\p{L}|[)\]])(?:\s*(?:_\s*)?\d|\s*[₀-₉])*)\s*(?:\^\s*((?:\d\s*)*[+\-−])|([+\-−]))(?=\s*\(\s*[slgSLG]\s*\))/gu;
+   or Cu^2+(s), read as \ce reads it. It follows a letter or a bracket
+   and its index, spaces aside, as both sides must read alike: x-(s) then
+   reads as a charge too. It is looked for once the raised and lowered
+   signs are written as they are typed, so that x²-(s) and x^2-(s) read
+   alike, as do NH₄+(l) and NH4+(l). Its digits may sit in brackets, as
+   in Mg^{2}+(s). Each space sits in a group that needs a digit or a sign
+   after it, so that a long run of them is not tried in many ways. */
+const SOLID_CHARGE = /((?:\p{L}|[)\]])(?:\s*(?:_\s*)?\d)*)\s*(?:\^\s*(?:\(\s*((?:\d\s*)+)\)\s*([+-])|((?:\d\s*)*[+-]))|([+-]))(?=\s*\(\s*[slg]\s*\))/gu;
 
 /* A formula is compared as written, apart from case, spaces, a decimal
    comma and the signs spelled as they are typed. Brackets around a single
    term after a function name, a caret or an underscore may go, so sin(x)
-   is sin x, x^(2) is x² and 10^(-3) is 10⁻³. An index made of digits needs no underscore,
-   as in H2O. A star or a point between letters, and a star between
-   anything but two digits, is a product that may as well be left out: 2*x
-   is 2x and mol.L is mol·L. */
+   is sin x, x^(2) is x² and 10^(-3) is 10⁻³. An index made of digits
+   needs no underscore, as in H2O. A star or a point between letters, and
+   a star between anything but two digits, is a product that may as well
+   be left out: 2*x is 2x and mol.L is mol·L. */
 function formula(text) {
   const out = String(text).normalize('NFC')
-    .replace(SOLID_CHARGE, (found, base, raised, sign) => (base + script('^', raised ?? sign)).replace(/\s+/g, ''))
     .toLowerCase()
     .replace(SUPERSCRIPT_RUN, (found) => script('^', [...found].map((char) => SUPERSCRIPTS[char]).join('')))
     .replace(SUBSCRIPT_RUN, (found) => {
@@ -152,6 +153,7 @@ function formula(text) {
     .replace(SPELLED_SIGN, (char) => SPELLED[char])
     .replace(/infinity/g, 'inf')
     .replace(/([\^_])\{([^{}]*)\}/g, '$1($2)')
+    .replace(SOLID_CHARGE, (found, base, digits, after, raised, sign) => (base + script('^', digits ? digits + after : raised ?? sign)).replace(/\s+/g, ''))
     .replace(EXPONENT_CHARGE, (found, bracketed, raised, sign) => {
       const digits = (bracketed ?? raised).replace(/\s+/g, '');
       return digits ? '^(' + digits + sign + ')' : '^' + sign;
