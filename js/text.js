@@ -468,7 +468,8 @@ function latex(tex, depth = 0) {
    off or a precipitate, before a comma too. A slash, a comma, a
    semicolon or a bar ends a formula, as in Cu^2+/Cu or Zn|Zn^2+, and # is
    a triple bond. */
-const CHEMISTRY_SIGNS = { '->': '→', '<-': '←', '<->': '↔', '<-->': '⇄', '<=>': '⇌', '<=>>': '⇌', '<<=>': '⇋', '^': '↑', v: '↓' };
+const CHEMISTRY_SIGNS = { '->': '→', '<-': '←', '<->': '↔', '<-->': '⇄', '<=>': '⇌', '<=>>': '⇌', '<<=>': '⇋', '^': '↑', v: '↓',
+  '(^)': '↑', '(v)': '↓' };
 
 /* The parts of a hydrate, joined by a point or a star. A part may start
    with a decimal number, as in 0.5 O2, CaSO4.0.5H2O or (0.5 O2), and
@@ -854,7 +855,12 @@ export function acceptedAnswers(definition) {
   const whole = plain(definition).trim();
   if (isMath(whole)) {
     const rest = withoutPrecision(whole);
-    return rest ? [whole, rest] : [whole];
+    const variants = rest ? [whole, rest] : [whole];
+    /* A formula of \ce alone is right typed as its source, as AgCl (v)
+       for AgCl ↓ or A\bond{=}B for A=B. */
+    const source = String(definition).trim().match(/^\$\\ce\{([^$]*)\}\$$/);
+    if (source && isMath(source[1])) variants.push(source[1]);
+    return variants;
   }
   const variants = new Set();
   for (const part of [whole, ...splitAlternatives(whole)]) {

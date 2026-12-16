@@ -329,6 +329,8 @@ async function run() {
       assert(text.grade(typed.toLowerCase().replace(/ /g, ''), text.typeset(typed, true)).verdict === 'correct', 'casse ou espaces dans le texte d’origine: ' + typed);
     }
     assert(text.grade('CuSO4.5H2O', '$\\ce{CuSO4 * 5 H2O}$').verdict === 'correct' && text.grade('CuSO4.5H2O', 'CuSO₄·5 H₂O').verdict === 'correct', 'hydrate espacé');
+    assert(text.plain('$\\ce{AgCl (v)}$') === 'AgCl ↓' && text.grade('AgCl v', '$\\ce{AgCl (v)}$').verdict === 'correct'
+      && text.grade('CO2 (^)', '$\\ce{CO2 (^)}$').verdict === 'correct' && text.grade('Fe3+', '$\\ce{Fe^3+}$').verdict === 'wrong', 'flèche entre parenthèses et source de \\ce');
     for (const typed of ['NO_3-', 'NH_4+', 'H_2PO_4-']) {
       assert(text.typeset(typed, true) === text.typeset(typed.replace(/_/g, ''), true) && text.grade(typed, text.typeset(typed, true)).verdict === 'correct', 'charge après un indice tapé: ' + typed);
     }
