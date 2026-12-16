@@ -283,6 +283,7 @@ async function run() {
     /* A chemical name beside words is text, a sign beside it keeps a formula. */
     for (const [typed, expected, verdict] of [['eau', 'eau / H₂O', 'correct'], ['H2O', 'eau / H₂O', 'correct'], ['H2O2', 'eau / H₂O', 'wrong'],
       ['sulfate de cuivre', 'sulfate de cuivre (CuSO₄)', 'correct'], ['H2SO4, acide sulfurique', 'acide sulfurique, H₂SO₄', 'correct'],
+      ['acide H2SO4', 'acide H₂SO₄', 'correct'], ['eau / H2O', 'eau / H₂O', 'correct'], ['acide H3SO4', 'acide H₂SO₄', 'wrong'],
       ['t', 'v = d / t (vitesse)', 'wrong'], ['cos', 'cos(π/6) (cosinus)', 'wrong'], ['Cu', 'Cu²⁺ / Cu', 'wrong'], ['Na- et Cl+', 'Na⁺ et Cl⁻', 'wrong']]) {
       assert(text.grade(typed, expected).verdict === verdict, typed + ' pour ' + expected + ': ' + text.grade(typed, expected).verdict);
     }

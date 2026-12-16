@@ -22,7 +22,9 @@ const DIGIT_GROUP = /(\d)\s+(?=\d{3}(?!\d))/g;
    "1ᵉʳ" or "Mˡˡᵉ", so they fold to them. */
 export function normalize(text, stripAccents = true) {
   let out = String(text).normalize('NFC').toLowerCase().trim();
-  out = out.replace(/\p{Lm}/gu, (char) => char.normalize('NFKC'));
+  /* Raised letters and lowered digits read as written on a keyboard, as
+     1er for 1ᵉʳ and H2O for H₂O in a text. */
+  out = out.replace(/\p{Lm}/gu, (char) => char.normalize('NFKC')).replace(/[₀-₉]/g, (digit) => String(digit.charCodeAt(0) - 0x2080));
   out = out.replace(/[œæß]/g, (char) => LIGATURES[char]);
   if (stripAccents) out = out.normalize('NFD').replace(DIACRITICS, '').replace(/[øłđı]/g, (char) => STROKES[char]);
   out = out.replace(SIGN, '$1−').replace(DIGIT_GROUP, '$1').replace(PUNCT, ' ').replace(/\s+/g, ' ').trim();
