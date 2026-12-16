@@ -159,6 +159,10 @@ function formula(text) {
        decimal number of them, and goes once that is read. */
     .replace(/(?<![\p{L})\]₀-₉₋⁰¹²³⁴-⁹⁺⁻]\s*)([⁰¹²³⁴-⁹](?:\s*[⁰¹²³⁴-⁹])*)\s*([₀-₉₋](?:\s*[₀-₉₋])*|\d(?:\s*\d)*)(?=\s*\p{L})/gu,
       (found, raised, lowered) => NUCLIDE + (lowered + raised).replace(/\s+/g, ''))
+    /* A mass number typed after a caret and an atomic number lowered, as in
+       ^14₆C, are the two numbers of a nuclide too. */
+    .replace(/(?<![\p{L})\]₀-₉₋⁰¹²³⁴-⁹⁺⁻]\s*)\^\s*(\d+)\s*([₀-₉₋](?:\s*[₀-₉₋])*)(?=\s*\p{L})/gu,
+      (found, mass, lowered) => '^' + mass + '_' + [...lowered.replace(/\s+/g, '')].map((char) => SUBSCRIPTS[char]).join(''))
     .replace(SUPERSCRIPT_RUN, (found) => script('^', [...found].map((char) => SUPERSCRIPTS[char]).join('')))
     .replace(SUBSCRIPT_RUN, (found) => {
       const plain = [...found].map((char) => SUBSCRIPTS[char]).join('');

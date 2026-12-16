@@ -406,7 +406,7 @@ async function run() {
     for (const typed of ['_6^14C', '^14_6C', '_{6}^{14}C', '₆¹⁴C', '¹⁴₆C', '6¹⁴C']) {
       for (const card of ['$\\ce{_6^14C}$', '$\\ce{^14_6C}$', '¹⁴₆C', '₆¹⁴C']) assert(text.grade(typed, card).verdict === 'correct', 'nucléide tapé ' + typed + ' pour ' + card);
     }
-    assert(text.grade('^146C', '¹⁴₆C').verdict === 'wrong', 'nombres d’un nucléide collés');
+    assert(text.grade('^146C', '¹⁴₆C').verdict === 'wrong' && text.grade('^14₆C', '¹⁴₆C').verdict === 'correct', 'nombres d’un nucléide collés ou mêlés');
     for (const [typed, expected] of [['²2 2H', '²22H'], ['2, ²2Na', '2,²2Na'], ['¹ ⁴₆C', '¹⁴₆C'], ['2, ^14_6C', '2,¹⁴₆C']]) {
       assert(text.grade(typed, expected).verdict === 'correct', 'espaces autour d’un nucléide: ' + typed);
     }
