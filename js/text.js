@@ -155,6 +155,8 @@ function formula(text) {
     .replace(SPELLED_SIGN, (char) => SPELLED[char])
     .replace(/infinity/g, 'inf')
     .replace(/([\^_])\{([^{}]*)\}/g, '$1($2)')
+    /* A state typed lowered, as H2O_{(l)}, is the state. */
+    .replace(/_\(\((aq|s|l|g)\)\)/g, '($1)')
     /* A nuclide typed with its atomic number first, as _6^14C, is ^14_6C. */
     .replace(/(^|[^\p{L}\d)\]])_\(?(-?\d+)\)?\^\(?(\d+)\)?(?=\p{L})/gu, '$1^$3_$2')
     .replace(SOLID_CHARGE, (found, base, digits, after, raised, sign) => (base + script('^', digits ? digits + after : raised ?? sign)).replace(/\s+/g, ''))
@@ -871,7 +873,7 @@ const RAISED_LOOSE = new RegExp('((?:\\p{L}|[)\\]])[\\d₀-₉]*)([⁰¹²³⁴�
 function asTyped(text) {
   const charges = (value) => value.replace(RAISED_LOOSE, (found, base, digits, sign) => base
     + (digits ? '^' + [...digits].map((char) => SUPERSCRIPTS[char]).join('') : '') + (sign === '⁺' ? '+' : '-'));
-  const points = (value) => value.replace(/([\p{L}\d₀-₉)\]])\s*·\s*(?=(?:\d+(?:[.,]\d+)?|\p{Ll})\p{Lu})/gu, '$1.');
+  const points = (value) => value.replace(/([\p{L}\d₀-₉)\]])\s*·\s*(?=(?:\d+(?:[.,/]\d+)?|\p{Ll})\p{Lu})/gu, '$1.');
   /* Either may have been typed as written, or both. */
   return [charges(text), points(text), points(charges(text))];
 }

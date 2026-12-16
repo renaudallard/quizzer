@@ -360,6 +360,8 @@ async function run() {
     assert(text.grade('Cu^2+/Cu', '$\\ce{Cu^2+/Cu}$').verdict === 'correct', 'charge avant une barre oblique');
     assert(text.grade('^4_2\\alpha', '$\\ce{^4_2\\alpha}$').verdict === 'correct' && text.grade('⁴₂α', '$\\ce{^4_2\\alpha}$').verdict === 'correct'
       && text.grade('A ->[cat. Pt] B', '$\\ce{A ->[\\text{cat. Pt}] B}$').verdict === 'correct', 'commande dans \\ce');
+    assert(text.grade('H2O_{(l)}', '$\\ce{H2O_{(l)}}$').verdict === 'correct' && text.grade('CuSO4.1/2H2O', '$\\ce{CuSO4.1/2H2O}$').verdict === 'correct'
+      && text.grade('x_(s)', 'xₛ').verdict === 'correct', 'état abaissé et demi-hydrate tapés');
     for (const typed of ['_6^14C', '^14_6C', '_{6}^{14}C', '₆¹⁴C', '¹⁴₆C']) assert(text.grade(typed, '$\\ce{_6^14C}$').verdict === 'correct', 'nucléide tapé ' + typed);
     assert(text.grade('x_1^2y', 'x²₁y').verdict === 'wrong', 'indice puis exposant hors nucléide');
     assert(text.grade('A <=>> B', '$\\ce{A <=>> B}$').verdict === 'correct' && text.grade('A <=> B', '$\\ce{A <=>> B}$').verdict === 'correct'
