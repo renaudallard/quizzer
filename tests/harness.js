@@ -959,6 +959,12 @@ async function run() {
     title.dispatchEvent(new Event('focusin', { bubbles: true }));
     bold.click();
     assert(title.value === 'titre', 'gras dans le titre');
+    /* A long run of stars before the selection is counted quickly. */
+    def.value = '*'.repeat(60000) + 'a';
+    select(60000, 61001);
+    const starred = performance.now();
+    bold.click();
+    assert(performance.now() - starred < 2000, 'des étoiles comptées en ' + Math.round(performance.now() - starred) + ' ms');
     return 'ok';
   });
 

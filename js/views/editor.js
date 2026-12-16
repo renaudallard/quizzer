@@ -394,7 +394,13 @@ export function editorView(id, folder = '') {
       return;
     }
     const { value, selectionStart: start, selectionEnd: end } = field;
-    const around = Math.min(value.slice(0, start).match(/\**$/)[0].length, value.slice(end).match(/^\**/)[0].length);
+    /* The stars right before and after the selection, counted one by one:
+       a pattern anchored at the end would be tried from every star. */
+    let before = 0;
+    while (value[start - 1 - before] === '*') before++;
+    let after = 0;
+    while (value[end + after] === '*') after++;
+    const around = Math.min(before, after);
     const marked = marker.length === 2 ? around >= 2 : around % 2 === 1;
     const size = marker.length;
     if (marked) field.setRangeText(value.slice(start, end), start - size, end + size);
