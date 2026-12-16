@@ -997,6 +997,8 @@ const WRONG = Object.freeze({ verdict: 'wrong', accent: false });
 const RAISED_LOOSE = new RegExp('((?:\\p{L}|[)\\]])[\\d₀-₉]*)([⁰¹²³⁴⁵⁶⁷⁸⁹]*)([⁺⁻])(?=\\s*\\S)(?!\\s*(?:'
   + '[+\\-−=<>→⇌⇄⇋⇔↔⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾₀-₉₊₋₌₍₎]|\\p{Lm}|\\(\\s*(?:aq|s|l|g)\\s*\\)))', 'giu');
 
+const LOOSE_CHARGE = new RegExp(RAISED_LOOSE.source, 'iu');
+
 function asTyped(text) {
   const charges = (value) => value.replace(RAISED_LOOSE, (found, base, digits, sign) => base
     + (digits ? '^' + [...digits].map((char) => SUPERSCRIPTS[char]).join('') : '') + (sign === '⁺' ? '+' : '-'));
@@ -1015,6 +1017,14 @@ function compare(typed, expected, options) {
     const forms = (text) => [text, ...asTyped(text)];
     const keys = new Set(forms(typed).map(formula));
     if (forms(expected).some((form) => keys.has(formula(form)))) return { verdict: 'correct', accent: false };
+    /* Where the card raises a charge among words, as in Na⁺ et Cl⁻, a
+       charge may be typed with its caret or without it, one way here and
+       the other there: Na^+ et Cl- is right. */
+    if (LOOSE_CHARGE.test(expected)) {
+      const loose = (key) => key.replace(/\^\((\d*[+-])\)(?=[\p{L},;/])/gu, '^$1').replace(/\^([+-])(?=[\p{L},;/])/gu, '$1');
+      const looseKeys = new Set([...keys].map(loose));
+      if (forms(expected).some((form) => looseKeys.has(loose(formula(form))))) return { verdict: 'correct', accent: false };
+    }
     /* The accents of words beside a formula are forgiven as in any text,
        as in acide ethanoique CH3COOH. */
     if (!/\p{L}{2}/u.test(expected)) return WRONG;

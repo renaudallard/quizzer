@@ -342,6 +342,10 @@ async function run() {
     }
     assert(text.chemicalFormula('\\ce{X_q}').text === null && text.chemicalFormula('\\ce{C_nH_{2n+2}}').text === 'CₙH₂ₙ₊₂', 'indice d’une lettre dans \\ce');
     assert(text.chemicalFormula('NO_3-').text === 'NO₃⁻' && text.typeset('x_1', true) === 'x₁', 'indice d’élément tapé avec un tiret bas');
+    for (const [typed, expected, verdict] of [['Na^+ et Cl- et K+', 'Na⁺ et Cl⁻ et K⁺', 'correct'], ['Fe^3+ et Fe^{2+} en solution', 'Fe³⁺ et Fe²⁺ en solution', 'correct'],
+      ['Fe^3+ et Fe2+ en solution', 'Fe³⁺ et Fe²⁺ en solution', 'wrong'], ['e^-x', 'e-x', 'wrong'], ['na^+ ET cl- et k+', 'Na⁺ et Cl⁻ et K⁺', 'correct']]) {
+      assert(text.grade(typed, expected).verdict === verdict, 'charge avec ou sans chapeau: ' + typed + ' pour ' + expected);
+    }
     for (const typed of ['Na+, K⁺ et Cl-', 'Na⁺, K+ et Cl⁻', 'CuSO₄.5H2O et Na+']) {
       assert(text.grade(typed, text.typeset(typed.replace(/⁺/g, '+').replace(/⁻/g, '-').replace(/₄/g, '4'), true)).verdict === 'correct', 'charges tapées et écrites mêlées: ' + typed);
     }
