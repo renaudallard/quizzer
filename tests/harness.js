@@ -328,6 +328,7 @@ async function run() {
       assert(text.grade(typed, text.typeset(typed, true)).verdict === 'correct', 'texte d’origine d’une carte de chimie: ' + typed);
       assert(text.grade(typed.toLowerCase().replace(/ /g, ''), text.typeset(typed, true)).verdict === 'correct', 'casse ou espaces dans le texte d’origine: ' + typed);
     }
+    assert(text.grade('CuSO4.5H2O', '$\\ce{CuSO4 * 5 H2O}$').verdict === 'correct' && text.grade('CuSO4.5H2O', 'CuSO₄·5 H₂O').verdict === 'correct', 'hydrate espacé');
     for (const typed of ['NO_3-', 'NH_4+', 'H_2PO_4-']) {
       assert(text.typeset(typed, true) === text.typeset(typed.replace(/_/g, ''), true) && text.grade(typed, text.typeset(typed, true)).verdict === 'correct', 'charge après un indice tapé: ' + typed);
     }
