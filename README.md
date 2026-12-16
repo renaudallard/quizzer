@@ -511,7 +511,7 @@ and `<=>` for `→`, `⇒`, `↔` and `⇌` or `⇔`, `<-->` and `<<=>` for `⇄
 `nabla`, `oplus` and `ominus` for `∫`, `∑`, `∏`, `∂`, `∇`, `⊕` and `⊖`, `in`
 for `∈`, `R` for `ℝ` and the like, and `pi`, `alpha`, `theta` and the other
 Greek letters by name. The micro sign `µ` of a keyboard is the letter `μ`, so
-`5 µmol`, `5 μmol` and `5 mumol` are one answer. A star between anything but
+`5 µmol` and `5 mumol` are both right for `5 μmol`. A star between anything but
 two digits may be left out, so `2*x` is `2x`, and so may a point between two
 letters, so `mol.L^-1` is `mol·L⁻¹`. After a function name the brackets
 around a single term may be left out too, so `sin x` is `sin(x)`, and a
