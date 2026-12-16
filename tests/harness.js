@@ -285,7 +285,7 @@ async function run() {
       assert(text.grade(typed, expected).verdict === 'correct', 'la casse compte avant un état: ' + typed);
     }
     for (const typed of ['Na+ et Cl-', 'Na+, K+', '[H+]', 'Fe^3+ et Fe^2+', 'CuSO4.5H2O', 'SO4^2- ion', 'Na+ [aq]', 'Na+ «ion»', 'Na+ & K+',
-      'Fe^(3+) et CuSO4.5H2O', 'Fe^3+ et CuSO4·5H2O', 'Na⁺ et CuSO4.5H2O']) {
+      'Fe^(3+) et CuSO4.5H2O', 'Fe^3+ et CuSO4·5H2O', 'Na⁺ et CuSO4.5H2O', 'CuSO4.nH2O', 'Fe2O3.xH2O et Na+']) {
       assert(text.grade(typed, text.typeset(typed, true)).verdict === 'correct', 'texte d’origine d’une carte de chimie: ' + typed);
       assert(text.grade(typed.toLowerCase().replace(/ /g, ''), text.typeset(typed, true)).verdict === 'correct', 'casse ou espaces dans le texte d’origine: ' + typed);
     }

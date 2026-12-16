@@ -332,7 +332,8 @@ around it by a space.
 "Jeu de chimie", among the settings of a set, writes the formulas of its
 cards with their indices and charges once a field is left, as mhchem would
 draw them: `H2SO4` becomes `H₂SO₄`, `(NH4)2SO4` becomes `(NH₄)₂SO₄`,
-`CuSO4.5H2O` becomes `CuSO₄·5H₂O` and `Na+ + Cl-` becomes `Na⁺ + Cl⁻`. As in
+`CuSO4.5H2O` becomes `CuSO₄·5H₂O`, `CuSO4.nH2O` becomes `CuSO₄·nH₂O` and
+`Na+ + Cl-` becomes `Na⁺ + Cl⁻`. As in
 `\ce{}`, the digits after an element are its index, so `Mg2+` gives `Mg₂⁺`
 and the magnesium ion is written `Mg^2+`. Every word made of capitals,
 each with at most one small letter after it, brackets and digits, that
@@ -528,8 +529,8 @@ charge of more than one needs its caret, since `Fe3+` could be read as an
 index: `Fe^3+` is right for `Fe³⁺`. Where a chemistry set raised a sign that a
 typed one would not read as a charge, before anything but the end, an
 operator, a state or another raised sign, the answer may be typed as it was
-written: `Na+ et Cl-` is right for
-`Na⁺ et Cl⁻`, and `CuSO4.5H2O` for `CuSO₄·5H₂O`. Arrows and the signs of sets
+written: `Na+ et Cl-` is right for `Na⁺ et Cl⁻`, `CuSO4.5H2O` for
+`CuSO₄·5H₂O` and `CuSO4.nH2O` for `CuSO₄·nH₂O`. Arrows and the signs of sets
 and logic, such as `∈` or `∪`, make a formula only when no word sits in the
 answer, so `x → 0` is a formula and `cheval → chevaux` is text.
 

@@ -192,9 +192,10 @@ function notation(text) {
 /* A word written as a chemical formula, as H2SO4, (NH4)2SO4,
    CuSO4.5H2O, Fe^3+ or Na+: elements or brackets with their numbers, a
    point between digits joining a hydrate, which may start with a decimal
-   number as in CaSO4.0.5H2O or CaSO4.0,5H2O, a charge at the end. */
+   number as in CaSO4.0.5H2O or CaSO4.0,5H2O, or with a letter as in
+   CuSO4.nH2O, a charge at the end. */
 const CHEMICAL_PART = '\\d*(?:[A-Z][a-z]?|[()[\\]])(?:[A-Z][a-z]?|[()[\\]]|\\d)*';
-const CHEMICAL_WORD = new RegExp('(?<![\\p{L}\\d_^\\\\])' + CHEMICAL_PART + '(?:(?:\\.(?=\\d)|·)(?:\\d+[.,])?' + CHEMICAL_PART + ')*'
+const CHEMICAL_WORD = new RegExp('(?<![\\p{L}\\d_^\\\\])' + CHEMICAL_PART + '(?:(?:\\.(?=\\d|[a-z][A-Z])|·)(?:\\d+[.,]|[a-z](?=[A-Z]))?' + CHEMICAL_PART + ')*'
   + '(?:\\^\\d*[+\\-−]|[+\\-−](?=$|[\\s,;:.!?…)\\]*/»”"\'’]|' + STATE + '))?(?![\\p{L}\\d])', 'gu');
 
 /* Its indices and its charge written as mhchem draws them, digits after
@@ -818,7 +819,7 @@ const WRONG = Object.freeze({ verdict: 'wrong', accent: false });
    Fe^3+ et, wherever a typed sign would be no charge, that is before
    anything but the end, an operator, a state or another raised or
    lowered sign, and so is the point of a hydrate, CuSO₄·5H₂O or
-   CuSO₄ · 5H₂O as CuSO4.5H2O. Only the expected answer is written this
+   CuSO₄ · 5H₂O as CuSO4.5H2O, and CuSO₄·nH₂O as CuSO4.nH2O. Only the expected answer is written this
    way, so that case and spaces still do not count in what is typed. e⁻ˣ
    stays an exponent, as a raised letter follows. */
 const RAISED_LOOSE = new RegExp('((?:\\p{L}|[)\\]])[\\d₀-₉]*)([⁰¹²³⁴⁵⁶⁷⁸⁹]*)([⁺⁻])(?=\\s*\\S)(?!\\s*(?:'
@@ -827,7 +828,7 @@ const RAISED_LOOSE = new RegExp('((?:\\p{L}|[)\\]])[\\d₀-₉]*)([⁰¹²³⁴�
 function asTyped(text) {
   const charges = (value) => value.replace(RAISED_LOOSE, (found, base, digits, sign) => base
     + (digits ? '^' + [...digits].map((char) => SUPERSCRIPTS[char]).join('') : '') + (sign === '⁺' ? '+' : '-'));
-  const points = (value) => value.replace(/([\p{L}\d₀-₉)\]])\s*·\s*(?=\d+(?:[.,]\d+)?\p{Lu})/gu, '$1.');
+  const points = (value) => value.replace(/([\p{L}\d₀-₉)\]])\s*·\s*(?=(?:\d+(?:[.,]\d+)?|\p{Ll})\p{Lu})/gu, '$1.');
   /* Either may have been typed as written, or both. */
   return [charges(text), points(text), points(charges(text))];
 }
