@@ -17,6 +17,9 @@ const SIGN = /(^|[^\p{L}\d])[-–](?=\d)/gu;
 /* A space followed by three digits only groups them, as in "1 000", so it
    goes before the punctuation strip turns a point, comma or colon into one. */
 const DIGIT_GROUP = /(\d)\s+(?=\d{3}(?!\d))/g;
+/* A number that starts an answer with its point, as .5 or -.5, is 0.5:
+   without its zero the punctuation strip would leave 5. */
+const LEADING_POINT = /^([-–−+]?)\s*([.,])(?=\d)/;
 
 /* Superscript letters are the plain letters of an abbreviation, as in
    "1ᵉʳ" or "Mˡˡᵉ", so they fold to them. The arrows of a gas and of a
@@ -29,7 +32,7 @@ export function normalize(text, stripAccents = true) {
     .replace(TYPED_SIGN, (found) => TYPED[found]);
   out = out.replace(/[œæß]/g, (char) => LIGATURES[char]);
   if (stripAccents) out = out.normalize('NFD').replace(DIACRITICS, '').replace(/[øłđı]/g, (char) => STROKES[char]);
-  out = out.replace(SIGN, '$1−').replace(DIGIT_GROUP, '$1').replace(PUNCT, ' ').replace(/\s+/g, ' ').trim();
+  out = out.replace(LEADING_POINT, '$10$2').replace(SIGN, '$1−').replace(DIGIT_GROUP, '$1').replace(PUNCT, ' ').replace(/\s+/g, ' ').trim();
   return out;
 }
 
@@ -155,7 +158,9 @@ function formula(text) {
     .replace(BARE_CHARGE, '$1^$2')
     .replace(/(\d),(?=\d)/g, '$1.')
     .replace(/(\p{L})\.(?=\p{L})/gu, '$1*')
-    .replace(/\s+/g, '');
+    .replace(/\s+/g, '')
+    /* A point that starts a number stands for 0.5, as in x = .5. */
+    .replace(/(^|[^\p{L}\d.,)\]])\.(?=\d)/gu, '$10.');
   return out.replace(/\*/g, (star, at) => (/\d/.test(out[at - 1] || '') && /\d/.test(out[at + 1] || '') ? star : ''))
     .replace(/([\^_])\(([+-]?[\p{L}\d]+)\)/gu, '$1$2')
     .replace(/_(?=\d)/g, '')
