@@ -279,7 +279,7 @@ take their real shape:
 | `x^(n-1)` or `x^{n-1}` | xⁿ⁻¹ |
 | `H_2O`, `C_6H_12O_6`, `u_(n+1)` | H₂O, C₆H₁₂O₆, uₙ₊₁ |
 | `SO_4^(2-)`, `Fe^3+ + 3OH^-` | SO₄²⁻, Fe³⁺ + 3OH⁻ |
-| `->`, `<=>`, `<->`, `=>` | →, ⇌, ↔, ⇒ |
+| `->`, `<=>`, `<->`, `<-->`, `<<=>`, `=>` | →, ⇌, ↔, ⇄, ⇋, ⇒ |
 | `<=`, `>=`, `!=` | ≤, ≥, ≠ |
 
 A caret or an underscore takes a group in brackets or braces, or else a
@@ -497,7 +497,8 @@ text they count as their plain letters, so `1er` is right for `1ᵉʳ` and
 Signs a keyboard lacks are typed the usual way: `x^2` for `x²`, `H2O` or
 `H_2O` for `H₂O`, `x_n` for `xₙ`, `*` for `×` or `·`, `/` for `÷`, `<=`, `>=`
 and `!=` for `≤`, `≥` and `≠`, `+-` for `±`, `~=` for `≈`, `->`, `=>`, `<->`
-and `<=>` for `→`, `⇒`, `↔` and `⇌` or `⇔`, `sqrt2` or `sqrt(2)` for `√2`,
+and `<=>` for `→`, `⇒`, `↔` and `⇌` or `⇔`, `<-->` and `<<=>` for `⇄` and `⇋`,
+`#` for the triple bond `≡`, `sqrt2` or `sqrt(2)` for `√2`,
 `1/2` for `½`, `inf` or `infinity` for `∞`, `int`, `sum`, `prod`, `partial`,
 `nabla`, `oplus` and `ominus` for `∫`, `∑`, `∏`, `∂`, `∇`, `⊕` and `⊖`, `in`
 for `∈`, `R` for `ℝ` and the like, and `pi`, `alpha`, `theta` and the other

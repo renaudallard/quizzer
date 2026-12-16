@@ -12,7 +12,7 @@ import { FOLDER_LEVELS } from '../store.js';
 /* What the editor writes once a field is left. */
 const NOTATION = [
   'x^2', '10^-19', 'e^x', 'x^(n-1)', 'H_2O', 'C_6H_12O_6', 'u_(n+1)',
-  'SO_4^(2-)', 'Fe^3+ + 3OH^-', '->', '<=>', '<->', '=>', '<=', '>=', '!=',
+  'SO_4^(2-)', 'Fe^3+ + 3OH^-', '->', '<=>', '<->', '<-->', '=>', '<=', '>=', '!=',
 ];
 
 /* How a card holding LaTeX looks, and the one line form it is graded by. */
@@ -38,7 +38,7 @@ export const TYPED = [
   ['x~=y', 'x ≈ y'], ['sqrt(2)', '√2'], ['1/2', '½'], ['inf', '∞'],
   ['x in R', 'x ∈ ℝ'], ['alpha+beta', 'α + β'], ['sin x', 'sin(x)'],
   ["u'/u", 'u′/u'], ['mol.L^-1', 'mol·L⁻¹'], ['x^(n-1)', 'xⁿ⁻¹'],
-  ['Na+ + Cl- -> NaCl', 'Na⁺ + Cl⁻ → NaCl'], ['Fe^3+', 'Fe³⁺'],
+  ['Na+ + Cl- -> NaCl', 'Na⁺ + Cl⁻ → NaCl'], ['Fe^3+', 'Fe³⁺'], ['N#N', 'N≡N'],
   ['(x+1)/2', '$\\frac{x+1}{2}$'], ['\\frac{1}{2}', '1/2'],
 ];
 

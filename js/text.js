@@ -44,7 +44,7 @@ export function normalize(text, stripAccents = true) {
    slash with a space beside it and a bracket after a space are no
    operators: they set alternatives and a precision apart, as in any text,
    so "y / e" and "α (Α)" are no formulas, while "u/v" and "f(x)" are. */
-const MATH_SIGN = /[+=<>×÷*^√∑∏∫∬∮±∓≤≥≠≈≡∝∞∂∇⇌⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿ₀₁₂₃₄₅₆₇₈₉₊₋₌ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓ½¼¾⅓⅔]|\d!|(^|[^\p{Script=Greek}])π(?!\p{Script=Greek})|\p{Script=Greek}[a-z\d]|[a-z\d]\p{Script=Greek}/iu;
+const MATH_SIGN = /[+=<>×÷*^√∑∏∫∬∮±∓≤≥≠≈≡∝∞∂∇⇌⇄⇋⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿ₀₁₂₃₄₅₆₇₈₉₊₋₌ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓ½¼¾⅓⅔]|\d!|(^|[^\p{Script=Greek}])π(?!\p{Script=Greek})|\p{Script=Greek}[a-z\d]|[a-z\d]\p{Script=Greek}/iu;
 const FORMULA = /^[\s\p{L}\d.,()[\]{}+\-−*/^_=<>!|'′→⇒⇔↔∈∉⊂⊆∪∩∀∃¬∧∨⊕⊖]*$/u;
 const OPERATOR = /[-−*/^_=<>()[\]{}!|→⇒⇔↔∈∉⊂⊆∪∩∀∃¬∧∨⊕⊖]/u;
 const FUNCTIONS = 'arcsin|arccos|arctan|sinh|cosh|tanh|sin|cos|tan|cot|ln|log|exp|sqrt';
@@ -88,7 +88,7 @@ const SUPERSCRIPT_RUN = run(SUPERSCRIPTS);
 const SUBSCRIPT_RUN = run(SUBSCRIPTS);
 const SPELLED = {
   '×': '*', '·': '*', '÷': '/', '⁄': '/', '−': '-', '–': '-', '≤': '<=', '≥': '>=', '≠': '!=', '√': 'sqrt', '′': "'",
-  '±': '+-', '≈': '~=', '→': '->', '⇒': '=>', '⇌': '<=>', '⇔': '<=>', '↔': '<->',
+  '±': '+-', '≈': '~=', '→': '->', '⇒': '=>', '⇌': '<=>', '⇔': '<=>', '↔': '<->', '⇄': '<-->', '⇋': '<<=>', '≡': '#',
   '∞': 'inf', '∫': 'int', '∑': 'sum', '∏': 'prod', '∂': 'partial', '∇': 'nabla', '⊕': 'oplus', '⊖': 'ominus', '∈': 'in', 'ℕ': 'n', 'ℤ': 'z', 'ℚ': 'q', 'ℝ': 'r', 'ℂ': 'c',
   '½': '1/2', '¼': '1/4', '¾': '3/4', '⅓': '1/3', '⅔': '2/3',
   'α': 'alpha', 'β': 'beta', 'γ': 'gamma', 'δ': 'delta', 'ε': 'epsilon', 'ζ': 'zeta', 'η': 'eta',
@@ -104,7 +104,7 @@ const SPELLED_SIGN = new RegExp('[' + Object.keys(SPELLED).join('') + ']', 'g');
    letters in brackets in maths: only chemistry, in \ce and in a chemistry
    set, reads them after a charge. */
 const STATE = '\\((?:aq|s|l|g)\\)';
-const CHARGE = '(?:\\+|[\\-−](?!\\s*>))(?=\\s*(?:$|[+\\-−=<>→⇌⇔↔]|\\(\\s*a\\s*q\\s*\\)))';
+const CHARGE = '(?:\\+|[\\-−](?!\\s*>))(?=\\s*(?:$|[+\\-−=<>→⇌⇄⇋⇔↔]|\\(\\s*a\\s*q\\s*\\)))';
 const EXPONENT_CHARGE = new RegExp('\\^\\s*((?:\\d\\s*)*)(' + CHARGE + ')', 'gu');
 const BARE_CHARGE = new RegExp('([\\p{L}\\d)\\]])\\s*(' + CHARGE + ')', 'gu');
 
@@ -160,8 +160,8 @@ function formula(text) {
    in brackets or braces, or else a number, a single letter that no letter
    or digit follows, and a closing charge. Unicode lacks some superscript
    and subscript letters, such as q: what has no such sign is left alone. */
-const TYPED = { '<=>': '⇌', '<->': '↔', '->': '→', '=>': '⇒', '<=': '≤', '>=': '≥', '!=': '≠' };
-const TYPED_SIGN = /<=>|<->|->|=>|<=|>=|!=/g;
+const TYPED = { '<-->': '⇄', '<<=>': '⇋', '<=>': '⇌', '<->': '↔', '->': '→', '=>': '⇒', '<=': '≤', '>=': '≥', '!=': '≠' };
+const TYPED_SIGN = /<-->|<<=>|<=>|<->|->|=>|<=|>=|!=/g;
 const SCRIPT = new RegExp('([\\^_])(?:\\(([^()]+)\\)|\\{([^{}]+)\\}|((?:[+\\-−]?(?:\\d+|\\p{L}(?![\\p{L}\\d])))(?:'
   + CHARGE + ')?|' + CHARGE + '))', 'gu');
 const invert = (table) => Object.fromEntries(Object.entries(table).map(([sign, plain]) => [plain, sign]));
@@ -400,8 +400,8 @@ function latex(tex, depth = 0) {
    bracket are its index, a final sign or a caret starts the charge, as in
    SO4^2- or NO3-, a point joins a hydrate, and ^ or v alone is a gas given
    off or a precipitate. A slash, a comma or a semicolon ends a formula, as
-   in Cu^2+/Cu. */
-const CHEMISTRY_SIGNS = { '->': '→', '<-': '←', '<->': '↔', '<=>': '⇌', '^': '↑', v: '↓' };
+   in Cu^2+/Cu, and # is a triple bond. */
+const CHEMISTRY_SIGNS = { '->': '→', '<-': '←', '<->': '↔', '<-->': '⇄', '<=>': '⇌', '<=>>': '⇌', '<<=>': '⇋', '^': '↑', v: '↓' };
 
 function chemistry(source) {
   return source.trim().split(/\s+/)
@@ -434,13 +434,13 @@ function molecule(part) {
     charge = bare[0];
     body = body.slice(0, -1);
   }
-  body = body.replace(/(?<=[\p{L})\]])\d+/gu, (digits) => raise('_', digits));
+  body = body.replace(/(?<=[\p{L})\]])\d+/gu, (digits) => raise('_', digits)).replace(/#/g, '≡');
   return count + body + (charge ? raise('^', charge) || '^(' + charge + ')' : '') + state;
 }
 
 /* A formula already written with its signs, as mhchem writes it in \ce{}:
    H₂SO₄ is H2SO4, SO₄²⁻ is SO4^{2-} and → is ->. */
-const CE_SIGNS = { '→': ' -> ', '←': ' <- ', '↔': ' <-> ', '⇌': ' <=> ', '↑': ' ^ ', '↓': ' v ', '·': '.', '−': '-' };
+const CE_SIGNS = { '→': ' -> ', '←': ' <- ', '↔': ' <-> ', '⇄': ' <--> ', '⇌': ' <=> ', '⇋': ' <<=> ', '≡': '#', '↑': ' ^ ', '↓': ' v ', '·': '.', '−': '-' };
 
 function mhchem(text) {
   return text
@@ -451,7 +451,7 @@ function mhchem(text) {
       return /^\d+$/.test(digits) && /[\p{L})\]]/u.test(whole[at - 1] || '') ? digits : '_{' + digits + '}';
     })
     .replace(SUPERSCRIPT_RUN, (found) => '^{' + [...found].map((char) => SUPERSCRIPTS[char]).join('') + '}')
-    .replace(/[→←↔⇌↑↓·−]/g, (char, at, whole) => (whole[at + 1] === '[' ? CE_SIGNS[char].trimEnd() : CE_SIGNS[char]))
+    .replace(/[→←↔⇄⇌⇋↑↓≡·−]/g, (char, at, whole) => (whole[at + 1] === '[' ? CE_SIGNS[char].trimEnd() : CE_SIGNS[char]))
     .replace(/\s+/g, ' ').trim();
 }
 
@@ -492,7 +492,7 @@ export function chemicalFormula(source) {
   /* Text writes a bracket, as in [Cu(NH₃)₄]²⁺, but not a condition over
      an arrow, a sign before a bracket, as the bond in (OH-), nor a group
      or a command it could not read. */
-  return { tex, text: /[\\{}]|[_^]\(|[→←↔⇌]\[|[+\-−][)\]]/.test(text) ? null : text };
+  return { tex, text: /[\\{}]|[_^]\(|[→←↔⇄⇌⇋]\[|[+\-−][)\]]/.test(text) ? null : text };
 }
 
 /* A table is written as in Markdown, a row on each line between pipes,
