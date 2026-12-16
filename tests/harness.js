@@ -321,6 +321,9 @@ async function run() {
       assert(text.grade(typed, text.typeset(typed, true)).verdict === 'correct', 'texte d’origine d’une carte de chimie: ' + typed);
       assert(text.grade(typed.toLowerCase().replace(/ /g, ''), text.typeset(typed, true)).verdict === 'correct', 'casse ou espaces dans le texte d’origine: ' + typed);
     }
+    for (const typed of ['Na+, K⁺ et Cl-', 'Na⁺, K+ et Cl⁻', 'CuSO₄.5H2O et Na+']) {
+      assert(text.grade(typed, text.typeset(typed.replace(/⁺/g, '+').replace(/⁻/g, '-').replace(/₄/g, '4'), true)).verdict === 'correct', 'charges tapées et écrites mêlées: ' + typed);
+    }
     /* An index or a charge makes the whole answer a formula, words included. */
     for (const [typed, expected, verdict] of [['eau', 'eau / H₂O', 'wrong'], ['H2O', 'eau / H₂O', 'wrong'], ['H2O2', 'eau / H₂O', 'wrong'],
       ['eau / H2O', 'eau / H₂O', 'correct'], ['acide H2SO4', 'acide H₂SO₄', 'correct'], ['acide H_2SO_4', 'acide H₂SO₄', 'correct'],

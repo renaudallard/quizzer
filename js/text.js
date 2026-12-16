@@ -922,8 +922,10 @@ function compare(typed, expected, options) {
   const { accents = true, typos = true } = options;
   /* A formula is right or wrong: one sign more or less is another one. */
   if (isMath(expected)) {
-    const key = formula(typed);
-    return [expected, ...asTyped(expected)].some((form) => formula(form) === key) ? { verdict: 'correct', accent: false } : WRONG;
+    /* The typed answer is read both ways too, so that a charge typed and
+       one written can sit side by side, as in Na+, K⁺ et Cl-. */
+    const keys = new Set([typed, ...asTyped(typed)].map(formula));
+    return [expected, ...asTyped(expected)].some((form) => keys.has(formula(form))) ? { verdict: 'correct', accent: false } : WRONG;
   }
   const strict = compact(normalize(expected, false));
   const loose = compact(normalize(expected, true));

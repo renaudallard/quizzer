@@ -536,8 +536,9 @@ index: `Fe^3+` is right for `Fe³⁺`, and so is `Fe^{3}+` or `Fe^(3)+`, as
 `OH^{-}` is for `OH⁻` and `M^n+` for `Mⁿ⁺`. Where a chemistry set raised a
 sign that a typed one would not read as a charge, before anything but the end, an
 operator, a state or another raised sign, the answer may be typed as it was
-written: `Na+ et Cl-` is right for `Na⁺ et Cl⁻`, `CuSO4.5H2O` for
-`CuSO₄·5H₂O` and `CuSO4.nH2O` for `CuSO₄·nH₂O`. Arrows and the signs of sets
+written, all of it or part of it: `Na+ et Cl-` and `Na⁺ et Cl-` are right for
+`Na⁺ et Cl⁻`, `CuSO4.5H2O` for `CuSO₄·5H₂O` and `CuSO4.nH2O` for
+`CuSO₄·nH₂O`. Arrows and the signs of sets
 and logic, such as `∈` or `∪`, make a formula only when no word sits in the
 answer, so `x → 0` is a formula and `cheval → chevaux` is text, for which
 `cheval -> chevaux` is right as well.
