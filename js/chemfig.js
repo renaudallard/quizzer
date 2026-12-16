@@ -588,6 +588,15 @@ export function atomLabels(tex) {
    labelled atom counts as written, its charge aside. Null when the code
    cannot be read. */
 export function molecularFormula(tex) {
+  const counts = moleculeCounts(tex);
+  if (!counts) return null;
+  const order = [...counts.keys()].sort();
+  const hill = counts.has('C') ? ['C', ...(counts.has('H') ? ['H'] : []), ...order.filter((s) => s !== 'C' && s !== 'H')] : order;
+  return hill.map((symbol) => symbol + (counts.get(symbol) > 1 ? '_' + counts.get(symbol) : '')).join('');
+}
+
+/* How many atoms of each element a molecule holds, or null. */
+export function moleculeCounts(tex) {
   const parsed = read(tex);
   if (parsed.error) return null;
   const { nodes, bonds, centre } = parsed;
@@ -633,9 +642,46 @@ export function molecularFormula(tex) {
       for (const [symbol, count] of elements(made.atoms.map((atom) => atom.raw).join(' '))) add(symbol, count);
     }
   }
-  const order = [...counts.keys()].sort();
-  const hill = counts.has('C') ? ['C', ...(counts.has('H') ? ['H'] : []), ...order.filter((s) => s !== 'C' && s !== 'H')] : order;
-  return hill.map((symbol) => symbol + (counts.get(symbol) > 1 ? '_' + counts.get(symbol) : '')).join('');
+  return counts;
+}
+
+const ELEMENTS = new Set(('H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se '
+  + 'Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta '
+  + 'W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr Rf Db Sg Bh Hs Mt Ds Rg Cn '
+  + 'Nh Fl Mc Lv Ts Og').toLowerCase().split(' '));
+/* Longer answers are not tried, as an answer read in any case may split
+   into elements in many ways. */
+const MAX_ELEMENTS_TEXT = 40;
+
+/* Whether a typed formula holds the elements of counts, in any order and
+   any case: HCl and hcl for ClH, NH3 for H₃N. Each way of reading it as
+   elements and their counts is tried, once for each count reached. */
+export function sameElements(text, counts) {
+  const value = String(text).normalize('NFKC').toLowerCase().replace(/[\s_]+/g, '');
+  if (value.length > MAX_ELEMENTS_TEXT || !/^(?:[a-z]+\d*)+$/.test(value)) return false;
+  const want = new Map([...counts].map(([symbol, n]) => [symbol.toLowerCase(), n]));
+  const have = new Map();
+  const tried = new Set();
+  const search = (at) => {
+    if (at === value.length) return [...want].every(([symbol, n]) => have.get(symbol) === n);
+    const key = at + ' ' + [...have].join();
+    if (tried.has(key)) return false;
+    tried.add(key);
+    for (const size of [1, 2]) {
+      const symbol = value.slice(at, at + size);
+      if (symbol.length < size || !ELEMENTS.has(symbol) || !want.has(symbol)) continue;
+      const digits = value.slice(at + size).match(/^\d*/)[0];
+      const n = digits ? Number(digits) : 1;
+      const total = (have.get(symbol) || 0) + n;
+      if (total > want.get(symbol)) continue;
+      have.set(symbol, total);
+      const found = search(at + size + digits.length);
+      have.set(symbol, total - n);
+      if (found) return true;
+    }
+    return false;
+  };
+  return search(0);
 }
 
 /* The elements written in a label and how many of each, its brackets

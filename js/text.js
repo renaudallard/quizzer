@@ -1,7 +1,7 @@
 /* Answer comparison. Learners should not lose a point over a missing accent or
    a slipped key, so grading has three outcomes: correct, almost, wrong. */
 
-import { atomLabels, chemfigCode, molecularFormula, soleCommand } from './chemfig.js';
+import { atomLabels, chemfigCode, molecularFormula, moleculeCounts, sameElements, soleCommand } from './chemfig.js';
 
 /* Punctuation that carries no meaning in an answer, French quotes, dashes and
    hyphens included. Symbols such as # / % & keep their meaning. */
@@ -884,6 +884,11 @@ export function grade(input, expected, options = {}) {
   const typed = plainTyped(input).trim();
   let best = WRONG;
   if (!typed) return { ...best };
+  /* A drawn molecule reads in Hill's order, ClH or H₃N, but its elements
+     may be typed in any order, HCl or NH3. */
+  const molecule = String(expected).trim().match(/^\$(\$?)([^$]+)\1\$$/);
+  const counts = molecule && chemfigCode(molecule[2]) ? moleculeCounts(molecule[2]) : null;
+  if (counts && sameElements(typed, counts)) return { verdict: 'correct', accent: false };
   for (const variant of acceptedAnswers(expected)) {
     for (const result of [compareText(typed, variant, options), compareList(typed, variant, options)]) {
       if (rank(result) > rank(best)) best = result;

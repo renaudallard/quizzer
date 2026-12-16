@@ -375,6 +375,15 @@ async function run() {
     const dashed = cardText('$\\chemfig{' + far + '}$').querySelectorAll('line').length;
     assert(dashed < 3000, dashed + ' traits pour une molécule de 1000 caractères');
     assert(text.grade('C2H6O', '$\\chemfig{-[:30]-[:-30]OH}$').verdict === 'correct', 'formule brute refusée');
+    for (const [typed, molecule, verdict] of [['HCl', 'H-Cl', 'correct'], ['hcl', 'H-Cl', 'correct'], ['HCl2', 'H-Cl', 'wrong'], ['NH₃', 'N(-[2]H)(-[6]H)-H', 'correct'],
+      ['NH4', 'N(-[2]H)(-[6]H)-H', 'wrong'], ['CH3CH2OH', '-[:30]-[:-30]OH', 'correct'], ['C2H6O2', '-[:30]-[:-30]OH', 'wrong']]) {
+      assert(text.grade(typed, '$\\chemfig{' + molecule + '}$').verdict === verdict, typed + ' pour ' + molecule);
+    }
+    for (const size of [10, 20, 40]) {
+      const begin = performance.now();
+      text.grade('cs'.repeat(size / 2), '$\\chemfig{' + 'C-S-Cs-'.repeat(20) + 'C}$');
+      assert(performance.now() - begin < 500, 'éléments lus en ' + (performance.now() - begin) + ' ms');
+    }
     assert(text.textKey('$\\chemfig{-[:30]-[:-30]OH}$') !== text.textKey('$\\chemfig{H_3C-O-CH_3}$'), 'isomères confondus');
     assert(text.textKey('Éthanol: $\\chemfig{-[:30]-[:-30]OH}$') === text.textKey('éthanol $\\chemfig{-[:30]-[:-30]OH}$'), 'casse autour d’une molécule');
     assert(text.textKey('$$\\chemfig{O=C=O}$$') === text.textKey('$\\chemfig{ O=C=O }$'), 'molécule entre $$');

@@ -552,7 +552,10 @@ A point between digits at the start of a formula is a decimal point:
 
 A molecule drawn with `\chemfig` is read, graded and read aloud as its
 molecular formula, in Hill order: carbon, then hydrogen, then the other
-elements alphabetically. An empty vertex is a carbon with the hydrogens its
+elements alphabetically, or all of them alphabetically when there is no
+carbon, so `$\chemfig{H-Cl}$` reads `ClH`. Its elements may be typed in any
+order and any case, with their counts, so `HCl`, `NH3` and `CH3CH2OH` are
+right for the molecules drawn, though not with brackets. An empty vertex is a carbon with the hydrogens its
 four bonds leave room for, a vertex of a ring with a circle sharing one
 more unless a double bond is written there, and a labelled atom counts as
 written, its charge aside, so `C2H6O` is right for
