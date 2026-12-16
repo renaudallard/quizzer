@@ -162,6 +162,8 @@ function formula(text) {
     .replace(/(\d),(?=\d)/g, '$1.')
     .replace(/(\p{L})\.(?=\p{L})/gu, '$1*')
     .replace(/\s+/g, '')
+    /* The equilibrium \ce writes <=>>, which reads ⇌, is typed either way. */
+    .replace(/<=>>/g, '<=>')
     /* A point that starts a number stands for 0.5, as in x = .5. */
     .replace(/(^|[^\p{L}\d.,)\]])\.(?=\d)/gu, '$10.');
   return out.replace(/\*/g, (star, at) => (/\d/.test(out[at - 1] || '') && /\d/.test(out[at + 1] || '') ? star : ''))
@@ -446,7 +448,7 @@ function chemistry(source) {
   /* The conditions over and under an arrow may be LaTeX, as \Delta in
      ->[\Delta], and hold spaces, as in ->[\text{T = 300 K}]: they are
      read before the formula is cut at its spaces. */
-  return source.replace(CONDITIONS, (found, arrow, conditions) => arrow
+  return source.replace(CONDITIONS, (found, arrow, conditions) => arrow.replace('<=>>', '<=>')
     + conditions.replace(/\[([^[\]]*)\]/g, (held, inner) => (inner.includes('\\') ? '[' + latex(inner).trim() + ']' : held)))
     .trim().split(/\s+/)
     .map((part) => (Object.hasOwn(CHEMISTRY_SIGNS, part) ? CHEMISTRY_SIGNS[part]
