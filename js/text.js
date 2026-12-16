@@ -114,13 +114,11 @@ function script(mark, plain) {
 }
 
 /* A charge before a state other than that of a solution, as in Na+(g)
-   or Cu^2+(s), read as \ce reads it. Only a sign after a capital or a
-   bracket counts, as the case still tells them apart here: x-(s) stays a
-   difference. A capital may be a variable, V-(s) then reading as a
-   charge, so spaces do not matter, for both sides to read alike. Each
-   space sits in a group that needs a sign after it, so that a long run
-   of them is not tried in many ways. */
-const SOLID_CHARGE = /((?:[A-Z](?:\s*[a-z])?|[)\]])(?:\s*\d)*)\s*(?:\^\s*((?:\d\s*)*[+\-−])|([+\-−]))(?=\s*\(\s*[slg]\s*\))/g;
+   or Cu^2+(s), read as \ce reads it. It follows a letter or a bracket,
+   in any case and spaces aside, as both sides must read alike: x-(s)
+   then reads as a charge too. Each space sits in a group that needs a
+   sign after it, so that a long run of them is not tried in many ways. */
+const SOLID_CHARGE = /((?:\p{L}|[)\]])(?:\s*\d)*)\s*(?:\^\s*((?:\d\s*)*[+\-−])|([+\-−]))(?=\s*\(\s*[slgSLG]\s*\))/gu;
 
 /* A chemistry set raises the charge of a formula before a word or a sign
    of punctuation too, as in Na⁺ et Cl⁻ or [H⁺]: there, where a sign typed

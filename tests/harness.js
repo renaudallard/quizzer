@@ -273,6 +273,9 @@ async function run() {
     assert(text.grade('Na+(g)', '$\\ce{Na+(g)}$').verdict === 'correct', 'charge suivie de (g)');
     assert(text.grade('Cu^2+(s)', 'Cu²⁺(s)').verdict === 'correct', 'charge suivie de (s)');
     assert(text.grade('(a+b) - (s)', '(a+b)-(s)').verdict === 'correct', 'espaces autour d’une différence avant (s)');
+    for (const [typed, expected] of [['na+(s)', 'Na⁺(s)'], ['NA+(S)', 'Na⁺(s)'], ['cu^2+(s)', 'Cu²⁺(s)'], ['x-(s)', 'X-(s)']]) {
+      assert(text.grade(typed, expected).verdict === 'correct', 'la casse compte avant un état: ' + typed);
+    }
     for (const typed of ['Na+ et Cl-', 'Na+, K+', '[H+]', 'Fe^3+ et Fe^2+', 'CuSO4.5H2O', 'SO4^2- ion']) {
       assert(text.grade(typed, text.typeset(typed, true)).verdict === 'correct', 'texte d’origine d’une carte de chimie: ' + typed);
     }
