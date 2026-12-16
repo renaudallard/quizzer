@@ -571,7 +571,9 @@ function molecule(part) {
     charge = bare[0];
     body = body.slice(0, -1);
   }
-  body = body.replace(/(?<=[\p{L})\]])\d+/gu, (digits) => raise('_', digits)).replace(/#/g, '≡');
+  /* A letter after an underscore is an index too, as n in C_nH_{2n+2}. */
+  body = body.replace(/(?<=[\p{L})\]])\d+/gu, (digits) => raise('_', digits))
+    .replace(/_(\p{L})/gu, (found, letter) => raise('_', letter) || found).replace(/#/g, '≡');
   return count + body + (charge ? raise('^', charge) || '^(' + charge + ')' : '') + state;
 }
 
@@ -632,7 +634,7 @@ export function chemicalFormula(source) {
   /* Text writes a bracket, as in [Cu(NH₃)₄]²⁺, but not a condition over
      an arrow, a sign before a bracket, as the bond in (OH-), nor a group
      or a command it could not read. */
-  return { tex, text: /[\\{}]|[_^]\(|[→←↔⇄⇌⇋]\[|[+\-−][)\]]/.test(text) ? null : text };
+  return { tex, text: /[\\{}_]|\^\(|[→←↔⇄⇌⇋]\[|[+\-−][)\]]/.test(text) ? null : text };
 }
 
 /* A table is written as in Markdown, a row on each line between pipes,
