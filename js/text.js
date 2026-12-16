@@ -819,9 +819,11 @@ const RAISED_LOOSE = new RegExp('((?:\\p{L}|[)\\]])[\\d₀-₉]*)([⁰¹²³⁴�
   + '[+\\-−=<>→⇌⇄⇋⇔↔⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾₀-₉₊₋₌₍₎]|\\p{Lm}|\\(\\s*(?:aq|s|l|g)\\s*\\)))', 'giu');
 
 function asTyped(text) {
-  return text.replace(RAISED_LOOSE, (found, base, digits, sign) => base
-    + (digits ? '^' + [...digits].map((char) => SUPERSCRIPTS[char]).join('') : '') + (sign === '⁺' ? '+' : '-'))
-    .replace(/([\p{L}\d₀-₉)\]])\s*·\s*(?=\d+(?:[.,]\d+)?\p{Lu})/gu, '$1.');
+  const charges = (value) => value.replace(RAISED_LOOSE, (found, base, digits, sign) => base
+    + (digits ? '^' + [...digits].map((char) => SUPERSCRIPTS[char]).join('') : '') + (sign === '⁺' ? '+' : '-'));
+  const points = (value) => value.replace(/([\p{L}\d₀-₉)\]])\s*·\s*(?=\d+(?:[.,]\d+)?\p{Lu})/gu, '$1.');
+  /* Either may have been typed as written, or both. */
+  return [charges(text), points(text), points(charges(text))];
 }
 
 /* Grades a typed answer against one text, taken whole. */
@@ -830,7 +832,7 @@ function compare(typed, expected, options) {
   /* A formula is right or wrong: one sign more or less is another one. */
   if (isMath(expected)) {
     const key = formula(typed);
-    return key === formula(expected) || key === formula(asTyped(expected)) ? { verdict: 'correct', accent: false } : WRONG;
+    return [expected, ...asTyped(expected)].some((form) => formula(form) === key) ? { verdict: 'correct', accent: false } : WRONG;
   }
   const strict = compact(normalize(expected, false));
   const loose = compact(normalize(expected, true));
