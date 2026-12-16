@@ -360,6 +360,9 @@ async function run() {
       ['O^2- > F^-', 'O²⁻ > F⁻'], ['x - > 0', 'x - > 0'], ['10^3+/-5', '10³+/-5'], ['2^3-.1', '2³-.1'], ['Fe^3+/Fe^2+', 'Fe³⁺/Fe²⁺']]) {
       assert(text.typeset(typed) === written && text.grade(typed, written).verdict === 'correct', typed + ' écrit ' + text.typeset(typed));
     }
+    for (const [typed, expected] of [['Mg^{2}+', '$\\ce{Mg^{2}+}$'], ['SO4^{2}-', '$\\ce{SO4^{2}-}$'], ['Mg^(2)+', 'Mg²⁺'], ['Fe^{3}+ + 3OH-', 'Fe³⁺ + 3OH⁻'], ['Mg^{2}+(aq)', 'Mg²⁺(aq)']]) {
+      assert(text.grade(typed, expected).verdict === 'correct', 'charge après des chiffres entre accolades: ' + typed);
+    }
     assert(text.plain('$\\ce{SO4^{2}-}$') === 'SO₄²-' && text.plain('$\\ce{Mg^{2}+}$') === 'Mg²⁺' && text.chemicalFormula('Mg^2+(s) + H_2O').text === 'Mg²⁺(s) + H₂O', 'charge après des accolades');
     return cases.length + ' cas';
   });
