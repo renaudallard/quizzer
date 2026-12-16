@@ -181,9 +181,10 @@ function notation(text) {
 
 /* A word written as a chemical formula, as H2SO4, (NH4)2SO4,
    CuSO4.5H2O, Fe^3+ or Na+: elements or brackets with their numbers, a
-   point between digits joining a hydrate, a charge at the end. */
+   point between digits joining a hydrate, which may start with a decimal
+   number as in CaSO4.0.5H2O, a charge at the end. */
 const CHEMICAL_PART = '\\d*(?:[A-Z][a-z]?|[()[\\]])(?:[A-Z][a-z]?|[()[\\]]|\\d)*';
-const CHEMICAL_WORD = new RegExp('(?<![\\p{L}\\d_^\\\\])' + CHEMICAL_PART + '(?:(?:\\.(?=\\d)|·)' + CHEMICAL_PART + ')*'
+const CHEMICAL_WORD = new RegExp('(?<![\\p{L}\\d_^\\\\])' + CHEMICAL_PART + '(?:(?:\\.(?=\\d)|·)(?:\\d+\\.)?' + CHEMICAL_PART + ')*'
   + '(?:\\^\\d*[+\\-−]|[+\\-−](?=$|[\\s,;:.!?…)\\]*/»”"\'’]|' + STATE + '))?(?![\\p{L}\\d])', 'gu');
 
 /* Its indices and its charge written as mhchem draws them, digits after
@@ -809,7 +810,7 @@ const RAISED_LOOSE = /((?:\p{L}|[)\]])[\d₀-₉]*)([⁰¹²³⁴⁵⁶⁷⁸⁹
 function asTyped(text) {
   return text.replace(RAISED_LOOSE, (found, base, digits, sign) => base
     + (digits ? '^' + [...digits].map((char) => SUPERSCRIPTS[char]).join('') : '') + (sign === '⁺' ? '+' : '-'))
-    .replace(/([\p{L}\d₀-₉)\]])\s*·\s*(?=\d+(?:\.\d+)?[\p{Lu}(])/gu, '$1.');
+    .replace(/([\p{L}\d₀-₉)\]])\s*·\s*(?=\d+(?:[.,]\d+)?[\p{Lu}(])/gu, '$1.');
 }
 
 /* Grades a typed answer against one text, taken whole. */

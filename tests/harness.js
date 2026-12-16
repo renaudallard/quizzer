@@ -312,6 +312,8 @@ async function run() {
       assert(text.grade(typed, '$\\ce{C2H6 + 3.5 O2 -> 2CO2 + 3H2O}$').verdict === 'correct', 'coefficient décimal: ' + typed);
     }
     assert(text.grade('CaSO4.0.5H2O', '$\\ce{CaSO4.0.5H2O}$').verdict === 'correct', 'hydrate à coefficient décimal');
+    assert(text.typeset('CaSO4.0.5H2O', true) === 'CaSO₄·0.5H₂O' && text.grade('CaSO4.0.5H2O', 'CaSO₄·0,5H₂O').verdict === 'correct'
+      && text.grade('CaSO4·0.5H2O', text.typeset('CaSO4.0.5H2O', true)).verdict === 'correct', 'hydrate décimal dans un jeu de chimie');
     assert(text.textKey('$\\frac{1}{2}$') === text.textKey('½'), 'même invite');
     assert(text.typeset('x^2 et $x^2$') === 'x² et $x^2$', 'le LaTeX ne doit pas changer');
     return cases.length + ' cas';
