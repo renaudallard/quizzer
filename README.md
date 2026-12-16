@@ -799,9 +799,9 @@ the storage figure in the settings counts it.
   give `3 mol/L` and their unit, `\num{6.02e23}` gives `6.02×10²³`,
   `\SIrange`, `\SIlist` and `\ang` give `1–2 m`, `1 m, 2 m` and `90°`, with
   the usual prefixes, units and short forms such as `\kg`, and `\per`,
-  `\squared`, `\cubic`, `\tothe`, `\pm` or `\times` read, other unit
-  commands dropped with their prefix, a unit written out, as `m/s^2`, with
-  its powers raised,
+  `\squared`, `\cubic`, `\tothe`, `\pm` or `\times` read, `\text{…}` read
+  as text, another unit command kept by its name, as `\furlong` gives
+  `furlong`, a unit written out, as `m/s^2`, with its powers raised,
   `\multicolumn` and other commands give their last argument, and
   `\label`, `\cite`, `\footnote`, colours and vertical spacing are dropped,
   `\quad` and `\hspace` give a space. Math stays LaTeX between dollars,

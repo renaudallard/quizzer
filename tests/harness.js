@@ -304,9 +304,11 @@ async function run() {
       for (const [source, line] of [['\\SI{5}{\\kilogram}', '5 kg'], ['\\SI{9.81 \\pm 0.01}{\\metre}', '9.81 ± 0.01 m'], ['\\num{6.02e23}', '6.02×10²³'],
         ['\\SI{6.02 \\times 10^{23}}{\\per\\mole}', '6.02 × 10²³ mol⁻¹'], ['\\SIrange{1}{2}{\\metre}', '1–2 m'], ['\\SIlist{1;2}{\\metre}', '1 m, 2 m'],
         ['\\SI{3}{\\metre\\tothe{4}}', '3 m⁴'], ['\\SI{3}{\\gram\\per\\mol}', '3 g/mol'], ['\\si{\\kilo m}', 'km'], ['\\ang{90}', '90°'],
-        ['\\SI{2}{\\per\\square\\metre}', '2 m⁻²'], ['\\SI{5}{\\milli\\tesla}', '5'], ['\\si{\\milli\\tesla\\metre}', 'm'], ['\\SI{9.81}{m/s^2}', '9.81 m/s²'],
+        ['\\SI{2}{\\per\\square\\metre}', '2 m⁻²'], ['\\SI{5}{\\milli\\tesla}', '5 mT'], ['\\si{\\milli\\tesla\\metre}', 'mT·m'], ['\\SI{9.81}{m/s^2}', '9.81 m/s²'],
         ['\\si{m.s^{-1}}', 'm·s⁻¹'], ['\\SI{2.5e+3}{\\gram}', '2.5×10³ g'], ['\\si{\\metre^{2}}', 'm²'], ['\\si{\\metre/\\second}', 'm/s'],
-        ['\\SI{2}{\\dm\\cubed}', '2 dm³'], ['\\SI{2}{\\tesla\\cubed}', '2'], ['\\SI{90}{\\degree}', '90°'], ['\\SI{25}{\\celsius}', '25 °C']]) {
+        ['\\SI{2}{\\dm\\cubed}', '2 dm³'], ['\\SI{2}{\\tesla\\cubed}', '2 T³'], ['\\SI{90}{\\degree}', '90°'], ['\\SI{25}{\\celsius}', '25 °C'],
+        ['\\SI{2}{\\femto\\second}', '2 fs'], ['\\SI{3}{\\mole\\per\\day}', '3 mol/d'], ['\\SI{2}{\\milli\\furlong\\cubed}', '2 mfurlong³'],
+        ['\\SI{3}{\\mole\\per}', '3 mol'], ['\\SI{6}{\\text{entités}\\per\\mole}', '6 entités/mol'], ['\\SI{1}{\\highlight{red}\\metre}', '1 m']]) {
         assert(read(source) === line, source + ' donne ' + read(source));
       }
       assert(read('x%\n\ny') === 'x\ny' && read('x%\n  \n y') === 'x\ny' && read('hydro%\n  gen') === 'hydrogen'

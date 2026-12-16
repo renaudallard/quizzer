@@ -200,8 +200,8 @@ const MARKS = { textbf: '**', emph: '*', textit: '*', textsl: '*' };
 const ARITY = { textcolor: 2, colorbox: 2, href: 2, setlength: 2, rule: 2, parbox: 2, raisebox: 2, multicolumn: 3, multirow: 3,
   SI: 2, qty: 2, SIlist: 2, qtylist: 2, SIrange: 3, qtyrange: 3, numrange: 2 };
 /* The units of siunitx, as \SI{3}{\mole\per\litre} or \qty{3}{\mole}
-   reads 3 mol/L, with their short forms, as \kg. Other unit commands are
-   dropped. */
+   reads 3 mol/L, with their short forms, as \kg. Another unit command is
+   kept by its name, so that what is left means what was written. */
 const UNITS = {
   metre: 'm', meter: 'm', gram: 'g', kilogram: 'kg', second: 's', mole: 'mol', litre: 'L', liter: 'L',
   kelvin: 'K', celsius: '°C', degreeCelsius: '°C', joule: 'J', pascal: 'Pa', newton: 'N', watt: 'W',
@@ -210,9 +210,16 @@ const UNITS = {
   kg: 'kg', g: 'g', mg: 'mg', mol: 'mol', mmol: 'mmol', L: 'L', mL: 'mL', m: 'm', cm: 'cm', mm: 'mm',
   km: 'km', s: 's', ms: 'ms', K: 'K', J: 'J', kJ: 'kJ', Pa: 'Pa', kPa: 'kPa', hPa: 'hPa', Hz: 'Hz',
   N: 'N', V: 'V', W: 'W', A: 'A', dm: 'dm', nm: 'nm', um: 'µm', pm: 'pm', l: 'L', ml: 'mL', ul: 'µL',
-  umol: 'µmol', arcminute: '′', arcsecond: '″',
+  umol: 'µmol', arcminute: '′', arcsecond: '″', tesla: 'T', farad: 'F', becquerel: 'Bq', gray: 'Gy',
+  sievert: 'Sv', weber: 'Wb', henry: 'H', siemens: 'S', lux: 'lx', lumen: 'lm', candela: 'cd', radian: 'rad',
+  steradian: 'sr', katal: 'kat', angstrom: 'Å', day: 'd', hectare: 'ha', astronomicalunit: 'au',
 };
-const PREFIXES = { giga: 'G', mega: 'M', kilo: 'k', hecto: 'h', deci: 'd', centi: 'c', milli: 'm', micro: 'µ', nano: 'n', pico: 'p' };
+const PREFIXES = {
+  yocto: 'y', zepto: 'z', atto: 'a', femto: 'f', pico: 'p', nano: 'n', micro: 'µ', milli: 'm', centi: 'c', deci: 'd',
+  deca: 'da', deka: 'da', hecto: 'h', kilo: 'k', mega: 'M', giga: 'G', tera: 'T', peta: 'P', exa: 'E', zetta: 'Z', yotta: 'Y',
+};
+/* Commands of a unit that only change how it is printed. */
+const UNIT_LOOKS = new Set(['highlight', 'cancel']);
 const POWERS = { squared: '²', cubed: '³', square: '²', cubic: '³' };
 /* The signs of a number in siunitx, as in \num{9.81 \pm 0.01}. */
 const NUMBER_SIGNS = { pm: '±', mp: '∓', times: '×', cdot: '·' };
@@ -242,19 +249,15 @@ function units(source, chemText, depth) {
   /* A unit that starts with \per is an inverse, as mol⁻¹ or m⁻². */
   let inverse = false;
   let inverted = false;
-  /* A power after a unit that was dropped goes with it. */
-  let dropped = false;
   const add = (unit) => {
     out += (joined ? '' : '·') + prefix + unit + (inverse ? '⁻' + (power || '¹') : power);
     prefix = '';
-    dropped = false;
     joined = false;
     inverted = inverse;
     inverse = false;
     power = '';
   };
   const after = (raise) => {
-    if (dropped) return;
     if (inverted && out.endsWith('⁻¹')) out = out.slice(0, -1) + raise;
     else out += raise;
     inverted = false;
@@ -286,13 +289,15 @@ function units(source, chemText, depth) {
       prefix += PREFIXES[name];
     } else if (Object.hasOwn(UNITS, name)) {
       add(UNITS[name]);
-    } else {
-      prefix = '';
-      power = '';
-      dropped = true;
+    } else if (name === 'text' || name === 'mathrm') {
+      const written = literalUnit(cardText(argument ?? '', chemText, depth)).trim();
+      if (written) add(written);
+    } else if (!UNIT_LOOKS.has(name)) {
+      add(name);
     }
   }
-  return out;
+  /* A \per with no unit after it is left out. */
+  return out.replace(/\/$/, '');
 }
 
 /* What a siunitx command gives, or null for any other command: \SI{3}{\gram}
