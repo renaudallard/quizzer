@@ -315,7 +315,7 @@ async function run() {
     assert(text.grade('SO4^2-', '$\\ce{SO4^2-}$').verdict === 'correct', 'ion écrit avec mhchem');
     for (const [source, line] of [['Cu^2+/Cu', 'Cu²⁺/Cu'], ['Fe^3+, Fe^2+', 'Fe³⁺, Fe²⁺'], ['H3O+/H2O', 'H₃O⁺/H₂O'], ['[H+][OH-]', '[H⁺][OH⁻]'],
       ['(H+)2', '(H⁺)₂'], ['[Fe^3+]', '[Fe³⁺]'], ['(OH^-)2', '(OH⁻)₂'], ['(OH-)', '(OH-)'], ['1/2O2', '1/2O₂'],
-      ['0.5 O2', '0.5 O₂'], ['A ->[\\Delta] B', 'A →[Δ] B'], ['CO2 ^, O2 ^', 'CO₂ ↑, O₂ ↑'], ['AgCl v, BaSO4 v', 'AgCl ↓, BaSO₄ ↓'], ['CaSO4.0.5H2O', 'CaSO₄·0.5H₂O'], ['12.34.56', '12.34·56'], ['CuSO4*5H2O', 'CuSO₄·5H₂O']]) {
+      ['0.5 O2', '0.5 O₂'], ['A ->[\\Delta] B', 'A →[Δ] B'], ['(0.5 O2)', '(0.5 O₂)'], ['CO2 ^, O2 ^', 'CO₂ ↑, O₂ ↑'], ['AgCl v, BaSO4 v', 'AgCl ↓, BaSO₄ ↓'], ['CaSO4.0.5H2O', 'CaSO₄·0.5H₂O'], ['12.34.56', '12.34·56'], ['CuSO4*5H2O', 'CuSO₄·5H₂O']]) {
       assert(text.plain('$\\ce{' + source + '}$') === line, source + ' lu ' + text.plain('$\\ce{' + source + '}$'));
     }
     assert(text.grade('Cu^2+/Cu', '$\\ce{Cu^2+/Cu}$').verdict === 'correct', 'charge avant une barre oblique');

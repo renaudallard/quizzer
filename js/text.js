@@ -423,8 +423,8 @@ function latex(tex, depth = 0) {
 const CHEMISTRY_SIGNS = { '->': '→', '<-': '←', '<->': '↔', '<-->': '⇄', '<=>': '⇌', '<=>>': '⇌', '<<=>': '⇋', '^': '↑', v: '↓' };
 
 /* The parts of a hydrate, joined by a point or a star. A part may start
-   with a decimal number, as in 0.5 O2 or CaSO4.0.5H2O. */
-const HYDRATE_PART = /(?:\d+\.\d+)?[^.*]*/y;
+   with a decimal number, as in 0.5 O2, CaSO4.0.5H2O or (0.5 O2). */
+const HYDRATE_PART = /[([]*(?:\d+\.\d+)?[^.*]*/y;
 
 function hydrate(piece) {
   const parts = [];
