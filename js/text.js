@@ -21,9 +21,10 @@ const SIGN = /(^|[^\p{L}\d])[-–](?=\d)/gu;
 const DIGIT_GROUP = /(\d)\s+(?=\d{3}(?!\d))/g;
 /* A number that starts with its point, as .5 or -.5, is 0.5: without its
    zero the punctuation strip would leave 5. It starts the answer, or
-   follows a space, a bracket or a quote, as in (.5) or « .5 ». */
+   follows an opening bracket or quote, spaces aside, as in (.5) or « .5 »,
+   so that a space alone never decides. */
 const LEADING_POINT = /^([-–−+]?)\s*([.,])\s*(?=\d)/;
-const STARTING_POINT = /(?<=[\s([{«"“‘'])([-–−+]?)([.,])(?=\d)/g;
+const STARTING_POINT = /(?<=[([{«"“‘']\s*)([-–−+]?)([.,])(?=\d)/g;
 
 /* Superscript letters are the plain letters of an abbreviation, as in
    "1ᵉʳ" or "Mˡˡᵉ", so they fold to them. The arrows of a gas and of a

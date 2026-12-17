@@ -216,10 +216,10 @@ async function run() {
       && text.grade('8.314 J K^-1 mol^-1', '$\\pu{8.314 J K-1 mol-1}$').verdict === 'correct'
       && text.grade('8.314 J K-1 mol-1', '$\\pu{8.314 J K-1 mol-1}$').verdict === 'correct' && text.plain('$\\pu{8.314JK-1mol-1}$') === '8.314JK⁻¹mol⁻¹'
       && text.plain('$\\pu{J.mol-1.K-1}$') === 'J·mol⁻¹·K⁻¹' && text.plain('$\\pu{kg*m/s2}$') === 'kg·m/s²' && text.plain('$\\pu{m2.5}$') === 'm2.5', 'grandeur de \\pu');
-    for (const [typed, expected] of [['.5', '(.5)'], ['.5', '« .5 »'], ['√.5', '√(.5)'], ['√0.5', '√.5'], ['ln 0.5', 'ln .5'], ['environ 0.5 L', 'environ .5 L']]) {
+    for (const [typed, expected] of [['.5', '(.5)'], ['.5', '« .5 »'], ['√.5', '√(.5)'], ['√0.5', '√.5'], ['ln.5', 'ln .5'], ['environ.5L', 'environ .5 L']]) {
       assert(text.grade(typed, expected).verdict === 'correct', 'zéro d’un nombre qui commence par son point: ' + typed);
     }
-    assert(text.grade('5', '(.5)').verdict !== 'correct' && text.grade('5', 'ln .5').verdict !== 'correct', 'point gardé avant un nombre');
+    assert(text.grade('5', '(.5)').verdict !== 'correct' && text.grade('5', '( .5)').verdict !== 'correct', 'point gardé avant un nombre');
     assert(text.grade('Cl⁻', 'Cl-').verdict === 'correct' && text.grade('Cl', 'Cl-').verdict === 'wrong' && text.grade('NO3', 'NO3-').verdict === 'wrong'
       && text.grade('pré', 'pré-').verdict === 'correct' && text.grade('ment', '-ment').verdict === 'correct', 'ion seul écrit en texte');
     assert(text.grade('cuso4*5h2o + na2co3.10h2o', 'CuSO₄·5H₂O + Na₂CO₃·10H₂O').verdict === 'correct'

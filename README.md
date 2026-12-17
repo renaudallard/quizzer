@@ -486,8 +486,8 @@ separates them, so `314` is wrong for `3,14` while `3.14` and `3 14` are
 right; a space before a group of three digits only groups them, so `1000`
 matches `1 000`; a minus sign in front of a number counts, so `5` is wrong
 for `-5`; a point or a comma that starts a number stands for `0.`, so `0.5` is
-right for `.5`, `(0.5)` for `(.5)`, `ln 0.5` for `ln .5` and `x = ,5` for
-`x = 0,5`, while `5` is not; and a number gets no typo allowance, since one digit more or less
+right for `.5`, `(0.5)` for `(.5)` and `x = ,5` for `x = 0,5`, while `5` is
+not; and a number gets no typo allowance, since one digit more or less
 makes another number: `0,01` is wrong for `0,001`. The same holds for the
 numbers of a longer answer: `14 juilet 1789` is "presque" for
 `14 juillet 1789`, `14 juillet 1790` is wrong.
