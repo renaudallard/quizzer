@@ -223,6 +223,8 @@ async function run() {
     for (const [typed, expected] of [['10^(-3)', '10⁻³'], ['10^-3', '10⁻³'], ['10^{-3}', '$10^{-3}$'], ['e^(-x)', 'e⁻ˣ'], ['u_(-1)', 'u₋₁']]) {
       assert(text.grade(typed, expected).verdict === 'correct', 'signe en tête entre parenthèses: ' + typed);
     }
+    assert(text.grade('a^(2)*3', 'a²×3').verdict === 'correct' && text.grade('CuSO_{4}*5H2O', 'CuSO₄·5H₂O').verdict === 'correct'
+      && text.grade('10^(3)*5', '10³⁵').verdict === 'wrong', 'étoile après un exposant entre parenthèses');
     assert(text.grade('x^(-1)', 'x-1').verdict === 'wrong' && text.grade('10^3', '10⁻³').verdict === 'wrong', 'signe en tête gardé');
     assert(text.grade('e^x', 'eˣ').verdict === 'correct', 'exposant en lettre');
     assert(!text.isMath('XIXᵉ siècle'), 'ordinal en exposant');

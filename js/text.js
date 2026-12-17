@@ -197,9 +197,11 @@ function formula(text) {
     .replace(/<=>>/g, '<=>')
     /* A point that starts a number stands for 0.5, as in x = .5, and so
        does a comma, read as a point above, as in x = ,5. */
-    .replace(/(^|[^\p{L}\d.,)\]])[.,](?=\d)/gu, '$10.');
+    .replace(/(^|[^\p{L}\d.,)\]])[.,](?=\d)/gu, '$10.')
+    /* The brackets go before the stars, so that a^(2)*3 keeps its star
+       as a^2*3 does. */
+    .replace(/([\^_])\(([+-]?[\p{L}\d]+|[+-])\)/gu, '$1$2');
   return out.replace(/\*/g, (star, at) => (/\d/.test(out[at - 1] || '') && /\d/.test(out[at + 1] || '') ? star : ''))
-    .replace(/([\^_])\(([+-]?[\p{L}\d]+|[+-])\)/gu, '$1$2')
     /* And so is a nuclide typed, ^14_6C as _6^14C. */
     .replace(/(?<![\p{L})\]])\^(\d+)_(-?\d+)(?=\p{L})/gu, '_$2^$1')
     .replace(/_(?=\d)/g, '')
