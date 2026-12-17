@@ -1190,8 +1190,8 @@ function gradeRead(typed, expected, options) {
   /* A formula of \ce or a quantity of \pu alone is right typed as its
      source, as AgCl (v) for AgCl ↓, A\bond{=}B for A=B or 8.314 J K-1 for
      8.314 J K⁻¹, compared as a formula. */
-  const source = String(expected).trim().match(/^\$\\(?:ce|pu)\{([^$]*)\}\$$/);
-  if (source && formula(typed) === formula(source[1])) return { verdict: 'correct', accent: false };
+  const source = String(expected).trim().match(/^(\$\$?)\\(?:ce|pu)\{([^$]*)\}\1$/);
+  if (source && formula(typed) === formula(source[2])) return { verdict: 'correct', accent: false };
   /* A drawn molecule reads in Hill's order, ClH or H₃N, but its elements
      may be typed in any order, HCl or NH3. A precision in brackets after
      it, as (gaz), may be typed too or left out. */
