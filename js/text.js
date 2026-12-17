@@ -598,18 +598,18 @@ const BONDS = { '-': '-', 1: '-', '=': '=', 2: '=', '#': '≡', 3: '≡', '...':
 
 /* The parts of a hydrate, joined by a point or a star. A part may start
    with a decimal number, as in 0.5 O2, CaSO4.0.5H2O or (0.5 O2), and
-   hold one where its digits follow no letter or bracket, which would
-   make them an index, as in x=0.5. */
-const HYDRATE_PART = /[([]*(?:\d+\.\d+)?(?:[^.*]|\.(?<=[^\p{L}\d)\].*]\d+\.)(?=\d))*/yu;
+   hold one where its digits follow no letter, bracket or underscore,
+   which would make them an index, as in x=0.5 but not CuSO_4.5H2O. */
+const HYDRATE_PART = /[([]*(?:\d+\.\d+)?(?:[^.*]|\.(?<=[^\p{L}\d)\].*_]\d+\.)(?=\d))*/yu;
 
 /* A minus that no caret raises, as in X-*5H2O, is a bond before the
    point of a hydrate, and before a point and a number, as in X^2-.5H2O
-   or X-.5H2O, a minus after a letter or digits ends the formula: the
-   point stays a point, as mhchem draws them. */
-const BOND_MINUS = /(?<=[\p{L})\]]\d*)(?<!\^\p{L})-$/u;
+   or X-.5H2O, a minus after a letter or an index, as in X_2-, ends the
+   formula: the point stays a point, as mhchem draws them. */
+const BOND_MINUS = /(?<=[\p{L})\]](?:_?\d*|_\{\d+\}))(?<!\^\p{L})-$/u;
 
 function compound(piece) {
-  return piece.split(/(?<=[\p{L})\]]\d*(?:\^\d+)?-)\.(?=\d)/u).map((section, i, sections) => {
+  return piece.split(/(?<=[\p{L})\]](?:_?\d*|_\{\d+\})(?:\^\d+)?-)\.(?=\d)/u).map((section, i, sections) => {
     const parts = hydrate(section);
     return parts.map((part, j) => ((j < parts.length - 1 || i < sections.length - 1) && BOND_MINUS.test(part)
       ? molecule(part.slice(0, -1)) + '−' : molecule(part))).join('·');
