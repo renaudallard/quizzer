@@ -947,6 +947,22 @@ export function textKey(text) {
    mistake: "leau" matches "l'eau" and "pays bas" matches "Pays-Bas". A space
    left between two digits stands for the point, comma or colon that kept
    them apart, so it stays: "3,14" never reads as "314". */
+/* A text as it is compared, normalized and without its spaces. The parts
+   of a typed list are each held against every item of the card, so what
+   was read is kept a while: a long part is read once, not once an item. */
+const TEXT_KEYS = [new Map(), new Map()];
+const TEXT_KEYS_KEPT = 64;
+
+function textKeyOf(text, stripAccents) {
+  const cache = TEXT_KEYS[stripAccents ? 1 : 0];
+  const known = cache.get(text);
+  if (known !== undefined) return known;
+  if (cache.size >= TEXT_KEYS_KEPT) cache.clear();
+  const key = compact(normalize(text, stripAccents));
+  cache.set(text, key);
+  return key;
+}
+
 function compact(text) {
   return text.replace(/(\d) (?=\d)| /g, (match, digit) => (digit ? match : ''));
 }
@@ -1175,16 +1191,16 @@ function compare(typed, expected, options) {
     if (expectedForms.some((form) => bareKeys.has(bare(form)))) return { verdict: accents ? 'correct' : 'almost', accent: true };
     return WRONG;
   }
-  const strict = compact(normalize(expected, false));
-  const loose = compact(normalize(expected, true));
+  const strict = textKeyOf(expected, false);
+  const loose = textKeyOf(expected, true);
   /* An answer made only of punctuation, such as "?", is compared as typed. */
   if (!strict) return typed === expected ? { verdict: 'correct', accent: false } : WRONG;
-  const givenLoose = compact(normalize(typed, true));
-  if (compact(normalize(typed, false)) === strict) return { verdict: 'correct', accent: false };
+  const givenLoose = textKeyOf(typed, true);
+  if (textKeyOf(typed, false) === strict) return { verdict: 'correct', accent: false };
   if (givenLoose === loose) return { verdict: accents ? 'correct' : 'almost', accent: true };
   /* The allowance follows the expected answer, so padding a short answer
      cannot buy a typo and a long answer keeps its slack. */
-  if (typos && !NUMBER.test(loose) && numbers(givenLoose) === numbers(loose)
+  if (typos && Math.abs(givenLoose.length - loose.length) <= typoBudget(loose.length) && !NUMBER.test(loose) && numbers(givenLoose) === numbers(loose)
     && levenshtein(givenLoose, loose, typoBudget(loose.length)) <= typoBudget(loose.length)) {
     return { verdict: 'almost', accent: false };
   }

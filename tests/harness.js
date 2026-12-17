@@ -268,6 +268,13 @@ async function run() {
       && text.grade('A*', 'A*').verdict === 'correct', 'étoile pour un point de produit dans un texte');
     assert(text.grade('3*14', '3,14').verdict === 'wrong' && text.grade('12*30', '12:30').verdict === 'wrong'
       && text.grade('2.3', '2·3').verdict === 'wrong', 'produit entre deux chiffres');
+    {
+      /* A long typed answer held against a long list is read once. */
+      const list = ',\\frac{'.repeat(1500);
+      const started = performance.now();
+      text.grade(list, list);
+      assert(performance.now() - started < 1000, 'liste longue lue une fois: ' + Math.round(performance.now() - started) + ' ms');
+    }
     assert(text.grade('2 · 3', '2·3').verdict === 'correct' && text.grade('N * m', 'N·m').verdict === 'correct', 'espaces autour d’un produit');
     assert(text.grade('x^2/2', '$\\frac{x^2}{2}$').verdict === 'correct' && text.grade('[A]/[B]', '$\\frac{[A]}{[B]}$').verdict === 'correct'
       && text.grade('(x+1)/2', '$\\frac{x+1}{2}$').verdict === 'correct' && text.grade('x+1/2', '$\\frac{x+1}{2}$').verdict === 'wrong', 'crochets d’une fraction');
