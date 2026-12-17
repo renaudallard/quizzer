@@ -211,7 +211,8 @@ async function run() {
       && text.grade('\\frac{1}{2}', '1/2').verdict === 'correct', 'barre oblique inverse tapée');
     assert(text.plain('$\\pu{8.314 J K-1 mol-1}$') === '8.314 J K⁻¹ mol⁻¹' && text.plain('$\\pu{1.2e3 kJ}$') === '1.2·10³ kJ'
       && text.grade('8.314 J K^-1 mol^-1', '$\\pu{8.314 J K-1 mol-1}$').verdict === 'correct'
-      && text.grade('8.314 J K-1 mol-1', '$\\pu{8.314 J K-1 mol-1}$').verdict === 'correct' && text.plain('$\\pu{8.314JK-1mol-1}$') === '8.314JK⁻¹mol⁻¹', 'grandeur de \\pu');
+      && text.grade('8.314 J K-1 mol-1', '$\\pu{8.314 J K-1 mol-1}$').verdict === 'correct' && text.plain('$\\pu{8.314JK-1mol-1}$') === '8.314JK⁻¹mol⁻¹'
+      && text.plain('$\\pu{J.mol-1.K-1}$').includes('mol⁻¹') && text.plain('$\\pu{m2.5}$') === 'm2.5', 'grandeur de \\pu');
     assert(text.plain('$\\pu{1 \\mu mol}$') === '1 μmol' && text.plain('$\\pu{25 ^\\circ C}$') === '25 °C'
       && text.plain('$\\pu{10 \\Omega}$') === '10 Ω' && text.grade('25 °C', '$\\pu{25 \\degree C}$').verdict === 'correct', 'commandes dans \\pu');
     assert(text.plain('$\\pu{1.2x10^3 kJ}$') === '1.2×10³ kJ' && text.plain('$\\pu{3 \\times 10^8 m/s}$') === '3×10⁸ m/s'

@@ -503,7 +503,7 @@ function physicalUnit(source) {
     .replace(/(\d)\s*(?:[eE]|([*x×·])\s*10\^)\{?([+-]?\d+)\}?/g,
       (found, digit, times, exponent) => digit + (times === 'x' || times === '×' ? '×' : '·') + '10' + power(exponent.replace(/^\+/, '')))
     .replace(/\^\{?(-?\d+)\}?/g, (found, digits) => power(digits))
-    .replace(/(?<=\p{L})(-?\d+)(?![\d.,])/gu, power)
+    .replace(/(?<=\p{L})(-?\d+)(?!\d|[.,]\d)/gu, power)
     .replace(/\s+/g, ' ');
 }
 
