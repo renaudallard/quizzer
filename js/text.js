@@ -492,7 +492,8 @@ function latex(tex, depth = 0) {
 
 /* A quantity as mhchem writes it in \pu{}: 1.2e3 kJ is 1.2·10³ kJ,
    1.2x10^3 kJ is 1.2×10³ kJ, and the signed number after a unit its
-   power, K-1 as K⁻¹ or m2 as m². Its commands read as in LaTeX, which
+   power, K-1 as K⁻¹ or m2 as m², a point or a star between units their
+   product, m.s-2 as m·s⁻². Its commands read as in LaTeX, which
    drops the spaces after a command word, so \mu mol is μmol and
    25 ^\circ C is 25 °C. */
 function physicalUnit(source) {
@@ -504,6 +505,7 @@ function physicalUnit(source) {
       (found, digit, times, exponent) => digit + (times === 'x' || times === '×' ? '×' : '·') + '10' + power(exponent.replace(/^\+/, '')))
     .replace(/\^\{?(-?\d+)\}?/g, (found, digits) => power(digits))
     .replace(/(?<=\p{L})(-?\d+)(?!\d|[.,]\d)/gu, power)
+    .replace(/(?<=[\p{L}⁰¹²³⁴-⁹⁻])[.*](?=\p{L})/gu, '·')
     .replace(/\s+/g, ' ');
 }
 
