@@ -579,7 +579,7 @@ function physicalUnit(source) {
       (found, digit, marker, times, exponent) => digit + (marker === 'E' || times === 'x' || times === '×' ? '×' : '·') + '10' + power(exponent))
     .replace(/\^\{?(-?\d+)\}?/g, (found, digits) => power(digits))
     .replace(/(?<=\p{L})(-?\d+)(?!\d|[.,]\d)/gu, power)
-    .replace(/(?<=[\p{L}⁰¹²³⁴-⁹⁻])[.*](?=\p{L})/gu, '·')
+    .replace(/(?<=[\p{L}⁰¹²³⁴-⁹⁻])[.*](?=[\p{L}°])/gu, '·')
     .replaceAll(COMMAND_END, '')
     .replace(/\s+/g, ' ');
 }
