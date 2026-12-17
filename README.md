@@ -613,7 +613,8 @@ point stays one, as `$\ce{X^2-.5H2O}$` reads `X²⁻.5H₂O`, as mhchem draws th
 are a gas and a precipitate, as `^` and `v` are, `(^)` closing a formula
 keeps its brackets, as in `$\ce{CO2(^)}$`, read `CO₂(↑)`, and
 a card that is a `\ce` formula or a `\pu` quantity alone, between single or
-double dollars, is right typed as its source too.
+double dollars, is right typed as its source too, its commands typed as
+their signs or not: `1 μm-1` and `1 \mu m-1` are right for `$\pu{1 \mu m-1}$`.
 The condition over an arrow is read too, so `$\ce{A ->[\Delta] B}$` reads
 `A →[Δ] B` and `->[\text{T = 300 K}]` reads `→[T = 300 K]`. A command
 elsewhere stands for its sign, as in `$\ce{^4_2\alpha}$`, read `⁴₂α`, an
