@@ -431,6 +431,7 @@ async function run() {
       && text.grade('¹⁴6C', '¹⁴₆C').verdict === 'correct', 'puissance avant un nombre, pas un nucléide');
     assert(text.plain('$\\ce{NO_{3}-/NO}$') === 'NO₃⁻/NO' && text.grade('NO3^-/NO', '$\\ce{NO_{3}-/NO}$').verdict === 'correct'
       && text.plain('$\\ce{^{14}_{6}C}$') === '¹⁴₆C', 'charge après un indice entre accolades');
+    assert(text.plain('$\\ce{[Na+(aq)]}$') === '[Na⁺(aq)]' && text.plain('$\\ce{Na+(aq)Cl-(aq)}$') === 'Na⁺(aq)Cl⁻(aq)', 'signe avant un état dans une formule');
     assert(text.plain('$\\ce{Cu^2+(cr)}$') === 'Cu²⁺(cr)' && text.plain('$\\ce{Na^+(cr)}$') === 'Na⁺(cr)' && text.plain('$\\ce{Co(en)3}$') === 'Co(en)₃', 'charge avant un mot entre parenthèses');
     assert(text.plain('$\\ce{Fe^{III}Cl3}$') === 'Fe^(III)Cl₃' && text.plain('$\\ce{X^{n}Y}$') === 'XⁿY', 'groupe en exposant dans une formule de \\ce');
     assert(text.chemicalFormula('NO₃−·5H₂O').tex === '$\\ce{NO3-*5H2O}$' && text.chemicalFormula('CuSO₄·5H₂O').text === 'CuSO₄·5H₂O', 'point d’hydrate écrit pour mhchem');
