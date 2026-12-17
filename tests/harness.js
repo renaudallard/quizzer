@@ -400,7 +400,8 @@ async function run() {
         ['\\SI{2}{\\l}', '2 L'], ['\\num{3.0 +- 0.1}', '3.0 ± 0.1'], ['\\num{2x3}', '2 × 3'], ['\\num{e3}', '10³'], ['\\SI{5}{\\$}', '5 \\$'],
         ['$v = \\SI{3}{\\metre\\per\\second}$', '$v = \\text{3 m/s}$'], ['$\\SI{5}{\\percent}$', '$\\text{5 \\%}$'], ['\\si{\\milli\\metre\\of{Hg}}', 'mm(Hg)'], ['\\SI{3}{\\joule\\per\\mole\\kelvin}', '3 J·mol⁻¹·K'], ['\\SI{3}{\\joule\\per\\mole\\per\\kelvin}', '3 J/mol/K'], ['\\SI{3}{\\gram\\of{\\ce{H2O}}}', '3 g(H₂O)'], ['\\SI{3}{\\ce{H2O}}', '3 H₂O'], ['\\num{6.022 140 76 e23}', '6.022 140 76×10²³'], ['\\num{.5}', '0.5'], ['\\num{1.23(4)e5}', '1.23(4)×10⁵'], ['\\num{-e3}', '-10³'], ['\\si{J.mol^{-1}.K^{-1}}', 'J·mol⁻¹·K⁻¹'],
         ['\\SI{\\approx 3}{\\metre}', '≈ 3 m'], ['\\num{<= 3}', '≤ 3'], ['\\num{\\ll 1}', '≪ 1'],
-        ['\\num{1.5 \\pm 0.2 e3}', '(1.5 ± 0.2)×10³'], ['\\num{1.5 +- 0.2 \\times 10^3}', '(1.5 ± 0.2) × 10³']]) {
+        ['\\num{1.5 \\pm 0.2 e3}', '(1.5 ± 0.2)×10³'], ['\\num{1.5 +- 0.2 \\times 10^3}', '(1.5 ± 0.2) × 10³'],
+        ['\\num{1d3}', '1×10³'], ['\\num{2.5D-4}', '2.5×10⁻⁴']]) {
         assert(read(source) === line, source + ' donne ' + read(source));
       }
       /* A run of spaces after a caret is no reason to read slowly. */

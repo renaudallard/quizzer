@@ -855,7 +855,8 @@ the storage figure in the settings counts it.
   or lowered signs Unicode has, as in `CO₂` or `XIXᵉ`, or plain letters where
   it has none, as in `1er`, `--`, `---` and the TeX quotes become dashes and
   quotes, siunitx's `\SI{3}{\mole\per\litre}` or `\qty` and `\si` or `\unit`
-  give `3 mol/L` and their unit, `\num{6.02e23}` gives `6.02×10²³`,
+  give `3 mol/L` and their unit, `\num{6.02e23}` or `\num{6.02d23}` gives
+  `6.02×10²³`,
   `\num{3.0 +- 0.1}` gives `3.0 ± 0.1`, `\num{1.5 +- 0.2 e3}` gives
   `(1.5 ± 0.2)×10³`, `\num{\approx 3}` gives `≈ 3`,
   `\num{2x3}` gives `2 × 3` and

@@ -238,7 +238,8 @@ const NUMBER_SIGNS = { pm: '±', mp: '∓', times: '×', cdot: '·', approx: '�
 const COMPARATORS = { '<=': '≤', '>=': '≥', '<<': '≪', '>>': '≫' };
 
 /* A number of siunitx, 6.02e23 or 6.02 \times 10^{23} written 6.02×10²³,
-   with its short forms: +- for ±, x for × and e3 alone for 10³, an
+   with its short forms: +- for ±, x for ×, d as well as e for the
+   exponent and e3 alone for 10³, an
    uncertainty in brackets before its exponent, as in 1.23(4)e5, and the
    zero of .5 written. */
 function quantity(source, chemText, depth) {
@@ -246,8 +247,8 @@ function quantity(source, chemText, depth) {
     .replace(/^\s*(<=|>=|<<|>>)/, (found, sign) => COMPARATORS[sign] + ' ')
     .replace(/\+-|-\+/g, (found) => ' ' + (found === '+-' ? '±' : '∓') + ' ')
     .replace(/(\d)\s*x\s*(?=\d)/g, '$1 × ')
-    .replace(/^(\s*[-+−]?)\s*[eE]\+?(-?\d+)/, '$110^$2')
-    .replace(/([\d)])\s*[eE]\+?(-?\d+)/g, (found, digit, power) => digit + '×10^' + power);
+    .replace(/^(\s*[-+−]?)\s*[eEdD]\+?(-?\d+)/, '$110^$2')
+    .replace(/([\d)])\s*[eEdD]\+?(-?\d+)/g, (found, digit, power) => digit + '×10^' + power);
   /* An uncertainty after a sign goes in brackets with its value before
      the exponent, as siunitx prints it: 1.5 \pm 0.2 e3 is (1.5 ± 0.2)×10³. */
   const sign = text.indexOf('±');
