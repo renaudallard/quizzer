@@ -231,6 +231,8 @@ async function run() {
     }
     assert(text.grade('a^(2)*3', 'a²×3').verdict === 'correct' && text.grade('CuSO_{4}*5H2O', 'CuSO₄·5H₂O').verdict === 'correct'
       && text.grade('10^(3)*5', '10³⁵').verdict === 'wrong', 'étoile après un exposant entre parenthèses');
+    assert(text.grade('N*m', 'N·m').verdict === 'correct' && text.grade('2*3', '2·3').verdict === 'correct'
+      && text.grade('A*', 'A*').verdict === 'correct', 'étoile pour un point de produit dans un texte');
     assert(text.grade('x^2/2', '$\\frac{x^2}{2}$').verdict === 'correct' && text.grade('[A]/[B]', '$\\frac{[A]}{[B]}$').verdict === 'correct'
       && text.grade('(x+1)/2', '$\\frac{x+1}{2}$').verdict === 'correct' && text.grade('x+1/2', '$\\frac{x+1}{2}$').verdict === 'wrong', 'crochets d’une fraction');
     assert(text.grade('x^(-1)', 'x-1').verdict === 'wrong' && text.grade('10^3', '10⁻³').verdict === 'wrong', 'signe en tête gardé');
