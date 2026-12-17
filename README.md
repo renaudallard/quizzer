@@ -525,9 +525,9 @@ and `<=>` for `→`, `⇒`, `↔` and `⇌` or `⇔`, `<-->` and `<<=>` for `⇄
 `nabla`, `oplus` and `ominus` for `∫`, `∑`, `∏`, `∂`, `∇`, `⊕` and `⊖`, `in`
 for `∈`, `R` for `ℝ` and the like, and `pi`, `alpha`, `theta` and the other
 Greek letters by name. The micro sign `µ` of a keyboard is the letter `μ`, so
-`5 µmol` and `5 mumol` are both right for `5 μmol`. A star between anything but
-two digits may be left out, so `2*x` is `2x`, and so may a point before a
-letter, so `mol.L^-1` is `mol·L⁻¹`, `J.mol^-1.K^-1` is `J·mol⁻¹·K⁻¹` and
+`5 µmol` and `5 mumol` are both right for `5 μmol`. In a formula, a star
+between anything but two digits may be left out, so `2*x+1` is `2x+1`, and so
+may a point before a letter, so `mol.L^-1` is `mol·L⁻¹`, `J.mol^-1.K^-1` is `J·mol⁻¹·K⁻¹` and
 `NH3.H2O` is `NH₃·H₂O`. After a function name the brackets
 around a single term may be left out too, so `sin x` is `sin(x)`, and a
 straight quote `'`, or a curly one `’`, stands for the prime `′`. An exponent
