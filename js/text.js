@@ -401,7 +401,7 @@ const LATEX = {
   uparrow: '↑', downarrow: '↓', circ: '∘', degree: '°', prime: '′', ldots: '…', dots: '…', cdots: '⋯',
   angle: '∠', perp: '⊥', parallel: '∥', mid: '|', vert: '|', lvert: '|', rvert: '|', langle: '⟨',
   rangle: '⟩', lbrace: '{', rbrace: '}', hbar: 'ℏ', ell: 'ℓ', oplus: '⊕', ominus: '⊖',
-  textbackslash: '\\', textasciicircum: '^', textasciitilde: '~',
+  textbackslash: '\\', textasciicircum: '^', textasciitilde: '~', AA: 'Å',
 };
 const LABELLED_ARROWS = { xrightarrow: '→', xleftarrow: '←', xleftrightarrow: '↔', xrightleftharpoons: '⇌',
   xLeftrightarrow: '⇔', xRightarrow: '⇒' };
