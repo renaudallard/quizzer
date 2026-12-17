@@ -28,15 +28,16 @@ const LEADING_POINT = /^([-–−+]?)\s*([.,])\s*(?=\d)/;
    precipitate are typed as in \ce, as in AgCl v for AgCl↓, the micro
    sign of a keyboard is the Greek letter, and the signs the editor writes,
    as → for -> or ← for <-, are right as they were typed, <=> for ⇔ as
-   for ⇌, and K_{sp} for the Kₛₚ it wrote. A lowered digit is a digit, so
-   H₂O is right for a card that writes H2O. A minus before a number stays
-   one, as in x<-1, and a star between letters or digits is the point of a
-   product, N*m for N·m. */
+   for ⇌, and K_{sp} or K_sp for the Kₛₚ it wrote: the underscore of an
+   index may be left out, so V_max is V_{max}. A lowered digit is a digit,
+   so H₂O is right for a card that writes H2O. A minus before a number
+   stays one, as in x<-1, and a star between letters or digits is the
+   point of a product, N*m for N·m. */
 export function normalize(text, stripAccents = true) {
   let out = String(text).normalize('NFC').toLowerCase().trim();
   out = out.replace(/\p{Lm}/gu, (char) => char.normalize('NFKC')).replace(/[↑↓]/g, (char) => SPELLED[char]).replace(/µ/g, 'μ')
     .replace(/[₀-₉]/g, (digit) => SUBSCRIPTS[digit])
-    .replace(TYPED_SIGN, (found) => TYPED[found]).replace(/<-(?!\s*[\d.,])/g, '←').replace(/⇔/g, '⇌').replace(/_(?=\{)/g, '');
+    .replace(TYPED_SIGN, (found) => TYPED[found]).replace(/<-(?!\s*[\d.,])/g, '←').replace(/⇔/g, '⇌').replace(/_(?=[{(\p{L}\d])/gu, '');
   out = out.replace(/[œæß]/g, (char) => LIGATURES[char]);
   if (stripAccents) out = out.normalize('NFD').replace(DIACRITICS, '').replace(/[øłđı]/g, (char) => STROKES[char]);
   out = out.replace(LEADING_POINT, '$10$2').replace(SIGN, '$1−').replace(DIGIT_GROUP, '$1').replace(/(?<=[\p{L}\d])\*(?=[\p{L}\d])/gu, '·')

@@ -205,6 +205,8 @@ async function run() {
       && text.grade('chaud <=> froid', 'chaud ⇔ froid').verdict === 'correct' && text.grade('A -> B', 'A ← B').verdict === 'wrong'
       && text.grade('<', '←').verdict === 'wrong' && text.grade('cheval < chevaux', 'cheval ← chevaux').verdict !== 'correct', 'flèche vers la gauche');
     assert(text.grade('H₂O', 'H2O').verdict === 'correct' && text.grade('H₃O', 'H2O').verdict === 'wrong', 'indice tapé pour une carte en ASCII');
+    assert(text.grade('V_max', 'V_{max}').verdict === 'correct' && text.grade('V_{max}', 'V_max').verdict === 'correct'
+      && text.grade('E_cin', 'E_{cin}').verdict === 'correct' && text.grade('K_sp', 'Kₛₚ').verdict === 'correct', 'indice d’un texte avec ou sans accolades');
     assert(text.grade('K_{sp}', 'Kₛₚ').verdict === 'correct' && text.grade('Ksp', 'Kₛₚ').verdict === 'correct' && text.grade('Ksq', 'Kₛₚ').verdict === 'wrong', 'lettres abaissées tapées');
     assert(text.grade("f'", 'f′').verdict === 'correct' && text.grade('f', 'f′').verdict === 'wrong' && text.grade("(uv)'", '(uv)′').verdict === 'correct', 'prime seul');
     assert(text.grade('f’(x)', 'f′(x)').verdict === 'correct' && text.grade("l'ion Na+", 'l’ion Na⁺').verdict === 'correct', 'apostrophe courbe dans une formule');

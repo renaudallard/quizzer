@@ -512,9 +512,11 @@ Superscript letters such as `ˣ` or `ᵐ` count as maths signs too, as in `eˣ`,
 `2ⁿ` or `eⁱᵗ`, unless a word sits beside them, as in `XIXᵉ siècle`, or they
 end an abbreviation: two or more of them, or a lone `ᵉ`, after a digit or a
 capital, as in `1ᵉʳ`, `2ᵉ`, `2ⁿᵈ` or `Mᵐᵉ`. In text they count as their plain
-letters, so `1er` is right for `1ᵉʳ` and `Mlle` for `Mˡˡᵉ`, as `Ksp` or
-`K_{sp}` is for `Kₛₚ`, and a lowered digit as a digit, so `H₂O` is right for a
+letters, so `1er` is right for `1ᵉʳ` and `Mlle` for `Mˡˡᵉ`, as `Ksp`, `K_sp`
+or `K_{sp}` is for `Kₛₚ`, and a lowered digit as a digit, so `H₂O` is right for a
 card written `H2O`, as one of a chemistry set is until its fields are edited.
+The underscore of an index may be left out in text, so `V_max`, `Vmax` and
+`V_{max}` are all right for one another, as `snakecase` is for `snake_case`.
 
 Signs a keyboard lacks are typed the usual way: `x^2` for `x²`, `H2O` or
 `H_2O` for `H₂O`, `x_n` for `xₙ`, `*` for `×` or `·`, `/` for `÷`, `<=`, `>=`
