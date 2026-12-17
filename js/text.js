@@ -239,10 +239,12 @@ function raise(mark, text) {
 }
 
 /* A charge ends an exponent, not an index: NO_3- is NO₃-, as mhchem
-   draws NO₃⁻, and not NO₃₋. */
+   draws NO₃⁻, and not NO₃₋. A state lowered in braces is the state, as
+   \ce reads it: H2O_{(l)} is H2O(l). */
 function notation(text) {
   return text.replace(TYPED_SIGN, (found) => TYPED[found])
     .replace(SCRIPT, (found, mark, bracketed, braced, bare) => {
+      if (mark === '_' && /^\((?:aq|s|l|g)\)$/.test(braced ?? '')) return braced;
       if (mark === '_' && bare) {
         const [, index, sign] = bare.match(/^(.*?)([+\-−]?)$/u);
         if (sign && (!index || /^[+\-−]$/.test(index))) return found;
