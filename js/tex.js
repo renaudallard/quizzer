@@ -231,15 +231,19 @@ const TEXT_LETTER = new RegExp('\\\\(?:['
   + Object.keys(LETTERS).filter((name) => !Object.hasOwn(UNITS, name)).join('|')
   + ')(?![a-zA-Z]) *)', 'g');
 const POWERS = { squared: '²', cubed: '³', square: '²', cubic: '³' };
-/* The signs of a number in siunitx, as in \num{9.81 \pm 0.01}. */
-const NUMBER_SIGNS = { pm: '±', mp: '∓', times: '×', cdot: '·' };
+/* The signs of a number in siunitx, as in \num{9.81 \pm 0.01}, and the
+   comparators that may open it, as in \num{\approx 3} or \num{<= 3}. */
+const NUMBER_SIGNS = { pm: '±', mp: '∓', times: '×', cdot: '·', approx: '≈', sim: '∼', le: '≤', leq: '≤',
+  ge: '≥', geq: '≥', ll: '≪', gg: '≫' };
+const COMPARATORS = { '<=': '≤', '>=': '≥', '<<': '≪', '>>': '≫' };
 
 /* A number of siunitx, 6.02e23 or 6.02 \times 10^{23} written 6.02×10²³,
    with its short forms: +- for ±, x for × and e3 alone for 10³, an
    uncertainty in brackets before its exponent, as in 1.23(4)e5, and the
    zero of .5 written. */
 function quantity(source, chemText, depth) {
-  const text = source.replace(/\\(pm|mp|times|cdot)(?![a-zA-Z])/g, (found, name) => ' ' + NUMBER_SIGNS[name] + ' ')
+  const text = source.replace(/\\(pm|mp|times|cdot|approx|sim|leq?|geq?|ll|gg)(?![a-zA-Z])/g, (found, name) => ' ' + NUMBER_SIGNS[name] + ' ')
+    .replace(/^\s*(<=|>=|<<|>>)/, (found, sign) => COMPARATORS[sign] + ' ')
     .replace(/\+-|-\+/g, (found) => ' ' + (found === '+-' ? '±' : '∓') + ' ')
     .replace(/(\d)\s*x\s*(?=\d)/g, '$1 × ')
     .replace(/^(\s*[-+−]?)\s*[eE]\+?(-?\d+)/, '$110^$2')
