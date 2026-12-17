@@ -5,7 +5,7 @@ import { atomLabels, chemfigCode, molecularFormula, moleculeCounts, sameElements
 
 /* Punctuation that carries no meaning in an answer, French quotes, dashes and
    hyphens included. Symbols such as # / % & keep their meaning. */
-const PUNCT = /[.,;:!?"'‘’‚‛“”„‟«»‹›()[\]{}¿¡…·‐‑‒–—―-]/g;
+const PUNCT = /[.,;:!?"'‘’‚‛ʼ“”„‟«»‹›()[\]{}¿¡…·‐‑‒–—―-]/g;
 /* The slash of ≠, ∉ or ≮ is no accent: it turns the sign into its
    opposite. */
 const DIACRITICS = /[\u0300-\u0337\u0339-\u036f]/g;
