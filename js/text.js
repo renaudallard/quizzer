@@ -1126,27 +1126,28 @@ function compare(typed, expected, options) {
   /* A formula is right or wrong: one sign more or less is another one. */
   if (isMath(expected)) {
     /* The typed answer is read both ways too, so that a charge typed and
-       one written can sit side by side, as in Na+, K⁺ et Cl-, and in
-       capitals as well, which the points of a hydrate look for: case
-       counts for none of them. */
-    const forms = (text) => [text, ...asTyped(text)];
-    const typedForms = [...forms(typed), ...asTyped(typed.toUpperCase())];
+       one written can sit side by side, as in Na+, K⁺ et Cl-, and both
+       answers in capitals as well, which the points of a hydrate look
+       for: case counts for none of them. */
+    const forms = (text) => [text, ...asTyped(text), ...asTyped(text.toUpperCase())];
+    const typedForms = forms(typed);
+    const expectedForms = forms(expected);
     const keys = new Set(typedForms.map(formula));
-    if (forms(expected).some((form) => keys.has(formula(form)))) return { verdict: 'correct', accent: false };
+    if (expectedForms.some((form) => keys.has(formula(form)))) return { verdict: 'correct', accent: false };
     /* Where the card raises a charge among words, as in Na⁺ et Cl⁻, a
        charge may be typed with its caret or without it, one way here and
        the other there: Na^+ et Cl- is right. */
     if (LOOSE_CHARGE.test(expected)) {
       const loose = (key) => key.replace(/\^\((\d*[+-])\)(?=[\p{L},;/])/gu, '^$1').replace(/\^([+-])(?=[\p{L},;/])/gu, '$1');
       const looseKeys = new Set([...keys].map(loose));
-      if (forms(expected).some((form) => looseKeys.has(loose(formula(form))))) return { verdict: 'correct', accent: false };
+      if (expectedForms.some((form) => looseKeys.has(loose(formula(form))))) return { verdict: 'correct', accent: false };
     }
     /* The accents of words beside a formula are forgiven as in any text,
        as in acide ethanoique CH3COOH. */
     if (!/\p{L}{2}/u.test(expected)) return WRONG;
     const bare = (text) => formula(text.normalize('NFD').replace(DIACRITICS, '').normalize('NFC'));
     const bareKeys = new Set(typedForms.map(bare));
-    if (forms(expected).some((form) => bareKeys.has(bare(form)))) return { verdict: accents ? 'correct' : 'almost', accent: true };
+    if (expectedForms.some((form) => bareKeys.has(bare(form)))) return { verdict: accents ? 'correct' : 'almost', accent: true };
     return WRONG;
   }
   const strict = compact(normalize(expected, false));

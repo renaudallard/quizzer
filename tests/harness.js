@@ -233,7 +233,8 @@ async function run() {
       && text.grade('pré', 'pré-').verdict === 'correct' && text.grade('ment', '-ment').verdict === 'correct', 'ion seul écrit en texte');
     assert(text.grade('CuSO_{4}·5H2O et CaSO4.2H2O', text.typeset('CuSO_{4}·5H2O et CaSO4.2H2O', true)).verdict === 'correct', 'point d’hydrate après un indice entre accolades');
     assert(text.grade('cuso4*5h2o + na2co3.10h2o', 'CuSO₄·5H₂O + Na₂CO₃·10H₂O').verdict === 'correct'
-      && text.grade('CUSO4*5H2O + NA2CO3.10H2O', 'CuSO₄·5H₂O + Na₂CO₃·10H₂O').verdict === 'correct', 'points d’hydrate tapés en minuscules');
+      && text.grade('CUSO4*5H2O + NA2CO3.10H2O', 'CuSO₄·5H₂O + Na₂CO₃·10H₂O').verdict === 'correct'
+      && text.grade('CuSO4.5H2O', 'cuso₄·5h₂o').verdict === 'correct', 'points d’hydrate tapés en minuscules');
     assert(text.typeset('H2O_{(l)}') === 'H2O(l)' && text.grade('H₂O(l)', text.typeset('H2O_{(l)}', true)).verdict === 'correct'
       && text.grade('NaCl_{(s)}', text.typeset('NaCl_{(s)}')).verdict === 'correct', 'état abaissé écrit par l’éditeur');
     assert(text.grade('1.2e3 kJ', '$$\\pu{1.2e3 kJ}$$').verdict === 'correct' && text.grade('A\\bond{=}B', '$$\\ce{A\\bond{=}B}$$').verdict === 'correct'
