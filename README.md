@@ -534,8 +534,8 @@ and `<=>` for `→`, `⇒`, `↔` and `⇌` or `⇔`, `<-->` and `<<=>` for `⇄
 `↑` and `↓`, as in `CO2 ^` and `AgCl v`, `sqrt2` or `sqrt(2)` for `√2`,
 `1/2` for `½`, `inf` or `infinity` for `∞`, `int`, `sum`, `prod`, `partial`,
 `nabla`, `oplus` and `ominus` for `∫`, `∑`, `∏`, `∂`, `∇`, `⊕` and `⊖`, `in`
-for `∈`, `R` for `ℝ` and the like, and `pi`, `alpha`, `theta` and the other
-Greek letters by name. The dot operator `⋅`, which KaTeX draws for mhchem, and
+for `∈`, `R` for `ℝ` and the like, within a formula as in `x in R` for
+`x ∈ ℝ`, and `pi`, `alpha`, `theta` and the other Greek letters by name. The dot operator `⋅`, which KaTeX draws for mhchem, and
 the bullet `∙` are the point `·`. The micro sign `µ` of a keyboard is the letter `μ`, so
 `5 µmol` and `5 mumol` are both right for `5 μmol`. In a formula, a star
 between anything but two digits may be left out, so `2*x+1` is `2x+1`, and so
