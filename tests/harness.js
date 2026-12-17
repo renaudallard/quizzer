@@ -525,7 +525,8 @@ async function run() {
       assert(text.plain('$\\ce{' + source + '}$') === line, source + ' lu ' + text.plain('$\\ce{' + source + '}$'));
     }
     assert(text.grade('Cu^2+/Cu', '$\\ce{Cu^2+/Cu}$').verdict === 'correct', 'charge avant une barre oblique');
-    assert(text.grade('CaSO4·0.5H2O', '$\\ce{CaSO_4.0.5H2O}$').verdict === 'correct', 'point d’hydrate après un indice tapé');
+    assert(text.grade('CaSO4·0.5H2O', '$\\ce{CaSO_4.0.5H2O}$').verdict === 'correct' && text.typeset('Na_2CO_3.10H2O', true) === 'Na₂CO₃·10H₂O'
+      && text.typeset('Ca_3(PO_4)_2.5H2O', true) === 'Ca₃(PO₄)₂·5H₂O', 'point d’hydrate après un indice tapé');
     assert(text.grade('^4_2\\alpha', '$\\ce{^4_2\\alpha}$').verdict === 'correct' && text.grade('⁴₂α', '$\\ce{^4_2\\alpha}$').verdict === 'correct'
       && text.grade('A ->[cat. Pt] B', '$\\ce{A ->[\\text{cat. Pt}] B}$').verdict === 'correct', 'commande dans \\ce');
     assert(text.grade('H2O_{(l)}', '$\\ce{H2O_{(l)}}$').verdict === 'correct' && text.grade('CuSO4.1/2H2O', '$\\ce{CuSO4.1/2H2O}$').verdict === 'correct'

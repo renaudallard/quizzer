@@ -304,8 +304,9 @@ function chemicalWords(text) {
 /* In chemistry, the digits after an element typed with an underscore are
    its index all the same, as in NO_3-, so that its charge is raised. This
    holds in a word that reads as a formula, which follows no letter: pKa_1
-   keeps its underscore, for the keyboard notation to lower its index. */
-const ELEMENT_INDEX = /(?<=[A-Z][a-z]?|[)\]])_(?:\{(\d+)\}|\((\d+)\)|(\d+))(?=[+\-−]?(?![\p{L}\d]))/gu;
+   keeps its underscore, for the keyboard notation to lower its index. An
+   element after the index is read along too, as in Na_2CO_3.10H2O. */
+const ELEMENT_INDEX = /(?<=[A-Z][a-z]?|[)\]])_(?:\{(\d+)\}|\((\d+)\)|(\d+))(?=[A-Z([]|[+\-−]?(?![\p{L}\d]))/gu;
 const INDEXED_WORD = /(?<![\p{L}\d_^\\])\d*(?:[A-Z][a-z]?|[()[\]])(?:[A-Z][a-z]?|[()[\]]|\d|_(?:\{\d+\}|\(\d+\)|\d+))*/gu;
 
 function elementIndices(text) {
