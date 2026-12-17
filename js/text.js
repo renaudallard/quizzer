@@ -588,8 +588,9 @@ function chemistry(source) {
       : part.split(/([/,;|])/).map((piece, i) => (i % 2 ? piece
         : piece === '^' || piece === 'v' ? CHEMISTRY_SIGNS[piece] : hydrate(piece).map(molecule).join('·'))).join('')))
     .join(' ')
-    .replaceAll(HELD, () => held[next++])
-    .replaceAll(LITERAL, () => literal[nextLiteral++]);
+    /* A group may hold a condition, which goes back once the group has. */
+    .replaceAll(LITERAL, () => literal[nextLiteral++])
+    .replaceAll(HELD, () => held[next++]);
 }
 
 const STATE_END = new RegExp(STATE + '$');
