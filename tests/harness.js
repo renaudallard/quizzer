@@ -202,7 +202,8 @@ async function run() {
       assert(text.grade(typed, expected).verdict === verdict, 'point en tête d’un nombre: ' + typed + ' pour ' + expected);
     }
     assert(text.grade('A <- B', '$\\ce{A <- B}$').verdict === 'correct' && text.grade('A <-[T] B', '$\\ce{A <-[T] B}$').verdict === 'correct'
-      && text.grade('chaud <=> froid', 'chaud ⇔ froid').verdict === 'correct' && text.grade('A -> B', 'A ← B').verdict === 'wrong', 'flèche vers la gauche');
+      && text.grade('chaud <=> froid', 'chaud ⇔ froid').verdict === 'correct' && text.grade('A -> B', 'A ← B').verdict === 'wrong'
+      && text.grade('<', '←').verdict === 'wrong' && text.grade('cheval < chevaux', 'cheval ← chevaux').verdict !== 'correct', 'flèche vers la gauche');
     assert(text.grade('H₂O', 'H2O').verdict === 'correct' && text.grade('H₃O', 'H2O').verdict === 'wrong', 'indice tapé pour une carte en ASCII');
     assert(text.grade('K_{sp}', 'Kₛₚ').verdict === 'correct' && text.grade('Ksp', 'Kₛₚ').verdict === 'correct' && text.grade('Ksq', 'Kₛₚ').verdict === 'wrong', 'lettres abaissées tapées');
     assert(text.grade("f'", 'f′').verdict === 'correct' && text.grade('f', 'f′').verdict === 'wrong' && text.grade("(uv)'", '(uv)′').verdict === 'correct', 'prime seul');
