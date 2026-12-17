@@ -534,7 +534,8 @@ async function run() {
       ['Cu^{2+}_{(aq)}', 'Cu²⁺(aq)'], ['H2O_{(l)}', 'H₂O(l)'], ['Fe_{(s)} + Cu^2+_(aq)', 'Fe(s) + Cu²⁺(aq)'],
       ['^14_6C', '¹⁴₆C'], ['_6^14C', '¹⁴₆C'], ['^14C^2+', '¹⁴C²⁺'], ['^0_-1e', '⁰₋₁e'], ['2^1H', '2¹H'],
       ['CuSO_4.5H2O', 'CuSO₄·5H₂O'], ['CaSO_4.0.5H2O', 'CaSO₄·0.5H₂O'], ['X_2-*5H2O', 'X₂−·5H₂O'], ['X_{2}-.5H2O', 'X₂−.5H₂O'],
-      ['A<-B', 'A←B'], ['Na+->Na', 'Na⁺→Na'], ['Cu^2+<-Cu', 'Cu²⁺←Cu'], ['Cl-->Cl', 'Cl−→Cl'], ['A->[H2O]B', 'A→[H₂O]B']]) {
+      ['A<-B', 'A←B'], ['Na+->Na', 'Na⁺→Na'], ['Cu^2+<-Cu', 'Cu²⁺←Cu'], ['Cl-->Cl', 'Cl−→Cl'], ['A->[H2O]B', 'A→[H₂O]B'],
+      ['Na^+Cl^-', 'Na⁺Cl⁻'], ['Ca^2+(OH)2', 'Ca²⁺(OH)₂'], ['A^2-[B]', 'A²⁻[B]'], ['x^n-1', 'xⁿ-1']]) {
       assert(text.plain('$\\ce{' + source + '}$') === line, source + ' lu ' + text.plain('$\\ce{' + source + '}$'));
     }
     assert(text.grade('Cu^2+/Cu', '$\\ce{Cu^2+/Cu}$').verdict === 'correct', 'charge avant une barre oblique');
