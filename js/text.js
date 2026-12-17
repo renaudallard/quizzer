@@ -1234,6 +1234,9 @@ function compare(typed, expected, options) {
     if (expectedForms.some((form) => bareKeys.has(bare(form)))) return { verdict: accents ? 'correct' : 'almost', accent: true };
     return WRONG;
   }
+  /* An ion typed alone, as Cl-, is no answer for text, as Cl is none
+     for Cl-: its minus would otherwise go as punctuation. */
+  if (ANION.test(typed.trim())) return WRONG;
   const strict = textKeyOf(expected, false);
   const loose = textKeyOf(expected, true);
   /* An answer made only of punctuation, such as "?", is compared as typed. */

@@ -555,7 +555,8 @@ a letter or a bracket and its index, also `Cr_2O_7^2-(s)` or `NH₄+(l)`:
 `Na+ + Cl- -> NaCl` is right for
 `Na⁺ + Cl⁻ → NaCl`, `SO4^2-` for `SO₄²⁻` and `Cu^2+(aq)` for `Cu²⁺(aq)`. A
 card that is a formula alone ending on a minus, as `Cl-` or `NO3-`, is graded
-as a formula too, so `Cl⁻` is right for it and `Cl` is not. A
+as a formula too, so `Cl⁻` is right for it and `Cl` is not, as `Cl-` is not
+right for a card `Cl`. A
 minus before `>` is a charge too, as in `F- > Cl-`, unless it touches the `>`
 or has a space on both sides, as in `x - > 0`, an arrow. A
 charge of more than one needs its caret, since `Fe3+` could be read as an
