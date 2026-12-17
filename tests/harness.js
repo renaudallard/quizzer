@@ -542,10 +542,11 @@ async function run() {
     assert(text.grade('H2O_{(l)}', '$\\ce{H2O_{(l)}}$').verdict === 'correct' && text.grade('CuSO4.1/2H2O', '$\\ce{CuSO4.1/2H2O}$').verdict === 'correct'
       && text.grade('x_(s)', 'xₛ').verdict === 'correct', 'état abaissé et demi-hydrate tapés');
     assert(text.grade('^14C', '$\\ce{{}^{14}C}$').verdict === 'correct' && text.grade('{}^{14}C', '$\\ce{{}^{14}C}$').verdict === 'correct', 'groupe vide dans \\ce');
-    for (const typed of ['_6^14C', '^14_6C', '_{6}^{14}C', '₆¹⁴C', '¹⁴₆C', '6¹⁴C']) {
+    for (const typed of ['_6^14C', '^14_6C', '_{6}^{14}C', '₆¹⁴C', '¹⁴₆C', '6¹⁴C', '¹⁴6C', '^(14)6C', '^{14}6C', '^14 6C']) {
       for (const card of ['$\\ce{_6^14C}$', '$\\ce{^14_6C}$', '¹⁴₆C', '₆¹⁴C']) assert(text.grade(typed, card).verdict === 'correct', 'nucléide tapé ' + typed + ' pour ' + card);
     }
     assert(text.grade('^146C', '¹⁴₆C').verdict === 'wrong' && text.grade('^14₆C', '¹⁴₆C').verdict === 'correct', 'nombres d’un nucléide collés ou mêlés');
+    assert(text.grade('10^(2)3x', '10²3x').verdict === 'correct' && text.grade('10^(2)3x', '10²₃x').verdict === 'wrong', 'puissance entre parenthèses avant un nombre, pas un nucléide');
     for (const [typed, expected] of [['²2 2H', '²22H'], ['2, ²2Na', '2,²2Na'], ['¹ ⁴₆C', '¹⁴₆C'], ['2, ^14_6C', '2,¹⁴₆C']]) {
       assert(text.grade(typed, expected).verdict === 'correct', 'espaces autour d’un nucléide: ' + typed);
     }

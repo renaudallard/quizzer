@@ -197,6 +197,12 @@ function formula(text) {
        ^14₆C, are the two numbers of a nuclide too. */
     .replace(/(?<![\p{L})\]₀-₉₋⁰¹²³⁴-⁹⁺⁻]\s*)\^\s*(\d+)\s*([₀-₉₋](?:\s*[₀-₉₋])*)(?=\s*\p{L})/gu,
       (found, mass, lowered) => '^' + mass + '_' + [...lowered.replace(/\s+/g, '')].map((char) => SUBSCRIPTS[char]).join(''))
+    /* And so are a mass number after a caret, in brackets, in braces or
+       followed by a space, and an atomic number on the line, as in
+       ^(14)6C, ^{14}6C or ^14 6C, read as ¹⁴6C is, after no number
+       either, as in 10^(2)3x. */
+    .replace(/(?<![\p{L})\]₀-₉₋⁰¹²³⁴-⁹⁺⁻\d]\s*)\^\s*(?:\(\s*(\d+)\s*\)|\{\s*(\d+)\s*\}|(\d+)(?=\s))\s*(\d+)(?=\s*\p{L})/gu,
+      (found, bracketed, braced, bare, number) => '^' + (bracketed ?? braced ?? bare) + '_' + number)
     .replace(SUPERSCRIPT_RUN, (found) => script('^', [...found].map((char) => SUPERSCRIPTS[char]).join('')))
     .replace(SUBSCRIPT_RUN, (found) => {
       const plain = [...found].map((char) => SUBSCRIPTS[char]).join('');

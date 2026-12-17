@@ -625,7 +625,8 @@ between digits at the start of a formula is a decimal point:
 so is one whose digits are no index, as in `$\ce{x=0.5}$`. A
 nuclide starts with its numbers, braced or not: `$\ce{^14_6C}$` reads `¹⁴₆C`,
 for which `^14_6C`, `_6^14C` and `₆¹⁴C` are all right, whichever order the card
-writes its numbers in.
+writes its numbers in, and so are `¹⁴6C` and `^(14)6C`, its atomic number on the
+line. `^146C` is not, as its numbers could be cut anywhere.
 A quantity in `\pu{}` reads as mhchem draws it, its exponent as a power of ten
 and the signed number after a unit as its power: `$\pu{1.2e3 kJ}$` reads
 `1.2·10³ kJ`, `$\pu{1.2x10^3 kJ}$` and `$\pu{1.2E3 kJ}$` read `1.2×10³ kJ`,
