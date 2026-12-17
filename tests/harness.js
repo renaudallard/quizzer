@@ -436,6 +436,8 @@ async function run() {
     assert(text.grade('M^n+(s)', text.typeset('M^n+(s)', true)).verdict === 'correct' && text.grade('M^n+(s)', '$\\ce{M^{n+}(s)}$').verdict === 'correct'
       && text.grade('M^{n}+', 'Mⁿ⁺').verdict === 'correct' && text.grade('x^n-1', 'xⁿ⁻¹').verdict === 'wrong', 'charge en lettre avant un état');
     assert(text.grade('Na+ 2Cl^- (gaz)', 'Na⁺ 2Cl⁻ (gaz)').verdict === 'correct' && text.grade('Na 2Cl (gaz)', 'Na⁺ 2Cl⁻ (gaz)').verdict === 'wrong', 'charges mêlées avant une précision');
+    assert(text.grade('Na^+ et Cl^-', 'Na+ et Cl-').verdict === 'correct' && text.grade('Na+ et Cl-', 'Na^+ et Cl^-').verdict === 'correct'
+      && text.grade('x^+ y', 'x+y').verdict === 'wrong' && text.grade('x^+y', 'x+y').verdict === 'wrong', 'charge tapée avec son accent circonflexe parmi des mots');
     assert(text.grade('10^2 3x', '10² 3x').verdict === 'correct' && text.grade('3*10^2 5h', '3·10² 5h').verdict === 'correct'
       && text.grade('¹⁴6C', '¹⁴₆C').verdict === 'correct', 'puissance avant un nombre, pas un nucléide');
     assert(text.plain('$\\ce{NO_{3}-/NO}$') === 'NO₃⁻/NO' && text.grade('NO3^-/NO', '$\\ce{NO_{3}-/NO}$').verdict === 'correct'

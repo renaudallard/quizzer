@@ -1163,6 +1163,13 @@ const RAISED_LOOSE = new RegExp('((?:\\p{L}|[)\\]])[\\d₀-₉]*)([⁰¹²³⁴�
   + '[+\\-−=<>→⇌⇄⇋⇔↔⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾₀-₉₊₋₌₍₎]|\\p{Lm}|\\(\\s*(?:aq|s|l|g)\\s*\\)))', 'giu');
 
 const LOOSE_CHARGE = new RegExp(RAISED_LOOSE.source, 'iu');
+/* A charge typed with its caret among words, as in Na^+ et Cl^-, which
+   no letter follows right away: x^+y is x⁺ʸ. It is loose against a card
+   that writes it so, or one that writes it without a caret, glued to its
+   formula with a word or a sign of punctuation after it, as Na+ et Cl-,
+   so that x^+ y is not x+y. */
+const CARET_CHARGE = /(?:\p{L}|[)\]])\d*\^(?:\(\d*[+-]\)|\d*[+-])(?![\p{L}\d])(?=\s*\S)(?!\s*(?:[+\-−=<>→⇌⇄⇋⇔↔^_]|\(\s*(?:aq|s|l|g)\s*\)))/u;
+const PLAIN_CHARGE = /(?:\p{L}|[)\]])\d*[+-](?:\s+[\p{L}(]|[,;/])/u;
 
 /* The point of a hydrate comes before a formula that holds an index,
    with its number or its letter, as 5H2O, nH2O or NH3, and not before a
@@ -1212,8 +1219,9 @@ function compare(typed, expected, options) {
     if (expectedForms.some((form) => keys.has(formula(form)))) return { verdict: 'correct', accent: false };
     /* Where the card raises a charge among words, as in Na⁺ et Cl⁻, a
        charge may be typed with its caret or without it, one way here and
-       the other there: Na^+ et Cl- is right, and so is Na+ 2Cl^- (gaz). */
-    if (LOOSE_CHARGE.test(expected)) {
+       the other there: Na^+ et Cl- is right, and so is Na+ 2Cl^- (gaz),
+       as Na^+ et Cl^- is for Na+ et Cl-. */
+    if (LOOSE_CHARGE.test(expected) || CARET_CHARGE.test(expected) || (CARET_CHARGE.test(typed) && PLAIN_CHARGE.test(expected))) {
       const loose = (key) => key.replace(/\^\((\d*[+-])\)(?=[\p{L}(,;/])/gu, '^$1').replace(/\^([+-])(?=[\p{L}(,;/])/gu, '$1');
       const looseKeys = new Set([...keys].map(loose));
       if (expectedForms.some((form) => looseKeys.has(loose(formula(form))))) return { verdict: 'correct', accent: false };

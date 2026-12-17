@@ -565,7 +565,9 @@ sign that a typed one would not read as a charge, before anything but the end, a
 operator, a state or another raised sign, the answer may be typed as it was
 written, all of it or part of it, a charge with its caret or without it:
 `Na+ et Cl-`, `Na⁺ et Cl-` and `Na^+ et Cl-` are right for `Na⁺ et Cl⁻`,
-`CuSO4.5H2O` for `CuSO₄·5H₂O` and `CuSO4.nH2O` for `CuSO₄·nH₂O`. Arrows and the
+`CuSO4.5H2O` for `CuSO₄·5H₂O` and `CuSO4.nH2O` for `CuSO₄·nH₂O`. So is a
+charge with its caret among words for one written without it, either way:
+`Na^+ et Cl^-` is right for `Na+ et Cl-`. Arrows and the
 signs of sets and logic, such as `∈` or `∪`, make a formula only when no word
 sits in the answer, so `x → 0` is a formula and `cheval → chevaux` is text, for which
 `cheval -> chevaux` is right as well.
