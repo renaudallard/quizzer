@@ -245,6 +245,7 @@ async function run() {
     assert(text.grade('5', '(.5)').verdict !== 'correct' && text.grade('5', '( .5)').verdict !== 'correct', 'point gardé avant un nombre');
     assert(text.grade('Cl⁻', 'Cl-').verdict === 'correct' && text.grade('Cl', 'Cl-').verdict === 'wrong' && text.grade('NO3', 'NO3-').verdict === 'wrong'
       && text.grade('Cl-', 'Cl').verdict === 'wrong' && text.grade('NO3-', 'NO3').verdict === 'wrong'
+      && text.grade('Ex-', 'ex-').verdict === 'correct' && text.grade('ANTI-', 'anti-').verdict === 'correct'
       && text.grade('pré', 'pré-').verdict === 'correct' && text.grade('ment', '-ment').verdict === 'correct', 'ion seul écrit en texte');
     assert(text.grade('CuSO_{4}·5H2O et CaSO4.2H2O', text.typeset('CuSO_{4}·5H2O et CaSO4.2H2O', true)).verdict === 'correct', 'point d’hydrate après un indice entre accolades');
     assert(text.grade('cuso4*5h2o + na2co3.10h2o', 'CuSO₄·5H₂O + Na₂CO₃·10H₂O').verdict === 'correct'
