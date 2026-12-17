@@ -423,7 +423,7 @@ async function run() {
       const read = (tex) => io.parseCards('\\begin{description}\\item[a] ' + tex + '\\end{description}')[0].def;
       assert(read('\\SI{3}{mol} et \\si{\\mole\\per\\litre}') === '3 mol et mol/L' && read('\\qty{9.81}{\\metre\\per\\second\\squared}') === '9.81 m/s²'
         && read('\\SI{1}{\\cubic\\centi\\metre}') === '1 cm³' && read('\\si{\\newton\\metre}') === 'N·m', 'unités de siunitx');
-      for (const [source, line] of [['\\SI{5}{\\kilogram}', '5 kg'], ['\\SI{9.81 \\pm 0.01}{\\metre}', '9.81 ± 0.01 m'], ['\\num{6.02e23}', '6.02×10²³'],
+      for (const [source, line] of [['\\SI{5}{\\kilogram}', '5 kg'], ['\\SI{9.81 \\pm 0.01}{\\metre}', '(9.81 ± 0.01) m'], ['\\num{6.02e23}', '6.02×10²³'],
         ['\\SI{6.02 \\times 10^{23}}{\\per\\mole}', '6.02 × 10²³ mol⁻¹'], ['\\SIrange{1}{2}{\\metre}', '1–2 m'], ['\\SIlist{1;2}{\\metre}', '1 m, 2 m'],
         ['\\SI{3}{\\metre\\tothe{4}}', '3 m⁴'], ['\\SI{3}{\\gram\\per\\mol}', '3 g/mol'], ['\\si{\\kilo m}', 'km'], ['\\ang{90}', '90°'],
         ['\\SI{2}{\\per\\square\\metre}', '2 m⁻²'], ['\\SI{5}{\\milli\\tesla}', '5 mT'], ['\\si{\\milli\\tesla\\metre}', 'mT·m'], ['\\SI{9.81}{m/s^2}', '9.81 m/s²'],
@@ -433,7 +433,7 @@ async function run() {
         ['\\SI{3}{\\mole\\per}', '3 mol'], ['\\SI{6}{\\text{entités}\\per\\mole}', '6 entités/mol'], ['\\SI{1}{\\highlight{red}\\metre}', '1 m'],
         ["\\SI{6.02e23}{entit\\'es}", '6.02×10²³ entités'], ["\\SI{6}{entit\\'es\\per\\mole}", '6 entités/mol'], ['\\SI{1}{\\oe uf\\per\\day}', '1 œuf/d'],
         ['\\SI{2}{\\l}', '2 L'], ['\\num{3.0 +- 0.1}', '3.0 ± 0.1'], ['\\num{2x3}', '2 × 3'], ['\\num{e3}', '10³'], ['\\SI{5}{\\$}', '5 \\$'],
-        ['$v = \\SI{3}{\\metre\\per\\second}$', '$v = \\text{3 m/s}$'], ['$\\SI{5}{\\percent}$', '$\\text{5 \\%}$'], ['\\si{\\milli\\metre\\of{Hg}}', 'mm(Hg)'], ['\\SI{3}{\\joule\\per\\mole\\kelvin}', '3 J·mol⁻¹·K'], ['\\SI{3}{\\joule\\per\\mole\\per\\kelvin}', '3 J/mol/K'], ['\\SI{3}{\\gram\\of{\\ce{H2O}}}', '3 g(H₂O)'], ['\\SI{3}{\\ce{H2O}}', '3 H₂O'], ['\\num{6.022 140 76 e23}', '6.022 140 76×10²³'], ['\\num{.5}', '0.5'], ['\\num{1.23(4)e5}', '1.23(4)×10⁵'], ['\\num{-e3}', '-10³'], ['\\si{J.mol^{-1}.K^{-1}}', 'J·mol⁻¹·K⁻¹'],
+        ['$v = \\SI{3}{\\metre\\per\\second}$', '$v = \\text{3 m/s}$'], ['$\\SI{5}{\\percent}$', '$\\text{5 \\%}$'], ['\\si{\\milli\\metre\\of{Hg}}', 'mm(Hg)'], ['\\SI{3}{\\joule\\per\\mole\\kelvin}', '3 J·mol⁻¹·K'], ['\\SI{3}{\\joule\\per\\mole\\per\\kelvin}', '3 J/(mol·K)'], ['\\SI{3}{\\gram\\of{\\ce{H2O}}}', '3 g(H₂O)'], ['\\SI{3}{\\ce{H2O}}', '3 H₂O'], ['\\num{6.022 140 76 e23}', '6.022 140 76×10²³'], ['\\num{.5}', '0.5'], ['\\num{1.23(4)e5}', '1.23(4)×10⁵'], ['\\num{-e3}', '-10³'], ['\\si{J.mol^{-1}.K^{-1}}', 'J·mol⁻¹·K⁻¹'],
         ['\\SI{\\approx 3}{\\metre}', '≈ 3 m'], ['\\num{<= 3}', '≤ 3'], ['\\num{\\ll 1}', '≪ 1'],
         ['\\num{1.5 \\pm 0.2 e3}', '(1.5 ± 0.2)×10³'], ['\\num{1.5 +- 0.2 \\times 10^3}', '(1.5 ± 0.2) × 10³'],
         ['\\num{1d3}', '1×10³'], ['\\num{2.5D-4}', '2.5×10⁻⁴'],

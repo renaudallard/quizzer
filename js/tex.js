@@ -340,9 +340,14 @@ function units(written, chemText, depth) {
      \per with no unit after it is left out. */
   const above = parts.filter((part) => !part.inverse);
   const slashed = above.length > 0 && parts.findIndex((part) => part.inverse) >= above.length;
+  /* Units under the line go in brackets when there are several of them,
+     as siunitx sets them: J/(mol·K). */
+  const below = (under) => {
+    const written = under.map((part) => part.unit + part.power).join('·');
+    return under.length > 1 ? '(' + written + ')' : written;
+  };
   const out = slashed
-    ? above.map((part) => part.unit + part.power).join('·')
-      + parts.slice(above.length).map((part) => '/' + part.unit + part.power).join('')
+    ? above.map((part) => part.unit + part.power).join('·') + '/' + below(parts.slice(above.length))
     : parts.map((part) => part.unit + (part.inverse ? '⁻' + (part.power || '¹') : part.power)).join('·');
   /* A dollar is written as a card needs it, so that it opens no formula. */
   return out.replace(/\$/g, '\\$');
@@ -361,7 +366,13 @@ function siunitx(name, args, chemText, depth) {
   };
   if (name === 'num') return number(args[0]);
   if (name === 'si' || name === 'unit') return unit(args[0]);
-  if (name === 'SI' || name === 'qty') return args.length > 1 ? withUnit(number(args[0]), args[1]) : number(args[0]);
+  /* A value with its uncertainty goes in brackets before its unit, as
+     siunitx prints it: (3 ± 0.1) g. */
+  if (name === 'SI' || name === 'qty') {
+    const value = number(args[0]);
+    if (args.length < 2) return value;
+    return withUnit(/[±∓]/.test(value) && !value.startsWith('(') ? '(' + value + ')' : value, args[1]);
+  }
   if (name === 'numrange') return number(args[0]) + '–' + number(args[1] ?? '');
   if (name === 'SIrange' || name === 'qtyrange') return withUnit(number(args[0]) + '–' + number(args[1] ?? ''), args[2] ?? '');
   if (name === 'numlist') return args[0].split(';').map(number).join(', ');

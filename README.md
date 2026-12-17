@@ -883,7 +883,8 @@ the storage figure in the settings counts it.
   the usual prefixes, units and short forms such as `\kg`, and `\per`,
   `\squared`, `\cubic`, `\tothe`, `\pm` or `\times` read, `\per` taking
   the next unit only, so that `\joule\per\mole\kelvin` gives `J·mol⁻¹·K`
-  while `\joule\per\mole\per\kelvin` gives `J/mol/K`, `\text{…}` read
+  while `\joule\per\mole\per\kelvin` gives `J/(mol·K)`, a value with its
+  uncertainty set in brackets before its unit, `(3 ± 0.1) g`, `\text{…}` read
   as text, another unit command kept by its name, as `\furlong` gives
   `furlong`, a unit written out, as `m/s^2` or `entit\'es`, with its powers
   raised and its accents read,
