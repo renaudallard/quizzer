@@ -688,9 +688,9 @@ function cardText(source, chemText, depth = 0) {
       }
       const { args, end } = argumentsAt(text, at, close, ARITY[name] || 1);
       at = end;
-      /* A molecule or a reaction written in the text stays LaTeX, or
-         becomes text when asked. */
-      if (name === 'ce' || name === 'chemfig') {
+      /* A molecule, a reaction or a quantity written in the text stays
+         LaTeX, or a formula of \ce becomes text when asked. */
+      if (name === 'ce' || name === 'pu' || name === 'chemfig') {
         if (args.length) put(formula('$' + text.slice(begin, end) + '$', chemText));
         continue;
       }
