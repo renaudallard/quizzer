@@ -562,17 +562,25 @@ function latex(tex, depth = 0) {
    between units their product, m.s-2 as m·s⁻². Its commands read as in
    LaTeX, which drops the spaces after a command word, so \mu mol is
    μmol and 25 ^\circ C is 25 °C. */
+/* Stands after a command read as a letter, so that the number after it
+   is no power, as mhchem draws \pu{1 \Omega-1}: Ω−1. */
+const COMMAND_END = '\uE003';
+
 function physicalUnit(source) {
   const power = (digits) => raise('^', digits) || '^(' + digits + ')';
-  return source.trim()
+  return source.trim().replaceAll(COMMAND_END, '')
     .replace(/\^\s*(?:\\circ(?![a-zA-Z])\s*|\{\s*\\circ\s*\})/g, '°')
-    .replace(/\\(?:[a-zA-Z]+(?:(?:\{[^{}]*\})+|\s*)|.)/g, (command) => latex(command.trim()))
+    .replace(/\\(?:[a-zA-Z]+(?:(?:\{[^{}]*\})+|\s*)|.)/g, (command, at, whole) => {
+      const read = latex(command.trim());
+      return read + (/\p{L}$/u.test(read) && /^-?\d/.test(whole.slice(at + command.length, at + command.length + 2)) ? COMMAND_END : '');
+    })
     .replace(/(?<=\d)\s*\+-\s*(?=[\d.])/g, '±')
     .replace(/(\d)(?:([eE])|\s*([*x×·])\s*10\^)\{?([+-]?\d+)\}?/g,
       (found, digit, marker, times, exponent) => digit + (marker === 'E' || times === 'x' || times === '×' ? '×' : '·') + '10' + power(exponent))
     .replace(/\^\{?(-?\d+)\}?/g, (found, digits) => power(digits))
     .replace(/(?<=\p{L})(-?\d+)(?!\d|[.,]\d)/gu, power)
     .replace(/(?<=[\p{L}⁰¹²³⁴-⁹⁻])[.*](?=\p{L})/gu, '·')
+    .replaceAll(COMMAND_END, '')
     .replace(/\s+/g, ' ');
 }
 
