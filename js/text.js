@@ -287,7 +287,7 @@ const CHEMICAL_CHARGE = '\\^(?:\\d*|\\{\\d+\\})[+\\-−]';
 const WORD_END = '(?=$|[\\s,;:.!?…)\\]*/»”"\'’])';
 const CHEMICAL_WORD = new RegExp('(?<![\\p{L}\\d_^\\\\])(?:\\d*e[\\-−]' + WORD_END + '|' + CHEMICAL_PART
   + '(?:(?:' + CHEMICAL_CHARGE + '|[+-])?(?:' + STATE + ')?(?:(?<![([])[.*](?=\\d|[a-z][A-Z]|[([]*[A-Z][a-z]?(?:[A-Z][a-z]?|[()[\\]])*\\d)|·)(?:\\d+[.,/]|[a-z](?=[A-Z]))?' + CHEMICAL_PART + ')*'
-  + '(?:' + CHEMICAL_CHARGE + '|(?<=[\\p{L})\\]]\\d*)(?:[+-]|−(?!\\.\\d))(?=$|[\\s,;:.!?…)\\]*/»”"\'’]|' + STATE + '))?(?:' + STATE + ')?)(?![\\p{L}\\d₀-₉⁰¹²³⁴-⁹⁺⁻])', 'gu');
+  + '(?:' + CHEMICAL_CHARGE + '|(?:[+-]|−(?!\\.\\d))(?<=[\\p{L})\\]]\\d*[+\\-−])(?=$|[\\s,;:.!?…)\\]*/»”"\'’]|' + STATE + '))?(?:' + STATE + ')?)(?![\\p{L}\\d₀-₉⁰¹²³⁴-⁹⁺⁻])', 'gu');
 
 /* Its indices and its charge written as mhchem draws them, digits after
    an element or a bracket going down: a word with neither stays as it is. */

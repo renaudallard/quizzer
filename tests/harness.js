@@ -413,6 +413,11 @@ async function run() {
       ['Fe(2+)', 'Fe(2+)'], ['ion de charge (3-)', 'ion de charge (3-)'], ['(NH4+)', '(NH₄⁺)'], ['CuCl2.2KCl', 'CuCl₂·2KCl'], ['AlF3.3NaF', 'AlF₃·3NaF'], ['Cl-.5H2O', 'Cl−.5H₂O']]) {
       assert(text.typeset(typed, true) === line && text.grade(typed, line).verdict === 'correct', 'formule continuée dans un jeu de chimie: ' + typed);
     }
+    {
+      const started = performance.now();
+      text.typeset('A' + '1'.repeat(20000) + '₂', true);
+      assert(performance.now() - started < 1000, 'longue suite de chiffres lue en ' + Math.round(performance.now() - started) + ' ms');
+    }
     for (const [typed, line] of [['pKa_1', 'pKa₁'], ['pH_{1}', 'pH₁'], ['ΔH_1', 'ΔH₁']]) {
       assert(text.typeset(typed, true) === line && text.grade(typed, line).verdict === 'correct', 'indice après un mot dans un jeu de chimie: ' + typed);
     }
