@@ -279,14 +279,15 @@ function notation(text) {
    CuSO4(s).5H2O or N3^-.nH2O, a triple bond between elements, as in
    HC#CH, a charge at the end, its digits in braces or not, as in Fe^{3}+,
    and the electron, e-. A word that a lowered or raised sign follows is
-   written already, and so is the bond − before a point. A point right
+   written already, and so is the bond − before a point, as in Cl−.5H₂O
+   from Cl-.5H2O. A point right
    after an opening bracket joins nothing, as in (.5H2O). */
 const CHEMICAL_PART = '\\d*(?:[A-Z][a-z]?|[()[\\]])(?:[A-Z][a-z]?|[()[\\]]|\\d|#(?=[A-Z]))*';
 const CHEMICAL_CHARGE = '\\^(?:\\d*|\\{\\d+\\})[+\\-−]';
 const WORD_END = '(?=$|[\\s,;:.!?…)\\]*/»”"\'’])';
 const CHEMICAL_WORD = new RegExp('(?<![\\p{L}\\d_^\\\\])(?:\\d*e[\\-−]' + WORD_END + '|' + CHEMICAL_PART
   + '(?:(?:' + CHEMICAL_CHARGE + '|[+-])?(?:' + STATE + ')?(?:(?<![([])[.*](?=\\d|[a-z][A-Z]|[([]*[A-Z][a-z]?(?:[A-Z][a-z]?|[()[\\]])*\\d)|·)(?:\\d+[.,/]|[a-z](?=[A-Z]))?' + CHEMICAL_PART + ')*'
-  + '(?:' + CHEMICAL_CHARGE + '|(?<=[\\p{L})\\]]\\d*)[+\\-−](?=$|[\\s,;:.!?…)\\]*/»”"\'’]|' + STATE + '))?(?:' + STATE + ')?)(?![\\p{L}\\d₀-₉⁰¹²³⁴-⁹⁺⁻])', 'gu');
+  + '(?:' + CHEMICAL_CHARGE + '|(?<=[\\p{L})\\]]\\d*)(?:[+-]|−(?!\\.\\d))(?=$|[\\s,;:.!?…)\\]*/»”"\'’]|' + STATE + '))?(?:' + STATE + ')?)(?![\\p{L}\\d₀-₉⁰¹²³⁴-⁹⁺⁻])', 'gu');
 
 /* Its indices and its charge written as mhchem draws them, digits after
    an element or a bracket going down: a word with neither stays as it is. */
