@@ -390,7 +390,7 @@ export function editorView(id, folder = '') {
   function emphasize(marker) {
     const field = lastField;
     if (!field || !field.isConnected || !field.matches('[data-role], .table-cell')) {
-      toast(t('editor.tableNoField'));
+      toast(t('editor.cellNoField'));
       return;
     }
     const { value, selectionStart: start, selectionEnd: end } = field;
@@ -470,7 +470,7 @@ export function editorView(id, folder = '') {
      closing it. */
   const formulas = chemistryPanel((text) => {
     if (!lastCard || !lastCard.isConnected) {
-      toast(t('editor.tableNoField'));
+      toast(t('editor.cellNoField'));
       return false;
     }
     const { value, selectionStart: start, selectionEnd: end } = lastCard;

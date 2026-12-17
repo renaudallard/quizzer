@@ -185,6 +185,7 @@ export default {
   "editor.tableRows": "Rangées",
   "editor.tableInsert": "Insérer",
   "editor.tableNoField": "Placez d’abord le curseur dans le terme, la définition ou l’indice d’une carte.",
+  "editor.cellNoField": "Placez d’abord le curseur dans le terme, la définition ou l’indice d’une carte, ou dans une cellule de ses tableaux.",
   "editor.tableHeadPlaceholder": "En-tête",
   "editor.tableHeadCell": "En-tête de la colonne {col}",
   "editor.tableCell": "Rangée {row}, colonne {col}",

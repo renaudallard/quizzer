@@ -185,6 +185,7 @@ export default {
   "editor.tableRows": "Rijen",
   "editor.tableInsert": "Invoegen",
   "editor.tableNoField": "Zet de cursor eerst in de term, de definitie of de hint van een kaart.",
+  "editor.cellNoField": "Zet de cursor eerst in de term, de definitie of de hint van een kaart, of in een cel van een tabel op de kaart.",
   "editor.tableHeadPlaceholder": "Kop",
   "editor.tableHeadCell": "Kop van kolom {col}",
   "editor.tableCell": "Rij {row}, kolom {col}",

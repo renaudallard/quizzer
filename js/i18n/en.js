@@ -185,6 +185,7 @@ export default {
   "editor.tableRows": "Rows",
   "editor.tableInsert": "Insert",
   "editor.tableNoField": "Put the cursor in the term, the definition or the hint of a card first.",
+  "editor.cellNoField": "Put the cursor in the term, the definition or the hint of a card, or in a cell of its tables, first.",
   "editor.tableHeadPlaceholder": "Header",
   "editor.tableHeadCell": "Header of column {col}",
   "editor.tableCell": "Row {row}, column {col}",
