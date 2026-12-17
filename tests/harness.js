@@ -413,7 +413,8 @@ async function run() {
     assert(text.plain('$\\ce{Fe^{III}Cl3}$') === 'Fe^(III)Cl₃' && text.plain('$\\ce{X^{n}Y}$') === 'XⁿY', 'groupe en exposant dans une formule de \\ce');
     assert(text.chemicalFormula('NO₃−·5H₂O').tex === '$\\ce{NO3-*5H2O}$' && text.chemicalFormula('CuSO₄·5H₂O').text === 'CuSO₄·5H₂O', 'point d’hydrate écrit pour mhchem');
     assert(text.chemicalFormula('NaCl 10%').tex === '$\\ce{NaCl 10\\%}$' && text.chemicalFormula('NaCl 10%').text === 'NaCl 10%'
-      && text.chemicalFormula('A & B').tex === '$\\ce{A \\& B}$' && text.chemicalFormula('H2O}') === null && text.chemicalFormula('{H2O') === null, 'formule du panneau que KaTeX dessine');
+      && text.chemicalFormula('A & B').tex === '$\\ce{A \\& B}$' && text.chemicalFormula('H2O}') === null && text.chemicalFormula('{H2O') === null
+      && text.chemicalFormula('\\ce{H2O') === null && text.chemicalFormula('\\mathrm{H_2O') === null, 'formule du panneau que KaTeX dessine');
     assert(text.chemicalFormula('\\ce{X_q}').text === null && text.chemicalFormula('\\ce{C_nH_{2n+2}}').text === 'CₙH₂ₙ₊₂', 'indice d’une lettre dans \\ce');
     assert(text.chemicalFormula('NO_3-').text === 'NO₃⁻' && text.typeset('x_1', true) === 'x₁', 'indice d’élément tapé avec un tiret bas');
     for (const [typed, expected, verdict] of [['Na^+ et Cl- et K+', 'Na⁺ et Cl⁻ et K⁺', 'correct'], ['Fe^3+ et Fe^{2+} en solution', 'Fe³⁺ et Fe²⁺ en solution', 'correct'],

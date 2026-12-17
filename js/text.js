@@ -760,7 +760,7 @@ export function chemicalFormula(source) {
     || value.match(/^\\\(([\s\S]+)\\\)$/) || value.match(/^\\\[([\s\S]+)\\\]$/);
   if (fenced) value = fenced[1].trim();
   value = value.replace(/\\?\$/g, '').trim();
-  if (!value) return null;
+  if (!value || !balanced(value)) return null;
   if (chemfigCode(value)) return { tex: '$' + value + '$', text: null };
   const ce = soleCommand(value, 'ce');
   let code;
