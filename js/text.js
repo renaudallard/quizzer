@@ -47,7 +47,7 @@ export function normalize(text, stripAccents = true) {
   out = out.replace(/[œæß]/g, (char) => LIGATURES[char]);
   if (stripAccents) out = out.normalize('NFD').replace(DIACRITICS, '').replace(/[øłđı]/g, (char) => STROKES[char]);
   out = out.replace(LEADING_POINT, '$10$2').replace(STARTING_POINT, '$10$2').replace(SIGN, '$1−').replace(DIGIT_GROUP, '$1')
-    .replace(/(?<=\d)[*·](?=\d)/g, '×').replace(/(?<=\p{L})\*(?=[\p{L}\d])|(?<=\d)\*(?=\p{L})/gu, '·')
+    .replace(/(?<=\d)\s*[*·]\s*(?=\d)/g, '×').replace(/(?<=\p{L})\s*\*\s*(?=[\p{L}\d])|(?<=\d)\s*\*\s*(?=\p{L})/gu, '·')
     .replace(PUNCT, ' ').replace(/\s+/g, ' ').trim();
   return out;
 }
