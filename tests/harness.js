@@ -441,6 +441,7 @@ async function run() {
     assert(text.plain('$\\ce{[Na+(aq)]}$') === '[Na⁺(aq)]' && text.plain('$\\ce{Na+(aq)Cl-(aq)}$') === 'Na⁺(aq)Cl⁻(aq)', 'signe avant un état dans une formule');
     assert(text.plain('$\\ce{Cu^2+(cr)}$') === 'Cu²⁺(cr)' && text.plain('$\\ce{Na^+(cr)}$') === 'Na⁺(cr)' && text.plain('$\\ce{Co(en)3}$') === 'Co(en)₃', 'charge avant un mot entre parenthèses');
     assert(text.plain('$\\ce{Fe^{III}Cl3}$') === 'Fe^(III)Cl₃' && text.plain('$\\ce{X^{n}Y}$') === 'XⁿY', 'groupe en exposant dans une formule de \\ce');
+    assert(text.chemicalFormula('Fe^(III)Cl_3').tex === '$\\ce{Fe^{III}Cl3}$' && text.chemicalFormula('Fe^(3+)').tex === '$\\ce{Fe^{3+}}$', 'groupe tapé entre parenthèses écrit pour mhchem');
     assert(text.chemicalFormula('NO₃−·5H₂O').tex === '$\\ce{NO3-*5H2O}$' && text.chemicalFormula('CuSO₄·5H₂O').text === 'CuSO₄·5H₂O', 'point d’hydrate écrit pour mhchem');
     assert(text.chemicalFormula('NaCl 10%').tex === '$\\ce{NaCl 10\\%}$' && text.chemicalFormula('NaCl 10%').text === 'NaCl 10%'
       && text.chemicalFormula('A & B').tex === '$\\ce{A \\& B}$' && text.chemicalFormula('H2O}') === null && text.chemicalFormula('{H2O') === null

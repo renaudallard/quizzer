@@ -782,8 +782,9 @@ export function chemicalFormula(source) {
   else if (/\\/.test(value)) code = mhchem(plain('$' + value + '$'));
   /* The keyboard notation, H_2O, SO_{4}^(2-) or Fe^(3+), is written with
      its signs first: mhchem reads neither an underscore nor a bracketed
-     charge. */
-  else if (/[_{}]|\^\(/.test(value)) code = mhchem(typeset(value));
+     charge. A group that has no such signs goes in braces, as in
+     Fe^(III), which mhchem would raise with its brackets. */
+  else if (/[_{}]|\^\(/.test(value)) code = mhchem(typeset(value).replace(/([\^_])\(([^()]*)\)/g, '$1{$2}'));
   else code = mhchem(value);
   if (!code || code.includes('$') || !balanced(code)) return null;
   /* A per cent sign or an ampersand would start a comment or a column in
