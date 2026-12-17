@@ -174,11 +174,12 @@ function formula(text) {
     .replace(/[œæß]/g, (char) => LIGATURES[char])
     /* A nuclide is read with its atomic number first, ¹⁴₆C as ₆¹⁴C, so
        that the order of its numbers does not count, and its atomic number
-       may be typed on the line, as in 6¹⁴C or ¹⁴6C. What stands before it,
-       spaces aside, is no letter, bracket or raised or lowered sign. A
+       may be typed on the line, as in 6¹⁴C or ¹⁴6C, but not after a power
+       of a number, as in 10² 3x. What stands before it, spaces aside, is
+       no letter, bracket or raised or lowered sign. A
        mark keeps its number from a comma before it, which would make one
        decimal number of them, and goes once that is read. */
-    .replace(/(?<![\p{L})\]₀-₉₋⁰¹²³⁴-⁹⁺⁻]\s*)([⁰¹²³⁴-⁹](?:\s*[⁰¹²³⁴-⁹])*)\s*([₀-₉₋](?:\s*[₀-₉₋])*|\d(?:\s*\d)*)(?=\s*\p{L})/gu,
+    .replace(/(?<![\p{L})\]₀-₉₋⁰¹²³⁴-⁹⁺⁻]\s*)([⁰¹²³⁴-⁹](?:\s*[⁰¹²³⁴-⁹])*)\s*([₀-₉₋](?:\s*[₀-₉₋])*|(?<!\d[⁰¹²³⁴-⁹\s]*)\d(?:\s*\d)*)(?=\s*\p{L})/gu,
       (found, raised, lowered) => NUCLIDE + (lowered + raised).replace(/\s+/g, ''))
     /* A mass number typed after a caret and an atomic number lowered, as in
        ^14₆C, are the two numbers of a nuclide too. */
