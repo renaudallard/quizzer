@@ -730,6 +730,17 @@ const CONDITIONS = new RegExp('(' + ARROW + ')((?:\\[[^[\\]]*\\]){1,2})', 'g');
    when no text can write it, as for an arrow with a condition. A \chemfig
    molecule is drawn and has no text. A dollar left inside means nothing in
    a formula and is dropped. Null when there is no formula. */
+/* Whether the braces of LaTeX close as they open, an escaped one aside. */
+function balanced(tex) {
+  let open = 0;
+  for (let at = 0; at < tex.length; at++) {
+    if (tex[at] === '\\') at++;
+    else if (tex[at] === '{') open++;
+    else if (tex[at] === '}' && --open < 0) return false;
+  }
+  return open === 0;
+}
+
 export function chemicalFormula(source) {
   let value = String(source).trim();
   const fenced = value.match(/^\$\$([\s\S]+)\$\$$/) || value.match(/^\$([\s\S]+)\$$/)
@@ -748,9 +759,11 @@ export function chemicalFormula(source) {
      charge. */
   else if (/[_{}]|\^\(/.test(value)) code = mhchem(typeset(value));
   else code = mhchem(value);
-  if (!code || code.includes('$')) return null;
-  const tex = '$\\ce{' + code + '}$';
-  const text = plain(tex);
+  if (!code || code.includes('$') || !balanced(code)) return null;
+  /* A per cent sign or an ampersand would start a comment or a column in
+     LaTeX: it is written as itself. */
+  const tex = '$\\ce{' + code.replace(/(?<!\\)[%&]/g, '\\$&') + '}$';
+  const text = plain('$\\ce{' + code.replace(/\\([%&])/g, '$1') + '}$');
   if (!text.trim()) return null;
   /* Text writes a bracket, as in [Cu(NH₃)₄]²⁺, but not a condition over
      an arrow, a sign before a bracket, as the bond in (OH-), nor a group
