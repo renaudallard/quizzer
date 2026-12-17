@@ -576,7 +576,7 @@ the space between them aside, as in TeX: `$\frac{\Delta x}{\Delta t}$` reads
 another index, as in `\sqrt[3]{x}`, reads `x^(1/3)`. Exponents and indices
 read as above, `$u_{n+1}$` as `uₙ₊₁`, and the commands as the signs they stand
 for, `\alpha` as `α`, `\leq` as `≤`, `\longrightarrow` as `→`, `\mathbb{R}` as
-`ℝ`, `^\circ` as `°` and a charge `^\oplus` as `⊕`, and an arrow with its
+`ℝ`, `^\circ` as `°`, a charge `^\oplus` as `⊕`, `^{\prime}` as `′`, and an arrow with its
 condition as in `\ce`, `\xrightarrow{\Delta}` as `→[Δ]`. In `\ce{}` the digits
 after an element or a bracket are its index and a final sign is the charge,
 as mhchem draws them:

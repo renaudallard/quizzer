@@ -237,6 +237,8 @@ async function run() {
       && text.grade('A*', 'A*').verdict === 'correct', 'étoile pour un point de produit dans un texte');
     assert(text.grade('x^2/2', '$\\frac{x^2}{2}$').verdict === 'correct' && text.grade('[A]/[B]', '$\\frac{[A]}{[B]}$').verdict === 'correct'
       && text.grade('(x+1)/2', '$\\frac{x+1}{2}$').verdict === 'correct' && text.grade('x+1/2', '$\\frac{x+1}{2}$').verdict === 'wrong', 'crochets d’une fraction');
+    assert(text.plain('$f^{\\prime}(x)$') === 'f′(x)' && text.grade("f'(x)", '$f^{\\prime}(x)$').verdict === 'correct'
+      && text.grade("f''(x)", '$f^{\\prime\\prime}(x)$').verdict === 'correct', 'prime en exposant');
     assert(text.grade('Δx/Δt', '$\\frac{\\Delta x}{\\Delta t}$').verdict === 'correct' && text.plain('$\\lambda = c$') === 'λ = c'
       && text.plain('$a \\times b$') === 'a × b' && text.plain('$\\sin x$') === 'sin x', 'lettre d’une commande suivie d’une lettre');
     assert(text.grade('x^(-1)', 'x-1').verdict === 'wrong' && text.grade('10^3', '10⁻³').verdict === 'wrong', 'signe en tête gardé');

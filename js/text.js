@@ -523,9 +523,10 @@ function latex(tex, depth = 0) {
       at++;
       const part = argument();
       /* Unicode raises no circle: a degree and a circled charge stand
-         as they are, ^\circ as ° and N^\oplus as N⊕. */
+         as they are, ^\circ as ° and N^\oplus as N⊕, and so do primes,
+         which sit raised already, f^{\prime} as f′. */
       if (char === '^' && part === '∘') out += '°';
-      else if (char === '^' && (part === '⊕' || part === '⊖')) out += part;
+      else if (char === '^' && (part === '⊕' || part === '⊖' || /^′+$/.test(part))) out += part;
       else out += char + '(' + part + ')';
     } else {
       out += char === '~' || char === '&' ? ' ' : char === '}' ? '' : char;
