@@ -592,7 +592,8 @@ as mhchem draws them:
 `Cu²⁺(aq)`, and so does `$\ce{Cu^{2+}_{(aq)}}$`, its state lowered. So may
 a slash, a comma, a semicolon, a bar or a closing bracket, as mhchem draws them:
 `$\ce{Cu^2+/Cu}$` reads `Cu²⁺/Cu` and `$\ce{[H+]}$`
-`[H⁺]`, but a minus before a round bracket is a bond, as in `$\ce{(OH-)}$`.
+`[H⁺]`, but a minus before a round bracket is a bond, as in `$\ce{(OH-)}$`,
+and a sign after a number alone stays on the line, as in `$\ce{Fe(2+)}$`.
 A plus before a letter is a charge too, as mhchem draws it: `$\ce{Na+Cl-}$`
 reads `Na⁺Cl⁻`, so a reaction needs its spaces, as in `$\ce{2H2 + O2}$`.
 A minus that no caret raises is a bond before the point of a hydrate, so
