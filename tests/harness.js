@@ -527,7 +527,8 @@ async function run() {
       ['^{234}_{90}Th + ^4_2\\alpha', '²³⁴₉₀Th + ⁴₂α'], ['x=0.5', 'x=0.5'], ['[H+]=0.1', '[H⁺]=0.1'], ['(NH4)2.5H2O', '(NH₄)₂·5H₂O'], ['x^n-1', 'xⁿ-1'], ['A^2n', 'A²n'], ['M^n+', 'Mⁿ⁺'], ['{}^{14}C', '¹⁴C'], ['A\\bond{=}B', 'A=B'], ['C_nH_{2n+2}', 'CₙH₂ₙ₊₂'], ['A\\bond{#}B', 'A≡B'], ['{(NH4)2}SO4', '(NH4)2SO₄'], ['{Fe}^{3+}', 'Fe³⁺'], ['Zn|Zn^2+||Cu^2+|Cu', 'Zn|Zn²⁺||Cu²⁺|Cu'], ['\\mu-Cl', 'μ-Cl'], ['e^- + \\nu_e', 'e⁻ + νₑ'], ['A <=>>[T] B', 'A ⇌[T] B'], ['A ->[H2O][\\Delta T] B', 'A →[H₂O][ΔT] B'], ['(0.5 O2)', '(0.5 O₂)'], ['CO2 ^, O2 ^', 'CO₂ ↑, O₂ ↑'], ['AgCl v, BaSO4 v', 'AgCl ↓, BaSO₄ ↓'], ['CaSO4.0.5H2O', 'CaSO₄·0.5H₂O'], ['12.34.56', '12.34·56'], ['CuSO4*5H2O', 'CuSO₄·5H₂O'],
       ['Cu^{2+}_{(aq)}', 'Cu²⁺(aq)'], ['H2O_{(l)}', 'H₂O(l)'], ['Fe_{(s)} + Cu^2+_(aq)', 'Fe(s) + Cu²⁺(aq)'],
       ['^14_6C', '¹⁴₆C'], ['_6^14C', '¹⁴₆C'], ['^14C^2+', '¹⁴C²⁺'], ['^0_-1e', '⁰₋₁e'], ['2^1H', '2¹H'],
-      ['CuSO_4.5H2O', 'CuSO₄·5H₂O'], ['CaSO_4.0.5H2O', 'CaSO₄·0.5H₂O'], ['X_2-*5H2O', 'X₂−·5H₂O'], ['X_{2}-.5H2O', 'X₂−.5H₂O']]) {
+      ['CuSO_4.5H2O', 'CuSO₄·5H₂O'], ['CaSO_4.0.5H2O', 'CaSO₄·0.5H₂O'], ['X_2-*5H2O', 'X₂−·5H₂O'], ['X_{2}-.5H2O', 'X₂−.5H₂O'],
+      ['A<-B', 'A←B'], ['Na+->Na', 'Na⁺→Na'], ['Cu^2+<-Cu', 'Cu²⁺←Cu'], ['Cl-->Cl', 'Cl−→Cl'], ['A->[H2O]B', 'A→[H₂O]B']]) {
       assert(text.plain('$\\ce{' + source + '}$') === line, source + ' lu ' + text.plain('$\\ce{' + source + '}$'));
     }
     assert(text.grade('Cu^2+/Cu', '$\\ce{Cu^2+/Cu}$').verdict === 'correct', 'charge avant une barre oblique');

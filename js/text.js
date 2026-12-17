@@ -662,9 +662,15 @@ function chemistry(source) {
       return LITERAL;
     })
     .trim().split(/\s+/)
+    /* An arrow glued to its formulas parts them as a space does, as in
+       A<-B or Na+->Na, which mhchem draws A←B and Na⁺→Na, a minus that
+       no caret raises before it being a bond, as in Cl-->Cl. */
     .map((part) => (Object.hasOwn(CHEMISTRY_SIGNS, part) ? CHEMISTRY_SIGNS[part]
-      : part.split(/([/,;|])/).map((piece, i) => (i % 2 ? piece
-        : piece === '^' || piece === 'v' ? CHEMISTRY_SIGNS[piece] : compound(piece))).join('')))
+      : part.split(/([/,;|]|<-->|<->|<=>>|<<=>|<=>|->|<-)/).map((piece, i, pieces) => {
+        if (i % 2) return CHEMISTRY_SIGNS[piece] ?? piece;
+        if (piece === '^' || piece === 'v') return CHEMISTRY_SIGNS[piece];
+        return Object.hasOwn(CHEMISTRY_SIGNS, pieces[i + 1] ?? '') && BOND_MINUS.test(piece) ? compound(piece.slice(0, -1)) + '−' : compound(piece);
+      }).join('')))
     .join(' ')
     /* A group may hold a condition, which goes back once the group has. */
     .replaceAll(LITERAL, () => literal[nextLiteral++])

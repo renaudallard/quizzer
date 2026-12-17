@@ -603,6 +603,9 @@ a slash, a comma, a semicolon, a bar or a closing bracket, as mhchem draws them:
 and a sign after a number alone stays on the line, as in `$\ce{Fe(2+)}$`.
 A plus before a letter is a charge too, as mhchem draws it: `$\ce{Na+Cl-}$`
 reads `Na⁺Cl⁻`, so a reaction needs its spaces, as in `$\ce{2H2 + O2}$`.
+An arrow needs none: `$\ce{Na+->Na}$` reads `Na⁺→Na` and `$\ce{A<-B}$` reads
+`A←B`, though a minus that no caret raises is a bond before it, as in
+`$\ce{Cl-->Cl}$`, which reads `Cl−→Cl`.
 A minus that no caret raises is a bond before the point of a hydrate, so
 `$\ce{NO3-*5H2O}$` reads `NO₃−·5H₂O`, and before a point and a number the
 point stays one, as `$\ce{X^2-.5H2O}$` reads `X²⁻.5H₂O`, as mhchem draws them.
