@@ -138,8 +138,8 @@ const STATE = '\\((?:aq|s|l|g)\\)';
 const NOT_ARROW = '(?!>|(?<=\\s[\\-−])\\s+>)';
 const CHARGE = '(?:\\+|[\\-−]' + NOT_ARROW + ')(?=\\s*(?:$|[+\\-−=<>→⇌⇄⇋⇔↔]|\\(\\s*a\\s*q\\s*\\)))';
 /* The digits of a charge may sit in brackets, as in Mg^{2}+, and a
-   letter may stand for them, as in M^n+. */
-const EXPONENT_CHARGE = new RegExp('\\^\\s*(?:\\(\\s*((?:\\d\\s*)+)\\)\\s*|((?:\\d\\s*)*|\\p{L}\\s*))(' + CHARGE + ')', 'gu');
+   letter may stand for them, as in M^n+ or M^{n}+. */
+const EXPONENT_CHARGE = new RegExp('\\^\\s*(?:\\(\\s*((?:\\d\\s*)+|\\p{L}\\s*)\\)\\s*|((?:\\d\\s*)*|\\p{L}\\s*))(' + CHARGE + ')', 'gu');
 const BARE_CHARGE = new RegExp('([\\p{L}\\d)\\]])\\s*(' + CHARGE + ')', 'gu');
 
 /* A run of superscripts or subscripts as it is typed after its caret or
@@ -156,7 +156,7 @@ function script(mark, plain) {
    alike, as do NH₄+(l) and NH4+(l). Its digits may sit in brackets, as
    in Mg^{2}+(s). Each space sits in a group that needs a digit or a sign
    after it, so that a long run of them is not tried in many ways. */
-const SOLID_CHARGE = /((?:\p{L}|[)\]])(?:\s*(?:_\s*)?\d)*)\s*(?:\^\s*(?:\(\s*((?:\d\s*)+)\)\s*([+-])|((?:\d\s*)*[+-]))|([+-]))(?=\s*\(\s*[slg]\s*\))/gu;
+const SOLID_CHARGE = /((?:\p{L}|[)\]])(?:\s*(?:_\s*)?\d)*)\s*(?:\^\s*(?:\(\s*((?:\d\s*)+|\p{L}\s*)\)\s*([+-])|((?:\d\s*)*[+-]|\p{L}\s*[+-]))|([+-]))(?=\s*\(\s*[slg]\s*\))/gu;
 
 /* A formula is compared as written, apart from case, spaces, a decimal
    comma and the signs spelled as they are typed. Brackets around a single

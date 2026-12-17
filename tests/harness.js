@@ -418,6 +418,8 @@ async function run() {
     assert(text.plain('$\\ce{NO3-*5H2O}$') === 'NO₃−·5H₂O' && text.plain('$\\ce{CuSO4^2-.5H2O}$') === 'CuSO₄²⁻.5H₂O'
       && text.plain('$\\ce{N3^-.nH2O}$') === 'N₃⁻·nH₂O' && text.plain('$\\ce{CuSO4.5H2O}$') === 'CuSO₄·5H₂O', 'moins avant le point d’un hydrate');
     assert(text.plain('$\\ce{{A ->[\\Delta] B}}$') === 'A →[Δ] B' && text.plain('$\\ce{{->[\\Delta]} C ->[\\text{hv}] D}$') === '→[Δ] C →[hv] D', 'condition dans un groupe de \\ce');
+    assert(text.grade('M^n+(s)', text.typeset('M^n+(s)', true)).verdict === 'correct' && text.grade('M^n+(s)', '$\\ce{M^{n+}(s)}$').verdict === 'correct'
+      && text.grade('M^{n}+', 'Mⁿ⁺').verdict === 'correct' && text.grade('x^n-1', 'xⁿ⁻¹').verdict === 'wrong', 'charge en lettre avant un état');
     assert(text.grade('Na+ 2Cl^- (gaz)', 'Na⁺ 2Cl⁻ (gaz)').verdict === 'correct' && text.grade('Na 2Cl (gaz)', 'Na⁺ 2Cl⁻ (gaz)').verdict === 'wrong', 'charges mêlées avant une précision');
     assert(text.grade('10^2 3x', '10² 3x').verdict === 'correct' && text.grade('3*10^2 5h', '3·10² 5h').verdict === 'correct'
       && text.grade('¹⁴6C', '¹⁴₆C').verdict === 'correct', 'puissance avant un nombre, pas un nucléide');
