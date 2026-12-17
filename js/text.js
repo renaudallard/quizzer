@@ -692,6 +692,10 @@ function molecule(part) {
     charge = bare[0];
     body = body.slice(0, -1);
   }
+  /* A raised group inside the formula is raised where Unicode can, as the
+     charge is, and set in brackets after its caret where it cannot, as
+     the oxidation state in Fe^{III}Cl3. */
+  body = body.replace(/\^\{([^{}]*)\}/g, (found, inner) => raise('^', inner) || '^(' + inner + ')');
   /* A letter after an underscore is an index too, as n in C_nH_{2n+2}. */
   body = body.replace(/(?<=[\p{L})\]])\d+/gu, (digits) => raise('_', digits))
     .replace(/_(\p{L})/gu, (found, letter) => raise('_', letter) || found).replace(/#/g, '≡');
