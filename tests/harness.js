@@ -205,6 +205,8 @@ async function run() {
       && text.grade('chaud <=> froid', 'chaud ⇔ froid').verdict === 'correct' && text.grade('A -> B', 'A ← B').verdict === 'wrong'
       && text.grade('<', '←').verdict === 'wrong' && text.grade('cheval < chevaux', 'cheval ← chevaux').verdict !== 'correct', 'flèche vers la gauche');
     assert(text.grade('H₂O', 'H2O').verdict === 'correct' && text.grade('H₃O', 'H2O').verdict === 'wrong', 'indice tapé pour une carte en ASCII');
+    assert(text.grade('xe^x', 'xeˣ').verdict === 'correct' && text.grade('Ce^(kt)', 'Ceᵏᵗ').verdict === 'correct'
+      && text.grade('XIX^e siècle', 'XIXᵉ siècle').verdict === 'correct' && text.grade('xe^x', text.typeset('xe^x')).verdict === 'correct', 'exposant d’une lettre après une lettre');
     assert(text.grade('V_max', 'V_{max}').verdict === 'correct' && text.grade('V_{max}', 'V_max').verdict === 'correct'
       && text.grade('E_cin', 'E_{cin}').verdict === 'correct' && text.grade('K_sp', 'Kₛₚ').verdict === 'correct', 'indice d’un texte avec ou sans accolades');
     assert(text.grade('K_{sp}', 'Kₛₚ').verdict === 'correct' && text.grade('Ksp', 'Kₛₚ').verdict === 'correct' && text.grade('Ksq', 'Kₛₚ').verdict === 'wrong', 'lettres abaissées tapées');
