@@ -708,8 +708,9 @@ function molecule(part) {
 }
 
 /* A formula already written with its signs, as mhchem writes it in \ce{}:
-   H₂SO₄ is H2SO4, SO₄²⁻ is SO4^{2-} and → is ->. */
-const CE_SIGNS = { '→': ' -> ', '←': ' <- ', '↔': ' <-> ', '⇄': ' <--> ', '⇌': ' <=> ', '⇋': ' <<=> ', '≡': '#', '↑': ' ^ ', '↓': ' v ', '·': '.', '−': '-' };
+   H₂SO₄ is H2SO4, SO₄²⁻ is SO4^{2-} and → is ->. The point of a hydrate
+   is a star, which mhchem never takes for a decimal point. */
+const CE_SIGNS = { '→': ' -> ', '←': ' <- ', '↔': ' <-> ', '⇄': ' <--> ', '⇌': ' <=> ', '⇋': ' <<=> ', '≡': '#', '↑': ' ^ ', '↓': ' v ', '·': '*', '−': '-' };
 
 function mhchem(text) {
   return text
