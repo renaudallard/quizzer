@@ -255,7 +255,7 @@ function quantity(source, chemText, depth) {
     .replace(/^\s*(<=|>=|<<|>>)/, (found, sign) => COMPARATORS[sign] + ' ')
     .replace(/\+-|-\+/g, (found) => ' ' + (found === '+-' ? '±' : '∓') + ' ')
     .replace(/(\d)\s*x\s*(?=\d)/g, '$1 × ')
-    .replace(/^(\s*[-+−]?)\s*[eEdD]\+?(-?\d+)/, '$110^$2')
+    .replace(/^\s*(?:([-+−])\s*)?[eEdD]\+?(-?\d+)/, (found, sign, power) => (sign ?? '') + '10^' + power)
     .replace(/([\d)])\s*[eEdD]\+?(-?\d+)/g, (found, digit, power) => digit + '×10^' + power);
   /* An uncertainty after a sign goes in brackets with its value before
      the exponent, as siunitx prints it: 1.5 \pm 0.2 e3 is (1.5 ± 0.2)×10³. */

@@ -486,6 +486,9 @@ async function run() {
       const spaced = performance.now();
       read('\\num{1^' + ' '.repeat(40000) + 'x} \\si{\\metre^' + ' '.repeat(40000) + 'x}');
       assert(performance.now() - spaced < 2000, 'des espaces après un chapeau lus en ' + Math.round(performance.now() - spaced) + ' ms');
+      const blank = performance.now();
+      read('a \\num{' + ' '.repeat(40000) + '}');
+      assert(performance.now() - blank < 2000 && read('\\num{ -e3}') === '-10³', 'des espaces avant un nombre lus en ' + Math.round(performance.now() - blank) + ' ms');
       assert(read('x%\n\ny') === 'x\ny' && read('x%\n  \n y') === 'x\ny' && read('hydro%\n  gen') === 'hydrogen'
         && read('x\n% c\n\ny') === 'x\ny' && read('x\n% c\ny') === 'x y', 'commentaire avant une ligne vide');
     }
