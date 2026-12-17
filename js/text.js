@@ -969,6 +969,9 @@ function listItems(text) {
 const WORDS = /^[\p{L}\s'’,-]*$/u;
 const WORD = /\p{L}{3}/u;
 const FUNCTION_ALONE = new RegExp('^(?:' + FUNCTIONS + ')$', 'i');
+/* An operator name before its bracket is no word either, so det (A+B)
+   holds no precision, while 50 km/h (max) does. */
+const OPERATOR_ALONE = /^(?:det|var|cov|max|min|arg|lim|sup|inf|pgcd|ppcm|gcd|lcm|card|deg|ker|dim|rang|rank|sgn)$/i;
 
 /* A formula with a precision in brackets at its end, after a space, may
    be given without it, as any answer may: H₂O for H₂O (eau), acide
@@ -982,6 +985,7 @@ function withoutPrecision(whole) {
   const rest = whole.slice(0, open).trim();
   if (!rest || inner.includes(')')) return null;
   const words = (part) => WORDS.test(part) && WORD.test(part) && !FUNCTION_ALONE.test(part.trim());
+  if (OPERATOR_ALONE.test(rest)) return null;
   return words(inner) || (words(rest) && isMath(inner)) ? rest : null;
 }
 
