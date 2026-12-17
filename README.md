@@ -336,13 +336,15 @@ around it by a space.
 cards with their indices and charges once a field is left, as mhchem would
 draw them: `H2SO4` becomes `H₂SO₄`, `(NH4)2SO4` becomes `(NH₄)₂SO₄`,
 `CuSO4.5H2O` becomes `CuSO₄·5H₂O`, `CuSO4.nH2O` becomes `CuSO₄·nH₂O`,
-`NH3.H2O` becomes `NH₃·H₂O`, `CuSO4*5H2O` becomes `CuSO₄·5H₂O` too and
+`NH3.H2O` becomes `NH₃·H₂O`, `CuSO4*5H2O` becomes `CuSO₄·5H₂O` too,
+`CuSO4(s).5H2O` becomes `CuSO₄(s)·5H₂O`, `N3^-.nH2O` becomes `N₃⁻·nH₂O`,
+`Fe^{3}+` becomes `Fe³⁺`, `HC#CH` becomes `HC≡CH`, `2e-` becomes `2e⁻` and
 `Na+ + Cl-` becomes `Na⁺ + Cl⁻`. As in
 `\ce{}`, the digits after an element are its index, so `Mg2+` gives `Mg₂⁺`
 and the magnesium ion is written `Mg^2+`. Every word made of capitals,
 each with at most one small letter after it, brackets and digits, that
-holds a digit after a letter or a bracket or ends on a charge changes this
-way, `B12` included, which is why the setting belongs to a set and is off
+holds a digit after a letter or a bracket, a charge or a triple bond `#`
+changes this way, and so does the electron `e-`, `B12` included, which is why the setting belongs to a set and is off
 by default. A card that then holds an index or a charge is graded as one
 formula, words included, so a word beside it can no longer be left out,
 unless it is a precision in brackets at the end, as described under

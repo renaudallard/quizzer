@@ -254,17 +254,24 @@ function notation(text) {
    point between digits joining a hydrate, which may start with a decimal
    number as in CaSO4.0.5H2O or CaSO4.0,5H2O, or with a letter as in
    CuSO4.nH2O, a point also joining a part that holds an index, as in
-   NH3.H2O, a star as well as a point, as in CuSO4*5H2O, a charge at the
-   end. */
-const CHEMICAL_PART = '\\d*(?:[A-Z][a-z]?|[()[\\]])(?:[A-Z][a-z]?|[()[\\]]|\\d)*';
-const CHEMICAL_WORD = new RegExp('(?<![\\p{L}\\d_^\\\\])' + CHEMICAL_PART + '(?:(?:[.*](?=\\d|[a-z][A-Z]|[([]*[A-Z][a-z]?(?:[A-Z][a-z]?|[()[\\]])*\\d)|·)(?:\\d+[.,]|[a-z](?=[A-Z]))?' + CHEMICAL_PART + ')*'
-  + '(?:\\^\\d*[+\\-−]|[+\\-−](?=$|[\\s,;:.!?…)\\]*/»”"\'’]|' + STATE + '))?(?![\\p{L}\\d])', 'gu');
+   NH3.H2O, a star as well as a point, as in CuSO4*5H2O, or a half, as in
+   CaSO4.1/2H2O, a charge or a state before the point too, as in
+   CuSO4(s).5H2O or N3^-.nH2O, a triple bond between elements, as in
+   HC#CH, a charge at the end, its digits in braces or not, as in Fe^{3}+,
+   and the electron, e-. A word that a lowered or raised sign follows is
+   written already, and so is the bond − before a point. */
+const CHEMICAL_PART = '\\d*(?:[A-Z][a-z]?|[()[\\]])(?:[A-Z][a-z]?|[()[\\]]|\\d|#(?=[A-Z]))*';
+const CHEMICAL_CHARGE = '\\^(?:\\d*|\\{\\d+\\})[+\\-−]';
+const WORD_END = '(?=$|[\\s,;:.!?…)\\]*/»”"\'’])';
+const CHEMICAL_WORD = new RegExp('(?<![\\p{L}\\d_^\\\\])(?:\\d*e[\\-−]' + WORD_END + '|' + CHEMICAL_PART
+  + '(?:(?:' + CHEMICAL_CHARGE + '|[+-])?(?:' + STATE + ')?(?:[.*](?=\\d|[a-z][A-Z]|[([]*[A-Z][a-z]?(?:[A-Z][a-z]?|[()[\\]])*\\d)|·)(?:\\d+[.,/]|[a-z](?=[A-Z]))?' + CHEMICAL_PART + ')*'
+  + '(?:' + CHEMICAL_CHARGE + '|[+\\-−](?=$|[\\s,;:.!?…)\\]*/»”"\'’]|' + STATE + '))?(?:' + STATE + ')?)(?![\\p{L}\\d₀-₉⁰¹²³⁴-⁹⁺⁻])', 'gu');
 
 /* Its indices and its charge written as mhchem draws them, digits after
    an element or a bracket going down: a word with neither stays as it is. */
 function chemicalWords(text) {
-  return text.replace(CHEMICAL_WORD, (word) => (/[\p{L})\]]\d|[+\-−]$/u.test(word)
-    ? chemistry(word.replace(/·/g, '.').replace(/−/g, '-')) : word));
+  return text.replace(CHEMICAL_WORD, (word) => (/[\p{L})\]]\d|[+\-−#]/u.test(word)
+    ? chemistry(word.replace(/·/g, '*').replace(/−/g, '-')) : word));
 }
 
 /* LaTeX is left as it was written. In a chemistry set, chemical formulas
@@ -1043,7 +1050,7 @@ const LOOSE_CHARGE = new RegExp(RAISED_LOOSE.source, 'iu');
 function asTyped(text) {
   const charges = (value) => value.replace(RAISED_LOOSE, (found, base, digits, sign) => base
     + (digits ? '^' + [...digits].map((char) => SUPERSCRIPTS[char]).join('') : '') + (sign === '⁺' ? '+' : '-'));
-  const points = (value) => value.replace(/([\p{L}\d₀-₉)\]])\s*[·*]\s*(?=(?:\d+(?:[.,/]\d+)?\s*|\p{Ll})\p{Lu})/gu, '$1.');
+  const points = (value) => value.replace(/([\p{L}\d₀-₉)\]⁺⁻−+-])\s*[·*]\s*(?=(?:\d+(?:[.,/]\d+)?\s*|\p{Ll})?\p{Lu})/gu, '$1.');
   /* Either may have been typed as written, or both. */
   return [charges(text), points(text), points(charges(text))];
 }
