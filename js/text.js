@@ -1095,9 +1095,12 @@ function compare(typed, expected, options) {
   /* A formula is right or wrong: one sign more or less is another one. */
   if (isMath(expected)) {
     /* The typed answer is read both ways too, so that a charge typed and
-       one written can sit side by side, as in Na+, K⁺ et Cl-. */
+       one written can sit side by side, as in Na+, K⁺ et Cl-, and in
+       capitals as well, which the points of a hydrate look for: case
+       counts for none of them. */
     const forms = (text) => [text, ...asTyped(text)];
-    const keys = new Set(forms(typed).map(formula));
+    const typedForms = [...forms(typed), ...asTyped(typed.toUpperCase())];
+    const keys = new Set(typedForms.map(formula));
     if (forms(expected).some((form) => keys.has(formula(form)))) return { verdict: 'correct', accent: false };
     /* Where the card raises a charge among words, as in Na⁺ et Cl⁻, a
        charge may be typed with its caret or without it, one way here and
@@ -1111,7 +1114,7 @@ function compare(typed, expected, options) {
        as in acide ethanoique CH3COOH. */
     if (!/\p{L}{2}/u.test(expected)) return WRONG;
     const bare = (text) => formula(text.normalize('NFD').replace(DIACRITICS, '').normalize('NFC'));
-    const bareKeys = new Set(forms(typed).map(bare));
+    const bareKeys = new Set(typedForms.map(bare));
     if (forms(expected).some((form) => bareKeys.has(bare(form)))) return { verdict: accents ? 'correct' : 'almost', accent: true };
     return WRONG;
   }
