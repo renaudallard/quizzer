@@ -218,8 +218,9 @@ function formula(text) {
        name too, as in ln .5 or √.5. */
     .replace(FORMULA_POINT, '$10.')
     /* The brackets go before the stars, so that a^(2)*3 keeps its star
-       as a^2*3 does. */
-    .replace(/([\^_])\(([+-]?[\p{L}\d]+|[+-])\)/gu, '$1$2');
+       as a^2*3 does. An index typed inside, as in e^(-k_1 t), reads as
+       one lowered, as in e^(-k₁t). */
+    .replace(/([\^_])\(([+-]?(?:[\p{L}\d]|_(?=\d))+|[+-])\)/gu, '$1$2');
   return out.replace(/\*/g, (star, at) => (/\d/.test(out[at - 1] || '') && /\d/.test(out[at + 1] || '') ? star : ''))
     /* And so is a nuclide typed, ^14_6C as _6^14C. */
     .replace(/(?<![\p{L})\]])\^(\d+)_(-?\d+)(?=\p{L})/gu, '_$2^$1')
