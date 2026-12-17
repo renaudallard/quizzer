@@ -205,6 +205,8 @@ async function run() {
       && text.grade('chaud <=> froid', 'chaud ⇔ froid').verdict === 'correct' && text.grade('A -> B', 'A ← B').verdict === 'wrong'
       && text.grade('<', '←').verdict === 'wrong' && text.grade('cheval < chevaux', 'cheval ← chevaux').verdict !== 'correct', 'flèche vers la gauche');
     assert(text.grade('H₂O', 'H2O').verdict === 'correct' && text.grade('H₃O', 'H2O').verdict === 'wrong', 'indice tapé pour une carte en ASCII');
+    assert(text.grade('N⋅m', 'N·m').verdict === 'correct' && text.grade('CuSO₄⋅5H₂O', 'CuSO₄·5H₂O').verdict === 'correct'
+      && text.grade('N∙m', 'N·m').verdict === 'correct', 'opérateur point et puce');
     assert(text.grade('det', 'det (A+B)').verdict === 'wrong' && text.grade('max', 'max (a+b, c)').verdict === 'wrong'
       && text.grade('50 km/h', '50 km/h (max)').verdict === 'correct', 'nom d’opérateur avant ses parenthèses');
     assert(text.grade('xe^x', 'xeˣ').verdict === 'correct' && text.grade('Ce^(kt)', 'Ceᵏᵗ').verdict === 'correct'

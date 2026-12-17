@@ -35,13 +35,14 @@ const STARTING_POINT = /(?<=[([{«"“‘']\s*)([-–−+]?)([.,])(?=\d)/g;
    index and the caret of an exponent may be left out, so V_max is
    V_{max} and xe^x is xeˣ. A lowered digit is a digit, so H₂O is right
    for a card that writes H2O. A minus before a number stays one, as in
-   x<-1. A star beside a letter is the point of a product, N*m for N·m,
-   and between two digits the times sign, as that point is, so that 2*3
-   is 2·3 but not 2,3. */
+   x<-1. The dot operator ⋅, which KaTeX draws, and the bullet ∙ are the
+   middle dot ·. A star beside a letter is the point of a product, N*m
+   for N·m, and between two digits the times sign, as that dot is, so
+   that 2*3 is 2·3 but not 2,3. */
 export function normalize(text, stripAccents = true) {
   let out = String(text).normalize('NFC').toLowerCase().trim();
   out = out.replace(/\p{Lm}/gu, (char) => char.normalize('NFKC')).replace(/[↑↓]/g, (char) => SPELLED[char]).replace(/µ/g, 'μ')
-    .replace(/[₀-₉]/g, (digit) => SUBSCRIPTS[digit])
+    .replace(/[₀-₉]/g, (digit) => SUBSCRIPTS[digit]).replace(/[⋅∙]/g, '·')
     .replace(TYPED_SIGN, (found) => TYPED[found]).replace(/<-(?!\s*[\d.,])/g, '←').replace(/⇔/g, '⇌').replace(/[_^](?=[{(\p{L}\d])/gu, '');
   out = out.replace(/[œæß]/g, (char) => LIGATURES[char]);
   if (stripAccents) out = out.normalize('NFD').replace(DIACRITICS, '').replace(/[øłđı]/g, (char) => STROKES[char]);
@@ -114,7 +115,7 @@ const run = (table) => new RegExp('[' + Object.keys(table).join('') + ']+', 'g')
 const SUPERSCRIPT_RUN = run(SUPERSCRIPTS);
 const SUBSCRIPT_RUN = run(SUBSCRIPTS);
 const SPELLED = {
-  '×': '*', '·': '*', '÷': '/', '⁄': '/', '−': '-', '–': '-', '≤': '<=', '≥': '>=', '≠': '!=', '√': 'sqrt', '′': "'", '’': "'", 'ʼ': "'",
+  '×': '*', '·': '*', '⋅': '*', '∙': '*', '÷': '/', '⁄': '/', '−': '-', '–': '-', '≤': '<=', '≥': '>=', '≠': '!=', '√': 'sqrt', '′': "'", '’': "'", 'ʼ': "'",
   '±': '+-', '≈': '~=', '→': '->', '←': '<-', '⇒': '=>', '⇌': '<=>', '⇔': '<=>', '↔': '<->', '⇄': '<-->', '⇋': '<<=>', '≡': '#',
   '↑': '^', '↓': 'v',
   '∞': 'inf', '∫': 'int', '∑': 'sum', '∏': 'prod', '∂': 'partial', '∇': 'nabla', '⊕': 'oplus', '⊖': 'ominus', '∈': 'in', 'ℕ': 'n', 'ℤ': 'z', 'ℚ': 'q', 'ℝ': 'r', 'ℂ': 'c',
@@ -1109,7 +1110,7 @@ const LOOSE_CHARGE = new RegExp(RAISED_LOOSE.source, 'iu');
 function asTyped(text) {
   const charges = (value) => value.replace(RAISED_LOOSE, (found, base, digits, sign) => base
     + (digits ? '^' + [...digits].map((char) => SUPERSCRIPTS[char]).join('') : '') + (sign === '⁺' ? '+' : '-'));
-  const points = (value) => value.replace(/([\p{L}\d₀-₉)\]⁺⁻−+-])\s*[·*]\s*(?=(?:\d+(?:[.,/]\d+)?\s*|\p{Ll})?\p{Lu})/gu, '$1.');
+  const points = (value) => value.replace(/([\p{L}\d₀-₉)\]⁺⁻−+-])\s*[·⋅∙*]\s*(?=(?:\d+(?:[.,/]\d+)?\s*|\p{Ll})?\p{Lu})/gu, '$1.');
   /* Either may have been typed as written, or both. */
   return [charges(text), points(text), points(charges(text))];
 }
