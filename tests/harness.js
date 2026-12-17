@@ -203,7 +203,8 @@ async function run() {
     }
     assert(text.grade('A <- B', '$\\ce{A <- B}$').verdict === 'correct' && text.grade('A <-[T] B', '$\\ce{A <-[T] B}$').verdict === 'correct'
       && text.grade('chaud <=> froid', 'chaud ⇔ froid').verdict === 'correct' && text.grade('A -> B', 'A ← B').verdict === 'wrong'
-      && text.grade('<', '←').verdict === 'wrong' && text.grade('cheval < chevaux', 'cheval ← chevaux').verdict !== 'correct', 'flèche vers la gauche');
+      && text.grade('<', '←').verdict === 'wrong' && text.grade('cheval < chevaux', 'cheval ← chevaux').verdict !== 'correct'
+      && text.grade('compteur <- 0', 'compteur ← 0').verdict === 'correct' && text.grade('x<-1', 'x < -1').verdict === 'correct', 'flèche vers la gauche');
     assert(text.grade('H₂O', 'H2O').verdict === 'correct' && text.grade('H₃O', 'H2O').verdict === 'wrong', 'indice tapé pour une carte en ASCII');
     assert(text.grade('lʼeau', "l'eau").verdict === 'correct' && text.grade('aujourdʼhui', "aujourd'hui").verdict === 'correct', 'apostrophe lettre modificative');
     assert(text.grade('a', '$a \\cdot (b-c)$').verdict === 'wrong' && text.grade('kx', '$-k \\cdot x$').verdict === 'wrong'
