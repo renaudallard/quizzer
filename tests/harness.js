@@ -218,6 +218,8 @@ async function run() {
       && text.plain('$\\pu{10 \\Omega}$') === '10 Ω' && text.grade('25 °C', '$\\pu{25 \\degree C}$').verdict === 'correct', 'commandes dans \\pu');
     assert(text.plain('$\\pu{1.2x10^3 kJ}$') === '1.2×10³ kJ' && text.plain('$\\pu{3 \\times 10^8 m/s}$') === '3×10⁸ m/s'
       && text.grade('1.2×10³ kJ', '$\\pu{1.2x10^3 kJ}$').verdict === 'correct', 'puissance de dix après x dans \\pu');
+    assert(text.plain('$\\pu{1.2+-0.1 m}$') === '1.2±0.1 m' && text.plain('$\\pu{1.0e+3}$') === '1.0·10⁺³' && text.plain('$\\pu{1.2E3 kJ}$') === '1.2×10³ kJ'
+      && text.plain('$\\pu{1.2 e3 kJ}$') === '1.2 e³ kJ', 'signes et exposants de \\pu');
     assert(text.plain('$A \\longrightarrow B$') === 'A → B' && text.plain('$A \\xrightarrow{\\Delta} B$') === 'A →[Δ] B'
       && text.grade('A ->[Delta] B', '$A \\xrightarrow{\\Delta} B$').verdict === 'correct', 'flèches longues et annotées');
     assert(text.grade('Zn ->', 'Zn →').verdict === 'correct' && text.grade('cause => effet', 'cause ⇒ effet').verdict === 'correct'

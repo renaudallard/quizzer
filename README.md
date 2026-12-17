@@ -599,7 +599,8 @@ for which `^14_6C`, `_6^14C` and `₆¹⁴C` are all right, whichever order the 
 writes its numbers in.
 A quantity in `\pu{}` reads as mhchem draws it, its exponent as a power of ten
 and the signed number after a unit as its power: `$\pu{1.2e3 kJ}$` reads
-`1.2·10³ kJ`, `$\pu{1.2x10^3 kJ}$` reads `1.2×10³ kJ` and
+`1.2·10³ kJ`, `$\pu{1.2x10^3 kJ}$` and `$\pu{1.2E3 kJ}$` read `1.2×10³ kJ`,
+`$\pu{1.0e+3}$` reads `1.0·10⁺³`, `$\pu{1.2+-0.1 m}$` reads `1.2±0.1 m` and
 `$\pu{8.314 J K-1 mol-1}$` reads `8.314 J K⁻¹ mol⁻¹`. A point or a star between
 units is their product: `$\pu{m.s-2}$` reads `m·s⁻²`.
 Its commands read as in LaTeX: `$\pu{1 \mu mol}$` reads `1 μmol` and

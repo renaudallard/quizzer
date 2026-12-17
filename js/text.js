@@ -506,18 +506,20 @@ function latex(tex, depth = 0) {
 }
 
 /* A quantity as mhchem writes it in \pu{}: 1.2e3 kJ is 1.2·10³ kJ,
-   1.2x10^3 kJ is 1.2×10³ kJ, and the signed number after a unit its
-   power, K-1 as K⁻¹ or m2 as m², a point or a star between units their
-   product, m.s-2 as m·s⁻². Its commands read as in LaTeX, which
-   drops the spaces after a command word, so \mu mol is μmol and
-   25 ^\circ C is 25 °C. */
+   1.2E3 kJ and 1.2x10^3 kJ are 1.2×10³ kJ, an exponent keeps its sign,
+   as in 1.0·10⁺³, +- between numbers is ±, the signed number after a
+   unit is its power, K-1 as K⁻¹ or m2 as m², and a point or a star
+   between units their product, m.s-2 as m·s⁻². Its commands read as in
+   LaTeX, which drops the spaces after a command word, so \mu mol is
+   μmol and 25 ^\circ C is 25 °C. */
 function physicalUnit(source) {
   const power = (digits) => raise('^', digits) || '^(' + digits + ')';
   return source.trim()
     .replace(/\^\s*(?:\\circ(?![a-zA-Z])\s*|\{\s*\\circ\s*\})/g, '°')
     .replace(/\\(?:[a-zA-Z]+(?:(?:\{[^{}]*\})+|\s*)|.)/g, (command) => latex(command.trim()))
-    .replace(/(\d)\s*(?:[eE]|([*x×·])\s*10\^)\{?([+-]?\d+)\}?/g,
-      (found, digit, times, exponent) => digit + (times === 'x' || times === '×' ? '×' : '·') + '10' + power(exponent.replace(/^\+/, '')))
+    .replace(/(?<=\d)\s*\+-\s*(?=[\d.])/g, '±')
+    .replace(/(\d)(?:([eE])|\s*([*x×·])\s*10\^)\{?([+-]?\d+)\}?/g,
+      (found, digit, marker, times, exponent) => digit + (marker === 'E' || times === 'x' || times === '×' ? '×' : '·') + '10' + power(exponent))
     .replace(/\^\{?(-?\d+)\}?/g, (found, digits) => power(digits))
     .replace(/(?<=\p{L})(-?\d+)(?!\d|[.,]\d)/gu, power)
     .replace(/(?<=[\p{L}⁰¹²³⁴-⁹⁻])[.*](?=\p{L})/gu, '·')
