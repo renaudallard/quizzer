@@ -1157,7 +1157,10 @@ const HYDRATE_POINT = /([\p{L}\d₀-₉)\]}⁺⁻−+-])\s*[·⋅∙*]\s*(?=(?:\
 /* After an element and its index a number and a capital follow the point
    of a double salt too, as in CuCl2.2KCl, as written: read in capitals,
    where any letter could pass for an element, this is not looked for. */
-const SALT_POINT = /(?<=\p{Lu}\p{Ll}?[\d₀-₉]*)\s*[·⋅∙*]\s*(?=\d+(?:[.,/]\d+)?\s*\p{Lu})/gu;
+/* The point comes first, so that what stands before it is only looked at
+   where there is one: looking back from every place would read a long
+   run of digits again each time. */
+const SALT_POINT = /[·⋅∙*](?<=\p{Lu}\p{Ll}?[\d₀-₉]*\s*[·⋅∙*])\s*(?=\d+(?:[.,/]\d+)?\s*\p{Lu})/gu;
 
 function asTyped(text, capitals = false) {
   const charges = (value) => value.replace(RAISED_LOOSE, (found, base, digits, sign) => base
