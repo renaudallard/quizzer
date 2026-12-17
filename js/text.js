@@ -1152,11 +1152,18 @@ const LOOSE_CHARGE = new RegExp(RAISED_LOOSE.source, 'iu');
    with its number or its letter, as 5H2O, nH2O or NH3, and not before a
    letter alone, even in capitals, so that 2*5t is not 2.5t. */
 const HYDRATE_POINT = /([\p{L}\d₀-₉)\]}⁺⁻−+-])\s*[·⋅∙*]\s*(?=(?:\d+(?:[.,/]\d+)?\s*|\p{Ll})?\p{Lu}+[\d₀-₉])/gu;
+/* After an element and its index a number and a capital follow the point
+   of a double salt too, as in CuCl2.2KCl, as written: read in capitals,
+   where any letter could pass for an element, this is not looked for. */
+const SALT_POINT = /(?<=\p{Lu}\p{Ll}?[\d₀-₉]*)\s*[·⋅∙*]\s*(?=\d+(?:[.,/]\d+)?\s*\p{Lu})/gu;
 
-function asTyped(text) {
+function asTyped(text, capitals = false) {
   const charges = (value) => value.replace(RAISED_LOOSE, (found, base, digits, sign) => base
     + (digits ? '^' + [...digits].map((char) => SUPERSCRIPTS[char]).join('') : '') + (sign === '⁺' ? '+' : '-'));
-  const points = (value) => value.replace(HYDRATE_POINT, '$1.');
+  const points = (value) => {
+    const hydrates = value.replace(HYDRATE_POINT, '$1.');
+    return capitals ? hydrates : hydrates.replace(SALT_POINT, '.');
+  };
   /* Either may have been typed as written, or both. */
   return [charges(text), points(text), points(charges(text))];
 }
@@ -1170,7 +1177,7 @@ function compare(typed, expected, options) {
        one written can sit side by side, as in Na+, K⁺ et Cl-, and both
        answers in capitals as well, which the points of a hydrate look
        for: case counts for none of them. */
-    const forms = (text) => [text, ...asTyped(text), ...asTyped(text.toUpperCase())];
+    const forms = (text) => [text, ...asTyped(text), ...asTyped(text.toUpperCase(), true)];
     const typedForms = forms(typed);
     const expectedForms = forms(expected);
     const keys = new Set(typedForms.map(formula));

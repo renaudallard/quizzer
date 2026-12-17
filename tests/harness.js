@@ -406,7 +406,7 @@ async function run() {
     }
     for (const [typed, line] of [['CuSO4(s).5H2O', 'CuSO₄(s)·5H₂O'], ['N3^-.nH2O', 'N₃⁻·nH₂O'], ['Fe^{3}+', 'Fe³⁺'], ['HC#CH', 'HC≡CH'],
       ['2e-', '2e⁻'], ['CaSO4.1/2H2O', 'CaSO₄·1/2H₂O'], ['Fe^2+.H2O', 'Fe²⁺·H₂O'], ['NO3-*5H2O', 'NO₃−·5H₂O'], ['(.5H2O)', '(.5H₂O)'],
-      ['Fe(2+)', 'Fe(2+)'], ['ion de charge (3-)', 'ion de charge (3-)'], ['(NH4+)', '(NH₄⁺)']]) {
+      ['Fe(2+)', 'Fe(2+)'], ['ion de charge (3-)', 'ion de charge (3-)'], ['(NH4+)', '(NH₄⁺)'], ['CuCl2.2KCl', 'CuCl₂·2KCl'], ['AlF3.3NaF', 'AlF₃·3NaF']]) {
       assert(text.typeset(typed, true) === line && text.grade(typed, line).verdict === 'correct', 'formule continuée dans un jeu de chimie: ' + typed);
     }
     for (const [typed, line] of [['pKa_1', 'pKa₁'], ['pH_{1}', 'pH₁'], ['ΔH_1', 'ΔH₁']]) {
