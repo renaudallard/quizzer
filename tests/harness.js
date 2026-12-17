@@ -220,6 +220,8 @@ async function run() {
       assert(text.grade(typed, expected).verdict === 'correct', 'zéro d’un nombre qui commence par son point: ' + typed);
     }
     assert(text.grade('5', '(.5)').verdict !== 'correct' && text.grade('5', 'ln .5').verdict !== 'correct', 'point gardé avant un nombre');
+    assert(text.grade('Cl⁻', 'Cl-').verdict === 'correct' && text.grade('Cl', 'Cl-').verdict === 'wrong' && text.grade('NO3', 'NO3-').verdict === 'wrong'
+      && text.grade('pré', 'pré-').verdict === 'correct' && text.grade('ment', '-ment').verdict === 'correct', 'ion seul écrit en texte');
     assert(text.typeset('H2O_{(l)}') === 'H2O(l)' && text.grade('H₂O(l)', text.typeset('H2O_{(l)}', true)).verdict === 'correct'
       && text.grade('NaCl_{(s)}', text.typeset('NaCl_{(s)}')).verdict === 'correct', 'état abaissé écrit par l’éditeur');
     assert(text.grade('1.2e3 kJ', '$$\\pu{1.2e3 kJ}$$').verdict === 'correct' && text.grade('A\\bond{=}B', '$$\\ce{A\\bond{=}B}$$').verdict === 'correct'

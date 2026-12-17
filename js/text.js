@@ -75,9 +75,13 @@ const ABBREVIATION = /(?<=[\d\p{Lu}])(?:\p{Lm}{2,}|ᵉ)(?!\p{Lm})/gu;
    slash or bracket after it would be tried again from each of its spaces. */
 const SET_APART = /(?<!\s)\s+\/\s*|\/\s+|(?<!\s)\s+\([^()]*\)/g;
 
+/* A chemical formula alone that ends on a minus, as Cl- or NO3-, is an ion,
+   its minus a charge: a word such as pré- or -ment holds none. */
+const ANION = /^\d*(?:[A-Z][a-z]?\d*|[()[\]]\d*)+[-−]$/;
+
 export function isMath(text) {
   const value = String(text).replace(ABBREVIATION, '');
-  if (MATH_SIGN.test(value)) return true;
+  if (MATH_SIGN.test(value) || ANION.test(value.trim())) return true;
   const bare = value.replace(FUNCTION_NAME, 'f');
   const chars = [...bare];
   if (chars.some((char) => LETTER_EXPONENTS.includes(char))
