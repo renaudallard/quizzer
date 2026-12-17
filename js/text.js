@@ -1112,10 +1112,15 @@ const RAISED_LOOSE = new RegExp('((?:\\p{L}|[)\\]])[\\d₀-₉]*)([⁰¹²³⁴�
 
 const LOOSE_CHARGE = new RegExp(RAISED_LOOSE.source, 'iu');
 
+/* The point of a hydrate comes before a formula that holds an index,
+   with its number or its letter, as 5H2O, nH2O or NH3, and not before a
+   letter alone, even in capitals, so that 2*5t is not 2.5t. */
+const HYDRATE_POINT = /([\p{L}\d₀-₉)\]}⁺⁻−+-])\s*[·⋅∙*]\s*(?=(?:\d+(?:[.,/]\d+)?\s*|\p{Ll})?\p{Lu}+[\d₀-₉])/gu;
+
 function asTyped(text) {
   const charges = (value) => value.replace(RAISED_LOOSE, (found, base, digits, sign) => base
     + (digits ? '^' + [...digits].map((char) => SUPERSCRIPTS[char]).join('') : '') + (sign === '⁺' ? '+' : '-'));
-  const points = (value) => value.replace(/([\p{L}\d₀-₉)\]}⁺⁻−+-])\s*[·⋅∙*]\s*(?=(?:\d+(?:[.,/]\d+)?\s*|\p{Ll})?\p{Lu})/gu, '$1.');
+  const points = (value) => value.replace(HYDRATE_POINT, '$1.');
   /* Either may have been typed as written, or both. */
   return [charges(text), points(text), points(charges(text))];
 }
