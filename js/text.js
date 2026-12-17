@@ -1013,6 +1013,20 @@ function withoutPrecision(whole) {
   return words(inner) || (words(rest) && isMath(inner)) ? rest : null;
 }
 
+/* A bracket that opens the text or follows a space holds a precision that
+   may be left out, as in voiture (familier). One of small letters glued to a word of two letters or more
+   marks a gender or a plural, as in ami(e), and may go too, while f(x),
+   P(A), ln(x) or Fe(OH)3 keep theirs. */
+function withoutPrecisions(text) {
+  return text.replace(/(^|\s)\(([^)]*)\)|(?<=\p{L})\((\p{Ll}+)\)/gu, (found, space, inner, marker, at, whole) => {
+    if (marker === undefined) return space + ' ';
+    let start = at;
+    while (start > 0 && /\p{L}/u.test(whole[start - 1])) start--;
+    const word = whole.slice(start, at);
+    return word.length > 1 && !FUNCTION_ALONE.test(word) ? '' : found;
+  });
+}
+
 export function acceptedAnswers(definition) {
   const whole = plain(definition).trim();
   if (isMath(whole)) {
@@ -1027,7 +1041,7 @@ export function acceptedAnswers(definition) {
     /* A bracket opened after the last one closed is left as it is: looking
        for its end from each of them would read the rest again each time. */
     const end = trimmed.lastIndexOf(')') + 1;
-    const withoutBrackets = (trimmed.slice(0, end).replace(/\([^)]*\)/g, ' ') + trimmed.slice(end)).replace(/\s+/g, ' ').trim();
+    const withoutBrackets = (withoutPrecisions(trimmed.slice(0, end)) + trimmed.slice(end)).replace(/\s+/g, ' ').trim();
     if (withoutBrackets) variants.add(withoutBrackets);
   }
   if (variants.size === 0) variants.add(whole);

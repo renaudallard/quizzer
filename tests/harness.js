@@ -207,6 +207,9 @@ async function run() {
     assert(text.grade('H₂O', 'H2O').verdict === 'correct' && text.grade('H₃O', 'H2O').verdict === 'wrong', 'indice tapé pour une carte en ASCII');
     assert(text.grade('N⋅m', 'N·m').verdict === 'correct' && text.grade('CuSO₄⋅5H₂O', 'CuSO₄·5H₂O').verdict === 'correct'
       && text.grade('N∙m', 'N·m').verdict === 'correct', 'opérateur point et puce');
+    assert(text.grade('f(x)', 'f(x) (fonction)').verdict === 'correct' && text.grade('f', 'f(x) (fonction)').verdict === 'wrong'
+      && text.grade('Fe(OH)3', 'Fe(OH)3 (hydroxyde de fer)').verdict === 'correct' && text.grade('ami', 'ami(e)').verdict === 'correct'
+      && text.grade('voiture', 'voiture / auto (familier)').verdict === 'correct', 'précision d’un texte après un espace');
     assert(text.grade('a ≡ b', 'a ≡ b (mod n)').verdict === 'wrong' && text.grade('a = b', 'a = b (modulo n)').verdict === 'wrong'
       && text.grade('x+1', 'x+1 (modèle)').verdict === 'correct', 'modulo gardé');
     assert(text.grade('det', 'det (A+B)').verdict === 'wrong' && text.grade('max', 'max (a+b, c)').verdict === 'wrong'
