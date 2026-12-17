@@ -69,8 +69,8 @@ export function normalize(text, stripAccents = true) {
    operators: they set alternatives and a precision apart, as in any text,
    so "y / e" and "α (Α)" are no formulas, while "u/v" and "f(x)" are. */
 const MATH_SIGN = /[+=<>×÷*^√∑∏∫∬∮±∓≤≥≠≈≡≢∝∞∂∇⇌⇄⇋′∉∄⊄≮≯⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿ₀₁₂₃₄₅₆₇₈₉₊₋₌ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓ½¼¾⅓⅔]|\d!|(^|[^\p{Script=Greek}])π(?!\p{Script=Greek})|\p{Script=Greek}[a-z\d]|[a-z\d]\p{Script=Greek}/iu;
-const FORMULA = /^[\s\p{L}\d.,()[\]{}+\-−*/^_=<>!|'′→←⇒⇔↔∈∉⊂⊆∪∩∀∃¬∧∨⊕⊖]*$/u;
-const OPERATOR = /[-−*/^_=<>()[\]{}!|→←⇒⇔↔∈∉⊂⊆∪∩∀∃¬∧∨⊕⊖]/u;
+const FORMULA = /^[\s\p{L}\d.,()[\]{}+\-−*·⋅/^_=<>!|'′→←⇒⇔↔∈∉⊂⊆∪∩∀∃¬∧∨⊕⊖]*$/u;
+const OPERATOR = /[-−*·⋅/^_=<>()[\]{}!|→←⇒⇔↔∈∉⊂⊆∪∩∀∃¬∧∨⊕⊖]/u;
 const FUNCTIONS = 'arcsin|arccos|arctan|sinh|cosh|tanh|sin|cos|tan|cot|ln|log|exp|sqrt';
 const FORMULA_POINT = new RegExp('(^|[^\\p{L}\\d.,)\\]]|(?<!\\p{L})(?:' + FUNCTIONS + '))[.,](?=\\d)', 'gu');
 const FUNCTION_NAME = new RegExp('\\b(?:' + FUNCTIONS + ')\\b', 'gi');
