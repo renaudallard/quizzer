@@ -384,6 +384,7 @@ const LATEX = {
 };
 const LABELLED_ARROWS = { xrightarrow: '→', xleftarrow: '←', xleftrightarrow: '↔', xrightleftharpoons: '⇌',
   xLeftrightarrow: '⇔', xRightarrow: '⇒' };
+const LETTER_SPACE = /\s+(?=[\p{L}\\])/uy;
 const LATEX_SPACE = new Set(['quad', 'qquad', ',', ';', ':', ' ', '\\']);
 const LATEX_DROP = new Set(['big', 'Big', 'bigg', 'Bigg', 'bigl', 'bigr', 'Bigl', 'Bigr', 'displaystyle',
   'textstyle', 'limits', 'nolimits', '!']);
@@ -443,7 +444,15 @@ function latex(tex, depth = 0) {
     at++;
     const name = (tex.slice(at).match(/^[a-zA-Z]+/) || [tex[at] || ''])[0];
     at += name.length;
-    if (Object.hasOwn(LATEX, name)) return LATEX[name];
+    if (Object.hasOwn(LATEX, name)) {
+      /* A letter takes the letter after it as TeX does, the space between
+         them aside: \Delta x is Δx, so \frac{\Delta x}{\Delta t} is Δx/Δt. */
+      if (/^\p{L}$/u.test(LATEX[name])) {
+        LETTER_SPACE.lastIndex = at;
+        if (LETTER_SPACE.test(tex)) at = LETTER_SPACE.lastIndex;
+      }
+      return LATEX[name];
+    }
     if (LATEX_SPACE.has(name)) return ' ';
     if (LATEX_DROP.has(name)) return '';
     if (LATEX_HIDDEN.has(name)) {

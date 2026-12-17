@@ -570,7 +570,9 @@ LaTeX is graded as it reads on one line, so the answer is typed the way the
 rest of a formula is. `\frac{a}{b}` reads `a/b`, with brackets around a side
 that holds more than one term, so `(x+1)/2` is right for `$\frac{x+1}{2}$` and
 `x+1/2` is not, while `x^2/2` is right for `$\frac{x^2}{2}$` and `[A]/[B]` for
-`$\frac{[A]}{[B]}$`. `\sqrt{x}` reads `√x`, which `sqrt x` matches, and a root of
+`$\frac{[A]}{[B]}$`. A command that reads as a letter takes the letter after it,
+the space between them aside, as in TeX: `$\frac{\Delta x}{\Delta t}$` reads
+`Δx/Δt` and `$\pi r^2$` reads `πr²`. `\sqrt{x}` reads `√x`, which `sqrt x` matches, and a root of
 another index, as in `\sqrt[3]{x}`, reads `x^(1/3)`. Exponents and indices
 read as above, `$u_{n+1}$` as `uₙ₊₁`, and the commands as the signs they stand
 for, `\alpha` as `α`, `\leq` as `≤`, `\longrightarrow` as `→`, `\mathbb{R}` as

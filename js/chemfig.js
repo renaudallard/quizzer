@@ -572,12 +572,13 @@ export function layout(tex) {
 
 /* The labels of the atoms, for a molecule that holds no element, as
    \chemfig{\alpha} or \chemfig{e^-}: an empty group sets two atoms of
-   one vertex apart, so that \cdot does not take the letter after it. */
+   one vertex apart, so that \cdot does not take the letter after it, and
+   a control space two vertices, which no letter before it takes either. */
 export function atomLabels(tex) {
   const parsed = read(tex);
   if (parsed.error) return null;
   return parsed.nodes.filter((made) => !made.empty)
-    .map((made) => made.atoms.map((atom) => atom.raw).join('{}')).join(' ');
+    .map((made) => made.atoms.map((atom) => atom.raw).join('{}')).join('\\ ');
 }
 
 /* The molecular formula of a molecule, in Hill's order: carbon, then
