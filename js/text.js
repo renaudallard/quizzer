@@ -594,9 +594,10 @@ function molecule(part) {
   /* A state comes after the charge, as in Cu^2+(aq). */
   const state = (whole.match(STATE_END) || [''])[0];
   const rest = whole.slice(0, whole.length - state.length);
-  /* A bracket may close after a charge, as in [Fe^3+] or (H+)2. mhchem
-     reads a bare minus before a round bracket as a bond, as in (OH-). */
-  let body = rest.replace(/\^\{?(\d*[+-])\}?(?=[)\]])|(?<=[\p{L}\d])(?:\+(?=[)\]])|-(?=\]))/gu,
+  /* A bracket may close after a charge, as in [Fe^3+] or (H+)2, and a
+     plus between two ions is a charge too, as in Na+Cl-. mhchem reads a
+     bare minus before a round bracket as a bond, as in (OH-). */
+  let body = rest.replace(/\^\{?(\d*[+-])\}?(?=[)\]])|(?<=[\p{L}\d])(?:\+(?=[)\]\p{L}])|-(?=\]))/gu,
     (found, charge) => raise('^', charge ?? found));
   let charge = '';
   /* The charge follows the last caret: looking for it after every caret

@@ -344,7 +344,8 @@ async function run() {
     assert(text.typeset('CuSO4*5H2O', true) === 'CuSO₄·5H₂O' && text.typeset('**H2O**', true) === '**H₂O**' && text.grade('CuSO4.5H2O', 'CuSO₄*5H₂O').verdict === 'correct', 'hydrate à l’étoile');
     assert(text.grade('CuSO4.5H2O', '$\\ce{CuSO4 * 5 H2O}$').verdict === 'correct' && text.grade('CuSO4.5H2O', 'CuSO₄·5 H₂O').verdict === 'correct', 'hydrate espacé');
     assert(text.plain('$\\ce{AgCl (v)}$') === 'AgCl ↓' && text.grade('AgCl v', '$\\ce{AgCl (v)}$').verdict === 'correct'
-      && text.grade('CO2 (^)', '$\\ce{CO2 (^)}$').verdict === 'correct' && text.plain('$\\ce{CO2(^)}$') === 'CO₂(↑)' && text.grade('Fe3+', '$\\ce{Fe^3+}$').verdict === 'wrong', 'flèche entre parenthèses et source de \\ce');
+      && text.grade('CO2 (^)', '$\\ce{CO2 (^)}$').verdict === 'correct' && text.plain('$\\ce{CO2(^)}$') === 'CO₂(↑)' && text.plain('$\\ce{Na+Cl-}$') === 'Na⁺Cl⁻'
+      && text.plain('$\\ce{2H2 + O2}$') === '2H₂ + O₂' && text.grade('Fe3+', '$\\ce{Fe^3+}$').verdict === 'wrong', 'flèche entre parenthèses et source de \\ce');
     for (const typed of ['NO_3-', 'NH_4+', 'H_2PO_4-']) {
       assert(text.typeset(typed, true) === text.typeset(typed.replace(/_/g, ''), true) && text.grade(typed, text.typeset(typed, true)).verdict === 'correct', 'charge après un indice tapé: ' + typed);
     }

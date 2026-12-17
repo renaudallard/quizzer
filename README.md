@@ -579,6 +579,8 @@ as mhchem draws them:
 a slash, a comma, a semicolon, a bar or a closing bracket, as mhchem draws them:
 `$\ce{Cu^2+/Cu}$` reads `Cu²⁺/Cu` and `$\ce{[H+]}$`
 `[H⁺]`, but a minus before a round bracket is a bond, as in `$\ce{(OH-)}$`.
+A plus before a letter is a charge too, as mhchem draws it: `$\ce{Na+Cl-}$`
+reads `Na⁺Cl⁻`, so a reaction needs its spaces, as in `$\ce{2H2 + O2}$`.
 `\bond{=}` and the other bonds read as their signs. `(^)` and `(v)` set apart
 are a gas and a precipitate, as `^` and `v` are, `(^)` closing a formula
 keeps its brackets, as in `$\ce{CO2(^)}$`, read `CO₂(↑)`, and
