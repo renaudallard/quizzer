@@ -404,7 +404,18 @@ function latex(tex, depth = 0) {
   if (depth > LATEX_DEPTH) return tex.replace(/[{}]/g, '');
   let at = 0;
   let level = depth;
-  const wrap = (part) => (/^[\p{L}\p{N}.]*$/u.test(part) ? part : '(' + part + ')');
+  /* A side of a fraction goes in brackets when it holds more than one
+     term, an operator or a space outside its own brackets, as in x+1, and
+     not for x^2 or [A]. */
+  const wrap = (part) => {
+    let open = 0;
+    for (const char of part) {
+      if ('([{'.includes(char)) open++;
+      else if (')]}'.includes(char)) open--;
+      else if (open <= 0 && /[+\-−*/×·÷=<>±∓\s]/.test(char)) return '(' + part + ')';
+    }
+    return part;
+  };
   /* The source of the next argument: a group in braces or one character. */
   function raw() {
     while (/\s/.test(tex[at] || '')) at++;
