@@ -216,6 +216,10 @@ async function run() {
       && text.grade('8.314 J K^-1 mol^-1', '$\\pu{8.314 J K-1 mol-1}$').verdict === 'correct'
       && text.grade('8.314 J K-1 mol-1', '$\\pu{8.314 J K-1 mol-1}$').verdict === 'correct' && text.plain('$\\pu{8.314JK-1mol-1}$') === '8.314JK⁻¹mol⁻¹'
       && text.plain('$\\pu{J.mol-1.K-1}$') === 'J·mol⁻¹·K⁻¹' && text.plain('$\\pu{kg*m/s2}$') === 'kg·m/s²' && text.plain('$\\pu{m2.5}$') === 'm2.5', 'grandeur de \\pu');
+    for (const [typed, expected] of [['.5', '(.5)'], ['.5', '« .5 »'], ['√.5', '√(.5)'], ['√0.5', '√.5'], ['ln 0.5', 'ln .5'], ['environ 0.5 L', 'environ .5 L']]) {
+      assert(text.grade(typed, expected).verdict === 'correct', 'zéro d’un nombre qui commence par son point: ' + typed);
+    }
+    assert(text.grade('5', '(.5)').verdict !== 'correct' && text.grade('5', 'ln .5').verdict !== 'correct', 'point gardé avant un nombre');
     assert(text.typeset('H2O_{(l)}') === 'H2O(l)' && text.grade('H₂O(l)', text.typeset('H2O_{(l)}', true)).verdict === 'correct'
       && text.grade('NaCl_{(s)}', text.typeset('NaCl_{(s)}')).verdict === 'correct', 'état abaissé écrit par l’éditeur');
     assert(text.grade('1.2e3 kJ', '$$\\pu{1.2e3 kJ}$$').verdict === 'correct' && text.grade('A\\bond{=}B', '$$\\ce{A\\bond{=}B}$$').verdict === 'correct'

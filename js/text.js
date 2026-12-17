@@ -19,9 +19,11 @@ const SIGN = /(^|[^\p{L}\d])[-–](?=\d)/gu;
 /* A space followed by three digits only groups them, as in "1 000", so it
    goes before the punctuation strip turns a point, comma or colon into one. */
 const DIGIT_GROUP = /(\d)\s+(?=\d{3}(?!\d))/g;
-/* A number that starts an answer with its point, as .5 or -.5, is 0.5:
-   without its zero the punctuation strip would leave 5. */
+/* A number that starts with its point, as .5 or -.5, is 0.5: without its
+   zero the punctuation strip would leave 5. It starts the answer, or
+   follows a space, a bracket or a quote, as in (.5) or « .5 ». */
 const LEADING_POINT = /^([-–−+]?)\s*([.,])\s*(?=\d)/;
+const STARTING_POINT = /(?<=[\s([{«"“‘'])([-–−+]?)([.,])(?=\d)/g;
 
 /* Superscript letters are the plain letters of an abbreviation, as in
    "1ᵉʳ" or "Mˡˡᵉ", so they fold to them. The arrows of a gas and of a
@@ -40,7 +42,7 @@ export function normalize(text, stripAccents = true) {
     .replace(TYPED_SIGN, (found) => TYPED[found]).replace(/<-(?!\s*[\d.,])/g, '←').replace(/⇔/g, '⇌').replace(/_(?=[{(\p{L}\d])/gu, '');
   out = out.replace(/[œæß]/g, (char) => LIGATURES[char]);
   if (stripAccents) out = out.normalize('NFD').replace(DIACRITICS, '').replace(/[øłđı]/g, (char) => STROKES[char]);
-  out = out.replace(LEADING_POINT, '$10$2').replace(SIGN, '$1−').replace(DIGIT_GROUP, '$1').replace(/(?<=[\p{L}\d])\*(?=[\p{L}\d])/gu, '·')
+  out = out.replace(LEADING_POINT, '$10$2').replace(STARTING_POINT, '$10$2').replace(SIGN, '$1−').replace(DIGIT_GROUP, '$1').replace(/(?<=[\p{L}\d])\*(?=[\p{L}\d])/gu, '·')
     .replace(PUNCT, ' ').replace(/\s+/g, ' ').trim();
   return out;
 }
@@ -64,6 +66,7 @@ const MATH_SIGN = /[+=<>×÷*^√∑∏∫∬∮±∓≤≥≠≈≡≢∝∞∂
 const FORMULA = /^[\s\p{L}\d.,()[\]{}+\-−*/^_=<>!|'′→←⇒⇔↔∈∉⊂⊆∪∩∀∃¬∧∨⊕⊖]*$/u;
 const OPERATOR = /[-−*/^_=<>()[\]{}!|→←⇒⇔↔∈∉⊂⊆∪∩∀∃¬∧∨⊕⊖]/u;
 const FUNCTIONS = 'arcsin|arccos|arctan|sinh|cosh|tanh|sin|cos|tan|cot|ln|log|exp|sqrt';
+const FORMULA_POINT = new RegExp('(^|[^\\p{L}\\d.,)\\]]|(?<!\\p{L})(?:' + FUNCTIONS + '))[.,](?=\\d)', 'gu');
 const FUNCTION_NAME = new RegExp('\\b(?:' + FUNCTIONS + ')\\b', 'gi');
 const FUNCTION_CALL = new RegExp('(' + FUNCTIONS + ')(\\^[\\p{L}\\d]+)?\\(([\\p{L}\\d.]+)\\)', 'gu');
 const LETTER_EXPONENTS = 'ᵃᵇᶜᵈᵉⁱᵏᵐᵖᵗᵘᵛˣʸᶻ⁼⁽⁾';
@@ -200,8 +203,9 @@ function formula(text) {
     /* The equilibrium \ce writes <=>>, which reads ⇌, is typed either way. */
     .replace(/<=>>/g, '<=>')
     /* A point that starts a number stands for 0.5, as in x = .5, and so
-       does a comma, read as a point above, as in x = ,5. */
-    .replace(/(^|[^\p{L}\d.,)\]])[.,](?=\d)/gu, '$10.')
+       does a comma, read as a point above, as in x = ,5, after a function
+       name too, as in ln .5 or √.5. */
+    .replace(FORMULA_POINT, '$10.')
     /* The brackets go before the stars, so that a^(2)*3 keeps its star
        as a^2*3 does. */
     .replace(/([\^_])\(([+-]?[\p{L}\d]+|[+-])\)/gu, '$1$2');
