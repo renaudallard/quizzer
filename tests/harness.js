@@ -350,6 +350,9 @@ async function run() {
     for (const typed of ['NO_3-', 'NH_4+', 'H_2PO_4-']) {
       assert(text.typeset(typed, true) === text.typeset(typed.replace(/_/g, ''), true) && text.grade(typed, text.typeset(typed, true)).verdict === 'correct', 'charge après un indice tapé: ' + typed);
     }
+    for (const [typed, line] of [['pKa_1', 'pKa₁'], ['pH_{1}', 'pH₁'], ['ΔH_1', 'ΔH₁']]) {
+      assert(text.typeset(typed, true) === line && text.grade(typed, line).verdict === 'correct', 'indice après un mot dans un jeu de chimie: ' + typed);
+    }
     assert(text.chemicalFormula('\\ce{X_q}').text === null && text.chemicalFormula('\\ce{C_nH_{2n+2}}').text === 'CₙH₂ₙ₊₂', 'indice d’une lettre dans \\ce');
     assert(text.chemicalFormula('NO_3-').text === 'NO₃⁻' && text.typeset('x_1', true) === 'x₁', 'indice d’élément tapé avec un tiret bas');
     for (const [typed, expected, verdict] of [['Na^+ et Cl- et K+', 'Na⁺ et Cl⁻ et K⁺', 'correct'], ['Fe^3+ et Fe^{2+} en solution', 'Fe³⁺ et Fe²⁺ en solution', 'correct'],

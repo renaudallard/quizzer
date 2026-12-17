@@ -272,12 +272,25 @@ function chemicalWords(text) {
    a sign before a comma for no charge, as in Fe^3+, and after it, so that
    H_2SO4 is done in one go. */
 /* In chemistry, the digits after an element typed with an underscore are
-   its index all the same, as in NO_3-, so that its charge is raised. */
+   its index all the same, as in NO_3-, so that its charge is raised. This
+   holds in a word that reads as a formula, which follows no letter: pKa_1
+   keeps its underscore, for the keyboard notation to lower its index. */
 const ELEMENT_INDEX = /(?<=[A-Z][a-z]?|[)\]])_(?:\{(\d+)\}|\((\d+)\)|(\d+))(?=[+\-−]?(?![\p{L}\d]))/gu;
+const INDEXED_WORD = /(?<![\p{L}\d_^\\])\d*(?:[A-Z][a-z]?|[()[\]])(?:[A-Z][a-z]?|[()[\]]|\d|_(?:\{\d+\}|\(\d+\)|\d+))*/gu;
+
+function elementIndices(text) {
+  return text.replace(INDEXED_WORD, (word, at) => {
+    /* What follows the word decides for its last index, as in NO_3- and
+       NO_3x, so it is read along: no index starts in it. */
+    const tail = text.slice(at + word.length, at + word.length + 3);
+    const read = (word + tail).replace(ELEMENT_INDEX, '$1$2$3');
+    return read.slice(0, read.length - tail.length);
+  });
+}
 
 export function typeset(text, chemical = false) {
   return segments(text).map((part) => (part.tex === undefined
-    ? (chemical ? chemicalWords(notation(chemicalWords(part.raw.replace(ELEMENT_INDEX, '$1$2$3')))) : notation(part.raw)) : part.raw)).join('');
+    ? (chemical ? chemicalWords(notation(chemicalWords(elementIndices(part.raw)))) : notation(part.raw)) : part.raw)).join('');
 }
 
 /* LaTeX sits between dollars, as in "$\frac{1}{2}$", or between double
