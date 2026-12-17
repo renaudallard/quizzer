@@ -210,6 +210,7 @@ async function run() {
     assert(text.grade('f(x)', 'f(x) (fonction)').verdict === 'correct' && text.grade('f', 'f(x) (fonction)').verdict === 'wrong'
       && text.grade('Fe(OH)3', 'Fe(OH)3 (hydroxyde de fer)').verdict === 'correct' && text.grade('ami', 'ami(e)').verdict === 'correct'
       && text.grade('voiture', 'voiture / auto (familier)').verdict === 'correct', 'précision d’un texte après un espace');
+    assert(text.grade('3', '3 (mod 7)').verdict === 'wrong' && text.grade('x', 'x (mod 2)').verdict === 'wrong', 'modulo gardé dans un texte');
     assert(text.grade('a ≡ b', 'a ≡ b (mod n)').verdict === 'wrong' && text.grade('a = b', 'a = b (modulo n)').verdict === 'wrong'
       && text.grade('x+1', 'x+1 (modèle)').verdict === 'correct', 'modulo gardé');
     assert(text.grade('det', 'det (A+B)').verdict === 'wrong' && text.grade('max', 'max (a+b, c)').verdict === 'wrong'

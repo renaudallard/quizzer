@@ -1014,12 +1014,13 @@ function withoutPrecision(whole) {
 }
 
 /* A bracket that opens the text or follows a space holds a precision that
-   may be left out, as in voiture (familier). One of small letters glued to a word of two letters or more
+   may be left out, as in voiture (familier), unless it is a modulus, as in
+   3 (mod 7). One of small letters glued to a word of two letters or more
    marks a gender or a plural, as in ami(e), and may go too, while f(x),
    P(A), ln(x) or Fe(OH)3 keep theirs. */
 function withoutPrecisions(text) {
   return text.replace(/(^|\s)\(([^)]*)\)|(?<=\p{L})\((\p{Ll}+)\)/gu, (found, space, inner, marker, at, whole) => {
-    if (marker === undefined) return space + ' ';
+    if (marker === undefined) return MODULUS.test(inner.trim()) ? found : space + ' ';
     let start = at;
     while (start > 0 && /\p{L}/u.test(whole[start - 1])) start--;
     const word = whole.slice(start, at);
