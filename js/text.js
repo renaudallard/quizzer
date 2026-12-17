@@ -991,6 +991,8 @@ const WORD = /\p{L}{3}/u;
 const FUNCTION_ALONE = new RegExp('^(?:' + FUNCTIONS + ')$', 'i');
 /* An operator name before its bracket is no word either, so det (A+B)
    holds no precision, while 50 km/h (max) does. */
+/* A modulus belongs to its congruence, as in a ≡ b (mod n). */
+const MODULUS = /^(?:p?mod|modulo)(?![\p{L}\d])/iu;
 const OPERATOR_ALONE = /^(?:det|var|cov|max|min|arg|lim|sup|inf|pgcd|ppcm|gcd|lcm|card|deg|ker|dim|rang|rank|sgn)$/i;
 
 /* A formula with a precision in brackets at its end, after a space, may
@@ -1005,7 +1007,7 @@ function withoutPrecision(whole) {
   const rest = whole.slice(0, open).trim();
   if (!rest || inner.includes(')')) return null;
   const words = (part) => WORDS.test(part) && WORD.test(part) && !FUNCTION_ALONE.test(part.trim());
-  if (OPERATOR_ALONE.test(rest)) return null;
+  if (OPERATOR_ALONE.test(rest) || MODULUS.test(inner)) return null;
   return words(inner) || (words(rest) && isMath(inner)) ? rest : null;
 }
 
