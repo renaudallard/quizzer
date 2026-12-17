@@ -33,8 +33,9 @@ const STARTING_POINT = /(?<=[([{«"“‘']\s*)([-–−+]?)([.,])(?=\d)/g;
    as → for -> or ← for <-, are right as they were typed, <=> for ⇔ as
    for ⇌, and K_{sp} or K_sp for the Kₛₚ it wrote: the underscore of an
    index and the caret of an exponent may be left out, so V_max is
-   V_{max} and xe^x is xeˣ. A lowered digit is a digit, so H₂O is right
-   for a card that writes H2O. A minus before a number stays one, as in
+   V_{max} and xe^x is xeˣ, but not between two digits, as 2^10 is no
+   210. A lowered digit is a digit, so H₂O is right for a card that
+   writes H2O. A minus before a number stays one, as in
    x<-1. The dot operator ⋅, which KaTeX draws, and the bullet ∙ are the
    middle dot ·. A star beside a letter is the point of a product, N*m
    for N·m, and between two digits the times sign, as that dot is, so
@@ -43,7 +44,7 @@ export function normalize(text, stripAccents = true) {
   let out = String(text).normalize('NFC').toLowerCase().trim();
   out = out.replace(/\p{Lm}/gu, (char) => char.normalize('NFKC')).replace(/[↑↓]/g, (char) => SPELLED[char]).replace(/µ/g, 'μ')
     .replace(/[₀-₉]/g, (digit) => SUBSCRIPTS[digit]).replace(/[⋅∙]/g, '·')
-    .replace(TYPED_SIGN, (found) => TYPED[found]).replace(/<-(?!\s*[\d.,])/g, '←').replace(/⇔/g, '⇌').replace(/[_^]\s*(?=[{(\p{L}\d])/gu, '');
+    .replace(TYPED_SIGN, (found) => TYPED[found]).replace(/<-(?!\s*[\d.,])/g, '←').replace(/⇔/g, '⇌').replace(/[_^]\s*(?=[{(\p{L}])|(?<!\d\s*)[_^]\s*(?=\d)/gu, '');
   out = out.replace(/[œæß]/g, (char) => LIGATURES[char]);
   if (stripAccents) out = out.normalize('NFD').replace(DIACRITICS, '').replace(/[øłđı]/g, (char) => STROKES[char]);
   out = out.replace(LEADING_POINT, '$10$2').replace(STARTING_POINT, '$10$2').replace(SIGN, '$1−').replace(DIGIT_GROUP, '$1')

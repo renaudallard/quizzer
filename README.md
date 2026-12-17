@@ -520,7 +520,8 @@ or `K_{sp}` is for `Kₛₚ`, and a lowered digit as a digit, so `H₂O` is righ
 card written `H2O`, as one of a chemistry set is until its fields are edited.
 The underscore of an index and the caret of an exponent may be left out in
 text, so `V_max`, `Vmax` and `V_{max}` are all right for one another, as
-`snakecase` is for `snake_case`, and `xe^x` is right for `xeˣ`.
+`snakecase` is for `snake_case`, and `xe^x` is right for `xeˣ`, but not between
+two digits, so `2^10` is wrong for `210`.
 
 Signs a keyboard lacks are typed the usual way: `x^2` for `x²`, `H2O` or
 `H_2O` for `H₂O`, `x_n` for `xₙ`, `*` for `×` or `·`, `/` for `÷`, `<=`, `>=`
