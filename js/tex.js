@@ -435,6 +435,9 @@ function argumentsAt(text, at, close, count) {
 /* Math as it goes on the card: LaTeX between dollars with no space
    inside them, as a card reads it, or with chemText a \ce formula alone
    between its dollars as text, when text can write it. */
+/* The signs that text mode writes with a command, the others with a
+   backslash before them. */
+const TEXT_ESCAPES = { '\\': '\\textbackslash{}', '^': '\\textasciicircum{}', '~': '\\textasciitilde{}' };
 /* The commands of siunitx, which KaTeX does not know, as their text in
    math: $v = \SI{3}{\metre\per\second}$ is $v = \text{3 m/s}$. An
    argument left open ends the reading, so that nothing is read twice. */
@@ -482,7 +485,7 @@ function measuresInMath(math, chemText) {
     }
     const measure = args.length ? siunitx(name, args, chemText, 1) : null;
     out += measure === null ? math.slice(at, next)
-      : '\\text{' + measure.replace(/\\\$/g, '$').replace(/[\\%#&_{}$]/g, (char) => (char === '\\' ? '\\textbackslash{}' : '\\' + char)) + '}';
+      : '\\text{' + measure.replace(/\\\$/g, '$').replace(/[\\%#&_{}$^~]/g, (char) => TEXT_ESCAPES[char] || '\\' + char) + '}';
     at = next;
   }
   return out;
