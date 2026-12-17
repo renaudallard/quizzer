@@ -244,7 +244,8 @@ async function run() {
     assert(text.grade('cuso4*5h2o + na2co3.10h2o', 'CuSO₄·5H₂O + Na₂CO₃·10H₂O').verdict === 'correct'
       && text.grade('CUSO4*5H2O + NA2CO3.10H2O', 'CuSO₄·5H₂O + Na₂CO₃·10H₂O').verdict === 'correct'
       && text.grade('CuSO4.5H2O', 'cuso₄·5h₂o').verdict === 'correct', 'points d’hydrate tapés en minuscules');
-    for (const [typed, expected] of [['2*5t^2', '2,5t²'], ['y = 2*5x', 'y = 2,5x'], ['2.5t^2', '2*5t²'], ['2*5T^2', '2,5t²']]) {
+    for (const [typed, expected] of [['2*5t^2', '2,5t²'], ['y = 2*5x', 'y = 2,5x'], ['2.5t^2', '2*5t²'], ['2*5T^2', '2,5t²'],
+      ['2.3x2', '2·3x₂'], ['2,3x2', '2·3x₂'], ['2*3x2', '2,3x₂']]) {
       assert(text.grade(typed, expected).verdict === 'wrong', 'produit et nombre décimal: ' + typed);
     }
     assert(text.typeset('H2O_{(l)}') === 'H2O(l)' && text.grade('H₂O(l)', text.typeset('H2O_{(l)}', true)).verdict === 'correct'

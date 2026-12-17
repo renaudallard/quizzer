@@ -1165,8 +1165,17 @@ const SALT_POINT = /[·⋅∙*](?<=\p{Lu}\p{Ll}?[\d₀-₉]*\s*[·⋅∙*])\s*(?
 function asTyped(text, capitals = false) {
   const charges = (value) => value.replace(RAISED_LOOSE, (found, base, digits, sign) => base
     + (digits ? '^' + [...digits].map((char) => SUPERSCRIPTS[char]).join('') : '') + (sign === '⁺' ? '+' : '-'));
+  /* Between two digits the point joins a hydrate after an index, as in
+     CuSO4·5H2O, and not after a number alone, as in 2·3x₂. */
   const points = (value) => {
-    const hydrates = value.replace(HYDRATE_POINT, '$1.');
+    const hydrates = value.replace(HYDRATE_POINT, (found, before, at, whole) => {
+      if (/\d/.test(before) && /\d/.test(whole[at + found.length] || '')) {
+        let start = at;
+        while (start > 0 && /\d/.test(whole[start - 1])) start--;
+        if (!/[\p{L})\]]/u.test(whole[start - 1] || '')) return found;
+      }
+      return before + '.';
+    });
     return capitals ? hydrates : hydrates.replace(SALT_POINT, '.');
   };
   /* Either may have been typed as written, or both. */
