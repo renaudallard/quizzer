@@ -852,7 +852,9 @@ the storage figure in the settings counts it.
   side, or bold inside bold, join into one. Where a card would still show
   stars, as with `\emph{Note*}`, the text of the cell between its formulas is
   left plain. Accents such as `\'e`, `\^{\i}` or `\c{c}` and the letters `\oe`
-  or `\ss` become letters, `\textsuperscript` and `\textsubscript` the raised
+  or `\ss` become letters, text symbols such as `\textmu`, `\textperthousand`,
+  `\pounds`, `\S` or `\textquoteright` their signs, the spaces after a command's
+  name going with it as in TeX, so `25~\textdegree C` gives `25 °C`, `\textsuperscript` and `\textsubscript` the raised
   or lowered signs Unicode has, as in `CO₂` or `XIXᵉ`, or plain letters where
   it has none, as in `1er`, `--`, `---` and the TeX quotes become dashes and
   quotes, siunitx's `\SI{3}{\mole\per\litre}` or `\qty` and `\si` or `\unit`

@@ -409,7 +409,8 @@ async function run() {
         ['\\SI{\\approx 3}{\\metre}', '≈ 3 m'], ['\\num{<= 3}', '≤ 3'], ['\\num{\\ll 1}', '≪ 1'],
         ['\\num{1.5 \\pm 0.2 e3}', '(1.5 ± 0.2)×10³'], ['\\num{1.5 +- 0.2 \\times 10^3}', '(1.5 ± 0.2) × 10³'],
         ['\\num{1d3}', '1×10³'], ['\\num{2.5D-4}', '2.5×10⁻⁴'],
-        ['$\\SI{3}{m^x}$', '$\\text{3 m\\textasciicircum{}x}$']]) {
+        ['$\\SI{3}{m^x}$', '$\\text{3 m\\textasciicircum{}x}$'],
+        ['5~\\textmu m', '5 µm'], ['35~\\textperthousand', '35 ‰'], ['\\S 3', '§3'], ['l\\textquoteright eau', 'l’eau'], ['25~\\textdegree C', '25 °C']]) {
         assert(read(source) === line, source + ' donne ' + read(source));
       }
       /* A run of spaces after a caret is no reason to read slowly. */

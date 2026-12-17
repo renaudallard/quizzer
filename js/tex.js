@@ -189,6 +189,14 @@ const SIGNS = {
   '!': '', '-': '', '/': '', quad: ' ', qquad: ' ', ldots: '…', dots: '…', textendash: '–', textemdash: '—',
   og: '« ', fg: ' »', guillemotleft: '«', guillemotright: '»', textdegree: '°', degree: '°', euro: '€',
   newline: '\n', '\\': '\n', par: '\n', LaTeX: 'LaTeX', TeX: 'TeX', textasciitilde: '~', textbackslash: '\u0003',
+  textasciicircum: '^', textmu: 'µ', textperthousand: '‰', textpertenthousand: '‱', pounds: '£', textsterling: '£',
+  textyen: '¥', textcent: '¢', textdollar: '\\$', S: '§', textsection: '§', P: '¶', textparagraph: '¶',
+  textquoteleft: '‘', textquoteright: '’', textquotedblleft: '“', textquotedblright: '”', textquotesingle: "'",
+  copyright: '©', textcopyright: '©', textregistered: '®', texttrademark: '™', dag: '†', ddag: '‡',
+  textdagger: '†', textdaggerdbl: '‡', textbullet: '•', textperiodcentered: '·', textonehalf: '½',
+  textonequarter: '¼', textthreequarters: '¾', texttimes: '×', textdiv: '÷', textpm: '±', textminus: '−',
+  textcelsius: '°C', textohm: 'Ω', textless: '<', textgreater: '>', textbar: '|', textunderscore: '_',
+  textexclamdown: '¡', textquestiondown: '¿', textordfeminine: 'ª', textordmasculine: 'º',
 };
 /* Commands whose arguments hold no text of the card. */
 const DROPPED = new Set(['label', 'ref', 'eqref', 'cite', 'footnote', 'vspace', 'rule', 'includegraphics',
@@ -642,7 +650,9 @@ function cardText(source, chemText, depth = 0) {
       if (Object.hasOwn(LETTERS, name) || Object.hasOwn(SIGNS, name)) {
         put(Object.hasOwn(LETTERS, name) ? LETTERS[name] : SIGNS[name]);
         if (text.startsWith('{}', at)) at += 2;
-        else if (/[a-zA-Z]/.test(name)) while (text[at] === ' ' && Object.hasOwn(LETTERS, name)) at++;
+        /* As in TeX, the spaces after a command's name go with it, as in
+           25~\textdegree C, read 25 °C. */
+        else if (/[a-zA-Z]/.test(name)) while (text[at] === ' ') at++;
         if (name === '\\' && text[at] === '*') at++;
         if (name === '\\' && text[at] === '[') at = Math.max(at, close(at));
         continue;
