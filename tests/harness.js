@@ -274,7 +274,8 @@ async function run() {
     for (const [typed, expected] of [['10^(-3)', '10⁻³'], ['10^-3', '10⁻³'], ['10^{-3}', '$10^{-3}$'], ['e^(-x)', 'e⁻ˣ'], ['u_(-1)', 'u₋₁']]) {
       assert(text.grade(typed, expected).verdict === 'correct', 'signe en tête entre parenthèses: ' + typed);
     }
-    for (const [typed, expected] of [['e^(-k_1 t)', '$e^{-k_1 t}$'], ['10^(-k_2)', '$10^{-k_2}$'], ['e^{x_1}', '$e^{x_1}$'], ['x_(n_1)', '$x_{n_1}$']]) {
+    for (const [typed, expected] of [['e^(-k_1 t)', '$e^{-k_1 t}$'], ['10^(-k_2)', '$10^{-k_2}$'], ['e^{x_1}', '$e^{x_1}$'], ['x_(n_1)', '$x_{n_1}$'],
+      ['e^{x_{0}}', '$e^{x_{0}}$'], ['x_(n_(1))', '$x_{n_1}$'], ['a^{b^{c}}', '$a^{b^{c}}$']]) {
       assert(text.grade(typed, expected).verdict === 'correct', 'indice dans un exposant entre parenthèses: ' + typed);
     }
     assert(text.grade('a^(2)*3', 'a²×3').verdict === 'correct' && text.grade('CuSO_{4}*5H2O', 'CuSO₄·5H₂O').verdict === 'correct'

@@ -167,8 +167,20 @@ const SOLID_CHARGE = /((?:\p{L}|[)\]])(?:\s*(?:_\s*)?\d)*)\s*(?:\^\s*(?:\(\s*((?
    2*x is 2x, mol.L is mol·L and NH3.H2O is NH₃·H₂O. */
 const NUCLIDE = '\uE001';
 
+/* A text with a pattern replaced again until it no longer matches, as
+   deep as LaTeX is read, so that nested groups go one level at a time. */
+function innermost(text, pattern, replacement) {
+  let out = text;
+  for (let depth = 0; depth < LATEX_DEPTH; depth++) {
+    const next = out.replace(pattern, replacement);
+    if (next === out) break;
+    out = next;
+  }
+  return out;
+}
+
 function formula(text) {
-  const out = String(text).normalize('NFC').replaceAll(NUCLIDE, '')
+  const braced = String(text).normalize('NFC').replaceAll(NUCLIDE, '')
     .toLowerCase()
     /* Ligatures are spelling, typed as a keyboard does: oeuf for œuf. */
     .replace(/[œæß]/g, (char) => LIGATURES[char])
@@ -195,8 +207,10 @@ function formula(text) {
     /* An empty group is nothing and a group of a name alone is the name,
        as in {}^{14}C or {Fe}^{3+}, as \ce reads them. */
     .replace(/\{\s*\}/g, '')
-    .replace(/(?<![\^_]\s*)\{([\p{L}\d()[\]\s]+)\}/gu, '$1')
-    .replace(/([\^_])\{([^{}]*)\}/g, '$1($2)')
+    .replace(/(?<![\^_]\s*)\{([\p{L}\d()[\]\s]+)\}/gu, '$1');
+  /* A group in braces after a caret or an underscore is one in brackets,
+     the innermost first, as in e^{x_{0}}. */
+  const products = innermost(braced, /([\^_])\{([^{}]*)\}/g, '$1($2)')
     /* A state typed lowered, as H2O_{(l)}, is the state. */
     .replace(/_\(\((aq|s|l|g)\)\)/g, '($1)')
     .replace(SOLID_CHARGE, (found, base, digits, after, raised, sign) => (base + script('^', digits ? digits + after : raised ?? sign)).replace(/\s+/g, ''))
@@ -216,11 +230,12 @@ function formula(text) {
     /* A point that starts a number stands for 0.5, as in x = .5, and so
        does a comma, read as a point above, as in x = ,5, after a function
        name too, as in ln .5 or √.5. */
-    .replace(FORMULA_POINT, '$10.')
-    /* The brackets go before the stars, so that a^(2)*3 keeps its star
-       as a^2*3 does. An index typed inside, as in e^(-k_1 t), reads as
-       one lowered, as in e^(-k₁t). */
-    .replace(/([\^_])\(([+-]?(?:[\p{L}\d]|_(?=\d))+|[+-])\)/gu, '$1$2');
+    .replace(FORMULA_POINT, '$10.');
+  /* The brackets go before the stars, so that a^(2)*3 keeps its star
+     as a^2*3 does. An index typed inside, as in e^(-k_1 t), reads as
+     one lowered, as in e^(-k₁t), and brackets inside go first, as in
+     x_(n_(1)). */
+  const out = innermost(products, /([\^_])\(([+-]?(?:[\p{L}\d]|_(?=\d))+|[+-])\)/gu, '$1$2');
   return out.replace(/\*/g, (star, at) => (/\d/.test(out[at - 1] || '') && /\d/.test(out[at + 1] || '') ? star : ''))
     /* And so is a nuclide typed, ^14_6C as _6^14C. */
     .replace(/(?<![\p{L})\]])\^(\d+)_(-?\d+)(?=\p{L})/gu, '_$2^$1')
