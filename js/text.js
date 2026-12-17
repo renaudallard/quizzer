@@ -582,7 +582,10 @@ const STATE_END = new RegExp(STATE + '$');
 const LOWERED_STATE = new RegExp('_(?:\\{(' + STATE + ')\\}|(' + STATE + '))$');
 
 function molecule(part) {
-  const [, count, written] = part.match(/^(\d*(?:[./]\d+)?)(.*)$/);
+  /* A gas given off may close a formula in brackets, as in CO2(^), which
+     mhchem draws CO₂(↑). */
+  const gas = part.endsWith('(^)') ? '(↑)' : '';
+  const [, count, written] = (gas ? part.slice(0, -3) : part).match(/^(\d*(?:[./]\d+)?)(.*)$/);
   /* A nuclide opens on its mass number and its atomic number, in either
      order, as in ^14_6C or _6^14C, which braces keep from the charge. */
   const whole = written.replace(/^(?:\^(\d+)(?:_(-?\d+))?|_(-?\d+)\^(\d+))(?=\p{L})/u,
@@ -614,7 +617,7 @@ function molecule(part) {
   /* A letter after an underscore is an index too, as n in C_nH_{2n+2}. */
   body = body.replace(/(?<=[\p{L})\]])\d+/gu, (digits) => raise('_', digits))
     .replace(/_(\p{L})/gu, (found, letter) => raise('_', letter) || found).replace(/#/g, '≡');
-  return count + body + (charge ? raise('^', charge) || '^(' + charge + ')' : '') + state;
+  return count + body + (charge ? raise('^', charge) || '^(' + charge + ')' : '') + state + gas;
 }
 
 /* A formula already written with its signs, as mhchem writes it in \ce{}:
