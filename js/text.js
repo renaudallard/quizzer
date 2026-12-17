@@ -1185,9 +1185,9 @@ function compare(typed, expected, options) {
     if (expectedForms.some((form) => keys.has(formula(form)))) return { verdict: 'correct', accent: false };
     /* Where the card raises a charge among words, as in Na⁺ et Cl⁻, a
        charge may be typed with its caret or without it, one way here and
-       the other there: Na^+ et Cl- is right. */
+       the other there: Na^+ et Cl- is right, and so is Na+ 2Cl^- (gaz). */
     if (LOOSE_CHARGE.test(expected)) {
-      const loose = (key) => key.replace(/\^\((\d*[+-])\)(?=[\p{L},;/])/gu, '^$1').replace(/\^([+-])(?=[\p{L},;/])/gu, '$1');
+      const loose = (key) => key.replace(/\^\((\d*[+-])\)(?=[\p{L}(,;/])/gu, '^$1').replace(/\^([+-])(?=[\p{L}(,;/])/gu, '$1');
       const looseKeys = new Set([...keys].map(loose));
       if (expectedForms.some((form) => looseKeys.has(loose(formula(form))))) return { verdict: 'correct', accent: false };
     }
