@@ -211,6 +211,7 @@ async function run() {
       && text.grade('50 km/h', '50 km/h (max)').verdict === 'correct', 'nom d’opérateur avant ses parenthèses');
     assert(text.grade('xe^x', 'xeˣ').verdict === 'correct' && text.grade('Ce^(kt)', 'Ceᵏᵗ').verdict === 'correct'
       && text.grade('XIX^e siècle', 'XIXᵉ siècle').verdict === 'correct' && text.grade('xe^x', text.typeset('xe^x')).verdict === 'correct', 'exposant d’une lettre après une lettre');
+    assert(text.grade('v_ max', 'v_max').verdict === 'correct' && text.grade('K_ sp', 'K_sp').verdict === 'correct', 'espace après un tiret bas');
     assert(text.grade('V_max', 'V_{max}').verdict === 'correct' && text.grade('V_{max}', 'V_max').verdict === 'correct'
       && text.grade('E_cin', 'E_{cin}').verdict === 'correct' && text.grade('K_sp', 'Kₛₚ').verdict === 'correct', 'indice d’un texte avec ou sans accolades');
     assert(text.grade('K_{sp}', 'Kₛₚ').verdict === 'correct' && text.grade('Ksp', 'Kₛₚ').verdict === 'correct' && text.grade('Ksq', 'Kₛₚ').verdict === 'wrong', 'lettres abaissées tapées');

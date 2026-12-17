@@ -43,7 +43,7 @@ export function normalize(text, stripAccents = true) {
   let out = String(text).normalize('NFC').toLowerCase().trim();
   out = out.replace(/\p{Lm}/gu, (char) => char.normalize('NFKC')).replace(/[↑↓]/g, (char) => SPELLED[char]).replace(/µ/g, 'μ')
     .replace(/[₀-₉]/g, (digit) => SUBSCRIPTS[digit]).replace(/[⋅∙]/g, '·')
-    .replace(TYPED_SIGN, (found) => TYPED[found]).replace(/<-(?!\s*[\d.,])/g, '←').replace(/⇔/g, '⇌').replace(/[_^](?=[{(\p{L}\d])/gu, '');
+    .replace(TYPED_SIGN, (found) => TYPED[found]).replace(/<-(?!\s*[\d.,])/g, '←').replace(/⇔/g, '⇌').replace(/[_^]\s*(?=[{(\p{L}\d])/gu, '');
   out = out.replace(/[œæß]/g, (char) => LIGATURES[char]);
   if (stripAccents) out = out.normalize('NFD').replace(DIACRITICS, '').replace(/[øłđı]/g, (char) => STROKES[char]);
   out = out.replace(LEADING_POINT, '$10$2').replace(STARTING_POINT, '$10$2').replace(SIGN, '$1−').replace(DIGIT_GROUP, '$1')
