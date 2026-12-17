@@ -670,8 +670,9 @@ function molecule(part) {
   const whole = written.replace(/^(?:\^(\d+)(?:_(-?\d+))?|_(-?\d+)\^(\d+))(?=\p{L})/u,
     (found, mass, number, before, after) => '^{' + (mass ?? after) + '}' + (number ?? before ? '_{' + (number ?? before) + '}' : ''))
     .replace(LOWERED_STATE, '$1$2');
-  /* A state comes after the charge, as in Cu^2+(aq). */
-  const state = (whole.match(STATE_END) || [''])[0];
+  /* A state comes after the charge, as in Cu^2+(aq), and so does another
+     word in brackets after a sign, as in Cu^2+(cr). */
+  const state = (whole.match(STATE_END) || whole.match(/(?<=[+-])\(\p{Ll}{1,4}\)$/u) || [''])[0];
   const rest = whole.slice(0, whole.length - state.length);
   /* A bracket may close after a charge, as in [Fe^3+] or (H+)2, and a
      plus between two ions is a charge too, as in Na+Cl-. mhchem reads a
