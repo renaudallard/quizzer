@@ -242,14 +242,22 @@ const COMPARATORS = { '<=': '≤', '>=': '≥', '<<': '≪', '>>': '≫' };
    uncertainty in brackets before its exponent, as in 1.23(4)e5, and the
    zero of .5 written. */
 function quantity(source, chemText, depth) {
-  const text = source.replace(/\\(pm|mp|times|cdot|approx|sim|leq?|geq?|ll|gg)(?![a-zA-Z])/g, (found, name) => ' ' + NUMBER_SIGNS[name] + ' ')
+  let text = source.replace(/\\(pm|mp|times|cdot|approx|sim|leq?|geq?|ll|gg)(?![a-zA-Z])/g, (found, name) => ' ' + NUMBER_SIGNS[name] + ' ')
     .replace(/^\s*(<=|>=|<<|>>)/, (found, sign) => COMPARATORS[sign] + ' ')
     .replace(/\+-|-\+/g, (found) => ' ' + (found === '+-' ? '±' : '∓') + ' ')
     .replace(/(\d)\s*x\s*(?=\d)/g, '$1 × ')
     .replace(/^(\s*[-+−]?)\s*[eE]\+?(-?\d+)/, '$110^$2')
-    .replace(/([\d)])\s*[eE]\+?(-?\d+)/g, (found, digit, power) => digit + '×10^' + power)
-    /* A number that starts with its point has its zero, as siunitx prints it. */
-    .replace(/(?=[.,]\d)(?<!\d\s*)/g, '0')
+    .replace(/([\d)])\s*[eE]\+?(-?\d+)/g, (found, digit, power) => digit + '×10^' + power);
+  /* An uncertainty after a sign goes in brackets with its value before
+     the exponent, as siunitx prints it: 1.5 \pm 0.2 e3 is (1.5 ± 0.2)×10³. */
+  const sign = text.indexOf('±');
+  const times = text.lastIndexOf('×');
+  if (sign >= 0 && times > sign && /^×\s*10\^/.test(text.slice(times))) {
+    const [, comparator, value] = text.slice(0, times).trim().match(/^([<=>≈∼≤≥≪≫]?)([^]*)$/);
+    text = (comparator && comparator + ' ') + '(' + value.trim() + ')' + text.slice(times).replace(/^×(?=\s)/, ' ×');
+  }
+  /* A number that starts with its point has its zero, as siunitx prints it. */
+  text = text.replace(/(?=[.,]\d)(?<!\d\s*)/g, '0')
     .replace(/\^\s*(?:\{\s*)?([-+]?\d+)\s*\}?/g, (found, power) => raised('^', power));
   return cardText(text, chemText, depth).replace(/\s+/g, ' ').trim();
 }
