@@ -543,6 +543,20 @@ const BONDS = { '-': '-', 1: '-', '=': '=', 2: '=', '#': '≡', 3: '≡', '...':
    make them an index, as in x=0.5. */
 const HYDRATE_PART = /[([]*(?:\d+\.\d+)?(?:[^.*]|\.(?<=[^\p{L}\d)\].*]\d+\.)(?=\d))*/yu;
 
+/* A minus that no caret raises, as in X-*5H2O, is a bond before the
+   point of a hydrate, and before a point and a number, as in X^2-.5H2O
+   or X-.5H2O, a minus after a letter or digits ends the formula: the
+   point stays a point, as mhchem draws them. */
+const BOND_MINUS = /(?<=[\p{L})\]]\d*)(?<!\^\p{L})-$/u;
+
+function compound(piece) {
+  return piece.split(/(?<=[\p{L})\]]\d*(?:\^\d+)?-)\.(?=\d)/u).map((section, i, sections) => {
+    const parts = hydrate(section);
+    return parts.map((part, j) => ((j < parts.length - 1 || i < sections.length - 1) && BOND_MINUS.test(part)
+      ? molecule(part.slice(0, -1)) + '−' : molecule(part))).join('·');
+  }).join('.');
+}
+
 function hydrate(piece) {
   const parts = [];
   for (let at = 0; ;) {
@@ -588,7 +602,7 @@ function chemistry(source) {
     .trim().split(/\s+/)
     .map((part) => (Object.hasOwn(CHEMISTRY_SIGNS, part) ? CHEMISTRY_SIGNS[part]
       : part.split(/([/,;|])/).map((piece, i) => (i % 2 ? piece
-        : piece === '^' || piece === 'v' ? CHEMISTRY_SIGNS[piece] : hydrate(piece).map(molecule).join('·'))).join('')))
+        : piece === '^' || piece === 'v' ? CHEMISTRY_SIGNS[piece] : compound(piece))).join('')))
     .join(' ')
     /* A group may hold a condition, which goes back once the group has. */
     .replaceAll(LITERAL, () => literal[nextLiteral++])

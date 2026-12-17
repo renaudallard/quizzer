@@ -355,6 +355,8 @@ async function run() {
     for (const [typed, line] of [['pKa_1', 'pKa₁'], ['pH_{1}', 'pH₁'], ['ΔH_1', 'ΔH₁']]) {
       assert(text.typeset(typed, true) === line && text.grade(typed, line).verdict === 'correct', 'indice après un mot dans un jeu de chimie: ' + typed);
     }
+    assert(text.plain('$\\ce{NO3-*5H2O}$') === 'NO₃−·5H₂O' && text.plain('$\\ce{CuSO4^2-.5H2O}$') === 'CuSO₄²⁻.5H₂O'
+      && text.plain('$\\ce{N3^-.nH2O}$') === 'N₃⁻·nH₂O' && text.plain('$\\ce{CuSO4.5H2O}$') === 'CuSO₄·5H₂O', 'moins avant le point d’un hydrate');
     assert(text.plain('$\\ce{{A ->[\\Delta] B}}$') === 'A →[Δ] B' && text.plain('$\\ce{{->[\\Delta]} C ->[\\text{hv}] D}$') === '→[Δ] C →[hv] D', 'condition dans un groupe de \\ce');
     assert(text.chemicalFormula('\\ce{X_q}').text === null && text.chemicalFormula('\\ce{C_nH_{2n+2}}').text === 'CₙH₂ₙ₊₂', 'indice d’une lettre dans \\ce');
     assert(text.chemicalFormula('NO_3-').text === 'NO₃⁻' && text.typeset('x_1', true) === 'x₁', 'indice d’élément tapé avec un tiret bas');
