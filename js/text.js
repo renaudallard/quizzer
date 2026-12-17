@@ -571,6 +571,8 @@ const COMMAND_END = '\uE003';
 function physicalUnit(source) {
   const power = (digits) => raise('^', digits) || '^(' + digits + ')';
   return source.trim().replaceAll(COMMAND_END, '')
+    /* A double slash sets a fraction, which reads on one line as a slash. */
+    .replace(/\/\//g, '/')
     .replace(/\^\s*(?:\\circ(?![a-zA-Z])\s*|\{\s*\\circ\s*\})/g, '°')
     .replace(/\\(?:[a-zA-Z]+(?:(?:\{[^{}]*\})+|\s*)|.)/g, (command, at, whole) => {
       const read = latex(command.trim());

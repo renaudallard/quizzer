@@ -624,7 +624,8 @@ and the signed number after a unit as its power: `$\pu{1.2e3 kJ}$` reads
 `1.2·10³ kJ`, `$\pu{1.2x10^3 kJ}$` and `$\pu{1.2E3 kJ}$` read `1.2×10³ kJ`,
 `$\pu{1.0e+3}$` reads `1.0·10⁺³`, `$\pu{1.2+-0.1 m}$` reads `1.2±0.1 m` and
 `$\pu{8.314 J K-1 mol-1}$` reads `8.314 J K⁻¹ mol⁻¹`. A point or a star between
-units is their product: `$\pu{m.s-2}$` reads `m·s⁻²`.
+units is their product: `$\pu{m.s-2}$` reads `m·s⁻²`, and a double slash is
+a fraction, read on one line: `$\pu{123 kJ//mol}$` reads `123 kJ/mol`.
 Its commands read as in LaTeX: `$\pu{1 \mu mol}$` reads `1 μmol` and
 `$\pu{25 ^\circ C}$` reads `25 °C`.
 An answer may also be typed in LaTeX, with or without its dollars:

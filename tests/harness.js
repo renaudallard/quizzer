@@ -235,6 +235,7 @@ async function run() {
       && text.grade('8.314 J K^-1 mol^-1', '$\\pu{8.314 J K-1 mol-1}$').verdict === 'correct'
       && text.grade('8.314 J K-1 mol-1', '$\\pu{8.314 J K-1 mol-1}$').verdict === 'correct' && text.plain('$\\pu{8.314JK-1mol-1}$') === '8.314JK⁻¹mol⁻¹'
       && text.plain('$\\pu{J.mol-1.K-1}$') === 'J·mol⁻¹·K⁻¹' && text.plain('$\\pu{kg*m/s2}$') === 'kg·m/s²' && text.plain('$\\pu{m2.5}$') === 'm2.5', 'grandeur de \\pu');
+    assert(text.plain('$\\pu{123 kJ//mol}$') === '123 kJ/mol' && text.grade('123 kJ/mol', '$\\pu{123 kJ//mol}$').verdict === 'correct', 'fraction de \\pu');
     for (const [typed, expected] of [['.5', '(.5)'], ['.5', '« .5 »'], ['√.5', '√(.5)'], ['√0.5', '√.5'], ['ln.5', 'ln .5'], ['environ.5L', 'environ .5 L']]) {
       assert(text.grade(typed, expected).verdict === 'correct', 'zéro d’un nombre qui commence par son point: ' + typed);
     }
