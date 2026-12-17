@@ -39,7 +39,9 @@ const STARTING_POINT = /(?<=[([{«"“‘']\s*)([-–−+]?)([.,])(?=\d)/g;
    while compteur <- 0 is an arrow. The dot operator ⋅, which KaTeX
    draws, and the bullet ∙ are the middle dot ·. A star beside a letter is the point of a product, N*m
    for N·m, and between two digits the times sign, as that dot is, so
-   that 2*3 is 2·3 but not 2,3. */
+   that 2*3 is 2·3 but not 2,3, except as the point of a hydrate, after a
+   letter and its digits and before a number and a letter, which a point
+   may be too: CuSO4.5H2O is CuSO4·5H2O. */
 export function normalize(text, stripAccents = true) {
   let out = String(text).normalize('NFC').toLowerCase().trim();
   out = out.replace(/\p{Lm}/gu, (char) => char.normalize('NFKC')).replace(/[↑↓]/g, (char) => SPELLED[char]).replace(/µ/g, 'μ')
@@ -48,7 +50,7 @@ export function normalize(text, stripAccents = true) {
   out = out.replace(/[œæß]/g, (char) => LIGATURES[char]);
   if (stripAccents) out = out.normalize('NFD').replace(DIACRITICS, '').replace(/[øłđı]/g, (char) => STROKES[char]);
   out = out.replace(LEADING_POINT, '$10$2').replace(STARTING_POINT, '$10$2').replace(SIGN, '$1−').replace(DIGIT_GROUP, '$1')
-    .replace(/(?<=\d)\s*[*·]\s*(?=\d)/g, '×').replace(/(?<=\p{L})\s*\*\s*(?=[\p{L}\d])|(?<=\d)\s*\*\s*(?=\p{L})/gu, '·')
+    .replace(/(?<=\p{L}\d+)\s*[.*·]\s*(?=\d+(?:[.,]\d+)?\s*\p{L})/gu, ' ').replace(/(?<=\d)\s*[*·]\s*(?=\d)/g, '×').replace(/(?<=\p{L})\s*\*\s*(?=[\p{L}\d])|(?<=\d)\s*\*\s*(?=\p{L})/gu, '·')
     .replace(PUNCT, ' ').replace(/\s+/g, ' ').trim();
   return out;
 }
