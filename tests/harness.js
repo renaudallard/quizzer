@@ -407,6 +407,8 @@ async function run() {
     assert(text.plain('$\\ce{NO3-*5H2O}$') === 'NO₃−·5H₂O' && text.plain('$\\ce{CuSO4^2-.5H2O}$') === 'CuSO₄²⁻.5H₂O'
       && text.plain('$\\ce{N3^-.nH2O}$') === 'N₃⁻·nH₂O' && text.plain('$\\ce{CuSO4.5H2O}$') === 'CuSO₄·5H₂O', 'moins avant le point d’un hydrate');
     assert(text.plain('$\\ce{{A ->[\\Delta] B}}$') === 'A →[Δ] B' && text.plain('$\\ce{{->[\\Delta]} C ->[\\text{hv}] D}$') === '→[Δ] C →[hv] D', 'condition dans un groupe de \\ce');
+    assert(text.plain('$\\ce{NO_{3}-/NO}$') === 'NO₃⁻/NO' && text.grade('NO3^-/NO', '$\\ce{NO_{3}-/NO}$').verdict === 'correct'
+      && text.plain('$\\ce{^{14}_{6}C}$') === '¹⁴₆C', 'charge après un indice entre accolades');
     assert(text.plain('$\\ce{Cu^2+(cr)}$') === 'Cu²⁺(cr)' && text.plain('$\\ce{Na^+(cr)}$') === 'Na⁺(cr)' && text.plain('$\\ce{Co(en)3}$') === 'Co(en)₃', 'charge avant un mot entre parenthèses');
     assert(text.plain('$\\ce{Fe^{III}Cl3}$') === 'Fe^(III)Cl₃' && text.plain('$\\ce{X^{n}Y}$') === 'XⁿY', 'groupe en exposant dans une formule de \\ce');
     assert(text.chemicalFormula('NO₃−·5H₂O').tex === '$\\ce{NO3-*5H2O}$' && text.chemicalFormula('CuSO₄·5H₂O').text === 'CuSO₄·5H₂O', 'point d’hydrate écrit pour mhchem');

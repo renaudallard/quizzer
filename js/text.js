@@ -670,7 +670,10 @@ function molecule(part) {
      order, as in ^14_6C or _6^14C, which braces keep from the charge. */
   const whole = written.replace(/^(?:\^(\d+)(?:_(-?\d+))?|_(-?\d+)\^(\d+))(?=\p{L})/u,
     (found, mass, number, before, after) => '^{' + (mass ?? after) + '}' + (number ?? before ? '_{' + (number ?? before) + '}' : ''))
-    .replace(LOWERED_STATE, '$1$2');
+    .replace(LOWERED_STATE, '$1$2')
+    /* An index in braces after an element is its digits, as mhchem reads
+       it, so that the sign after NO_{3}- is a charge. */
+    .replace(/(?<=[\p{L})\]])_\{(\d+)\}/gu, '$1');
   /* A state comes after the charge, as in Cu^2+(aq), and so does another
      word in brackets after a sign, as in Cu^2+(cr). */
   const state = (whole.match(STATE_END) || whole.match(/(?<=[+-])\(\p{Ll}{1,4}\)$/u) || [''])[0];
