@@ -257,6 +257,9 @@ function quantity(source, chemText, depth) {
     .replace(/\\(pm|mp|times|cdot|approx|sim|leq?|geq?|ll|gg)(?![a-zA-Z])/g, (found, name) => ' ' + NUMBER_SIGNS[name] + ' ')
     .replace(/^\s*(<=|>=|<<|>>)/, (found, sign) => COMPARATORS[sign] + ' ')
     .replace(/\+-|-\+/g, (found) => ' ' + (found === '+-' ? '±' : '∓') + ' ')
+    /* A sign that opens a number keeps to it across spaces, as siunitx
+       reads \num{- 5} as -5. */
+    .replace(/(^\s*|[(<=>≈∼≤≥≪≫×]\s*)([+\-−])\s+(?=[\d.,])/g, '$1$2')
     /* As siunitx prints a number by default, a zero uncertainty, a plus
        sign, the minus of a zero, a decimal mark that ends the digits, the
        zeros that open the digits, the exponent or the uncertainty and a
