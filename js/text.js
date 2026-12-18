@@ -89,7 +89,10 @@ const SET_APART = /(?<!\s)\s+\/\s*|\/\s+|(?<!\s)\s+\([^()]*\)/g;
 
 /* A chemical formula alone that ends on a minus, as Cl- or NO3-, is an ion,
    its minus a charge: a word such as pré- or -ment holds none. */
-const ANION = /^\d*(?:[A-Z][a-z]?\d*|[()[\]]\d*)+[-−]$/;
+const ION = '\\d*(?:[A-Z][a-z]?\\d*|[()[\\]]\\d*)+[-−]';
+const ANION = new RegExp('^' + ION + '$');
+/* A word is one too with punctuation around it, as (Cl-) or Cl-. */
+const ION_WORD = new RegExp('^[^\\p{L}\\d()[\\]]*' + ION + '[^\\p{L}\\d\\-−]*$', 'u');
 
 export function isMath(text) {
   const value = String(text).replace(ABBREVIATION, '');
@@ -1297,7 +1300,7 @@ function asTyped(text, capitals = false) {
 /* The ions of a text, held against the minuses of an answer, so that
    case and spaces do not count: co- et ex- and F-etCl- are right for
    Co- et Ex- and F- et Cl-. */
-const ions = (text) => text.split(/[\s,;]+/).filter((word) => ANION.test(word)).length;
+const ions = (text) => text.split(/[\s,;]+/).filter((word) => ION_WORD.test(word)).length;
 const minuses = (text) => text.match(/[-−]/g)?.length ?? 0;
 
 function compare(typed, expected, options) {
@@ -1332,9 +1335,10 @@ function compare(typed, expected, options) {
   }
   /* An ion typed alone, as Cl-, is no answer for text, as Cl is none
      for Cl-: its minus would otherwise go as punctuation. A text that
-     ends on a dash itself, as ex-, takes one. So each ion of a text
-     needs its minus, as in F-, Cl- or F- et Cl-, where F, Cl is wrong. */
-  if (ANION.test(typed.trim()) && !/[-−]$/.test(expected.trim())) return WRONG;
+     ends on a dash itself, punctuation aside, as ex- or Cl-., takes one.
+     So each ion of a text needs its minus, as in F-, Cl- or F- et Cl-,
+     where F, Cl is wrong, and in brackets too, as in chlorure (Cl-). */
+  if (ION_WORD.test(typed.trim()) && !/[-−][^\p{L}\d\-−]*$/u.test(expected)) return WRONG;
   if (minuses(typed) < ions(expected)) return WRONG;
   const strict = textKeyOf(expected, false);
   const loose = textKeyOf(expected, true);

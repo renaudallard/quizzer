@@ -560,7 +560,9 @@ a letter or a bracket and its index, also `Cr_2O_7^2-(s)` or `NH₄+(l)`:
 card that is a formula alone ending on a minus, as `Cl-` or `NO3-`, is graded
 as a formula too, so `Cl⁻` is right for it and `Cl` is not, as `Cl-` is not
 right for a card `Cl`. So each ion of a list or a text keeps its minus:
-`F, Cl` is wrong for `F-, Cl-` and `F et Cl` for `F- et Cl-`. A
+`F, Cl` is wrong for `F-, Cl-` and `F et Cl` for `F- et Cl-`, and so is
+`chlorure (Cl)` for `chlorure (Cl-)`, punctuation around an ion leaving it
+one, while `Cl-` is right for `Cl-.` or `(Cl-)`. A
 minus before `>` is a charge too, as in `F- > Cl-`, unless it touches the `>`
 or has a space on both sides, as in `x - > 0`, an arrow. A
 charge of more than one needs its caret, since `Fe3+` could be read as an
