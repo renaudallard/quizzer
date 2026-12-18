@@ -482,7 +482,9 @@ Answers are compared after case folding and punctuation stripping, French
 quotes, dashes and hyphens included, with spaces ignored: `leau` matches
 `l'eau` and `pays bas` matches `Pays-Bas`. A minus sign `−` reads as the hyphen
 it looks like, so `Cl-·Fe` is right for `Cl−·Fe`, while one that opens a
-number stays a minus, as in `−5`. The ligatures œ, æ and ß always
+number stays a minus, as in `−5`. A raised minus `⁻` typed in a text answer
+reads as a hyphen too, so `ion chlorure Cl⁻` is right for `ion chlorure Cl-`.
+The ligatures œ, æ and ß always
 match oe, ae and ss, so `coeur` is right for `cœur`. Symbols that carry
 meaning, such as `#`, `/` or `%`, are kept, and an answer made only of
 punctuation, such as `?`, is compared exactly as typed.
@@ -567,7 +569,8 @@ as a formula too, so `Cl⁻` is right for it and `Cl` is not, as `Cl-` is not
 right for a card `Cl`. So each ion of a list or a text keeps its minus:
 `F, Cl` is wrong for `F-, Cl-` and `F et Cl` for `F- et Cl-`, and so is
 `chlorure (Cl)` for `chlorure (Cl-)`, punctuation around an ion leaving it
-one, while `Cl-` is right for `Cl-.` or `(Cl-)`. A
+one, while `Cl-` is right for `Cl-.` or `(Cl-)`. The minus may be typed `−`,
+`–` or `⁻` as well: `F– et Cl⁻` is right for `F- et Cl-`. A
 minus before `>` is a charge too, as in `F- > Cl-`, unless it touches the `>`
 or has a space on both sides, as in `x - > 0`, an arrow. A
 charge of more than one needs its caret, since `Fe3+` could be read as an

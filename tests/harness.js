@@ -260,6 +260,9 @@ async function run() {
     assert(['Cl-.', '(Cl-)', '« Cl- »', 'Cl- !'].every((card) => text.grade('Cl-', card).verdict === 'correct')
       && [['Cl', 'Cl-.'], ['chlorure (Cl)', 'chlorure (Cl-)'], ['F- et Cl', 'F- et Cl-.'], ['Cl-.', 'Cl'], ['(Cl-)', 'Cl']].every(([typed, card]) => text.grade(typed, card).verdict === 'wrong')
       && text.grade('chlorure', 'chlorure (Cl-)').verdict === 'correct' && text.grade('directeur', 'directeur(-trice)').verdict === 'correct', 'ion entouré de ponctuation');
+    assert([['F– et Cl–', 'F- et Cl-'], ['F⁻ et Cl⁻', 'F- et Cl-'], ['chlorure (Cl–)', 'chlorure (Cl-)'], ['ion chlorure Cl⁻', 'ion chlorure Cl-'], ['Cl-', 'Cl–']]
+      .every(([typed, card]) => text.grade(typed, card).verdict === 'correct')
+      && [['F– et Cl', 'F- et Cl-'], ['Cl–', 'Cl'], ['Cl⁻', 'Cl'], ['Cl', 'Cl–']].every(([typed, card]) => text.grade(typed, card).verdict === 'wrong'), 'moins d’un ion tapé en tiret ou en exposant');
     assert(text.grade('CuSO_{4}·5H2O et CaSO4.2H2O', text.typeset('CuSO_{4}·5H2O et CaSO4.2H2O', true)).verdict === 'correct', 'point d’hydrate après un indice entre accolades');
     assert(text.grade('cuso4*5h2o + na2co3.10h2o', 'CuSO₄·5H₂O + Na₂CO₃·10H₂O').verdict === 'correct'
       && text.grade('CUSO4*5H2O + NA2CO3.10H2O', 'CuSO₄·5H₂O + Na₂CO₃·10H₂O').verdict === 'correct'

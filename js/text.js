@@ -16,7 +16,8 @@ const STROKES = { 'ø': 'o', 'ł': 'l', 'đ': 'd', 'ı': 'i' };
 /* A hyphen or dash that opens a number is a minus sign. It becomes U+2212,
    which the punctuation strip leaves alone, so "5" is not taken for "-5".
    A minus sign U+2212 reads first as the hyphen it looks like, so that one
-   that opens no number is punctuation too, as in Cl−·Fe. */
+   that opens no number is punctuation too, as in Cl−·Fe, and so does a
+   raised minus typed in a text answer, as in ion chlorure Cl⁻. */
 const SIGN = /(^|[^\p{L}\d])[-–](?=\d)/gu;
 /* A space followed by three digits only groups them, as in "1 000", so it
    goes before the punctuation strip turns a point, comma or colon into one. */
@@ -54,7 +55,7 @@ export function normalize(text, stripAccents = true) {
     .replace(TYPED_SIGN, (found) => TYPED[found]).replace(/<-(?![\d.,])/g, '←').replace(/⇔/g, '⇌').replace(/[_^]\s*(?=[{(\p{L}])|(?<!\d\s*)[_^]\s*(?=\d)/gu, '');
   out = out.replace(/[œæß]/g, (char) => LIGATURES[char]);
   if (stripAccents) out = out.normalize('NFD').replace(DIACRITICS, '').replace(/[øłđı]/g, (char) => STROKES[char]);
-  out = out.replace(/−/g, '-').replace(LEADING_POINT, '$10$2').replace(STARTING_POINT, '$10$2').replace(SIGN, '$1−').replace(DIGIT_GROUP, '$1')
+  out = out.replace(/[−⁻]/g, '-').replace(LEADING_POINT, '$10$2').replace(STARTING_POINT, '$10$2').replace(SIGN, '$1−').replace(DIGIT_GROUP, '$1')
     .replace(/[.*·](?<=[\p{L})\]]\d+\s*[.*·])\s*(?=\d+(?:[.,]\d+)?\s*\p{L})/gu, ' ').replace(/(?<=\d)\s*[*·]\s*(?=\d)/g, '×').replace(/(?<=\p{L})\s*\*\s*(?=[\p{L}\d])|(?<=\d)\s*\*\s*(?=\p{L})/gu, '·')
     .replace(PUNCT, ' ').replace(/\s+/g, ' ').trim();
   return out;
@@ -89,11 +90,12 @@ const ABBREVIATION = /(?<=[\d\p{Lu}])(?:\p{Lm}{2,}|ᵉ)(?!\p{Lm})/gu;
 const SET_APART = /(?<!\s)\s+\/\s*|\/\s+|(?<!\s)\s+\([^()]*\)/g;
 
 /* A chemical formula alone that ends on a minus, as Cl- or NO3-, is an ion,
-   its minus a charge: a word such as pré- or -ment holds none. */
-const ION = '\\d*(?:[A-Z][a-z]?\\d*|[()[\\]]\\d*)+[-−]';
+   its minus a charge: a word such as pré- or -ment holds none. The minus
+   may be a minus sign, a dash or a raised minus, as in Cl−, Cl– or Cl⁻. */
+const ION = '\\d*(?:[A-Z][a-z]?\\d*|[()[\\]]\\d*)+[-−–⁻]';
 const ANION = new RegExp('^' + ION + '$');
 /* A word is one too with punctuation around it, as (Cl-) or Cl-. */
-const ION_WORD = new RegExp('^[^\\p{L}\\d()[\\]]*' + ION + '[^\\p{L}\\d\\-−]*$', 'u');
+const ION_WORD = new RegExp('^[^\\p{L}\\d()[\\]]*' + ION + '[^\\p{L}\\d\\-−–⁻]*$', 'u');
 
 export function isMath(text) {
   const value = String(text).replace(ABBREVIATION, '');
@@ -1308,7 +1310,7 @@ function asTyped(text, capitals = false) {
    case and spaces do not count: co- et ex- and F-etCl- are right for
    Co- et Ex- and F- et Cl-. */
 const ions = (text) => text.split(/[\s,;]+/).filter((word) => ION_WORD.test(word)).length;
-const minuses = (text) => text.match(/[-−]/g)?.length ?? 0;
+const minuses = (text) => text.match(/[-−–⁻]/g)?.length ?? 0;
 
 function compare(typed, expected, options) {
   const { accents = true, typos = true } = options;
@@ -1345,7 +1347,7 @@ function compare(typed, expected, options) {
      ends on a dash itself, punctuation aside, as ex- or Cl-., takes one.
      So each ion of a text needs its minus, as in F-, Cl- or F- et Cl-,
      where F, Cl is wrong, and in brackets too, as in chlorure (Cl-). */
-  if (ION_WORD.test(typed.trim()) && !/[-−][^\p{L}\d\-−]*$/u.test(expected)) return WRONG;
+  if (ION_WORD.test(typed.trim()) && !/[-−–⁻][^\p{L}\d\-−–⁻]*$/u.test(expected)) return WRONG;
   if (minuses(typed) < ions(expected)) return WRONG;
   const strict = textKeyOf(expected, false);
   const loose = textKeyOf(expected, true);
