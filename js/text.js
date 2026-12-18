@@ -264,8 +264,14 @@ function formula(text) {
        name too, as in ln .5 or √.5, once the brackets after a caret are
        gone, so that Na^(+).5H2O reads as Na^+.5H2O. A comma after a sign
        parts two formulas instead, as in OH⁻, 2H⁺. */
-    .replace(FORMULA_POINT, '$10.');
-  return out.replace(/\*/g, (star, at) => (/\d/.test(out[at - 1] || '') && /\d/.test(out[at + 1] || '') ? star : ''))
+    .replace(FORMULA_POINT, '$10.')
+    .replace(/\^\(\*\)|\^\*/g, '*');
+  /* A star between two digits is a times sign and stays, and so does one
+     that ends a term rather than joining two, as in ℕ* or z*, a star after
+     a caret reading as one on the line, while a run of them is markup, as
+     in **x**. */
+  return out.replace(/\*/g, (star, at) => ((/\d/.test(out[at - 1] || '') && /\d/.test(out[at + 1] || ''))
+    || (out[at - 1] !== '*' && /^[_^)\]},;=<>|]?$/.test(out[at + 1] || '')) ? star : ''))
     /* And so is a nuclide typed, ^14_6C as _6^14C. */
     .replace(/(?<![\p{L})\]])\^(\d+)_(-?\d+)(?=\p{L})/gu, '_$2^$1')
     .replace(/_(?=\d)/g, '')
@@ -435,7 +441,7 @@ const LATEX = {
   pi: 'π', varpi: 'π', rho: 'ρ', varrho: 'ρ', sigma: 'σ', varsigma: 'ς', tau: 'τ', upsilon: 'υ',
   phi: 'φ', varphi: 'φ', chi: 'χ', psi: 'ψ', omega: 'ω', Gamma: 'Γ', Delta: 'Δ', Theta: 'Θ',
   Lambda: 'Λ', Xi: 'Ξ', Pi: 'Π', Sigma: 'Σ', Upsilon: 'Υ', Phi: 'Φ', Psi: 'Ψ', Omega: 'Ω',
-  times: '×', cdot: '·', ast: '*', div: '÷', pm: '±', mp: '∓', le: '≤', leq: '≤', ge: '≥', geq: '≥',
+  times: '×', cdot: '·', ast: '*', div: '÷', pm: '±', mp: '∓', le: '≤', leq: '≤', leqslant: '≤', ge: '≥', geq: '≥', geqslant: '≥',
   ne: '≠', neq: '≠', approx: '≈', equiv: '≡', propto: '∝', sim: '~', infty: '∞', sum: '∑', prod: '∏',
   int: '∫', iint: '∬', oint: '∮', partial: '∂', nabla: '∇', in: '∈', notin: '∉', subset: '⊂',
   subseteq: '⊆', supset: '⊃', supseteq: '⊇', cup: '∪', cap: '∩', setminus: '∖', emptyset: '∅',
@@ -591,9 +597,10 @@ function latex(tex, depth = 0) {
       const part = argument();
       /* Unicode raises no circle: a degree and a circled charge stand
          as they are, ^\circ as ° and N^\oplus as N⊕, and so do primes,
-         which sit raised already, f^{\prime} as f′. */
+         which sit raised already, f^{\prime} as f′, and a star, which it
+         cannot raise, \mathbb{N}^* as ℕ*. */
       if (char === '^' && part === '∘') out += '°';
-      else if (char === '^' && (part === '⊕' || part === '⊖' || /^′+$/.test(part))) out += part;
+      else if (char === '^' && (part === '⊕' || part === '⊖' || part === '*' || /^′+$/.test(part))) out += part;
       else out += char + '(' + part + ')';
     } else {
       out += char === '~' || char === '&' ? ' ' : char === '}' ? '' : char;

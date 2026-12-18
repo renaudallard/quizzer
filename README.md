@@ -512,7 +512,8 @@ or `exp` counting as one letter, keeps its brackets, minus signs and primes:
 comma are overlooked, and there is no typo allowance, since one sign more or
 less makes another formula. A point after a number that has its decimal mark
 already is a times sign, as French writes it: `6,02.10^23` is right for
-`6,02·10²³`. An index or a charge makes the whole answer a
+`6,02·10²³`. A star that ends a term is part of it, as in `ℕ*` or `z*`, so
+`N` is wrong for `ℕ*`, while `N*` and `N^*` are right. An index or a charge makes the whole answer a
 formula, words included: `eau / H2O` is right for `eau / H₂O`, while `eau` or
 `H2O` alone is wrong, and `acide H2SO4` is right for `acide H₂SO₄`. The
 accents of its words are forgiven as in text, and its ligatures typed, so
@@ -606,8 +607,9 @@ the space between them aside, as in TeX: `$\frac{\Delta x}{\Delta t}$` reads
 `Δx/Δt` and `$\pi r^2$` reads `πr²`. `\sqrt{x}` reads `√x`, which `sqrt x` matches, and a root of
 another index, as in `\sqrt[3]{x}`, reads `x^(1/3)`. Exponents and indices
 read as above, `$u_{n+1}$` as `uₙ₊₁`, and the commands as the signs they stand
-for, `\alpha` as `α`, `\leq` as `≤`, `\longrightarrow` as `→`, `\mathbb{R}` as
-`ℝ`, `^\circ` as `°`, a charge `^\oplus` as `⊕`, `^{\prime}` as `′`, and an arrow with its
+for, `\alpha` as `α`, `\leq` or `\leqslant` as `≤`, `\longrightarrow` as `→`,
+`\mathbb{R}` as `ℝ`, `^\circ` as `°`, a charge `^\oplus` as `⊕`, `^{\prime}` as
+`′`, a star after a caret as a star, so `$\mathbb{N}^*$` reads `ℕ*`, and an arrow with its
 condition as in `\ce`, `\xrightarrow{\Delta}` as `→[Δ]`. In `\ce{}` the digits
 after an element or a bracket are its index and a final sign is the charge,
 as mhchem draws them:
