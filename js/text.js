@@ -132,14 +132,15 @@ const SPELLED_SIGN = new RegExp('[' + Object.keys(SPELLED).join('') + ']', 'g');
 /* A sign that ends an exponent or a chemical formula is a charge, as in
    SO4^2- or Na+ + Cl-, spaces aside, when nothing or another operator
    follows it, or the state of a solution, as in Cu^2+(aq), and so is a
-   run of pluses, as in Ca++, taken whole. A minus right
+   run of pluses, as in Ca++, the longest one that ends so, spaces aside:
+   in Na+ + Cl- the second plus is an operator. A minus right
    before >, or with spaces around it before >, as in x - > 0, is an
    arrow, but F- > Cl- orders two ions. The other states, (s), (l) and
    (g), could be letters in brackets in maths: only chemistry, in \ce and
    in a chemistry set, reads them after a charge. */
 const STATE = '\\((?:aq|s|l|g)\\)';
 const NOT_ARROW = '(?!>|(?<=\\s[\\-−])\\s+>)';
-const CHARGE_SIGN = '(?:\\++(?!\\+)|[\\-−]' + NOT_ARROW + ')';
+const CHARGE_SIGN = '(?:\\+(?:\\s*\\+)*|[\\-−]' + NOT_ARROW + ')';
 const CHARGE = CHARGE_SIGN + '(?=\\s*(?:$|[+\\-−=<>→⇌⇄⇋⇔↔]|\\(\\s*a\\s*q\\s*\\)))';
 /* The digits of a charge may sit in brackets, as in Mg^{2}+, and a
    letter may stand for them, as in M^n+ or M^{n}+. After its caret a
@@ -148,9 +149,10 @@ const EXPONENT_CHARGE = new RegExp('\\^\\s*(?:\\(\\s*((?:\\d\\s*)+|\\p{L}\\s*)\\
 const BARE_CHARGE = new RegExp('([\\p{L}\\d)\\]])\\s*(' + CHARGE + ')', 'gu');
 
 /* A run of superscripts or subscripts as it is typed after its caret or
-   underscore, in brackets when it holds a sign after its first character. */
+   underscore, in brackets when it holds a sign after its first character,
+   unless it is one sign repeated, as the charge ⁺⁺ typed ^++. */
 function script(mark, plain) {
-  return mark + (/.[-+=]/.test(plain) && !plain.startsWith('(') ? '(' + plain + ')' : plain);
+  return mark + (/.[-+=]/.test(plain) && !plain.startsWith('(') && !/^(?:\++|-+)$/.test(plain) ? '(' + plain + ')' : plain);
 }
 
 /* A charge before a state other than that of a solution, as in Na+(g)
@@ -161,7 +163,7 @@ function script(mark, plain) {
    alike, as do NH₄+(l) and NH4+(l). Its digits may sit in brackets, as
    in Mg^{2}+(s). Each space sits in a group that needs a digit or a sign
    after it, so that a long run of them is not tried in many ways. */
-const SOLID_CHARGE = /((?:\p{L}|[)\]])(?:\s*(?:_\s*)?\d)*)\s*(?:\^\s*(?:\(\s*((?:\d\s*)+|\p{L}\s*)\)\s*([+-])|((?:\d\s*)*[+-]|\p{L}\s*[+-]))|([+-]))(?=\s*\(\s*[slg]\s*\))/gu;
+const SOLID_CHARGE = /((?:\p{L}|[)\]])(?:\s*(?:_\s*)?\d)*)\s*(?:\^\s*(?:\(\s*((?:\d\s*)+|\p{L}\s*)\)\s*([+-])|((?:\d\s*)*(?:\+(?:\s*\+)*|-)|\p{L}\s*[+-]))|(\+(?:\s*\+)*|-))(?=\s*\(\s*[slg]\s*\))/gu;
 
 /* A formula is compared as written, apart from case, spaces, a decimal
    comma and the signs spelled as they are typed. Brackets around a single
@@ -1211,7 +1213,7 @@ const WRONG = Object.freeze({ verdict: 'wrong', accent: false });
    CuSO₄ · 5H₂O as CuSO4.5H2O, and CuSO₄·nH₂O as CuSO4.nH2O. Only the expected answer is written this
    way, so that case and spaces still do not count in what is typed. e⁻ˣ
    stays an exponent, as a raised letter follows. */
-const RAISED_LOOSE = new RegExp('((?:\\p{L}|[)\\]])[\\d₀-₉]*)([⁰¹²³⁴⁵⁶⁷⁸⁹]*)(⁺+|⁻)(?=\\s*\\S)(?!\\s*(?:'
+const RAISED_LOOSE = new RegExp('((?:\\p{L}|[)\\]])[\\d₀-₉]*)([⁰¹²³⁴⁵⁶⁷⁸⁹]*)(⁺(?:\\s*⁺)*|⁻)(?=\\s*\\S)(?!\\s*(?:'
   + '[+\\-−=<>→⇌⇄⇋⇔↔⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾₀-₉₊₋₌₍₎]|\\p{Lm}|\\(\\s*(?:aq|s|l|g)\\s*\\)))', 'giu');
 
 const LOOSE_CHARGE = new RegExp(RAISED_LOOSE.source, 'iu');
@@ -1237,7 +1239,7 @@ const SALT_POINT = /[·⋅∙*](?<=\p{Lu}\p{Ll}?[\d₀-₉]*\s*[·⋅∙*])\s*(?
 
 function asTyped(text, capitals = false) {
   const charges = (value) => value.replace(RAISED_LOOSE, (found, base, digits, sign) => base
-    + (digits ? '^' + [...digits].map((char) => SUPERSCRIPTS[char]).join('') : '') + (sign === '⁻' ? '-' : '+'.repeat(sign.length)));
+    + (digits ? '^' + [...digits].map((char) => SUPERSCRIPTS[char]).join('') : '') + (sign === '⁻' ? '-' : sign.replace(/\s+/g, '').replace(/⁺/g, '+')));
   /* Between two digits the point joins a hydrate after an index, as in
      CuSO4·5H2O, and not after a number alone, as in 2·3x₂. */
   const points = (value) => {

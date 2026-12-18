@@ -320,7 +320,9 @@ async function run() {
     assert(text.plain('$\\ce{Ca++}$') === 'Ca⁺⁺' && text.plain('$\\ce{Ca^++}$') === 'Ca⁺⁺' && text.plain('$\\ce{O^--}$') === 'O⁻⁻'
       && text.plain('$\\ce{O--}$') === 'O--' && text.plain('$\\ce{Cl^--->Cl}$') === 'Cl⁻−→Cl' && text.typeset('Ca^++') === 'Ca⁺⁺'
       && text.typeset('Ca++ et Mg++', true) === 'Ca⁺⁺ et Mg⁺⁺' && text.grade('Ca++ et Mg++', 'Ca⁺⁺ et Mg⁺⁺').verdict === 'correct'
-      && text.grade('Ca^2++', 'Ca²⁺⁺').verdict === 'correct' && text.grade('Ca++', 'Ca⁺⁺').verdict === 'correct', 'suite de signes d’une charge');
+      && text.grade('Ca^2++', 'Ca²⁺⁺').verdict === 'correct' && text.grade('Ca++', 'Ca⁺⁺').verdict === 'correct'
+      && text.grade('e+ +2', 'e++2').verdict === 'correct' && text.grade('Fe++(s)', 'Fe⁺⁺(s)').verdict === 'correct'
+      && text.grade('H(aq)^--+', 'H(aq)⁻⁻+').verdict === 'correct' && text.grade('Na+ + Cl-', 'Na⁺ + Cl⁻').verdict === 'correct', 'suite de signes d’une charge');
     assert(text.typeset('[Cu^2+]') === '[Cu²⁺]' && text.typeset('(SO4^2-)') === '(SO4²⁻)' && text.typeset('[H^+]') === '[H⁺]'
       && text.grade('[Fe^3+][OH^-]^3', '[Fe³⁺][OH⁻]³').verdict === 'correct', 'charge avant une parenthèse fermante');
     assert(text.grade('H2O2 30%', '$\\ce{H2O2 30\\%}$').verdict === 'correct' && text.plain('$\\ce{A \\& B\\,C}$') === 'A & B C'
