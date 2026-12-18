@@ -677,11 +677,15 @@ function chemistry(source) {
        elsewhere for its own, as \alpha in ^4_2\alpha. */
     .replace(/\\bond\{([^{}]*)\}/g, (found, kind) => (Object.hasOwn(BONDS, kind) ? BONDS[kind] : '-'))
     .replace(/\\[a-zA-Z]+(?:\{[^{}]*\})*/g, (command) => latex(command))
+    /* A sign or a space written as a command is read as LaTeX reads it,
+       as in 30\% or A\,B. */
+    .replace(/\\[%&,;:! ]/g, (command) => latex(command))
     /* An empty group is nothing, as in {}^{14}C, and another group outside
-       an exponent or an index is written as it stands, as mhchem does. */
+       an exponent or an index is written as it stands, as mhchem does, and
+       so is a brace, an underscore or a hash after a backslash. */
     .replace(/\{\}/g, '')
-    .replace(/(?<![\^_])\{([^{}]*)\}/g, (found, inner) => {
-      literal.push(inner);
+    .replace(/\\([{}_#])|(?<!(?<!\\)[\^_])\{([^{}]*)\}/g, (found, sign, inner) => {
+      literal.push(sign ?? inner);
       return LITERAL;
     })
     .trim().split(/\s+/)

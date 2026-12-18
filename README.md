@@ -613,7 +613,9 @@ An arrow needs none: `$\ce{Na+->Na}$` reads `Na⁺→Na` and `$\ce{A<-B}$` reads
 A minus that no caret raises is a bond before the point of a hydrate, so
 `$\ce{NO3-*5H2O}$` reads `NO₃−·5H₂O`, and before a point and a number the
 point stays one, as `$\ce{X^2-.5H2O}$` reads `X²⁻.5H₂O`, as mhchem draws them.
-`\bond{=}` and the other bonds read as their signs. `(^)` and `(v)` set apart
+`\bond{=}` and the other bonds read as their signs, and `\%`, `\&` or a
+spacing command such as `\,` as LaTeX reads them, so `$\ce{H2O2 30\%}$` reads
+`H₂O₂ 30%`. `(^)` and `(v)` set apart
 are a gas and a precipitate, as `^` and `v` are, `(^)` closing a formula
 keeps its brackets, as in `$\ce{CO2(^)}$`, read `CO₂(↑)`, and
 a card that is a `\ce` formula or a `\pu` quantity alone, between single or

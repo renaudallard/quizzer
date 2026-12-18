@@ -314,6 +314,8 @@ async function run() {
     assert(text.grade('SO4^2', 'SO₄²⁻').verdict === 'wrong', 'charge sans son signe');
     assert(text.grade('Na+ + Cl- -> NaCl', 'Na⁺ + Cl⁻ → NaCl').verdict === 'correct', 'équation chimique');
     assert(text.grade('H2+O2->H2O', 'H₂ + O₂ → H₂O').verdict === 'correct', 'flèche collée');
+    assert(text.grade('H2O2 30%', '$\\ce{H2O2 30\\%}$').verdict === 'correct' && text.plain('$\\ce{A \\& B\\,C}$') === 'A & B C'
+      && text.plain('$\\ce{\\{A\\}}$') === '{A}', 'signe écrit en commande dans \\ce');
     assert(text.grade('2x+ 1', '2x + 2').verdict === 'wrong', 'plus suivi d’une espace');
     assert(text.grade('x in R', 'x ∈ ℝ').verdict === 'correct', 'appartenance tapée au clavier');
     assert(text.grade('mol.L^-1', 'mol·L⁻¹').verdict === 'correct', 'point entre deux unités');
