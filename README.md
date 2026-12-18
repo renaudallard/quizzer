@@ -931,10 +931,14 @@ the storage figure in the settings counts it.
   `\num{3.0 +- 0.1}` gives `3.0 ± 0.1`, `\num{1.5 +- 0.2 e3}` gives
   `(1.5 ± 0.2)×10³`, `\num{\approx 3}` gives `≈ 3`,
   `\num{2x3}` gives `2 × 3` and
-  `\num{.5}` gives `0.5`, `\num{3.141 59}` gives `3.14159`, `\of{Hg}` gives
+  `\num{.5}` gives `0.5`, `\num{3.141 59}` gives `3.14159`, `\num{+345}`,
+  `\num{-0}`, `\num{12.3(0)}`, `\num{10.}` and `\num{444e0}` give `345`, `0`,
+  `12.3`, `10` and `444` as siunitx prints them by default, `\of{Hg}` gives
   `(Hg)` after its unit, a `\ce` formula in a unit is written as text,
-  `\SIrange`, `\SIlist` and `\ang` give `1–2 m`, `1 m, 2 m` and `90°`, with
-  the usual prefixes, units and short forms such as `\kg`, and `\per`,
+  `\SIrange`, `\SIlist` and `\ang` give `1–2 m`, `1 m, 2 m` and `90°`, the
+  sign of the degrees going to the minutes when the degrees are zero, as
+  `\ang{-0;1;}` gives `-1′`, with the usual prefixes, units and short forms
+  such as `\kg`, and `\per`,
   `\squared`, `\cubic`, `\tothe`, `\pm` or `\times` read, `\per` taking
   the next unit only, so that `\joule\per\mole\kelvin` gives `J·mol⁻¹·K`
   while `\joule\per\mole\per\kelvin` gives `J/(mol·K)`, a value with its

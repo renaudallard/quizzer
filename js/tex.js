@@ -257,9 +257,16 @@ function quantity(source, chemText, depth) {
     .replace(/\\(pm|mp|times|cdot|approx|sim|leq?|geq?|ll|gg)(?![a-zA-Z])/g, (found, name) => ' ' + NUMBER_SIGNS[name] + ' ')
     .replace(/^\s*(<=|>=|<<|>>)/, (found, sign) => COMPARATORS[sign] + ' ')
     .replace(/\+-|-\+/g, (found) => ' ' + (found === '+-' ? '±' : '∓') + ' ')
+    /* As siunitx prints a number by default, a zero uncertainty, a plus
+       sign, the minus of a zero, a decimal mark that ends the digits and
+       a zero exponent go, as in \num{12.3(0)}, \num{+345}, \num{-0},
+       \num{10.} or \num{444e0}. */
+    .replace(/(?<=\d)\s*(?:\(0+\)|±\s*(?:0+(?:[.,]0*)?|[.,]0+)(?![\d.,]))/g, '')
+    .replace(/(^|[\s(])(?:\+|[-−](?=(?:0+(?:[.,]0*)?|[.,]0+)(?![\d.,])))(?=[\d.,])/g, '$1')
+    .replace(/(?<=\d)[.,](?=\s*[eEdD]|\s*$)/g, '')
     .replace(/(\d)\s*x\s*(?=\d)/g, '$1 × ')
     .replace(/^\s*(?:([-+−])\s*)?[eEdD]\+?(-?\d+)/, (found, sign, power) => (sign ?? '') + '10^' + power)
-    .replace(/([\d)])\s*[eEdD]\+?(-?\d+)/g, (found, digit, power) => digit + '×10^' + power);
+    .replace(/([\d)])\s*[eEdD]\+?(-?\d+)/g, (found, digit, power) => digit + (/^-?0+$/.test(power) ? '' : '×10^' + power));
   /* An uncertainty after a sign goes in brackets with its value before
      the exponent, as siunitx prints it: 1.5 \pm 0.2 e3 is (1.5 ± 0.2)×10³. */
   const sign = text.indexOf('±');
@@ -380,8 +387,15 @@ function siunitx(name, args, chemText, depth) {
   if (name === 'SIrange' || name === 'qtyrange') return withUnit(number(args[0]) + '–' + number(args[1] ?? ''), args[2] ?? '');
   if (name === 'numlist') return args[0].split(';').map(number).join(', ');
   if (name === 'SIlist' || name === 'qtylist') return args[0].split(';').map((value) => withUnit(number(value), args[1] ?? '')).join(', ');
+  /* The sign of the degrees is the angle's: zero degrees give it to the
+     part after them, as siunitx prints \ang{-0;1;} as -1′, and a zero
+     angle has none. */
   if (name === 'ang') {
-    return args[0].split(';').map((value, i) => (value.trim() ? number(value) + ['°', '′', '″'][i] : '')).join('');
+    const [degrees = '', ...rest] = args[0].split(';');
+    const minus = /^\s*[-−]/.test(degrees) && /[1-9]/.test(args[0]);
+    const parts = [degrees.replace(/^\s*[-+−]/, ''), ...rest].map((value, i) => (value.trim() ? number(value) + ['°', '′', '″'][i] : ''));
+    if (minus && /^0+(?:[.,]0*)?°$/.test(parts[0]) && parts.slice(1).some(Boolean)) parts[0] = '';
+    return (minus ? '-' : '') + parts.join('');
   }
   return null;
 }

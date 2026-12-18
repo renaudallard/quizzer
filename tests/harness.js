@@ -550,6 +550,9 @@ async function run() {
         ['\\SI{\\approx 3}{\\metre}', '≈ 3 m'], ['\\num{<= 3}', '≤ 3'], ['\\num{\\ll 1}', '≪ 1'],
         ['\\num{1.5 \\pm 0.2 e3}', '(1.5 ± 0.2)×10³'], ['\\num{1.5 +- 0.2 \\times 10^3}', '(1.5 ± 0.2) × 10³'],
         ['\\num{1d3}', '1×10³'], ['\\num{2.5D-4}', '2.5×10⁻⁴'],
+        ['\\num{+345}', '345'], ['\\num{-0}', '0'], ['\\num{12.3(0)}', '12.3'], ['\\num{1.5 +- 0.0}', '1.5'], ['\\num{10.}', '10'], ['\\num{444e0}', '444'],
+        ['\\num{1.e3}', '1×10³'], ['\\SI{+5}{\\metre}', '5 m'], ['\\num{-0.5}', '-0.5'], ['\\num{12.3(4)}', '12.3(4)'], ['\\num{+-0}', '± 0'],
+        ['\\ang{-0;1;}', '-1′'], ['\\ang{+10;;}', '10°'], ['\\ang{-10;30;}', '-10°30′'], ['\\ang{-0;;}', '0°'], ['\\ang{;;1}', '1″'],
         ['$\\SI{3}{m^x}$', '$\\text{3 m\\textasciicircum{}x}$'],
         ['5~\\textmu m', '5 µm'], ['35~\\textperthousand', '35 ‰'], ['\\S 3', '§3'], ['l\\textquoteright eau', 'l’eau'], ['25~\\textdegree C', '25 °C'], ['\\pu{8.314 J K-1 mol-1}', '$\\pu{8.314 J K-1 mol-1}$']]) {
         assert(read(source) === line, source + ' donne ' + read(source));
@@ -558,6 +561,10 @@ async function run() {
       const spaced = performance.now();
       read('\\num{1^' + ' '.repeat(40000) + 'x} \\si{\\metre^' + ' '.repeat(40000) + 'x}');
       assert(performance.now() - spaced < 2000, 'des espaces après un chapeau lus en ' + Math.round(performance.now() - spaced) + ' ms');
+      const zeros = performance.now();
+      const zero = '0'.repeat(40000) + '.' + '0'.repeat(40000) + '1';
+      read('\\num{-' + zero + ' +- ' + zero + '}');
+      assert(performance.now() - zeros < 2000, 'une longue suite de zéros lue en ' + Math.round(performance.now() - zeros) + ' ms');
       const blank = performance.now();
       read('a \\num{' + ' '.repeat(40000) + '}');
       assert(performance.now() - blank < 2000 && read('\\num{ -e3}') === '-10³', 'des espaces avant un nombre lus en ' + Math.round(performance.now() - blank) + ' ms');
