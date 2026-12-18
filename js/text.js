@@ -269,9 +269,10 @@ function formula(text) {
   /* A star between two digits is a times sign and stays, and so does one
      that ends a term rather than joining two, as in ℕ* or z*, a star after
      a caret reading as one on the line, while a run of them is markup, as
-     in **x**. */
+     in **x**. One before a bar still joins, as in 2*|x|, since the bar may
+     open an absolute value. */
   return out.replace(/\*/g, (star, at) => ((/\d/.test(out[at - 1] || '') && /\d/.test(out[at + 1] || ''))
-    || (out[at - 1] !== '*' && /^[_^)\]},;=<>|]?$/.test(out[at + 1] || '')) ? star : ''))
+    || (out[at - 1] !== '*' && /^[_^)\]},;=<>]?$/.test(out[at + 1] || '')) ? star : ''))
     /* And so is a nuclide typed, ^14_6C as _6^14C. */
     .replace(/(?<![\p{L})\]])\^(\d+)_(-?\d+)(?=\p{L})/gu, '_$2^$1')
     .replace(/_(?=\d)/g, '')
