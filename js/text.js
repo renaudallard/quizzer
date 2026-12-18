@@ -757,7 +757,18 @@ function molecule(part) {
   /* A state comes after the charge, as in Cu^2+(aq), and so does another
      word in brackets after a sign, as in Cu^2+(cr). */
   const state = (whole.match(STATE_END) || whole.match(/(?<=[+-])\(\p{Ll}{1,4}\)$/u) || [''])[0];
-  const rest = whole.slice(0, whole.length - state.length);
+  /* A sign written before digits after an element or a bracket is the
+     charge and the digits its index, as mhchem draws Fe+3 and Fe^+3 as
+     Fe₃⁺, while after an index they stay on the line, as CO3^-2 is drawn
+     CO₃⁻2. A minus without its caret stays a bond, as in Fe-3, and so
+     does a second one after a caret, as mhchem draws Fe^--3 as Fe⁻−3. A
+     group in braces is left whole, as the index of C_nH_{2n+2}. */
+  const rest = whole.slice(0, whole.length - state.length)
+    .replace(/\{[^{}]*\}|([\p{L})\]])(\d*)(?:\^(?:\{(\++|-+)\}|(\++|-))|(\++))(\d+)/gu, (found, base, index, braced, caret, plus, digits) => {
+      if (base === undefined) return found;
+      const sign = braced ?? caret ?? plus;
+      return base + (index ? index + raise('^', sign) + digits : digits + '^' + sign);
+    });
   /* A bracket may close after a charge, as in [Fe^3+] or (H+)2, another
      formula may follow a raised one, as in Na^+Cl^- or Ca^2+(OH)2, and a
      plus between two ions is a charge too, as in Na+Cl-, and so is a sign

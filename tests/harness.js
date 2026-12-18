@@ -323,6 +323,9 @@ async function run() {
     assert(text.grade('SO4^2', 'SO₄²⁻').verdict === 'wrong', 'charge sans son signe');
     assert(text.grade('Na+ + Cl- -> NaCl', 'Na⁺ + Cl⁻ → NaCl').verdict === 'correct', 'équation chimique');
     assert(text.grade('H2+O2->H2O', 'H₂ + O₂ → H₂O').verdict === 'correct', 'flèche collée');
+    assert(text.plain('$\\ce{Fe+3}$') === 'Fe₃⁺' && text.plain('$\\ce{Fe^+3}$') === 'Fe₃⁺' && text.plain('$\\ce{Fe-3}$') === 'Fe-3'
+      && text.plain('$\\ce{CO3^-2}$') === 'CO₃⁻2' && text.plain('$\\ce{Fe^{+3}}$') === 'Fe⁺³' && text.grade('Fe3+', '$\\ce{Fe+3}$').verdict === 'correct'
+      && text.grade('Fe+3', '$\\ce{Fe+3}$').verdict === 'correct', 'signe avant les chiffres dans \\ce');
     assert(text.plain('$\\ce{Ca++}$') === 'Ca⁺⁺' && text.plain('$\\ce{Ca^++}$') === 'Ca⁺⁺' && text.plain('$\\ce{O^--}$') === 'O⁻⁻'
       && text.plain('$\\ce{O--}$') === 'O--' && text.plain('$\\ce{Cl^--->Cl}$') === 'Cl⁻−→Cl' && text.typeset('Ca^++') === 'Ca⁺⁺'
       && text.typeset('Ca++ et Mg++', true) === 'Ca⁺⁺ et Mg⁺⁺' && text.grade('Ca++ et Mg++', 'Ca⁺⁺ et Mg⁺⁺').verdict === 'correct'

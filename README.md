@@ -597,7 +597,10 @@ for, `\alpha` as `α`, `\leq` as `≤`, `\longrightarrow` as `→`, `\mathbb{R}`
 condition as in `\ce`, `\xrightarrow{\Delta}` as `→[Δ]`. In `\ce{}` the digits
 after an element or a bracket are its index and a final sign is the charge,
 as mhchem draws them:
-`$\ce{Fe3+}$` reads `Fe₃⁺`, so write `$\ce{Fe^3+}$` for the iron ion. An index
+`$\ce{Fe3+}$` reads `Fe₃⁺`, so write `$\ce{Fe^3+}$` for the iron ion. A sign
+before the digits makes them the index too, after an element or a bracket with
+none, as `$\ce{Fe+3}$` and `$\ce{Fe^+3}$` read `Fe₃⁺`, while after an index
+they stay on the line, as `$\ce{CO3^-2}$` reads `CO₃⁻2`. An index
 in braces is its digits, so `$\ce{NO_{3}-/NO}$` reads `NO₃⁻/NO`. A state,
 `(aq)`, `(s)`, `(l)` or `(g)`, may follow the charge: `$\ce{Cu^2+(aq)}$` reads
 `Cu²⁺(aq)`, and so does `$\ce{Cu^{2+}_{(aq)}}$`, its state lowered. So may
