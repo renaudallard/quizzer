@@ -213,6 +213,8 @@ async function run() {
       && text.grade('N∙m', 'N·m').verdict === 'correct', 'opérateur point et puce');
     assert(text.grade('f(x)', 'f(x) (fonction)').verdict === 'correct' && text.grade('f', 'f(x) (fonction)').verdict === 'wrong'
       && text.grade('Fe(OH)3', 'Fe(OH)3 (hydroxyde de fer)').verdict === 'correct' && text.grade('ami', 'ami(e)').verdict === 'correct'
+      && text.grade('ami', 'ami(e)(s)').verdict === 'correct' && text.grade('directeur', 'directeur(-trice)').verdict === 'correct'
+      && text.grade('f', 'f(x)(y)').verdict === 'wrong'
       && text.grade('voiture', 'voiture / auto (familier)').verdict === 'correct', 'précision d’un texte après un espace');
     assert(text.grade('ker', 'ker(f)').verdict === 'wrong' && text.grade('max', 'max(a)').verdict === 'wrong' && text.grade('ker(f)', 'ker(f)').verdict === 'correct', 'nom d’opérateur collé à ses parenthèses');
     assert(text.grade('3', '3 (mod 7)').verdict === 'wrong' && text.grade('x', 'x (mod 2)').verdict === 'wrong', 'modulo gardé dans un texte');

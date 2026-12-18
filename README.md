@@ -678,8 +678,8 @@ when a space sits next to it, so `km/h` and `24/7` are answers in their own
 right and must be typed whole. In `collègue (m/f)` the slash stays inside the
 optional precision: `collègue` is right, `m` alone is not. Only a bracket that
 opens the answer or follows a space is a precision: `f(x) (fonction)` accepts
-`f(x)`, not `f`, while a gender or a plural glued to a word, as in `ami(e)`, may
-be left out too. A modulus, as in `3 (mod 7)`, is never optional.
+`f(x)`, not `f`, while a gender or a plural glued to a word, as in `ami(e)`,
+`ami(e)(s)` or `directeur(-trice)`, may be left out too. A modulus, as in `3 (mod 7)`, is never optional.
 
 A comma separates the items of a list, which all belong in the answer:
 `heureux, heureusement` is right with both items, in either order, and one

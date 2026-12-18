@@ -1082,15 +1082,23 @@ function withoutPrecision(whole) {
 /* A bracket that opens the text or follows a space holds a precision that
    may be left out, as in voiture (familier), unless it is a modulus, as in
    3 (mod 7). One of small letters glued to a word of two letters or more
-   marks a gender or a plural, as in ami(e), and may go too, while f(x),
-   P(A), ln(x), ker(f) or Fe(OH)3 keep theirs. */
+   marks a gender or a plural, as in ami(e), directeur(-trice) or
+   ami(e)(s), and may go too, while f(x), P(A), ln(x), ker(f) or Fe(OH)3
+   keep theirs. A marker right after another one takes its verdict, so a
+   run of them is read once. */
 function withoutPrecisions(text) {
-  return text.replace(/(^|\s)\(([^)]*)\)|(?<=\p{L})\((\p{Ll}+)\)/gu, (found, space, inner, marker, at, whole) => {
+  let after = -1;
+  let gone = false;
+  return text.replace(/(^|\s)\(([^)]*)\)|(?<=[\p{L})])\((-?\p{Ll}+)\)/gu, (found, space, inner, marker, at, whole) => {
     if (marker === undefined) return MODULUS.test(inner.trim()) ? found : space + ' ';
-    let start = at;
-    while (start > 0 && /\p{L}/u.test(whole[start - 1])) start--;
-    const word = whole.slice(start, at);
-    return word.length > 1 && !FUNCTION_ALONE.test(word) && !OPERATOR_ALONE.test(word) ? '' : found;
+    if (at !== after) {
+      let start = at;
+      while (start > 0 && /\p{L}/u.test(whole[start - 1])) start--;
+      const word = whole.slice(start, at);
+      gone = word.length > 1 && !FUNCTION_ALONE.test(word) && !OPERATOR_ALONE.test(word);
+    }
+    after = at + found.length;
+    return gone ? '' : found;
   });
 }
 
