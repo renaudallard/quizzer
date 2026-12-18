@@ -139,10 +139,12 @@ const SPELLED_SIGN = new RegExp('[' + Object.keys(SPELLED).join('') + ']', 'g');
    in a chemistry set, reads them after a charge. */
 const STATE = '\\((?:aq|s|l|g)\\)';
 const NOT_ARROW = '(?!>|(?<=\\s[\\-−])\\s+>)';
-const CHARGE = '(?:\\++(?!\\+)|[\\-−]' + NOT_ARROW + ')(?=\\s*(?:$|[+\\-−=<>→⇌⇄⇋⇔↔]|\\(\\s*a\\s*q\\s*\\)))';
+const CHARGE_SIGN = '(?:\\++(?!\\+)|[\\-−]' + NOT_ARROW + ')';
+const CHARGE = CHARGE_SIGN + '(?=\\s*(?:$|[+\\-−=<>→⇌⇄⇋⇔↔]|\\(\\s*a\\s*q\\s*\\)))';
 /* The digits of a charge may sit in brackets, as in Mg^{2}+, and a
-   letter may stand for them, as in M^n+ or M^{n}+. */
-const EXPONENT_CHARGE = new RegExp('\\^\\s*(?:\\(\\s*((?:\\d\\s*)+|\\p{L}\\s*)\\)\\s*|((?:\\d\\s*)*|\\p{L}\\s*))(' + CHARGE + ')', 'gu');
+   letter may stand for them, as in M^n+ or M^{n}+. After its caret a
+   charge may close a bracket too, as in [Fe^3+], read as [Fe³⁺] is. */
+const EXPONENT_CHARGE = new RegExp('\\^\\s*(?:\\(\\s*((?:\\d\\s*)+|\\p{L}\\s*)\\)\\s*|((?:\\d\\s*)*|\\p{L}\\s*))(' + CHARGE + '|' + CHARGE_SIGN + '(?=\\s*[)\\]]))', 'gu');
 const BARE_CHARGE = new RegExp('([\\p{L}\\d)\\]])\\s*(' + CHARGE + ')', 'gu');
 
 /* A run of superscripts or subscripts as it is typed after its caret or
@@ -261,11 +263,11 @@ function formula(text) {
 const TYPED = { '<-->': '⇄', '<<=>': '⇋', '<=>': '⇌', '<->': '↔', '->': '→', '=>': '⇒', '<=': '≤', '>=': '≥', '!=': '≠' };
 const TYPED_SIGN = /<-->|<<=>|<=>|<->|->|=>|<=|>=|!=/g;
 /* A charge as written also ends before a state, a comma, a semicolon, a
-   slash or the point of a hydrate, as in Cu^2+(s), Fe^3+, Fe^2+ or
-   Cu^2+/Cu, where mhchem and the grading read one. The slash and the
-   point need a capital or a number and a capital after them, since
-   10^3+/-5 and 2^3-.1 hold no charge. */
-const WRITTEN_CHARGE = '(?:\\++|[\\-−]+' + NOT_ARROW + ')(?=\\s*(?:$|[+\\-−=<>→⇌⇄⇋⇔↔]|\\(\\s*(?:aq|s|l|g)\\s*\\)|[,;·]|/\\s*[\\p{Lu}([]|\\.\\d+(?:[.,]\\d+)?\\p{Lu}))';
+   closing bracket, a slash or the point of a hydrate, as in Cu^2+(s),
+   Fe^3+, Fe^2+, [Cu^2+] or Cu^2+/Cu, where mhchem and the grading read
+   one. The slash and the point need a capital or a number and a capital
+   after them, since 10^3+/-5 and 2^3-.1 hold no charge. */
+const WRITTEN_CHARGE = '(?:\\++|[\\-−]+' + NOT_ARROW + ')(?=\\s*(?:$|[+\\-−=<>→⇌⇄⇋⇔↔]|\\(\\s*(?:aq|s|l|g)\\s*\\)|[,;·)\\]]|/\\s*[\\p{Lu}([]|\\.\\d+(?:[.,]\\d+)?\\p{Lu}))';
 const SCRIPT = new RegExp('([\\^_])(?:\\(([^()]+)\\)|\\{([^{}]+)\\}|((?:[+\\-−]?(?:\\d+|\\p{L}(?![\\p{L}\\d])))(?:'
   + WRITTEN_CHARGE + ')?|' + WRITTEN_CHARGE + '))', 'gu');
 const invert = (table) => Object.fromEntries(Object.entries(table).map(([sign, plain]) => [plain, sign]));

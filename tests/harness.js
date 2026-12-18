@@ -321,6 +321,8 @@ async function run() {
       && text.plain('$\\ce{O--}$') === 'O--' && text.plain('$\\ce{Cl^--->Cl}$') === 'Cl⁻−→Cl' && text.typeset('Ca^++') === 'Ca⁺⁺'
       && text.typeset('Ca++ et Mg++', true) === 'Ca⁺⁺ et Mg⁺⁺' && text.grade('Ca++ et Mg++', 'Ca⁺⁺ et Mg⁺⁺').verdict === 'correct'
       && text.grade('Ca^2++', 'Ca²⁺⁺').verdict === 'correct' && text.grade('Ca++', 'Ca⁺⁺').verdict === 'correct', 'suite de signes d’une charge');
+    assert(text.typeset('[Cu^2+]') === '[Cu²⁺]' && text.typeset('(SO4^2-)') === '(SO4²⁻)' && text.typeset('[H^+]') === '[H⁺]'
+      && text.grade('[Fe^3+][OH^-]^3', '[Fe³⁺][OH⁻]³').verdict === 'correct', 'charge avant une parenthèse fermante');
     assert(text.grade('H2O2 30%', '$\\ce{H2O2 30\\%}$').verdict === 'correct' && text.plain('$\\ce{A \\& B\\,C}$') === 'A & B C'
       && text.plain('$\\ce{\\{A\\}}$') === '{A}', 'signe écrit en commande dans \\ce');
     assert(text.grade('2x+ 1', '2x + 2').verdict === 'wrong', 'plus suivi d’une espace');

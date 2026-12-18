@@ -285,8 +285,9 @@ take their real shape:
 A caret or an underscore takes a group in brackets or braces, or else a
 number or a single letter with no letter or digit after it, so `is_set` and
 `e^xy` stay as they are, while `e^(xy)` gives eˣʸ. A caret also takes a
-closing charge sign, before the end, an operator, a state, a comma, or a
-slash that a capital follows, as in `Cu^2+(s)` or `Cu^2+/Cu`, while the sign
+closing charge sign, or a run of them, before the end, an operator, a state,
+a comma, a closing bracket or a slash that a capital follows, as in
+`Cu^2+(s)`, `[Cu^2+]`, `Ca^++` or `Cu^2+/Cu`, while the sign
 of `10^3+/-5` stays as it is. An underscore takes none: `NO_3-` gives NO₃-,
 and NO₃⁻ in a chemistry set. A state lowered in braces is the state, as in
 `\ce`: `H2O_{(l)}` gives H2O(l). Unicode has no superscript or subscript form of
