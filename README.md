@@ -683,8 +683,9 @@ as `$\pu{1 k\Omega-1}$` and `$\pu{1 mol\,\Omega-1}$` read `1 kΩ⁻¹` and
 `1 m²`. A group in braces reads as what it holds, as `$\pu{{n} mol}$` reads
 `n mol`, and an empty one as a space, as `$\pu{1.5{}e3 m}$` reads `1.5 e³ m`.
 An answer may also be typed in LaTeX, with or without its dollars:
-`\frac{1}{2}` is right for `1/2`, while a backslash that the card writes as
-it stands, as in `A\B`, is right typed as it stands too.
+`\frac{1}{2}` is right for `1/2` and `\{1,2\}` for `$\{1,2\}$`, while a
+backslash that the card writes as it stands, as in `A\B`, is right typed as it
+stands too.
 
 A molecule drawn with `\chemfig` is read, graded and read aloud as its
 molecular formula, in Hill order: carbon, then hydrogen, then the other

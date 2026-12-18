@@ -1041,10 +1041,11 @@ export function plain(text) {
     : plainLine(block.text))).join('\n');
 }
 
-/* A typed answer may be LaTeX too, with or without its dollars. */
+/* A typed answer may be LaTeX too, with or without its dollars, a command
+   word or a sign written as one, as in \{1,2\} or 50\%. */
 function plainTyped(text) {
   const value = String(text);
-  return !value.includes('$') && /\\[a-zA-Z]/.test(value) ? plain('$' + value.trim() + '$') : plain(value);
+  return !value.includes('$') && /\\(?:[a-zA-Z]|[{}%&#_,;:!| ])/.test(value) ? plain('$' + value.trim() + '$') : plain(value);
 }
 
 /* Two texts are the same prompt or the same answer when they differ only by
