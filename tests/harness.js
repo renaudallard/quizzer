@@ -272,6 +272,8 @@ async function run() {
       && [['F– et Cl', 'F- et Cl-'], ['Cl–', 'Cl'], ['Cl⁻', 'Cl'], ['Cl', 'Cl–']].every(([typed, card]) => text.grade(typed, card).verdict === 'wrong'), 'moins d’un ion tapé en tiret ou en exposant');
     assert([['CH3COOH/CH3COO', 'CH3COOH/CH3COO-'], ['Cl2/Cl', 'Cl2/Cl-']].every(([typed, card]) => text.grade(typed, card).verdict === 'wrong')
       && text.grade('CH3COOH/CH3COO-', 'CH3COOH/CH3COO-').verdict === 'correct' && text.grade('km/h', 'km/h').verdict === 'correct', 'ion après une barre oblique');
+    assert([['F-, Cl-', 'F, Cl'], ['F- et Cl-', 'F et Cl'], ['Cl- et Na', 'Cl et Na']].every(([typed, card]) => text.grade(typed, card).verdict === 'wrong')
+      && [['F- et Cl-', 'F- et Cl-'], ['Cl-, F-', 'F-, Cl-'], ['co- et ex-', 'Co- et Ex-'], ['pays-bas', 'Pays-Bas']].every(([typed, card]) => text.grade(typed, card).verdict === 'correct'), 'ions tapés pour des éléments');
     assert(text.grade('CuSO_{4}·5H2O et CaSO4.2H2O', text.typeset('CuSO_{4}·5H2O et CaSO4.2H2O', true)).verdict === 'correct', 'point d’hydrate après un indice entre accolades');
     assert(text.grade('cuso4*5h2o + na2co3.10h2o', 'CuSO₄·5H₂O + Na₂CO₃·10H₂O').verdict === 'correct'
       && text.grade('CUSO4*5H2O + NA2CO3.10H2O', 'CuSO₄·5H₂O + Na₂CO₃·10H₂O').verdict === 'correct'

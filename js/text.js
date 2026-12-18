@@ -1368,9 +1368,11 @@ function compare(typed, expected, options) {
      for Cl-: its minus would otherwise go as punctuation. A text that
      ends on a dash itself, punctuation aside, as ex- or Cl-., takes one.
      So each ion of a text needs its minus, as in F-, Cl- or F- et Cl-,
-     where F, Cl is wrong, and in brackets too, as in chlorure (Cl-). */
+     where F, Cl is wrong, and in brackets too, as in chlorure (Cl-), while
+     an answer types no more ions than the card has minuses, so that F-, Cl-
+     is wrong for F, Cl as Cl- is for Cl. */
   if (ION_WORD.test(typed.trim()) && !/[-−–⁻][^\p{L}\d\-−–⁻]*$/u.test(expected)) return WRONG;
-  if (minuses(typed) < ions(expected)) return WRONG;
+  if (minuses(typed) < ions(expected) || ions(typed) > minuses(expected)) return WRONG;
   const strict = textKeyOf(expected, false);
   const loose = textKeyOf(expected, true);
   /* An answer made only of punctuation, such as "?", is compared as typed. */
