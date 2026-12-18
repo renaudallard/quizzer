@@ -470,6 +470,13 @@ async function run() {
       && text.grade('x^+ y', 'x+y').verdict === 'wrong' && text.grade('x^+y', 'x+y').verdict === 'wrong', 'charge tapée avec son accent circonflexe parmi des mots');
     assert(['CuSO4.5H2O', 'CuSO4*5H2O', 'cuso4·5h2o'].every((typed) => text.grade(typed, 'CuSO4·5H2O').verdict === 'correct')
       && text.grade('CaSO4.0.5H2O', 'CaSO4·0.5H2O').verdict === 'correct' && text.grade('page 2.3', 'page 2·3').verdict !== 'correct', 'point d’hydrate dans un texte');
+    {
+      const started = performance.now();
+      const card = 'prix € ' + '1'.repeat(20000);
+      text.textKey(card);
+      text.grade('x', card);
+      assert(performance.now() - started < 1000, 'longue suite de chiffres dans un texte lue en ' + Math.round(performance.now() - started) + ' ms');
+    }
     assert(text.grade('10^2 3x', '10² 3x').verdict === 'correct' && text.grade('3*10^2 5h', '3·10² 5h').verdict === 'correct'
       && text.grade('¹⁴6C', '¹⁴₆C').verdict === 'correct', 'puissance avant un nombre, pas un nucléide');
     assert(text.plain('$\\ce{NO_{3}-/NO}$') === 'NO₃⁻/NO' && text.grade('NO3^-/NO', '$\\ce{NO_{3}-/NO}$').verdict === 'correct'
