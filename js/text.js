@@ -1311,8 +1311,8 @@ function asTyped(text, capitals = false) {
 /* Grades a typed answer against one text, taken whole. */
 /* The ions of a text, held against the minuses of an answer, so that
    case and spaces do not count: co- et ex- and F-etCl- are right for
-   Co- et Ex- and F- et Cl-. */
-const ions = (text) => text.split(/[\s,;]+/).filter((word) => ION_WORD.test(word)).length;
+   Co- et Ex- and F- et Cl-. A slash parts ions too, as in CH3COOH/CH3COO-. */
+const ions = (text) => text.split(/[\s,;/]+/).filter((word) => ION_WORD.test(word)).length;
 const minuses = (text) => text.match(/[-−–⁻]/g)?.length ?? 0;
 
 function compare(typed, expected, options) {
