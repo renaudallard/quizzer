@@ -581,7 +581,8 @@ written, all of it or part of it, a charge with its caret or without it:
 charge with its caret among words for one written without it, either way:
 `Na^+ et Cl^-` is right for `Na+ et Cl-`. The point of a hydrate may be typed as
 a point or a star on a card of text too, as `CuSO4·5H2O`, for which
-`CuSO4.5H2O` and `CuSO4*5H2O` are right. Arrows and the
+`CuSO4.5H2O` and `CuSO4*5H2O` are right, or `Ni(NO3)2·6H2O`, for which
+`Ni(NO3)2.6H2O` is. Arrows and the
 signs of sets and logic, such as `∈` or `∪`, make a formula only when no word
 sits in the answer, so `x → 0` is a formula and `cheval → chevaux` is text, for which
 `cheval -> chevaux` is right as well.

@@ -478,6 +478,8 @@ async function run() {
       && text.grade('x^+ y', 'x+y').verdict === 'wrong' && text.grade('x^+y', 'x+y').verdict === 'wrong', 'charge tapée avec son accent circonflexe parmi des mots');
     assert(['CuSO4.5H2O', 'CuSO4*5H2O', 'cuso4·5h2o'].every((typed) => text.grade(typed, 'CuSO4·5H2O').verdict === 'correct')
       && text.grade('CaSO4.0.5H2O', 'CaSO4·0.5H2O').verdict === 'correct' && text.grade('page 2.3', 'page 2·3').verdict !== 'correct', 'point d’hydrate dans un texte');
+    assert([['Ni(NO3)2.6H2O', 'Ni(NO3)2·6H2O'], ['Ni(NO3)2·6H2O', 'Ni(NO3)2.6H2O'], ['(NH4)2Fe(SO4)2.6H2O', '(NH4)2Fe(SO4)2·6H2O'], ['Ba(OH)2*8H2O', 'Ba(OH)2·8H2O']]
+      .every(([typed, card]) => text.grade(typed, card, { typos: false }).verdict === 'correct'), 'point d’hydrate après un crochet dans un texte');
     {
       const started = performance.now();
       const card = 'prix € ' + '1'.repeat(20000);
