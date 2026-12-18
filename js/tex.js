@@ -258,12 +258,14 @@ function quantity(source, chemText, depth) {
     .replace(/^\s*(<=|>=|<<|>>)/, (found, sign) => COMPARATORS[sign] + ' ')
     .replace(/\+-|-\+/g, (found) => ' ' + (found === '+-' ? '±' : '∓') + ' ')
     /* As siunitx prints a number by default, a zero uncertainty, a plus
-       sign, the minus of a zero, a decimal mark that ends the digits and
-       a zero exponent go, as in \num{12.3(0)}, \num{+345}, \num{-0},
-       \num{10.} or \num{444e0}. */
+       sign, the minus of a zero, a decimal mark that ends the digits, the
+       zeros that open the digits, the exponent or the uncertainty and a
+       zero exponent go, as in \num{12.3(0)}, \num{+345}, \num{-0},
+       \num{10.}, \num{007}, \num{1e-05} or \num{444e0}. */
     .replace(/(?<=\d)\s*(?:\(0+\)|±\s*(?:0+(?:[.,]0*)?|[.,]0+)(?![\d.,]))/g, '')
     .replace(/(^|[\s(])(?:\+|[-−](?=(?:0+(?:[.,]0*)?|[.,]0+)(?![\d.,])))(?=[\d.,])/g, '$1')
     .replace(/(?<=\d)[.,](?=\s*[eEdD]|\s*$)/g, '')
+    .replace(/(^|[\s(+\-−±×eEdD])0+(?=\d)/g, '$1')
     .replace(/(\d)\s*x\s*(?=\d)/g, '$1 × ')
     .replace(/^\s*(?:([-+−])\s*)?[eEdD]\+?(-?\d+)/, (found, sign, power) => (sign ?? '') + '10^' + power)
     .replace(/([\d)])\s*[eEdD]\+?(-?\d+)/g, (found, digit, power) => digit + (/^-?0+$/.test(power) ? '' : '×10^' + power));
