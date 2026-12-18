@@ -493,7 +493,9 @@ right; a space before a group of three digits only groups them, so `1000`
 matches `1 000`; a minus sign in front of a number counts, so `5` is wrong
 for `-5`; a point or a comma that starts a number stands for `0.`, so `0.5` is
 right for `.5`, `(0.5)` for `(.5)` and `x = ,5` for `x = 0,5`, while `5` is
-not; and a number gets no typo allowance, since one digit more or less
+not, though in a formula a comma after a sign parts two formulas, so
+`OH^-.2H^+` is wrong for `OH⁻, 2H⁺`; and a number gets no typo allowance,
+since one digit more or less
 makes another number: `0,01` is wrong for `0,001`. The same holds for the
 numbers of a longer answer: `14 juilet 1789` is "presque" for
 `14 juillet 1789`, `14 juillet 1790` is wrong.
@@ -556,7 +558,8 @@ A sign at the end of a chemical formula is its charge when nothing or another
 operator follows it, or a state, `(aq)` always and `(s)`, `(l)` or `(g)` after
 a letter or a bracket and its index, also `Cr_2O_7^2-(s)` or `NH₄+(l)`:
 `Na+ + Cl- -> NaCl` is right for
-`Na⁺ + Cl⁻ → NaCl`, `SO4^2-` for `SO₄²⁻` and `Cu^2+(aq)` for `Cu²⁺(aq)`. A
+`Na⁺ + Cl⁻ → NaCl`, `SO4^2-` for `SO₄²⁻`, `Cu^2+(aq)` for `Cu²⁺(aq)` and
+`Na^(+).5H2O` for `Na⁺.5H₂O`. A
 card that is a formula alone ending on a minus, as `Cl-` or `NO3-`, is graded
 as a formula too, so `Cl⁻` is right for it and `Cl` is not, as `Cl-` is not
 right for a card `Cl`. So each ion of a list or a text keeps its minus:

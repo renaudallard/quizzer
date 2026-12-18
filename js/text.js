@@ -78,7 +78,7 @@ const MATH_SIGN = /[+=<>×÷*^√∑∏∫∬∮±∓≤≥≠≈≡≢∝∞∂
 const FORMULA = /^[\s\p{L}\d.,()[\]{}+\-−*·⋅/^_=<>!|'′→←⇒⇔↔∈∉⊂⊆∪∩∀∃¬∧∨⊕⊖]*$/u;
 const OPERATOR = /[-−*·⋅/^_=<>()[\]{}!|→←⇒⇔↔∈∉⊂⊆∪∩∀∃¬∧∨⊕⊖]/u;
 const FUNCTIONS = 'arcsin|arccos|arctan|sinh|cosh|tanh|sin|cos|tan|cot|ln|log|exp|sqrt';
-const FORMULA_POINT = new RegExp('(^|[^\\p{L}\\d.,)\\]]|(?<!\\p{L})(?:' + FUNCTIONS + '))[.,](?=\\d)', 'gu');
+const FORMULA_POINT = new RegExp('(^|[^\\p{L}\\d.,)\\]]|(?<!\\p{L})(?:' + FUNCTIONS + '))(?:\\.|(?<![+-]),)(?=\\d)', 'gu');
 const FUNCTION_NAME = new RegExp('\\b(?:' + FUNCTIONS + ')\\b', 'gi');
 const FUNCTION_CALL = new RegExp('(' + FUNCTIONS + ')(\\^[\\p{L}\\d]+)?\\(([\\p{L}\\d.]+)\\)', 'gu');
 const LETTER_EXPONENTS = 'ᵃᵇᶜᵈᵉⁱᵏᵐᵖᵗᵘᵛˣʸᶻ⁼⁽⁾';
@@ -246,16 +246,18 @@ function formula(text) {
        NH3.H2O or J.mol^-1.K^-1, after a letter, a digit or a bracket. */
     .replace(/([\p{L}\d)\]])\.(?=[\p{L}([])/gu, '$1*')
     /* The equilibrium \ce writes <=>>, which reads ⇌, is typed either way. */
-    .replace(/<=>>/g, '<=>')
-    /* A point that starts a number stands for 0.5, as in x = .5, and so
-       does a comma, read as a point above, as in x = ,5, after a function
-       name too, as in ln .5 or √.5. */
-    .replace(FORMULA_POINT, '$10.');
+    .replace(/<=>>/g, '<=>');
   /* The brackets go before the stars, so that a^(2)*3 keeps its star
      as a^2*3 does. An index typed inside, as in e^(-k_1 t), reads as
      one lowered, as in e^(-k₁t), and brackets inside go first, as in
      x_(n_(1)). */
-  const out = innermost(products, /([\^_])\(([+-]?(?:[\p{L}\d]|_(?=\d))+|\++|-+)\)/gu, '$1$2');
+  const out = innermost(products, /([\^_])\(([+-]?(?:[\p{L}\d]|_(?=\d))+|\++|-+)\)/gu, '$1$2')
+    /* A point that starts a number stands for 0.5, as in x = .5, and so
+       does a comma, read as a point above, as in x = ,5, after a function
+       name too, as in ln .5 or √.5, once the brackets after a caret are
+       gone, so that Na^(+).5H2O reads as Na^+.5H2O. A comma after a sign
+       parts two formulas instead, as in OH⁻, 2H⁺. */
+    .replace(FORMULA_POINT, '$10.');
   return out.replace(/\*/g, (star, at) => (/\d/.test(out[at - 1] || '') && /\d/.test(out[at + 1] || '') ? star : ''))
     /* And so is a nuclide typed, ^14_6C as _6^14C. */
     .replace(/(?<![\p{L})\]])\^(\d+)_(-?\d+)(?=\p{L})/gu, '_$2^$1')
