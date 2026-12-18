@@ -588,18 +588,23 @@ function latex(tex, depth = 0) {
    read as in LaTeX, which drops the spaces after a command word, so
    \mu mol is μmol and 25 ^\circ C is 25 °C. */
 /* Stands after a command read as a letter, so that the number after it
-   is no power, as mhchem draws \pu{1 \Omega-1}: Ω−1. */
+   is no power, as mhchem draws \pu{1 \Omega-1}: Ω−1. A prefix glued
+   before the command makes a unit of it, as in \pu{1 k\Omega-1}, drawn
+   kΩ⁻¹, while another command does not, as in \pu{1 \mu\Omega-1}. */
 const COMMAND_END = '\uE003';
 
 function physicalUnit(source) {
   const power = (digits) => raise('^', digits) || '^(' + digits + ')';
+  let after = -1;
   return source.trim().replaceAll(COMMAND_END, '')
     /* A double slash sets a fraction, which reads on one line as a slash. */
     .replace(/\/\//g, '/')
     .replace(/\^\s*(?:\\circ(?![a-zA-Z])\s*|\{\s*\\circ\s*\})/g, '°')
     .replace(/\\(?:[a-zA-Z]+(?:(?:\{[^{}]*\})+|\s*)|.)/g, (command, at, whole) => {
       const read = latex(command.trim());
-      return read + (/\p{L}$/u.test(read) && /^-?\d/.test(whole.slice(at + command.length, at + command.length + 2)) ? COMMAND_END : '');
+      const prefixed = at !== after && /\p{L}/u.test(whole[at - 1] ?? '');
+      after = at + command.length;
+      return read + (!prefixed && /\p{L}$/u.test(read) && /^-?\d/.test(whole.slice(after, after + 2)) ? COMMAND_END : '');
     })
     .replace(/(?<=[\d})])\s*\+-\s*(?=[\d.])/g, '±')
     .replace(/(\d)(?:([eE])|\s*([*x×·])\s*10\^)\{?([+-]?\d+)\}?/g,

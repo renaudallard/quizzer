@@ -269,7 +269,8 @@ async function run() {
       && text.grade('1.2×10³ kJ', '$\\pu{1.2x10^3 kJ}$').verdict === 'correct', 'puissance de dix après x dans \\pu');
     assert(text.plain('$\\pu{-3 mol3.°C^{-1}}$') === '-3 mol³·°C⁻¹' && text.plain('$\\pu{.5 A*°C^2}$') === '.5 A·°C²', 'produit avant un degré dans \\pu');
     assert(text.plain('$\\pu{1,5x 10^{-3} +- 0.1}$') === '1,5×10⁻³±0.1' && text.plain('$\\pu{1.5(2) +- 0.1}$') === '1.5(2)±0.1', 'incertitude après un exposant dans \\pu');
-    assert(text.plain('$\\pu{1 \\Omega-1}$') === '1 Ω-1' && text.plain('$\\pu{1 Ω-1}$') === '1 Ω⁻¹' && text.plain('$\\pu{1 \\mu m-1}$') === '1 μm⁻¹', 'pas de puissance après une commande dans \\pu');
+    assert(text.plain('$\\pu{1 \\Omega-1}$') === '1 Ω-1' && text.plain('$\\pu{1 Ω-1}$') === '1 Ω⁻¹' && text.plain('$\\pu{1 \\mu m-1}$') === '1 μm⁻¹'
+      && text.plain('$\\pu{1 k\\Omega-1}$') === '1 kΩ⁻¹' && text.plain('$\\pu{1 \\mu\\Omega-1}$') === '1 μΩ-1', 'pas de puissance après une commande dans \\pu');
     assert(text.plain('$\\pu{1.2+-0.1 m}$') === '1.2±0.1 m' && text.plain('$\\pu{1.0e+3}$') === '1.0·10⁺³' && text.plain('$\\pu{1.2E3 kJ}$') === '1.2×10³ kJ'
       && text.plain('$\\pu{1.2 e3 kJ}$') === '1.2 e³ kJ', 'signes et exposants de \\pu');
     assert(text.plain('$A \\longrightarrow B$') === 'A → B' && text.plain('$A \\xrightarrow{\\Delta} B$') === 'A →[Δ] B'

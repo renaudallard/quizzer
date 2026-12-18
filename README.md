@@ -642,7 +642,10 @@ and the signed number after a unit as its power: `$\pu{1.2e3 kJ}$` reads
 units is their product: `$\pu{m.s-2}$` reads `m·s⁻²`, and a double slash is
 a fraction, read on one line: `$\pu{123 kJ//mol}$` reads `123 kJ/mol`.
 Its commands read as in LaTeX: `$\pu{1 \mu mol}$` reads `1 μmol`,
-`$\pu{25 ^\circ C}$` reads `25 °C` and `$\pu{1.5 \AA}$` reads `1.5 Å`.
+`$\pu{25 ^\circ C}$` reads `25 °C` and `$\pu{1.5 \AA}$` reads `1.5 Å`. As mhchem
+draws it, a number after a command is no power, as `$\pu{1 \Omega-1}$` reads
+`1 Ω-1`, unless a prefix comes before the command: `$\pu{1 k\Omega-1}$` reads
+`1 kΩ⁻¹`.
 An answer may also be typed in LaTeX, with or without its dollars:
 `\frac{1}{2}` is right for `1/2`, while a backslash that the card writes as
 it stands, as in `A\B`, is right typed as it stands too.
