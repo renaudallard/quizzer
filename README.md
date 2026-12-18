@@ -615,7 +615,11 @@ as mhchem draws them:
 before the digits makes them the index too, after an element or a bracket with
 none, as `$\ce{Fe+3}$` and `$\ce{Fe^+3}$` read `Fe₃⁺`, while after an index
 they stay on the line, as `$\ce{CO3^-2}$` reads `CO₃⁻2`. An index
-in braces is its digits, so `$\ce{NO_{3}-/NO}$` reads `NO₃⁻/NO`. A state,
+in braces is its digits, so `$\ce{NO_{3}-/NO}$` reads `NO₃⁻/NO`, and a
+decimal one is lowered with its point, as `$\ce{Na_{0.5}CoO2}$` reads
+`Na₀.₅CoO₂`. A radical dot in braces is the dot, as `$\ce{O2^{.-}}$` reads
+`O₂·-` as `$\ce{O2^.-}$` does, and spaces just inside the braces of an index
+or an exponent count for nothing, as `$\ce{NO_{ 3 }-}$` reads `NO₃⁻`. A state,
 `(aq)`, `(s)`, `(l)` or `(g)`, may follow the charge: `$\ce{Cu^2+(aq)}$` reads
 `Cu²⁺(aq)`, and so does `$\ce{Cu^{2+}_{(aq)}}$`, its state lowered. So may
 a slash, a comma, a semicolon, a bar or a closing bracket, as mhchem draws them:

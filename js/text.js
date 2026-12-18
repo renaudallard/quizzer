@@ -735,6 +735,11 @@ function chemistry(source) {
        an exponent or an index is written as it stands, as mhchem does, and
        so is a brace, an underscore or a hash after a backslash. */
     .replace(/\{\}/g, '')
+    /* A radical dot in braces is the dot, as in O2^{.-} for O2^.-, and
+       spaces just inside the braces of an index or an exponent count for
+       nothing, as mhchem reads NO_{ 3 }- as NO_{3}-. */
+    .replace(/\^\{\s*\.\s*(?:([+-])\s*)?\}/g, (found, sign) => '^.' + (sign ?? ''))
+    .replace(/(?<!\\)([\^_])\{\s*([^{}\s]+)\s*\}/g, '$1{$2}')
     .replace(/\\([{}_#])|(?<!(?<!\\)[\^_])\{([^{}]*)\}/g, (found, sign, inner) => {
       literal.push(sign ?? inner);
       return LITERAL;
@@ -770,8 +775,10 @@ function molecule(part) {
     (found, mass, number, before, after) => '^{' + (mass ?? after) + '}' + (number ?? before ? '_{' + (number ?? before) + '}' : ''))
     .replace(LOWERED_STATE, '$1$2')
     /* An index in braces after an element is its digits, as mhchem reads
-       it, so that the sign after NO_{3}- is a charge. */
-    .replace(/(?<=[\p{L})\]])_\{(\d+)\}/gu, '$1');
+       it, so that the sign after NO_{3}- is a charge, and a decimal one is
+       lowered with its point, as mhchem draws Na_{0.5}CoO2 as Na₀.₅CoO₂. */
+    .replace(/(?<=[\p{L})\]])_\{(\d+)\}/gu, '$1')
+    .replace(/(?<=[\p{L})\]])_\{(\d+)\.(\d+)\}/gu, (found, whole, part) => raise('_', whole) + '.' + raise('_', part));
   /* A state comes after the charge, as in Cu^2+(aq), and so does another
      word in brackets after a sign, as in Cu^2+(cr). */
   const state = (whole.match(STATE_END) || whole.match(/(?<=[+-])\(\p{Ll}{1,4}\)$/u) || [''])[0];
