@@ -611,6 +611,9 @@ function physicalUnit(source) {
       after = at + command.length;
       return read + (!prefixed && /\p{L}$/u.test(read) && /^-?\d/.test(whole.slice(after, after + 2)) ? COMMAND_END : '');
     })
+    /* A group in braces reads as what it holds, as in \pu{{n} mol}, and
+       an empty one parts what is around it, as in 1.5{}e3, drawn 1.5 e³. */
+    .replace(/\{\}|\{(?<![\^_]\s*\{)([^{}]*)\}/g, (found, inner) => inner ?? ' ')
     .replace(/(?<=[\d})])\s*\+-\s*(?=[\d.])/g, '±')
     .replace(/(\d)(?:([eE])|\s*([*x×·])\s*10\^)\{?([+-]?\d+)\}?/g,
       (found, digit, marker, times, exponent) => digit + (marker === 'E' || times === 'x' || times === '×' ? '×' : '·') + '10' + power(exponent))

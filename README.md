@@ -650,7 +650,8 @@ Its commands read as in LaTeX: `$\pu{1 \mu mol}$` reads `1 μmol`,
 `$\pu{25 ^\circ C}$` reads `25 °C` and `$\pu{1.5 \AA}$` reads `1.5 Å`. As mhchem
 draws it, a number after a command is no power, as `$\pu{1 \Omega-1}$` reads
 `1 Ω-1`, unless a prefix comes before the command: `$\pu{1 k\Omega-1}$` reads
-`1 kΩ⁻¹`.
+`1 kΩ⁻¹`. A group in braces reads as what it holds, as `$\pu{{n} mol}$` reads
+`n mol`, and an empty one as a space, as `$\pu{1.5{}e3 m}$` reads `1.5 e³ m`.
 An answer may also be typed in LaTeX, with or without its dollars:
 `\frac{1}{2}` is right for `1/2`, while a backslash that the card writes as
 it stands, as in `A\B`, is right typed as it stands too.
@@ -933,10 +934,12 @@ signs that text mode does not take as they are escaped, as a caret,
   `\(…\)` and `\[…\]` included, without the spaces just inside its dollars,
   which a card would not read as LaTeX, and with a space before a digit that
   follows it. So do `\ce`, `\pu` and `\chemfig` written in the text, with the same
-  space before a digit. "Écrire la chimie du LaTeX en texte" writes as text a
-  `\ce` formula alone between its dollars or written in the text, when text
-  can write it; math that holds more than the formula stays LaTeX. Groups more
-  than 8 deep are read as the text they hold.
+  space before a digit, math between dollars inside `\ce` or `\pu` going in
+  braces, as `\ce{$n$ H2O}` gives `$\ce{{n} H2O}$`, which reads `n H₂O`.
+  "Écrire la chimie du LaTeX en texte" writes as text a `\ce` formula alone
+  between its dollars or written in the text, when text can write it; math
+  that holds more than the formula stays LaTeX. Groups more than 8 deep are
+  read as the text they hold.
 - **CSV and LaTeX files** open into the same box as pasted text, so the lines
   can be checked before the set is created. The file name becomes the title
   unless one was typed. UTF-16 files with a byte order mark, such as Excel's

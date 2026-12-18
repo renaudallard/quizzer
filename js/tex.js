@@ -513,12 +513,33 @@ function measuresInMath(math, chemText) {
   return out;
 }
 
+/* mhchem reads the math between dollars inside \ce or \pu as it stands,
+   as in \ce{$x$ H2O} or \ce{A ->[$h\nu$] B}: a group in braces, which
+   reads the same and opens no formula on the card. */
+function mhchemMath(text) {
+  let out = '';
+  let at = 0;
+  for (const found of text.matchAll(/\\(?:ce|pu)\s*\{/g)) {
+    if (found.index < at) continue;
+    let end = found.index + found[0].length;
+    for (let depth = 1; end < text.length; end++) {
+      if (text[end] === '\\') end++;
+      else if (text[end] === '{') depth++;
+      else if (text[end] === '}' && --depth === 0) break;
+    }
+    out += text.slice(at, found.index) + text.slice(found.index, end)
+      .replace(/(\{?)(?<!\\)\$([^$]*?)(?<!\\)\$(\}?)/g, (math, open, inner, close) => (open && close ? '' : open) + '{' + inner + '}' + (open && close ? '' : close));
+    at = end;
+  }
+  return out + text.slice(at);
+}
+
 function formula(math, chemText) {
   const display = math.startsWith('$$') || math.startsWith('\\[');
   const fence = display ? '$$' : '$';
   /* A dollar inside \(…\) would open a formula of its own on the card:
      it is a dollar sign there. */
-  const bare = (display || math.startsWith('\\(') ? math.slice(2, -2) : math.slice(1, -1)).trim()
+  const bare = mhchemMath((display || math.startsWith('\\(') ? math.slice(2, -2) : math.slice(1, -1)).trim())
     .replace(/(?<!\\)\$/g, '\\$');
   /* A control space \  at its end lost its space to the trim: its
      backslash would escape the closing dollar, so it goes too. */
