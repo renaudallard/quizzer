@@ -627,7 +627,8 @@ spacing command such as `\,` or a tilde as LaTeX reads them, so
 `CO₂(↑)`, and
 a card that is a `\ce` formula or a `\pu` quantity alone, between single or
 double dollars, is right typed as its source too, its commands typed as
-their signs or not: `1 μm-1` and `1 \mu m-1` are right for `$\pu{1 \mu m-1}$`.
+their signs or not, a spacing as a space: `1 μm-1` and `1 \mu m-1` are right
+for `$\pu{1 \mu m-1}$`, and `1 mol Ω-1` for `$\pu{1 mol\,\Omega-1}$`.
 The condition over an arrow is read too, so `$\ce{A ->[\Delta] B}$` reads
 `A →[Δ] B` and `->[\text{T = 300 K}]` reads `→[T = 300 K]`. A command
 elsewhere stands for its sign, as in `$\ce{^4_2\alpha}$`, read `⁴₂α`, an
@@ -651,8 +652,10 @@ Its commands read as in LaTeX: `$\pu{1 \mu mol}$` reads `1 μmol`,
 `$\pu{25 ^\circ C}$` reads `25 °C`, `$\pu{1.5 \AA}$` reads `1.5 Å` and a tilde is
 a space, as `$\pu{1~m}$` reads `1 m`. As mhchem
 draws it, a number after a command is no power, as `$\pu{1 \Omega-1}$` reads
-`1 Ω-1`, unless a prefix comes before the command: `$\pu{1 k\Omega-1}$` reads
-`1 kΩ⁻¹`. A group in braces reads as what it holds, as `$\pu{{n} mol}$` reads
+`1 Ω-1`, unless a unit, a group or a spacing comes right before the command,
+as `$\pu{1 k\Omega-1}$` and `$\pu{1 mol\,\Omega-1}$` read `1 kΩ⁻¹` and
+`1 mol Ω⁻¹`, or the command takes a group, as `$\pu{1 \mathrm{m}2}$` reads
+`1 m²`. A group in braces reads as what it holds, as `$\pu{{n} mol}$` reads
 `n mol`, and an empty one as a space, as `$\pu{1.5{}e3 m}$` reads `1.5 e³ m`.
 An answer may also be typed in LaTeX, with or without its dollars:
 `\frac{1}{2}` is right for `1/2`, while a backslash that the card writes as

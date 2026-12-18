@@ -272,6 +272,10 @@ async function run() {
     assert(text.plain('$\\pu{1 \\Omega-1}$') === '1 Ω-1' && text.plain('$\\pu{1 Ω-1}$') === '1 Ω⁻¹' && text.plain('$\\pu{1 \\mu m-1}$') === '1 μm⁻¹'
       && text.plain('$\\pu{1~m}$') === '1 m' && text.grade('H2O (l)', '$\\ce{H2O~(l)}$').verdict === 'correct'
       && text.plain('$\\pu{{n} mol}$') === 'n mol' && text.plain('$\\pu{1.5{}e3 m}$') === '1.5 e³ m'
+      && text.plain('$\\pu{1 mol\\,\\Omega-1}$') === '1 mol Ω⁻¹' && text.plain('$\\pu{1\\quad\\Omega-1}$') === '1 Ω-1'
+      && text.plain('$\\pu{1 mol\\quad\\Omega-1}$') === '1 mol Ω⁻¹' && text.plain('$\\pu{1 \\mathrm{m}2}$') === '1 m²'
+      && text.plain('$\\pu{1 mol2\\Omega-1}$') === '1 mol²Ω-1' && text.plain('$\\pu{1 mol^2\\Omega-1}$') === '1 mol²Ω⁻¹'
+      && text.grade('1 mol Ω-1', '$\\pu{1 mol\\,\\Omega-1}$').verdict === 'correct' && text.grade('1 mol Ω-1', '$\\pu{1 mol\\quad\\Omega-1}$').verdict === 'correct' && text.grade('1 m-1', '$\\pu{1 \\mathrm{m}-1}$').verdict === 'correct'
       && text.plain('$\\pu{1 k\\Omega-1}$') === '1 kΩ⁻¹' && text.plain('$\\pu{1 \\mu\\Omega-1}$') === '1 μΩ-1', 'pas de puissance après une commande dans \\pu');
     assert(text.plain('$\\pu{1.2+-0.1 m}$') === '1.2±0.1 m' && text.plain('$\\pu{1.0e+3}$') === '1.0·10⁺³' && text.plain('$\\pu{1.2E3 kJ}$') === '1.2×10³ kJ'
       && text.plain('$\\pu{1.2 e3 kJ}$') === '1.2 e³ kJ', 'signes et exposants de \\pu');

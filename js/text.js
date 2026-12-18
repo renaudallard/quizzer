@@ -593,23 +593,41 @@ function latex(tex, depth = 0) {
    read as in LaTeX, which drops the spaces after a command word, so
    \mu mol is μmol and 25 ^\circ C is 25 °C, and a tilde is a space. */
 /* Stands after a command read as a letter, so that the number after it
-   is no power, as mhchem draws \pu{1 \Omega-1}: Ω−1. A prefix glued
-   before the command makes a unit of it, as in \pu{1 k\Omega-1}, drawn
-   kΩ⁻¹, while another command does not, as in \pu{1 \mu\Omega-1}. */
+   is no power, as mhchem draws \pu{1 \Omega-1}: Ω−1. What stands right
+   before the command makes a unit of it, as mhchem draws them: a letter,
+   as the prefix of \pu{1 k\Omega-1}, drawn kΩ⁻¹, a group, as in
+   {k}\Omega-1, the raised power of a unit, as in mol^2\Omega-1, or a
+   spacing, as in 1\,\Omega-1 or 1~\Omega-1, but not a number on the
+   line, as in mol2\Omega-1, nor a power after no unit, as in 2^2\Omega-1. A command word glued before it passes on what stands
+   before itself, so \pu{1 \mu\Omega-1} keeps Ω−1 while mol\mu\Omega-1
+   gives μΩ⁻¹, and a command that takes a group makes a unit, as in
+   \mathrm{m}2, drawn m². */
 const COMMAND_END = '\uE003';
+
+function unitBefore(whole, at) {
+  /* A short look back is enough: what is longer, as a raised group of
+     many digits, is read as a group. */
+  const before = whole.slice(Math.max(0, at - 24), at);
+  const raised = before.match(/(.?)\^\s*(?:\{[^{}]*\}|[+-]?\d+)$/su);
+  if (raised) return /\p{L}/u.test(raised[1]);
+  return /[\p{L}}]/u.test(before[before.length - 1] ?? '');
+}
 
 function physicalUnit(source) {
   const power = (digits) => raise('^', digits) || '^(' + digits + ')';
   let after = -1;
+  let carried = false;
   return source.trim().replaceAll(COMMAND_END, '')
     /* A double slash sets a fraction, which reads on one line as a slash. */
     .replace(/\/\//g, '/')
     .replace(/\^\s*(?:\\circ(?![a-zA-Z])\s*|\{\s*\\circ\s*\})/g, '°')
     .replace(/\\(?:[a-zA-Z]+(?:(?:\{[^{}]*\})+|\s*)|.)|~/g, (command, at, whole) => {
       const read = latex(command.trim());
-      const prefixed = at !== after && /\p{L}/u.test(whole[at - 1] ?? '');
+      const grouped = command.endsWith('}');
+      const unit = at === after ? carried : unitBefore(whole, at);
       after = at + command.length;
-      return read + (!prefixed && /\p{L}$/u.test(read) && /^-?\d/.test(whole.slice(after, after + 2)) ? COMMAND_END : '');
+      carried = unit || grouped || command === '~' || /^\\[,;:!]$/.test(command);
+      return read + (!unit && !grouped && /\p{L}$/u.test(read) && /^-?\d/.test(whole.slice(after, after + 2)) ? COMMAND_END : '');
     })
     /* A group in braces reads as what it holds, as in \pu{{n} mol}, and
        an empty one parts what is around it, as in 1.5{}e3, drawn 1.5 e³. */
@@ -1388,11 +1406,18 @@ function gradeRead(typed, expected, options) {
   /* A formula of \ce or a quantity of \pu alone is right typed as its
      source, as AgCl (v) for AgCl ↓, A\bond{=}B for A=B or 8.314 J K-1 for
      8.314 J K⁻¹, compared as a formula, its signs typed for their
-     commands or not, as 1 μm-1 or 1 \mu m-1 for 1 μm⁻¹. */
+     commands or not, as 1 μm-1 or 1 \mu m-1 for 1 μm⁻¹, a spacing as a
+     space and a text command as its text, as 1 mol Ω-1 for 1 mol\,\Omega-1
+     or 1 m-1 for 1 \mathrm{m}-1. */
   const source = String(expected).trim().match(/^(\$\$?)\\(?:ce|pu)\{([^$]*)\}\1$/);
   if (source) {
     const key = formula(typed);
-    const signs = source[2].replace(/\\([a-zA-Z]+)\s*/g, (command, name) => (Object.hasOwn(LATEX, name) ? LATEX[name] : command));
+    const signs = source[2].replace(/\\([a-zA-Z]+)(?:\{([^{}]*)\})?\s*|\\([,;:! ])|~/g, (command, name, group, spacing) => {
+      if (spacing === '!') return '';
+      if (name === undefined || LATEX_SPACE.has(name)) return ' ';
+      if (group !== undefined) return LATEX_CONTENT.has(name) ? group : command;
+      return Object.hasOwn(LATEX, name) ? LATEX[name] : command;
+    });
     if (key === formula(source[2]) || key === formula(signs)) return { verdict: 'correct', accent: false };
   }
   /* A drawn molecule reads in Hill's order, ClH or H₃N, but its elements
