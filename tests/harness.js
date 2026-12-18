@@ -317,6 +317,10 @@ async function run() {
     assert(text.grade('SO4^2', 'SO₄²⁻').verdict === 'wrong', 'charge sans son signe');
     assert(text.grade('Na+ + Cl- -> NaCl', 'Na⁺ + Cl⁻ → NaCl').verdict === 'correct', 'équation chimique');
     assert(text.grade('H2+O2->H2O', 'H₂ + O₂ → H₂O').verdict === 'correct', 'flèche collée');
+    assert(text.plain('$\\ce{Ca++}$') === 'Ca⁺⁺' && text.plain('$\\ce{Ca^++}$') === 'Ca⁺⁺' && text.plain('$\\ce{O^--}$') === 'O⁻⁻'
+      && text.plain('$\\ce{O--}$') === 'O--' && text.plain('$\\ce{Cl^--->Cl}$') === 'Cl⁻−→Cl' && text.typeset('Ca^++') === 'Ca⁺⁺'
+      && text.typeset('Ca++ et Mg++', true) === 'Ca⁺⁺ et Mg⁺⁺' && text.grade('Ca++ et Mg++', 'Ca⁺⁺ et Mg⁺⁺').verdict === 'correct'
+      && text.grade('Ca^2++', 'Ca²⁺⁺').verdict === 'correct' && text.grade('Ca++', 'Ca⁺⁺').verdict === 'correct', 'suite de signes d’une charge');
     assert(text.grade('H2O2 30%', '$\\ce{H2O2 30\\%}$').verdict === 'correct' && text.plain('$\\ce{A \\& B\\,C}$') === 'A & B C'
       && text.plain('$\\ce{\\{A\\}}$') === '{A}', 'signe écrit en commande dans \\ce');
     assert(text.grade('2x+ 1', '2x + 2').verdict === 'wrong', 'plus suivi d’une espace');

@@ -607,7 +607,11 @@ and a sign after a number alone stays on the line, as in `$\ce{Fe(2+)}$`.
 A plus before a letter is a charge too, as mhchem draws it: `$\ce{Na+Cl-}$`
 reads `Na⁺Cl⁻`, so a reaction needs its spaces, as in `$\ce{2H2 + O2}$`. A
 charge after its caret is raised before a formula too, as `$\ce{Ca^2+(OH)2}$`
-reads `Ca²⁺(OH)₂`.
+reads `Ca²⁺(OH)₂`. A run of signs is one charge, as mhchem draws it:
+`$\ce{Ca++}$` and `$\ce{Ca^++}$` read `Ca⁺⁺` and `$\ce{O^--}$` reads `O⁻⁻`, while
+minuses that no caret raises stay on the line, as in `$\ce{O--}$`, and so does
+the last of them before an arrow or a hydrate, as `$\ce{Cl^--->Cl}$` reads
+`Cl⁻−→Cl`. `Ca++`, `Ca^++` and `Ca⁺⁺` are all right for `Ca⁺⁺`.
 An arrow needs none: `$\ce{Na+->Na}$` reads `Na⁺→Na` and `$\ce{A<-B}$` reads
 `A←B`, though a minus that no caret raises is a bond before it, as in
 `$\ce{Cl-->Cl}$`, which reads `Cl−→Cl`.

@@ -131,14 +131,15 @@ const SPELLED = {
 const SPELLED_SIGN = new RegExp('[' + Object.keys(SPELLED).join('') + ']', 'g');
 /* A sign that ends an exponent or a chemical formula is a charge, as in
    SO4^2- or Na+ + Cl-, spaces aside, when nothing or another operator
-   follows it, or the state of a solution, as in Cu^2+(aq). A minus right
+   follows it, or the state of a solution, as in Cu^2+(aq), and so is a
+   run of pluses, as in Ca++, taken whole. A minus right
    before >, or with spaces around it before >, as in x - > 0, is an
    arrow, but F- > Cl- orders two ions. The other states, (s), (l) and
    (g), could be letters in brackets in maths: only chemistry, in \ce and
    in a chemistry set, reads them after a charge. */
 const STATE = '\\((?:aq|s|l|g)\\)';
 const NOT_ARROW = '(?!>|(?<=\\s[\\-−])\\s+>)';
-const CHARGE = '(?:\\+|[\\-−]' + NOT_ARROW + ')(?=\\s*(?:$|[+\\-−=<>→⇌⇄⇋⇔↔]|\\(\\s*a\\s*q\\s*\\)))';
+const CHARGE = '(?:\\++(?!\\+)|[\\-−]' + NOT_ARROW + ')(?=\\s*(?:$|[+\\-−=<>→⇌⇄⇋⇔↔]|\\(\\s*a\\s*q\\s*\\)))';
 /* The digits of a charge may sit in brackets, as in Mg^{2}+, and a
    letter may stand for them, as in M^n+ or M^{n}+. */
 const EXPONENT_CHARGE = new RegExp('\\^\\s*(?:\\(\\s*((?:\\d\\s*)+|\\p{L}\\s*)\\)\\s*|((?:\\d\\s*)*|\\p{L}\\s*))(' + CHARGE + ')', 'gu');
@@ -243,7 +244,7 @@ function formula(text) {
      as a^2*3 does. An index typed inside, as in e^(-k_1 t), reads as
      one lowered, as in e^(-k₁t), and brackets inside go first, as in
      x_(n_(1)). */
-  const out = innermost(products, /([\^_])\(([+-]?(?:[\p{L}\d]|_(?=\d))+|[+-])\)/gu, '$1$2');
+  const out = innermost(products, /([\^_])\(([+-]?(?:[\p{L}\d]|_(?=\d))+|\++|-+)\)/gu, '$1$2');
   return out.replace(/\*/g, (star, at) => (/\d/.test(out[at - 1] || '') && /\d/.test(out[at + 1] || '') ? star : ''))
     /* And so is a nuclide typed, ^14_6C as _6^14C. */
     .replace(/(?<![\p{L})\]])\^(\d+)_(-?\d+)(?=\p{L})/gu, '_$2^$1')
@@ -264,7 +265,7 @@ const TYPED_SIGN = /<-->|<<=>|<=>|<->|->|=>|<=|>=|!=/g;
    Cu^2+/Cu, where mhchem and the grading read one. The slash and the
    point need a capital or a number and a capital after them, since
    10^3+/-5 and 2^3-.1 hold no charge. */
-const WRITTEN_CHARGE = '(?:\\+|[\\-−]' + NOT_ARROW + ')(?=\\s*(?:$|[+\\-−=<>→⇌⇄⇋⇔↔]|\\(\\s*(?:aq|s|l|g)\\s*\\)|[,;·]|/\\s*[\\p{Lu}([]|\\.\\d+(?:[.,]\\d+)?\\p{Lu}))';
+const WRITTEN_CHARGE = '(?:\\++|[\\-−]+' + NOT_ARROW + ')(?=\\s*(?:$|[+\\-−=<>→⇌⇄⇋⇔↔]|\\(\\s*(?:aq|s|l|g)\\s*\\)|[,;·]|/\\s*[\\p{Lu}([]|\\.\\d+(?:[.,]\\d+)?\\p{Lu}))';
 const SCRIPT = new RegExp('([\\^_])(?:\\(([^()]+)\\)|\\{([^{}]+)\\}|((?:[+\\-−]?(?:\\d+|\\p{L}(?![\\p{L}\\d])))(?:'
   + WRITTEN_CHARGE + ')?|' + WRITTEN_CHARGE + '))', 'gu');
 const invert = (table) => Object.fromEntries(Object.entries(table).map(([sign, plain]) => [plain, sign]));
@@ -307,11 +308,11 @@ function notation(text) {
    from Cl-.5H2O. A point right
    after an opening bracket joins nothing, as in (.5H2O). */
 const CHEMICAL_PART = '\\d*(?:[A-Z][a-z]?|[()[\\]])(?:[A-Z][a-z]?|[()[\\]]|\\d|#(?=[A-Z]))*';
-const CHEMICAL_CHARGE = '\\^(?:\\d*|\\{\\d+\\})[+\\-−]';
+const CHEMICAL_CHARGE = '\\^(?:\\d*|\\{\\d+\\})(?:\\++|[\\-−]+(?!>))';
 const WORD_END = '(?=$|[\\s,;:.!?…)\\]*/»”"\'’])';
 const CHEMICAL_WORD = new RegExp('(?<![\\p{L}\\d_^\\\\])(?:\\d*e[\\-−]' + WORD_END + '|' + CHEMICAL_PART
   + '(?:(?:' + CHEMICAL_CHARGE + '|[+-])?(?:' + STATE + ')?(?:(?<![([])[.*](?=\\d|[a-z][A-Z]|[([]*[A-Z][a-z]?(?:[A-Z][a-z]?|[()[\\]])*\\d)|·)(?:\\d+[.,/]|[a-z](?=[A-Z]))?' + CHEMICAL_PART + ')*'
-  + '(?:' + CHEMICAL_CHARGE + '|(?:[+-]|−(?!\\.\\d))(?<=[\\p{L})\\]]\\d*[+\\-−])(?=$|[\\s,;:.!?…)\\]*/»”"\'’]|' + STATE + '))?(?:' + STATE + ')?)(?![\\p{L}\\d₀-₉⁰¹²³⁴-⁹⁺⁻])', 'gu');
+  + '(?:' + CHEMICAL_CHARGE + '|(?:\\++|-|−(?!\\.\\d))(?<=[\\p{L})\\]]\\d*(?:\\++|[\\-−]))(?=$|[\\s,;:.!?…)\\]*/»”"\'’]|' + STATE + '))?(?:' + STATE + ')?)(?![\\p{L}\\d₀-₉⁰¹²³⁴-⁹⁺⁻])', 'gu');
 
 /* Its indices and its charge written as mhchem draws them, digits after
    an element or a bracket going down: a word with neither stays as it is. */
@@ -636,11 +637,13 @@ const HYDRATE_PART = /[([]*(?:\d+\.\d+)?(?:[^.*]|\.(?<=[^\p{L}\d)\].*_]\d+\.)(?=
 /* A minus that no caret raises, as in X-*5H2O, is a bond before the
    point of a hydrate, and before a point and a number, as in X^2-.5H2O
    or X-.5H2O, a minus after a letter or an index, as in X_2-, ends the
-   formula: the point stays a point, as mhchem draws them. */
-const BOND_MINUS = /(?<=[\p{L})\]](?:_?\d*|_\{\d+\}))(?<!\^\p{L})-$/u;
+   formula: the point stays a point, as mhchem draws them. The last of
+   several minuses after a caret is a bond there too, as in X^--*5H2O,
+   drawn X⁻−·5H₂O. */
+const BOND_MINUS = /(?<=[\p{L})\]](?:_?\d*|_\{\d+\})|\^\d*-+)(?<!\^\p{L})-$/u;
 
 function compound(piece) {
-  return piece.split(/(?<=[\p{L})\]](?:_?\d*|_\{\d+\})(?:\^\d+)?-)\.(?=\d)/u).map((section, i, sections) => {
+  return piece.split(/(?<=[\p{L})\]](?:_?\d*|_\{\d+\})(?:\^\d+|\^\d*-+)?-)\.(?=\d)/u).map((section, i, sections) => {
     const parts = hydrate(section);
     return parts.map((part, j) => ((j < parts.length - 1 || i < sections.length - 1) && BOND_MINUS.test(part)
       ? molecule(part.slice(0, -1)) + '−' : molecule(part))).join('·');
@@ -736,7 +739,7 @@ function molecule(part) {
      before a state inside a formula, as in [Na+(aq)]. mhchem reads a
      bare minus before a round bracket as a bond, as in (OH-). A sign
      after a number alone is no charge, as in Fe(2+). */
-  let body = rest.replace(/\^\{?(\d*[+-])\}?(?=[)\]([\p{Lu}])|(?<=[\p{L})\]]\d*)(?:\+(?=[)\]\p{L}]|\((?:aq|s|l|g)\))|-(?=\]|\((?:aq|s|l|g)\)))/gu,
+  let body = rest.replace(/\^\{?(\d*(?:\++|-+))\}?(?=[)\]([\p{Lu}])|(?<=[\p{L})\]]\d*)(?:\++(?=[)\]\p{L}]|\((?:aq|s|l|g)\))|-(?=\]|\((?:aq|s|l|g)\)))/gu,
     (found, charge) => raise('^', charge ?? found));
   let charge = '';
   /* The charge follows the last caret: looking for it after every caret
@@ -745,14 +748,14 @@ function molecule(part) {
   /* A plus may follow the braces, as in Mg^{2}+, which mhchem raises. It
      leaves a minus there on the line, as in SO4^{2}-. Without braces the
      caret takes a number or a letter and a sign, so x^n-1 ends on -1. */
-  const explicit = caret < 0 ? null : body.slice(caret).match(/^\^(?:\{([^{}]*)\}(\+*)|((?:\d+|\p{L})?[+-]?))$/u);
-  const bare = body.match(/(?<=[\p{L})\]\d])[+-]$/u);
+  const explicit = caret < 0 ? null : body.slice(caret).match(/^\^(?:\{([^{}]*)\}(\+*)|((?:\d+|\p{L})?(?:\++|-+)?))$/u);
+  const bare = body.match(/(?<=[\p{L})\]\d])(?:\++|-)$/u);
   if (explicit) {
     charge = explicit[3] ?? explicit[1] + explicit[2];
     body = body.slice(0, caret);
   } else if (bare) {
     charge = bare[0];
-    body = body.slice(0, -1);
+    body = body.slice(0, -charge.length);
   }
   /* A raised group inside the formula is raised where Unicode can, as the
      charge is, and set in brackets after its caret where it cannot, as
@@ -1206,7 +1209,7 @@ const WRONG = Object.freeze({ verdict: 'wrong', accent: false });
    CuSO₄ · 5H₂O as CuSO4.5H2O, and CuSO₄·nH₂O as CuSO4.nH2O. Only the expected answer is written this
    way, so that case and spaces still do not count in what is typed. e⁻ˣ
    stays an exponent, as a raised letter follows. */
-const RAISED_LOOSE = new RegExp('((?:\\p{L}|[)\\]])[\\d₀-₉]*)([⁰¹²³⁴⁵⁶⁷⁸⁹]*)([⁺⁻])(?=\\s*\\S)(?!\\s*(?:'
+const RAISED_LOOSE = new RegExp('((?:\\p{L}|[)\\]])[\\d₀-₉]*)([⁰¹²³⁴⁵⁶⁷⁸⁹]*)(⁺+|⁻)(?=\\s*\\S)(?!\\s*(?:'
   + '[+\\-−=<>→⇌⇄⇋⇔↔⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾₀-₉₊₋₌₍₎]|\\p{Lm}|\\(\\s*(?:aq|s|l|g)\\s*\\)))', 'giu');
 
 const LOOSE_CHARGE = new RegExp(RAISED_LOOSE.source, 'iu');
@@ -1232,7 +1235,7 @@ const SALT_POINT = /[·⋅∙*](?<=\p{Lu}\p{Ll}?[\d₀-₉]*\s*[·⋅∙*])\s*(?
 
 function asTyped(text, capitals = false) {
   const charges = (value) => value.replace(RAISED_LOOSE, (found, base, digits, sign) => base
-    + (digits ? '^' + [...digits].map((char) => SUPERSCRIPTS[char]).join('') : '') + (sign === '⁺' ? '+' : '-'));
+    + (digits ? '^' + [...digits].map((char) => SUPERSCRIPTS[char]).join('') : '') + (sign === '⁻' ? '-' : '+'.repeat(sign.length)));
   /* Between two digits the point joins a hydrate after an index, as in
      CuSO4·5H2O, and not after a number alone, as in 2·3x₂. */
   const points = (value) => {
