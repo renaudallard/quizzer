@@ -485,6 +485,10 @@ async function run() {
     assert(text.grade('Na+ 2Cl^- (gaz)', 'Na⁺ 2Cl⁻ (gaz)').verdict === 'correct' && text.grade('Na 2Cl (gaz)', 'Na⁺ 2Cl⁻ (gaz)').verdict === 'wrong', 'charges mêlées avant une précision');
     assert(text.grade('Na^+ et Cl^-', 'Na+ et Cl-').verdict === 'correct' && text.grade('Na+ et Cl-', 'Na^+ et Cl^-').verdict === 'correct'
       && text.grade('x^+ y', 'x+y').verdict === 'wrong' && text.grade('x^+y', 'x+y').verdict === 'wrong', 'charge tapée avec son accent circonflexe parmi des mots');
+    for (const typed of ['Na+ : sodium, Cl^- : chlorure', '(Na+) et (Cl^-)', '[H+] et [OH^-]']) {
+      assert(text.grade(typed, text.typeset(typed, true)).verdict === 'correct', 'charge avant deux-points ou parenthèse fermante dans un jeu de chimie: ' + typed);
+    }
+    assert(text.grade('Na^+ : sodium et Cl-', 'Na+ : sodium et Cl-').verdict === 'correct' && text.grade('x^+ y', 'x+y').verdict === 'wrong', 'charge tapée avant deux-points parmi des mots');
     assert(['CuSO4.5H2O', 'CuSO4*5H2O', 'cuso4·5h2o'].every((typed) => text.grade(typed, 'CuSO4·5H2O').verdict === 'correct')
       && text.grade('CaSO4.0.5H2O', 'CaSO4·0.5H2O').verdict === 'correct' && text.grade('page 2.3', 'page 2·3').verdict !== 'correct', 'point d’hydrate dans un texte');
     assert([['Ni(NO3)2.6H2O', 'Ni(NO3)2·6H2O'], ['Ni(NO3)2·6H2O', 'Ni(NO3)2.6H2O'], ['(NH4)2Fe(SO4)2.6H2O', '(NH4)2Fe(SO4)2·6H2O'], ['Ba(OH)2*8H2O', 'Ba(OH)2·8H2O']]

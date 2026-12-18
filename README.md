@@ -580,7 +580,7 @@ sign that a typed one would not read as a charge, before anything but the end, a
 operator, a state or another raised sign, the answer may be typed as it was
 written, all of it or part of it, a charge with its caret or without it:
 `Na+ et Cl-`, `Na⁺ et Cl-` and `Na^+ et Cl-` are right for `Na⁺ et Cl⁻`,
-`CuSO4.5H2O` for `CuSO₄·5H₂O` and `CuSO4.nH2O` for `CuSO₄·nH₂O`. So is a
+`(Na+) et (Cl^-)` for `(Na⁺) et (Cl⁻)`, `CuSO4.5H2O` for `CuSO₄·5H₂O` and `CuSO4.nH2O` for `CuSO₄·nH₂O`. So is a
 charge with its caret among words for one written without it, either way:
 `Na^+ et Cl^-` is right for `Na+ et Cl-`. The point of a hydrate may be typed as
 a point or a star on a card of text too, as `CuSO4·5H2O`, for which
