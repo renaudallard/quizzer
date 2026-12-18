@@ -591,7 +591,7 @@ function latex(tex, depth = 0) {
    number after a unit is its power, K-1 as K⁻¹ or m2 as m², and a point
    or a star between units their product, m.s-2 as m·s⁻². Its commands
    read as in LaTeX, which drops the spaces after a command word, so
-   \mu mol is μmol and 25 ^\circ C is 25 °C. */
+   \mu mol is μmol and 25 ^\circ C is 25 °C, and a tilde is a space. */
 /* Stands after a command read as a letter, so that the number after it
    is no power, as mhchem draws \pu{1 \Omega-1}: Ω−1. A prefix glued
    before the command makes a unit of it, as in \pu{1 k\Omega-1}, drawn
@@ -605,7 +605,7 @@ function physicalUnit(source) {
     /* A double slash sets a fraction, which reads on one line as a slash. */
     .replace(/\/\//g, '/')
     .replace(/\^\s*(?:\\circ(?![a-zA-Z])\s*|\{\s*\\circ\s*\})/g, '°')
-    .replace(/\\(?:[a-zA-Z]+(?:(?:\{[^{}]*\})+|\s*)|.)/g, (command, at, whole) => {
+    .replace(/\\(?:[a-zA-Z]+(?:(?:\{[^{}]*\})+|\s*)|.)|~/g, (command, at, whole) => {
       const read = latex(command.trim());
       const prefixed = at !== after && /\p{L}/u.test(whole[at - 1] ?? '');
       after = at + command.length;
@@ -693,8 +693,8 @@ function chemistry(source) {
     .replace(/\\bond\{([^{}]*)\}/g, (found, kind) => (Object.hasOwn(BONDS, kind) ? BONDS[kind] : '-'))
     .replace(/\\[a-zA-Z]+(?:\{[^{}]*\})*/g, (command) => latex(command))
     /* A sign or a space written as a command is read as LaTeX reads it,
-       as in 30\% or A\,B. */
-    .replace(/\\[%&,;:! ]/g, (command) => latex(command))
+       as in 30\% or A\,B, and so is a tilde, a space, as in H2O~(l). */
+    .replace(/\\[%&,;:! ]|(?<!\\)~/g, (command) => latex(command))
     /* An empty group is nothing, as in {}^{14}C, and another group outside
        an exponent or an index is written as it stands, as mhchem does, and
        so is a brace, an underscore or a hash after a backslash. */

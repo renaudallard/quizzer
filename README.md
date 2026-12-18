@@ -619,11 +619,12 @@ An arrow needs none: `$\ce{Na+->Na}$` reads `Na⁺→Na` and `$\ce{A<-B}$` reads
 A minus that no caret raises is a bond before the point of a hydrate, so
 `$\ce{NO3-*5H2O}$` reads `NO₃−·5H₂O`, and before a point and a number the
 point stays one, as `$\ce{X^2-.5H2O}$` reads `X²⁻.5H₂O`, as mhchem draws them.
-`\bond{=}` and the other bonds read as their signs, and `\%`, `\&` or a
-spacing command such as `\,` as LaTeX reads them, so `$\ce{H2O2 30\%}$` reads
-`H₂O₂ 30%`. `(^)` and `(v)` set apart
-are a gas and a precipitate, as `^` and `v` are, `(^)` closing a formula
-keeps its brackets, as in `$\ce{CO2(^)}$`, read `CO₂(↑)`, and
+`\bond{=}` and the other bonds read as their signs, and `\%`, `\&`, a
+spacing command such as `\,` or a tilde as LaTeX reads them, so
+`$\ce{H2O2 30\%}$` reads `H₂O₂ 30%` and `$\ce{H2O~(l)}$` reads `H₂O (l)`.
+`(^)` and `(v)` set apart are a gas and a precipitate, as `^` and `v` are,
+`(^)` closing a formula keeps its brackets, as in `$\ce{CO2(^)}$`, read
+`CO₂(↑)`, and
 a card that is a `\ce` formula or a `\pu` quantity alone, between single or
 double dollars, is right typed as its source too, its commands typed as
 their signs or not: `1 μm-1` and `1 \mu m-1` are right for `$\pu{1 \mu m-1}$`.
@@ -647,7 +648,8 @@ and the signed number after a unit as its power: `$\pu{1.2e3 kJ}$` reads
 units is their product: `$\pu{m.s-2}$` reads `m·s⁻²`, and a double slash is
 a fraction, read on one line: `$\pu{123 kJ//mol}$` reads `123 kJ/mol`.
 Its commands read as in LaTeX: `$\pu{1 \mu mol}$` reads `1 μmol`,
-`$\pu{25 ^\circ C}$` reads `25 °C` and `$\pu{1.5 \AA}$` reads `1.5 Å`. As mhchem
+`$\pu{25 ^\circ C}$` reads `25 °C`, `$\pu{1.5 \AA}$` reads `1.5 Å` and a tilde is
+a space, as `$\pu{1~m}$` reads `1 m`. As mhchem
 draws it, a number after a command is no power, as `$\pu{1 \Omega-1}$` reads
 `1 Ω-1`, unless a prefix comes before the command: `$\pu{1 k\Omega-1}$` reads
 `1 kΩ⁻¹`. A group in braces reads as what it holds, as `$\pu{{n} mol}$` reads
