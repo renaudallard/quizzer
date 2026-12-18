@@ -1246,6 +1246,10 @@ function asTyped(text, capitals = false) {
 }
 
 /* Grades a typed answer against one text, taken whole. */
+/* The ions of a text, and the words of an answer that end on a minus,
+   in either case: co- et ex- is right for Co- et Ex-. */
+const ions = (text, typed) => text.split(/[\s,;]+/).filter((word) => (typed ? /[-−]$/ : ANION).test(word)).length;
+
 function compare(typed, expected, options) {
   const { accents = true, typos = true } = options;
   /* A formula is right or wrong: one sign more or less is another one. */
@@ -1278,8 +1282,10 @@ function compare(typed, expected, options) {
   }
   /* An ion typed alone, as Cl-, is no answer for text, as Cl is none
      for Cl-: its minus would otherwise go as punctuation. A text that
-     ends on a dash itself, as ex-, takes one. */
+     ends on a dash itself, as ex-, takes one. So each ion of a text
+     needs its minus, as in F-, Cl- or F- et Cl-, where F, Cl is wrong. */
   if (ANION.test(typed.trim()) && !/[-−]$/.test(expected.trim())) return WRONG;
+  if (ions(typed, true) < ions(expected)) return WRONG;
   const strict = textKeyOf(expected, false);
   const loose = textKeyOf(expected, true);
   /* An answer made only of punctuation, such as "?", is compared as typed. */
