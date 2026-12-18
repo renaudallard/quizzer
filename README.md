@@ -480,7 +480,9 @@ review schedule alone, since labels have no boxes of their own.
 
 Answers are compared after case folding and punctuation stripping, French
 quotes, dashes and hyphens included, with spaces ignored: `leau` matches
-`l'eau` and `pays bas` matches `Pays-Bas`. The ligatures œ, æ and ß always
+`l'eau` and `pays bas` matches `Pays-Bas`. A minus sign `−` reads as the hyphen
+it looks like, so `Cl-·Fe` is right for `Cl−·Fe`, while one that opens a
+number stays a minus, as in `−5`. The ligatures œ, æ and ß always
 match oe, ae and ss, so `coeur` is right for `cœur`. Symbols that carry
 meaning, such as `#`, `/` or `%`, are kept, and an answer made only of
 punctuation, such as `?`, is compared exactly as typed.

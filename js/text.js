@@ -14,7 +14,9 @@ const LIGATURES = { 'œ': 'oe', 'æ': 'ae', 'ß': 'ss' };
 /* Letters that NFD does not split into a base and a mark. */
 const STROKES = { 'ø': 'o', 'ł': 'l', 'đ': 'd', 'ı': 'i' };
 /* A hyphen or dash that opens a number is a minus sign. It becomes U+2212,
-   which the punctuation strip leaves alone, so "5" is not taken for "-5". */
+   which the punctuation strip leaves alone, so "5" is not taken for "-5".
+   A minus sign U+2212 reads first as the hyphen it looks like, so that one
+   that opens no number is punctuation too, as in Cl−·Fe. */
 const SIGN = /(^|[^\p{L}\d])[-–](?=\d)/gu;
 /* A space followed by three digits only groups them, as in "1 000", so it
    goes before the punctuation strip turns a point, comma or colon into one. */
@@ -49,7 +51,7 @@ export function normalize(text, stripAccents = true) {
     .replace(TYPED_SIGN, (found) => TYPED[found]).replace(/<-(?![\d.,])/g, '←').replace(/⇔/g, '⇌').replace(/[_^]\s*(?=[{(\p{L}])|(?<!\d\s*)[_^]\s*(?=\d)/gu, '');
   out = out.replace(/[œæß]/g, (char) => LIGATURES[char]);
   if (stripAccents) out = out.normalize('NFD').replace(DIACRITICS, '').replace(/[øłđı]/g, (char) => STROKES[char]);
-  out = out.replace(LEADING_POINT, '$10$2').replace(STARTING_POINT, '$10$2').replace(SIGN, '$1−').replace(DIGIT_GROUP, '$1')
+  out = out.replace(/−/g, '-').replace(LEADING_POINT, '$10$2').replace(STARTING_POINT, '$10$2').replace(SIGN, '$1−').replace(DIGIT_GROUP, '$1')
     .replace(/(?<=\p{L}\d+)\s*[.*·]\s*(?=\d+(?:[.,]\d+)?\s*\p{L})/gu, ' ').replace(/(?<=\d)\s*[*·]\s*(?=\d)/g, '×').replace(/(?<=\p{L})\s*\*\s*(?=[\p{L}\d])|(?<=\d)\s*\*\s*(?=\p{L})/gu, '·')
     .replace(PUNCT, ' ').replace(/\s+/g, ' ').trim();
   return out;

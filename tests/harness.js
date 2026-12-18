@@ -247,6 +247,7 @@ async function run() {
     assert(text.grade('5', '(.5)').verdict !== 'correct' && text.grade('5', '( .5)').verdict !== 'correct', 'point gardé avant un nombre');
     assert(text.grade('Cl⁻', 'Cl-').verdict === 'correct' && text.grade('Cl', 'Cl-').verdict === 'wrong' && text.grade('NO3', 'NO3-').verdict === 'wrong'
       && text.grade('Cl-', 'Cl').verdict === 'wrong' && text.grade('NO3-', 'NO3').verdict === 'wrong'
+      && text.grade('Cl-·Fe', 'Cl−·Fe').verdict === 'correct' && text.grade('pôle -', 'pôle −').verdict === 'correct' && text.grade('5', '−5').verdict === 'wrong'
       && text.grade('F, Cl', 'F-, Cl-').verdict === 'wrong' && text.grade('F et Cl', 'F- et Cl-').verdict === 'wrong'
       && text.grade('Cl-, F-', 'F-, Cl-').verdict === 'correct' && text.grade('F-etCl-', 'F- et Cl-').verdict === 'correct'
       && text.grade('Ex-', 'ex-').verdict === 'correct' && text.grade('ANTI-', 'anti-').verdict === 'correct'
