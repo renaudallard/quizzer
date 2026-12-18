@@ -229,8 +229,9 @@ function formula(text) {
     .replace(/\{\s*\}/g, '')
     .replace(/(?<![\^_]\s*)\{([\p{L}\d()[\]\s]+)\}/gu, '$1');
   /* A group in braces after a caret or an underscore is one in brackets,
-     the innermost first, as in e^{x_{0}}. */
-  const products = innermost(braced, /([\^_])\{([^{}]*)\}/g, '$1($2)')
+     the innermost first, as in e^{x_{0}}, a space before it aside, as in
+     x^ {2}. */
+  const products = innermost(braced, /([\^_])\s*\{([^{}]*)\}/g, '$1($2)')
     /* A state typed lowered, as H2O_{(l)}, is the state. */
     .replace(/_\(\((aq|s|l|g)\)\)/g, '($1)')
     .replace(SOLID_CHARGE, (found, base, digits, after, raised, sign) => (base + script('^', digits ? digits + after : raised ?? sign)).replace(/\s+/g, ''))
