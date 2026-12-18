@@ -1287,9 +1287,10 @@ const LOOSE_CHARGE = new RegExp(RAISED_LOOSE.source, 'iu');
    that writes it so, or one that writes it without a caret, glued to its
    formula with a word or a sign of punctuation after it, as Na+ et Cl-,
    a colon or a closing bracket too, as Na+ : sodium or (Cl-), so that
-   x^+ y is not x+y. */
-const CARET_CHARGE = /(?:\p{L}|[)\]])\d*\^(?:\(\d*[+-]\)|\d*[+-])(?![\p{L}\d])(?=\s*\S)(?!\s*(?:[+\-−=<>→⇌⇄⇋⇔↔^_]|\(\s*(?:aq|s|l|g)\s*\)))/u;
-const PLAIN_CHARGE = /(?:\p{L}|[)\]])\d*[+-](?:\s+[\p{L}(]|\s*[:)\]]|[,;/])/u;
+   x^+ y is not x+y. Its formula may end on an index, typed or lowered,
+   and its charge sit in braces, as in NO_3^-, NO₃^- or Na^{+}. */
+const CARET_CHARGE = /(?:\p{L}|[)\]])(?:_?\{?\d*\}?|[₀-₉]*)\^(?:[({]\d*[+-][)}]|[({]\d+[)}][+-]|\d*[+-])(?![\p{L}\d])(?=\s*\S)(?!\s*(?:[+\-−=<>→⇌⇄⇋⇔↔^_]|\(\s*(?:aq|s|l|g)\s*\)))/u;
+const PLAIN_CHARGE = /(?:\p{L}|[)\]])(?:_?\{?\d*\}?|[₀-₉]*)[+-](?:\s+[\p{L}(]|\s*[:)\]]|[,;/])/u;
 
 /* The point of a hydrate comes before a formula that holds an index,
    with its number or its letter, as 5H2O, nH2O or NH3, and not before a
