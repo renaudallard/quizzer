@@ -251,7 +251,10 @@ const COMPARATORS = { '<=': '≤', '>=': '≥', '<<': '≪', '>>': '≫' };
    uncertainty in brackets before its exponent, as in 1.23(4)e5, and the
    zero of .5 written. */
 function quantity(source, chemText, depth) {
-  let text = source.replace(/\\(pm|mp|times|cdot|approx|sim|leq?|geq?|ll|gg)(?![a-zA-Z])/g, (found, name) => ' ' + NUMBER_SIGNS[name] + ' ')
+  /* siunitx leaves out the spaces typed between digits, as in 3.141 59,
+     and sets its own: the number is its digits alone. */
+  let text = source.replace(/(?<=\d)(?:\s|\\[,;: ]|~)+(?=\d)/g, '')
+    .replace(/\\(pm|mp|times|cdot|approx|sim|leq?|geq?|ll|gg)(?![a-zA-Z])/g, (found, name) => ' ' + NUMBER_SIGNS[name] + ' ')
     .replace(/^\s*(<=|>=|<<|>>)/, (found, sign) => COMPARATORS[sign] + ' ')
     .replace(/\+-|-\+/g, (found) => ' ' + (found === '+-' ? '±' : '∓') + ' ')
     .replace(/(\d)\s*x\s*(?=\d)/g, '$1 × ')
