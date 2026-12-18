@@ -508,7 +508,9 @@ or `exp` counting as one letter, keeps its brackets, minus signs and primes:
 `2x+1` is wrong for `2(x+1)`, `xy` is wrong for `x-y`, `sin(x)` is wrong for
 `-sin(x)` and `u/u` is wrong for `u'/u`. Only case, spaces and a decimal
 comma are overlooked, and there is no typo allowance, since one sign more or
-less makes another formula. An index or a charge makes the whole answer a
+less makes another formula. A point after a number that has its decimal mark
+already is a times sign, as French writes it: `6,02.10^23` is right for
+`6,02·10²³`. An index or a charge makes the whole answer a
 formula, words included: `eau / H2O` is right for `eau / H₂O`, while `eau` or
 `H2O` alone is wrong, and `acide H2SO4` is right for `acide H₂SO₄`. The
 accents of its words are forgiven as in text, and its ligatures typed, so

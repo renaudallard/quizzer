@@ -195,6 +195,8 @@ async function run() {
     assert(text.grade('x^(n-1)', 'xⁿ⁻¹').verdict === 'correct', 'exposant entre parenthèses');
     assert(text.grade('x^n-1', 'xⁿ⁻¹').verdict === 'wrong' && text.grade('x^n+1', 'xⁿ⁺¹').verdict === 'wrong', 'exposant sans parenthèses');
     assert([['x^ {2}', 'x²'], ['SO4^ {2-}', 'SO₄²⁻'], ['x_ {2}', 'x₂'], ['e^ {x_ {0}}', 'e^{x_{0}}']].every(([typed, card]) => text.grade(typed, card).verdict === 'correct'), 'espace avant l’accolade d’un exposant');
+    assert([['6,02.10^23', '6,02·10²³'], ['1,6.10^-19 C', '1,6·10⁻¹⁹ C'], ['6.02.10^23', '6,02×10²³'], ['6,02 .10^23 mol^-1', '6,02·10²³ mol⁻¹'], ['²,5.5', ' ²,5 .5']]
+      .every(([typed, card]) => text.grade(typed, card).verdict === 'correct') && text.grade('6,0210^23', '6,02·10²³').verdict === 'wrong', 'point de multiplication après un nombre décimal');
     assert(text.grade('J.mol^-1.K^-1', 'J·mol⁻¹·K⁻¹').verdict === 'correct' && text.grade('NH3 . H2O', '$\\ce{NH3.H2O}$').verdict === 'correct'
       && text.typeset('H2O.Le sel', true) === 'H₂O.Le sel' && text.typeset('Fe.)5H2O', true) === 'Fe.)₅H₂O' && text.grade('1.5x', '15x').verdict === 'wrong', 'point de produit après un chiffre');
     for (const [typed, expected, verdict] of [['0.5', '.5', 'correct'], ['5', '.5', 'wrong'], ['0,5', '.5', 'correct'], ['-0.5', '-.5', 'correct'], ['5', '-.5', 'wrong'],

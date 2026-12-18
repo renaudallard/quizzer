@@ -243,6 +243,9 @@ function formula(text) {
     .replace(/(\d),(?=\d)/g, '$1.')
     .replaceAll(NUCLIDE, '')
     .replace(/\s+/g, '')
+    /* A point after a number that has its decimal mark already is a times
+       sign, as French writes 6,02.10^23 for 6,02·10²³. */
+    .replace(/(\d\.\d+)\.(?=\d)/g, '$1*')
     /* A point before a letter or a bracket is a product, as in mol.L,
        NH3.H2O or J.mol^-1.K^-1, after a letter, a digit or a bracket. */
     .replace(/([\p{L}\d)\]])\.(?=[\p{L}([])/gu, '$1*')
