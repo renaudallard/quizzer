@@ -851,8 +851,8 @@ function molecule(part) {
      caret takes a number or a letter and a sign, so x^n-1 ends on -1. */
   const explicit = caret < 0 ? null : body.slice(caret).match(/^\^(?:\{([^{}]*)\}(\+*)|((?:\d+|\p{L})?(?:\++|-+)?))$/u);
   /* A sign that ends the formula is its charge, after an index in braces
-     too, as in C_nH_{2n+1}-. */
-  const bare = body.match(/(?:(?<=[\p{L})\]\d])|(?<=[\p{L})\]]_\{[^{}]*\}))(?:\++|-)$/u);
+     too, as in C_nH_{2n+1}-, or a decimal one, as in Na_{0.5}+. */
+  const bare = body.match(/(?:(?<=[\p{L})\]\d₀-₉])|(?<=[\p{L})\]]_\{[^{}]*\}))(?:\++|-)$/u);
   if (explicit) {
     charge = explicit[3] ?? explicit[1] + explicit[2];
     body = body.slice(0, caret);
