@@ -106,12 +106,12 @@ const FUNCTION_NAME = new RegExp('(?<!\\p{L})(\\p{L}(?=(?:' + FUNCTIONS + ')\\()
 const LETTER_WORD = new RegExp('(?<!\\p{L})(?!(?:' + FUNCTIONS + ')(?!\\p{L}))\\p{L}{2}', 'iu');
 const FUNCTION_WORD = new RegExp('^(?:' + FUNCTIONS + ')$');
 const FUNCTION_SPACE = new RegExp('(?<!\\p{L})(' + FUNCTIONS + ') (?=[\\p{L}\\d(])', 'gu');
-const FUNCTION_CALL = new RegExp('(' + FUNCTIONS + ')(\\^[\\p{L}\\d]+)?\\(([\\p{L}\\d.]+)\\)', 'gu');
+const FUNCTION_CALL = new RegExp('(' + FUNCTIONS + ')(\\^[\\p{L}\\d]+|_?\\d+)?\\(([\\p{L}\\d.]+)\\)', 'gu');
 /* A call whose whole content is another call, as sqrt(ln(x)), loses its
    brackets too, before the inner call does, while one of a product, as
    sin(cos(x)cos(x)) or sin(x cos(x)), keeps them. The power of an inner
    function holds no function name, so that the names read one way only. */
-const NESTED_CALL = new RegExp('(' + FUNCTIONS + ')(\\^[\\p{L}\\d]+)?\\(((?:(?:' + FUNCTIONS + ')(?:\\^(?:(?!(?:' + FUNCTIONS + '))[\\p{L}\\d])+)?)+\\([\\p{L}\\d.]+\\))\\)', 'gu');
+const NESTED_CALL = new RegExp('(' + FUNCTIONS + ')(\\^[\\p{L}\\d]+|_?\\d+)?\\(((?:(?:' + FUNCTIONS + ')(?:\\^(?:(?!(?:' + FUNCTIONS + '))[\\p{L}\\d])+|_?\\d+)?)+\\([\\p{L}\\d.]+\\))\\)', 'gu');
 /* Brackets around a function and its argument alone may go as well, as in
    (ln x)/x, unless a power or another term follows them, as in (sin x)^2,
    or the argument holds another function, as in 1/(sin x cos x). */

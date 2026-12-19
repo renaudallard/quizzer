@@ -558,6 +558,7 @@ async function run() {
       && text.grade('|u|', '$\\|\\vec{u}\\|$').verdict === 'wrong' && text.grade('|x|', '$|x|$').verdict === 'correct'
       && text.grade('||AB||', '$\\|\\vec{AB}\\|$').verdict === 'correct' && text.grade('|AB|', '$\\|\\vec{AB}\\|$').verdict === 'wrong'
       && text.grade('(AB) || (CD)', '(AB) ∥ (CD)').verdict === 'correct', 'norme');
+    assert([['log₂(x)', 'log₂ x'], ['log_2 x', 'log₂(x)'], ['log_2(x)/x', '$\\frac{\\log_2 x}{x}$'], ['sqrt(log_2(x))', '√log₂(x)']].every(([typed, card]) => text.grade(typed, card).verdict === 'correct'), 'crochets après une fonction et son indice');
     assert([['sqrt(ln(x))', '$\\sqrt{\\ln(x)}$'], ['sqrt(sin(x))', '$\\sqrt{\\sin(x)}$'], ['ln(ln(x))', 'ln(ln x)'], ['cos(sin(x))', 'cos(sin x)'], ['sqrt(sqrt(x))', '√√x']]
       .every(([typed, card]) => text.grade(typed, card).verdict === 'correct'), 'fonction dans une fonction');
     assert(text.plain('$x\\ln x - x$') === 'x ln x - x' && text.plain('$e^x\\sin x$') === 'eˣ sin x' && text.plain('$\\frac{\\ln x}{x}$') === 'ln x/x'
