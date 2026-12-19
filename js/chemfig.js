@@ -658,19 +658,28 @@ const MAX_ELEMENT_STEPS = 1000;
 /* Whether a typed formula holds the elements of counts, in any order and
    any case: HCl and hcl for ClH, NH3 or NH₃ for H₃N. A group the molecule
    is drawn with, as R, counts as an element, and a bond typed between
-   two atoms, as in CH3-CH2-OH, is left out. A count has no leading zero.
-   Each way of reading it as elements and their counts is tried, once
-   for each count reached. */
+   two atoms, as in CH3-CH2-OH, is left out, and a dot may part a hydrate,
+   as in CuSO4·5H2O or CuSO4.5H2O. A count has no leading zero. Each way
+   of reading it as elements and their counts is tried, once for each
+   count reached. */
 export function sameElements(text, counts) {
   const value = String(text).toLowerCase().replace(/[\s_]+/g, '')
     .replace(/[₀-₉]/g, (digit) => String(digit.charCodeAt(0) - 0x2080))
-    .replace(/(?<=[a-z\d])[-=≡#](?=[a-z])/g, '');
-  if (value.length > MAX_ELEMENTS_TEXT || !/^[a-z][a-z\d]*$/.test(value)) return false;
+    .replace(/(?<=[a-z\d])[-=≡#](?=[a-z])/g, '').replace(/[·⋅*]/g, '.');
+  if (value.length > MAX_ELEMENTS_TEXT || !/^[a-z][a-z\d]*(?:\.(?:[1-9]\d*)?[a-z][a-z\d]*)*$/.test(value)) return false;
+  /* Past a dot, each count is taken as many times as the count after it,
+     as the five waters of CuSO4·5H2O. */
+  const times = [];
+  for (let at = 0, factor = 1; at < value.length; at++) {
+    if (value[at] === '.') factor = Number(value.slice(at + 1).match(/^\d*/)[0] || 1);
+    times.push(factor);
+  }
   const want = new Map([...counts].map(([symbol, n]) => [symbol.toLowerCase(), n]));
   const have = new Map();
   const tried = new Set();
   const search = (at) => {
     if (at === value.length) return [...want].every(([symbol, n]) => have.get(symbol) === n);
+    if (value[at] === '.') return search(at + 1 + value.slice(at + 1).match(/^\d*/)[0].length);
     const key = at + ' ' + [...have].join();
     if (tried.has(key) || tried.size >= MAX_ELEMENT_STEPS) return false;
     tried.add(key);
@@ -679,7 +688,7 @@ export function sameElements(text, counts) {
       if (symbol.length < size || !want.has(symbol)) continue;
       const digits = value.slice(at + size).match(/^\d*/)[0];
       if (digits.startsWith('0')) continue;
-      const n = digits ? Number(digits) : 1;
+      const n = (digits ? Number(digits) : 1) * times[at];
       const total = (have.get(symbol) || 0) + n;
       if (total > want.get(symbol)) continue;
       have.set(symbol, total);
@@ -694,10 +703,21 @@ export function sameElements(text, counts) {
 
 /* The elements written in a label and how many of each, its brackets
    multiplied out: H_3C is three H and a C, C(CH_3)_3 four C and nine H.
-   What follows ^ is a charge, and \phantom holds nothing. */
+   What follows ^ is a charge, and \phantom holds nothing. A count after
+   a dot counts what follows it as many times, as the five waters of
+   CuSO_4\cdot5H_2O. */
 function elements(raw) {
   const text = raw.replace(PHANTOM, '').replace(/\^(\{[^{}]*\}|\\[a-zA-Z]+|.)/g, '')
-    .replace(/\\[a-zA-Z]+/g, '').replace(/[{}|\s_]/g, '');
+    .replace(/\\cdot(?![a-zA-Z])/g, '·').replace(/\\[a-zA-Z]+/g, '').replace(/[{}|\s_]/g, '');
+  const total = new Map();
+  text.split('·').forEach((part, i) => {
+    const digits = i ? part.match(/^\d*/)[0] : '';
+    for (const [symbol, n] of counted(part.slice(digits.length))) total.set(symbol, (total.get(symbol) || 0) + n * Number(digits || 1));
+  });
+  return total;
+}
+
+function counted(text) {
   const stack = [new Map()];
   const count = (at) => {
     const digits = (text.slice(at).match(/^\d+/) || [''])[0];

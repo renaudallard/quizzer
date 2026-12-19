@@ -772,7 +772,7 @@ async function run() {
       ['\\chemfig{H_2N-[:30](-[:90])-[:-30](=[:-90]O)-[:30]OH}', 'C₃H₇NO₂'],
       ['\\chemfig{*5(-N(-H)---(-C(=[::60]O)-[::-60]OH)-)}', 'C₅H₉NO₂'],
       ['\\chemfig{C|{(CH_3)_3}-OH}', 'C₄H₁₀O'],
-      ['\\chemfig{\\cdot CH_3}', 'CH₃'], ['\\chemfig{\\oplus N-H}', 'HN'], ['\\chemfig{\\phantom{CH_{3}}-OH}', 'HO'],
+      ['\\chemfig{\\cdot CH_3}', 'CH₃'], ['\\chemfig{\\oplus N-H}', 'HN'], ['\\chemfig{\\phantom{CH_{3}}-OH}', 'HO'], ['\\chemfig{CuSO_4\\cdot5H_2O}', 'CuH₁₀O₉S'],
       ['\\chemfig{(-[:0])(-[:0])-[:0]}', 'C₂H₂'],
     ];
     for (const [code, formula] of formulas) {
@@ -814,7 +814,9 @@ async function run() {
     assert(text.grade('C2H6O', '$\\chemfig{-[:30]-[:-30]OH}$').verdict === 'correct', 'formule brute refusée');
     for (const [typed, molecule, verdict] of [['HCl', 'H-Cl', 'correct'], ['hcl', 'H-Cl', 'correct'], ['HCl2', 'H-Cl', 'wrong'], ['NH₃', 'N(-[2]H)(-[6]H)-H', 'correct'],
       ['NH4', 'N(-[2]H)(-[6]H)-H', 'wrong'], ['CH3CH2OH', '-[:30]-[:-30]OH', 'correct'], ['C2H6O2', '-[:30]-[:-30]OH', 'wrong'],
-      ['NH³', 'N(-[2]H)(-[6]H)-H', 'wrong'], ['C2H6OH0', '-[:30]-[:-30]OH', 'wrong'], ['C02H6O', '-[:30]-[:-30]OH', 'wrong'], ['C₂H₆O', '-[:30]-[:-30]OH', 'correct']]) {
+      ['NH³', 'N(-[2]H)(-[6]H)-H', 'wrong'], ['C2H6OH0', '-[:30]-[:-30]OH', 'wrong'], ['C02H6O', '-[:30]-[:-30]OH', 'wrong'], ['C₂H₆O', '-[:30]-[:-30]OH', 'correct'],
+      ['CuSO4·5H2O', 'CuSO_4\\cdot5H_2O', 'correct'], ['CuSO4.5H2O', 'CuSO_4\\cdot5H_2O', 'correct'], ['CuH10O9S', 'CuSO_4\\cdot5H_2O', 'correct'],
+      ['CuSO4·H2O', 'CuSO_4\\cdot5H_2O', 'wrong'], ['CuSO4·05H2O', 'CuSO_4\\cdot5H_2O', 'wrong']]) {
       assert(text.grade(typed, '$\\chemfig{' + molecule + '}$').verdict === verdict, typed + ' pour ' + molecule);
     }
     for (const size of [8000, 32000]) {

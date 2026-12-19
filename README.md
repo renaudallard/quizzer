@@ -716,7 +716,10 @@ molecular formula, in Hill order: carbon, then hydrogen, then the other
 elements alphabetically, or all of them alphabetically when there is no
 carbon, so `$\chemfig{H-Cl}$` reads `ClH`. Its elements may be typed in any
 order and any case, with their counts, so `HCl`, `NH3` and `CH3CH2OH` are
-right for the molecules drawn, though not with brackets. A bond typed between
+right for the molecules drawn, though not with brackets. A count after a dot
+counts what follows it that many times, in the drawing and in the answer, so
+`CuSO4·5H2O`, `CuSO4.5H2O` and `CuH10O9S` are right for
+`$\chemfig{CuSO_4\cdot5H_2O}$`. A bond typed between
 two atoms is left out and a group the molecule is drawn with counts as an
 element, so `CH3-CH2-OH` and `R-OH` are right as well, and a precision in
 brackets after the drawing, as `(gaz)`, may be typed or left out. An empty
