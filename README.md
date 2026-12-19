@@ -336,27 +336,26 @@ and so does a `\chemfig` molecule. A per cent sign or an ampersand goes in as
 itself, `\%` or `\&` in LaTeX, and a formula whose braces do not close is
 refused, with a message that says so. The formula is set apart from the text around it by a space.
 
-"Jeu de chimie", among the settings of a set, writes the formulas of its
-cards with their indices and charges once a field is left, as mhchem would
-draw them: `H2SO4` becomes `H₂SO₄`, `(NH4)2SO4` becomes `(NH₄)₂SO₄`,
-`CuSO4.5H2O` becomes `CuSO₄·5H₂O`, `CuSO4.nH2O` becomes `CuSO₄·nH₂O`,
-`NH3.H2O` becomes `NH₃·H₂O`, `CuSO4*5H2O` becomes `CuSO₄·5H₂O` too,
-`CuSO4(s).5H2O` becomes `CuSO₄(s)·5H₂O`, `N3^-.nH2O` becomes `N₃⁻·nH₂O`,
-`Fe^{3}+` becomes `Fe³⁺`, `HC#CH` becomes `HC≡CH`, `2e-` becomes `2e⁻` and
-`Na+ + Cl-` becomes `Na⁺ + Cl⁻`. As in
-`\ce{}`, the digits after an element are its index, so `Mg2+` gives `Mg₂⁺`
-and the magnesium ion is written `Mg^2+`. Every word made of capitals,
-each with at most one small letter after it, brackets and digits, that
-holds a digit after a letter or a bracket, a charge or a triple bond `#`
-changes this way, and so does the electron `e-`, `B12` included, which is why the setting belongs to a set and is off
-by default. A formula typed as it was written stays right, `CuSO4.5H2O` and
-`CuCl2.2KCl` for `CuSO₄·5H₂O` and `CuCl₂·2KCl`, `CaSO4.1/2H2O` for
-`CaSO₄·½H₂O` and `OH^-.2H^+` for `OH⁻·2H⁺`. A card that then holds an
-index or a charge is graded as one
-formula, words included, so a word beside it can no longer be left out,
-unless it is a precision in brackets at the end, as described under
-grading. LaTeX between dollars, the title and the description are left
-alone. The setting travels in backups and share links.
+"Jeu de chimie", among the settings of a set, writes the formulas of its cards
+with their indices and charges once a field is left, as mhchem would draw them:
+`H2SO4` becomes `H₂SO₄`, `(NH4)2SO4` becomes `(NH₄)₂SO₄`, `CuSO4.5H2O` becomes
+`CuSO₄·5H₂O`, `CuSO4.nH2O` becomes `CuSO₄·nH₂O`, `NH3.H2O` becomes `NH₃·H₂O`,
+`CuSO4*5H2O` becomes `CuSO₄·5H₂O` too, `CuSO4(s).5H2O` becomes `CuSO₄(s)·5H₂O`,
+`N3^-.nH2O` becomes `N₃⁻·nH₂O`, `Fe^{3}+` becomes `Fe³⁺`, `Fe^{3+}.6H2O` becomes
+`Fe³⁺·6H₂O`, `HC#CH` becomes `HC≡CH`, `2e-` becomes `2e⁻` and `Na+ + Cl-`
+becomes `Na⁺ + Cl⁻`. As in `\ce{}`, the digits after an element are its index,
+so `Mg2+` gives `Mg₂⁺` and the magnesium ion is written `Mg^2+`. Every word made
+of capitals, each with at most one small letter after it, brackets and digits,
+that holds a digit after a letter or a bracket, a charge or a triple bond `#`
+changes this way, and so does the electron `e-`, `B12` included, which is why
+the setting belongs to a set and is off by default. A formula typed as it was
+written stays right, `CuSO4.5H2O` and `CuCl2.2KCl` for `CuSO₄·5H₂O` and
+`CuCl₂·2KCl`, `CaSO4.1/2H2O` for `CaSO₄·½H₂O` and `OH^-.2H^+` for `OH⁻·2H⁺`. A
+card that then holds an index or a charge is graded as one formula, words
+included, so a word beside it can no longer be left out, unless it is a
+precision in brackets at the end, as described under grading. LaTeX between
+dollars, the title and the description are left alone. The setting travels in
+backups and share links.
 
 A molecule is drawn from chemfig code between dollars, as in
 `$\chemfig{H-C(-[2]H)(-[6]H)-H}$`, with the geometry the chemfig manual

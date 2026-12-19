@@ -384,23 +384,22 @@ function notation(text) {
     });
 }
 
-/* A word written as a chemical formula, as H2SO4, (NH4)2SO4,
-   CuSO4.5H2O, Fe^3+ or Na+: elements or brackets with their numbers, a
-   point between digits joining a hydrate, which may start with a decimal
-   number as in CaSO4.0.5H2O or CaSO4.0,5H2O, or with a letter as in
-   CuSO4.nH2O, a point also joining a part that holds an index, as in
-   NH3.H2O, a star as well as a point, as in CuSO4*5H2O, or a half, as in
-   CaSO4.1/2H2O, a charge or a state before the point too, as in
-   CuSO4(s).5H2O or N3^-.nH2O, a triple bond between elements, as in
-   HC#CH, a charge at the end, its digits in braces or not, as in Fe^{3}+,
-   and the electron, e-. A word that a lowered or raised sign follows is
-   written already, and so is the bond − before a point, as in Cl−.5H₂O
-   from Cl-.5H2O. A point right
-   after an opening bracket joins nothing, as in (.5H2O). What stands
+/* A word written as a chemical formula, as H2SO4, (NH4)2SO4, CuSO4.5H2O,
+   Fe^3+ or Na+: elements or brackets with their numbers, a point between
+   digits joining a hydrate, which may start with a decimal number as in
+   CaSO4.0.5H2O or CaSO4.0,5H2O, or with a letter as in CuSO4.nH2O, a point
+   also joining a part that holds an index, as in NH3.H2O, a star as well as
+   a point, as in CuSO4*5H2O, or a half, as in CaSO4.1/2H2O, a charge or a
+   state before the point too, as in CuSO4(s).5H2O or N3^-.nH2O, a triple
+   bond between elements, as in HC#CH, a charge at the end, its digits in
+   braces or not, or all of it, as in Fe^{3}+ or Fe^{3+}, and the electron,
+   e-. A word that a lowered or raised sign follows is written already, and
+   so is the bond − before a point, as in Cl−.5H₂O from Cl-.5H2O. A point
+   right after an opening bracket joins nothing, as in (.5H2O). What stands
    before a final charge is looked at from its first sign, so that a long
    run of pluses is not read again from each of them. */
 const CHEMICAL_PART = '\\d*(?:[A-Z][a-z]?|[()[\\]])(?:[A-Z][a-z]?|[()[\\]]|\\d|#(?=[A-Z]))*';
-const CHEMICAL_CHARGE = '\\^(?:\\d*|\\{\\d+\\})(?:\\++|[\\-−]+(?!>))';
+const CHEMICAL_CHARGE = '\\^(?:(?:\\d*|\\{\\d+\\})(?:\\++|[\\-−]+(?!>))|\\{\\d*(?:\\++|[\\-−]+)\\})';
 const WORD_END = '(?=$|[\\s,;:.!?…)\\]*/»”"\'’])';
 const CHEMICAL_WORD = new RegExp('(?<![\\p{L}\\d_^\\\\])(?:\\d*e[\\-−]' + WORD_END + '|' + CHEMICAL_PART
   + '(?:(?:' + CHEMICAL_CHARGE + '|[+-])?(?:' + STATE + ')?(?:(?<![([])[.*](?=\\d|[a-z][A-Z]|[([]*[A-Z][a-z]?(?:[A-Z][a-z]?|[()[\\]])*\\d)|·)(?:\\d+[.,/]|[a-z](?=[A-Z]))?' + CHEMICAL_PART + ')*'
