@@ -300,6 +300,21 @@ function literalUnit(text) {
     .replace(/(?<=[\p{L}⁰¹²³⁴-⁹⁺⁻])\.(?=\p{L})/gu, '·');
 }
 
+/* The power of a unit under the line: per m is m⁻¹, per m² is m⁻², and
+   per m⁻² is m², as is a power Unicode cannot raise, per m^(0.5) being
+   m^(-0.5). */
+const unitPower = (text) => {
+  const power = raised('^', text);
+  return power === text && text ? '^(' + text + ')' : power;
+};
+function inverted(power) {
+  if (!power) return '⁻¹';
+  if (power.startsWith('⁻')) return power.slice(1);
+  if (power.startsWith('^(-')) return '^(' + power.slice(3);
+  if (power.startsWith('^(')) return '^(-' + power.slice(2);
+  return '⁻' + power;
+}
+
 function units(written, chemText, depth) {
   if (!written.includes('\\')) return literalUnit(cardText(written, chemText, depth));
   const source = written.replace(TEXT_LETTER, (found) => cardText(found, chemText, depth));
@@ -329,7 +344,7 @@ function units(written, chemText, depth) {
          \metre^{2} or \metre/\second, while a point, a star, a spacing
          or a bracket only sets units apart, as in m\,s^{-2}. */
       for (const [, raise, slash, group, closing, letters] of literal.matchAll(/\^\s*(?:\{\s*)?([-+]?\d+)\s*\}?|(\/)\s*(\()?|(\))|([^\s{}^/.*~,;:!()]+)/g)) {
-        if (raise !== undefined) after(raised('^', raise.replace(/^\+/, '')));
+        if (raise !== undefined) after(unitPower(raise.replace(/^\+/, '')));
         else if (slash && group) under = true;
         else if (slash) inverse = true;
         else if (closing) under = false;
@@ -342,7 +357,7 @@ function units(written, chemText, depth) {
     } else if (name === 'square' || name === 'cubic') {
       power = POWERS[name];
     } else if (name === 'tothe' || name === 'raiseto') {
-      const raise = raised('^', argument ?? '');
+      const raise = unitPower(argument ?? '');
       if (name === 'tothe') after(raise);
       else power = raise;
     } else if (Object.hasOwn(PREFIXES, name)) {
@@ -376,7 +391,7 @@ function units(written, chemText, depth) {
   };
   const out = slashed
     ? above.map((part) => part.unit + part.power).join('·') + '/' + below(parts.slice(above.length))
-    : parts.map((part) => part.unit + (part.inverse ? '⁻' + (part.power || '¹') : part.power)).join('·');
+    : parts.map((part) => part.unit + (part.inverse ? inverted(part.power) : part.power)).join('·');
   /* A dollar is written as a card needs it, so that it opens no formula. */
   return out.replace(/\$/g, '\\$');
 }
