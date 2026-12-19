@@ -252,6 +252,9 @@ async function run() {
       && text.grade('8.314 J K^-1 mol^-1', '$\\pu{8.314 J K-1 mol-1}$').verdict === 'correct'
       && text.grade('8.314 J K-1 mol-1', '$\\pu{8.314 J K-1 mol-1}$').verdict === 'correct' && text.plain('$\\pu{8.314JK-1mol-1}$') === '8.314JK⁻¹mol⁻¹'
       && text.plain('$\\pu{J.mol-1.K-1}$') === 'J·mol⁻¹·K⁻¹' && text.plain('$\\pu{kg*m/s2}$') === 'kg·m/s²' && text.plain('$\\pu{m2.5}$') === 'm2.5', 'grandeur de \\pu');
+    assert([['\\pu{1.2 e3 g/L}', '1.2 10³ g/L'], ['\\pu{e3 g}', '10³ g'], ['\\pu{1 g/e3 L}', '1 g/10³ L'], ['\\pu{1.2 e3 g}', '1.2 e³ g'],
+      ['\\pu{1.2\\,e3 g/L}', '1.2 e³ g/L'], ['\\pu{1.5{}e3 m}', '1.5 e³ m'], ['\\pu{1.2(3) e3 g/L}', '1.2(3) 10³ g/L'], ['\\pu{1.2+-0.1 e3 g/L}', '1.2±0.1 10³ g/L']].every(([tex, read]) => text.plain('$' + tex + '$') === read)
+      && text.grade('1.2 10^3 g/L', '$\\pu{1.2 e3 g/L}$').verdict === 'correct', 'puissance de dix en tête d’un côté de \\pu');
     assert(text.plain('$\\pu{123 kJ//mol}$') === '123 kJ/mol' && text.grade('123 kJ/mol', '$\\pu{123 kJ//mol}$').verdict === 'correct', 'fraction de \\pu');
     assert(text.plain('$\\pu{1.5 \\AA}$') === '1.5 Å' && text.grade('1,5 Å', '$1.5\\,\\AA$').verdict === 'correct', 'ångström');
     assert(text.grade('1 μm-1', '$\\pu{1 \\mu m-1}$').verdict === 'correct' && text.grade('^4_2α', '$\\ce{^4_2\\alpha}$').verdict === 'correct'

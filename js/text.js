@@ -684,11 +684,28 @@ function unitBefore(whole, at) {
   return /[\p{L}}]/u.test(before[before.length - 1] ?? '');
 }
 
+/* mhchem reads e3 as 10³ where it opens the quantity, as in \pu{e3 g},
+   and, the units being a fraction, whose sides it reads again as
+   quantities, where it opens a side: after the number and a space, as in
+   1.2 e3 g/L, drawn 1.2 10³ g / L, or after the slash, as in 1 g/e3 L.
+   Elsewhere it is a letter and its power, as 1.2 e3 g is drawn 1.2 e³ g. */
+const TEN = '[eE](\\{[+-]?\\d+\\}|[+-]?\\d+)';
+const OPENING_TEN = new RegExp('^()' + TEN);
+/* The number before the units, with its sign, its uncertainty in
+   brackets or after ±, as in 1.2(3) or 1.2+-0.1. */
+const PU_NUMBER = '(?:\\d+(?:[.,]\\d+)?|[.,]\\d+)';
+const PU_SIGN = '(?:\\+\\/?-|[+-]|\\\\pm\\s?)';
+const NUMERATOR_TEN = new RegExp('^(' + PU_SIGN + '?' + PU_NUMBER + '(?:\\(' + PU_NUMBER + '\\)|\\s*' + PU_SIGN + '\\s*' + PU_NUMBER + ')?\\s+)' + TEN);
+const DENOMINATOR_TEN = new RegExp('(\\/\\s*)' + TEN);
+
 function physicalUnit(source) {
   const power = (digits) => raise('^', digits) || '^(' + digits + ')';
+  const ten = (found, lead, exponent) => lead + '10' + power(exponent.replace(/[{}]/g, ''));
+  let text = source.trim().replaceAll(COMMAND_END, '').replace(OPENING_TEN, ten);
+  if (text.replace(/\+\/-/g, '').includes('/')) text = text.replace(NUMERATOR_TEN, ten).replace(DENOMINATOR_TEN, ten);
   let after = -1;
   let carried = false;
-  return source.trim().replaceAll(COMMAND_END, '')
+  return text
     /* A double slash sets a fraction, which reads on one line as a slash. */
     .replace(/\/\//g, '/')
     .replace(/\^\s*(?:\\circ(?![a-zA-Z])\s*|\{\s*\\circ\s*\})/g, '°')
