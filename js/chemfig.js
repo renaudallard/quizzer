@@ -169,6 +169,14 @@ function parse(code, step) {
         const name = (code.slice(at + 1).match(/^[a-zA-Z]+/) || [code[at + 1] || ''])[0];
         take(code.slice(at, at + 1 + name.length));
         at += 1 + name.length;
+        /* A space ends a command word, which an empty group keeps ending,
+           so that \cdot x is no \cdotx. */
+        let next = at;
+        while (/\s/.test(code[next] || '')) next++;
+        if (/^[a-zA-Z]/.test(name) && next > at && /[a-z]/.test(code[next] || '')) {
+          current += '{}';
+          at = next;
+        }
       } else if (char === '^' || char === '_') {
         current += char;
         at++;

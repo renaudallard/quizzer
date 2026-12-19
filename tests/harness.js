@@ -811,6 +811,8 @@ async function run() {
     const stepped = chemfig.layout('\\chemfig[angle increment=+30]{A-[1]B}').atoms.find((atom) => atom.raw === 'B');
     assert(Math.abs(stepped.y - 1.5) < 1e-9, 'angle increment=+30 ignoré');
     assert(chemfig.layout('\\chemfig{A-[,,,,draw=none]B-C}').lines.length === 1, 'liaison draw=none dessinée');
+    const dotted = chemfig.layout('\\chemfig{CuSO_4\\cdot xH_2O}').atoms.map((atom) => text.plain('$' + atom.raw + '$')).join('|');
+    assert(dotted === 'Cu|S|O₄·x|H₂|O', 'espace après une commande dans un atome: ' + dotted);
     const svg = cardText('$\\chemfig{H-O-H}$').querySelector('svg.chemfig');
     assert(svg && svg.querySelectorAll('line').length === 2 && svg.querySelectorAll('text').length === 3, 'eau mal dessinée');
     assert(svg.getAttribute('aria-label') === 'H₂O', 'nom lu: ' + svg.getAttribute('aria-label'));
