@@ -298,8 +298,10 @@ function formula(text) {
        such number, as in CaSO4.0.5H2O. */
     .replace(/(?<![\p{L}\d)\]_^])(\d+\.\d+)\.(?=\d)/gu, '$1*')
     /* A point before a letter or a bracket is a product, as in mol.L,
-       NH3.H2O or J.mol^-1.K^-1, after a letter, a digit or a bracket. */
-    .replace(/([\p{L}\d)\]])\.(?=[\p{L}([])/gu, '$1*')
+       NH3.H2O or J.mol^-1.K^-1, after a letter, a digit or a bracket, but
+       not after the bracket of a charge, as in Na^(+).nH2O, read as
+       Na⁺.nH2O is. */
+    .replace(/([\p{L}\d\]]|(?<!\^\([^()]*[+\-−])\))\.(?=[\p{L}([])/gu, '$1*')
     /* The equilibrium \ce writes <=>>, which reads ⇌, is typed either way. */
     .replace(/<=>>/g, '<=>');
   /* The brackets go before the stars, so that a^(2)*3 keeps its star

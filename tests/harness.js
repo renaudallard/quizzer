@@ -254,6 +254,8 @@ async function run() {
       && text.plain('$\\pu{J.mol-1.K-1}$') === 'J·mol⁻¹·K⁻¹' && text.plain('$\\pu{kg*m/s2}$') === 'kg·m/s²' && text.plain('$\\pu{m2.5}$') === 'm2.5', 'grandeur de \\pu');
     assert(text.plain('$\\ce{H2 + .5O2 -> H2O}$') === 'H₂ + .5O₂ → H₂O' && text.plain('$\\ce{CaSO4..5H2O}$') === 'CaSO₄·.5H₂O' && text.plain('$\\ce{O...5}$') === 'O···5'
       && text.grade('5H2O', '$\\ce{.5H2O}$').verdict === 'wrong' && text.grade('0.5H2O', '$\\ce{.5H2O}$').verdict === 'correct', 'coefficient commencé par son point dans \\ce');
+    assert(['Na^{+}.nH2O', 'Cl^{-}.nH2O', 'OH^(-).nNH3'].every((source) => text.grade(source, text.typeset(source)).verdict === 'correct')
+      && text.grade('e^(x.y)', 'eˣʸ').verdict === 'correct', 'point après une charge entre accolades');
     assert(text.typeset('H2O_{ (l) }') === 'H2O(l)' && text.grade('H2O_{(l)}', 'H2O_{ (l) }').verdict === 'correct'
       && text.grade('Cu^{2+}_{(aq)}', 'Cu^{2+}_{ (aq) }').verdict === 'correct', 'état en indice avec des espaces');
     assert(['\\ce{Fe+3.5H2O}', '\\ce{Fe^+3.5H2O}', '\\ce{Fe^{+}3.5H2O}'].every((tex) => text.plain('$' + tex + '$') === 'Fe₃⁺·5H₂O')
