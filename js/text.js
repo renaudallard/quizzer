@@ -326,7 +326,7 @@ function raise(mark, text) {
 }
 
 /* A charge ends an exponent, not an index: NO_3- is NO₃-, as mhchem
-   draws NO₃⁻, and not NO₃₋. A state lowered in braces is the state, as
+   draws NO₃⁻, and not NO₃₋, and so does a run of signs, as Hg_2++ is Hg₂++. A state lowered in braces is the state, as
    \ce reads it: H2O_{(l)} is H2O(l). A mass number after a caret that
    follows no number, letter or bracket, with a space and an atomic number
    before an element after it, stays as typed: ^14 6C would be raised
@@ -343,7 +343,7 @@ function notation(text) {
       }
       if (mark === '_' && /^\((?:aq|s|l|g)\)$/.test(braced ?? '')) return braced;
       if (mark === '_' && bare) {
-        const [, index, sign] = bare.match(/^(.*?)([+\-−]?)$/u);
+        const [, index, sign] = bare.match(/^(.*?)([+\-−]*)$/u);
         if (sign && (!index || /^[+\-−]$/.test(index))) return found;
         if (sign) return (raise('_', index) || '_' + index) + sign;
       }

@@ -472,6 +472,7 @@ async function run() {
     assert(text.plain('$\\ce{AgCl (v)}$') === 'AgCl ↓' && text.grade('AgCl v', '$\\ce{AgCl (v)}$').verdict === 'correct'
       && text.grade('CO2 (^)', '$\\ce{CO2 (^)}$').verdict === 'correct' && text.plain('$\\ce{CO2(^)}$') === 'CO₂(↑)' && text.plain('$\\ce{Na+Cl-}$') === 'Na⁺Cl⁻'
       && text.plain('$\\ce{2H2 + O2}$') === '2H₂ + O₂' && text.grade('Fe3+', '$\\ce{Fe^3+}$').verdict === 'wrong', 'flèche entre parenthèses et source de \\ce');
+    assert(text.typeset('Hg_2++') === 'Hg₂++' && text.typeset('NO_3--') === 'NO₃--' && text.grade('Hg_2++', text.typeset('Hg_2++')).verdict === 'correct', 'suite de signes après un indice');
     for (const typed of ['NO_3-', 'NH_4+', 'H_2PO_4-']) {
       assert(text.typeset(typed, true) === text.typeset(typed.replace(/_/g, ''), true) && text.grade(typed, text.typeset(typed, true)).verdict === 'correct', 'charge après un indice tapé: ' + typed);
     }
