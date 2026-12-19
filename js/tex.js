@@ -206,6 +206,10 @@ const MARKS = { textbf: '**', emph: '*', textit: '*', textsl: '*' };
 /* How many arguments in braces a command takes, its options in square
    brackets aside. A group after them is text again, as in \emph{a} {b}
    or \color{red}{cat}. A command not listed takes one. */
+/* A switch of size or style takes nothing after it, so that a bracket
+   there is text, as in \small [H+]. */
+const PLAIN_SWITCHES = new Set(['tiny', 'scriptsize', 'footnotesize', 'small', 'normalsize', 'large', 'Large', 'LARGE', 'huge', 'Huge',
+  'mdseries', 'upshape', 'slshape', 'scshape', 'rmfamily', 'sffamily', 'ttfamily', 'normalfont']);
 const ARITY = { textcolor: 2, colorbox: 2, href: 2, setlength: 2, rule: 2, parbox: 2, raisebox: 2, multicolumn: 3, multirow: 3,
   foreignlanguage: 2, scalebox: 2, fcolorbox: 3, resizebox: 3,
   SI: 2, qty: 2, SIlist: 2, qtylist: 2, SIrange: 3, qtyrange: 3, numrange: 2 };
@@ -766,7 +770,7 @@ function cardText(source, chemText, depth = 0) {
         }
         continue;
       }
-      const { args, end } = argumentsAt(text, at, close, ARITY[name] || 1);
+      const { args, end } = argumentsAt(text, at, close, PLAIN_SWITCHES.has(name) ? 0 : ARITY[name] || 1);
       at = end;
       /* A molecule, a reaction or a quantity written in the text stays
          LaTeX, or a formula of \ce becomes text when asked. */
