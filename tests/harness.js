@@ -551,7 +551,9 @@ async function run() {
       && text.grade('x ∈ ]0 ; 1[', 'x ∈ [0 ; 1]').verdict === 'wrong' && !text.isMath('y ; e') && !text.isMath('a:b'), 'deux-points et point-virgule d’un intervalle dans une formule');
     assert([['x ∈ [0, 1]', 'x ∈ [0 ; 1]'], ['[a, b]', '[a ; b]'], ['x ∈ [-1, 1]', 'x ∈ [−1 ; 1]'], ['x ∈ {1, 2}', 'x ∈ {1 ; 2}']].every(([typed, card]) => text.grade(typed, card).verdict === 'correct'), 'virgule ou point-virgule dans un intervalle');
     assert(text.plain('$\\|\\vec{u}\\|$') === '‖u‖' && ['$\\|\\vec{u}\\|$', '$\\Vert u \\Vert$', '‖u‖'].every((card) => text.grade('||u||', card).verdict === 'correct')
-      && text.grade('|u|', '$\\|\\vec{u}\\|$').verdict === 'wrong' && text.grade('|x|', '$|x|$').verdict === 'correct', 'norme');
+      && text.grade('|u|', '$\\|\\vec{u}\\|$').verdict === 'wrong' && text.grade('|x|', '$|x|$').verdict === 'correct'
+      && text.grade('||AB||', '$\\|\\vec{AB}\\|$').verdict === 'correct' && text.grade('|AB|', '$\\|\\vec{AB}\\|$').verdict === 'wrong'
+      && text.grade('(AB) || (CD)', '(AB) ∥ (CD)').verdict === 'correct', 'norme');
     assert([['sqrt(ln(x))', '$\\sqrt{\\ln(x)}$'], ['sqrt(sin(x))', '$\\sqrt{\\sin(x)}$'], ['ln(ln(x))', 'ln(ln x)'], ['cos(sin(x))', 'cos(sin x)'], ['sqrt(sqrt(x))', '√√x']]
       .every(([typed, card]) => text.grade(typed, card).verdict === 'correct'), 'fonction dans une fonction');
     assert([['sin(x)cos(x)', 'sin(x cos(x))'], ['ln(x)ln(x)', 'ln(x ln(x))'], ['sqrt(2)sqrt(3)', 'sqrt(2 sqrt(3))'], ['1/sin x cos x', '$\\frac{1}{\\sin x \\cos x}$'],

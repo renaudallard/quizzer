@@ -55,7 +55,7 @@ export function normalize(text, stripAccents = true) {
      which are no xeˣ: it is held aside while punctuation goes. */
   out = out.replace(/\^\s*(?:([({])\s*)?[-−–⁻](?=[\p{L}\p{N}])|⁻(?=[\p{L}\p{N}])/gu, (found, bracket) => (bracket ?? '') + KEPT_MINUS);
   out = out.replace(/\p{Lm}/gu, (char) => char.normalize('NFKC')).replace(/[↑↓]/g, (char) => SPELLED[char]).replace(/µ/g, 'μ')
-    .replace(/[₀-₉]/g, (digit) => SUBSCRIPTS[digit]).replace(/[⋅∙]/g, '·')
+    .replace(/[₀-₉]/g, (digit) => SUBSCRIPTS[digit]).replace(/[⋅∙]/g, '·').replace(/[‖∥]/g, '||')
     .replace(TYPED_SIGN, (found) => TYPED[found]).replace(/<-(?![\d.,])/g, '←').replace(/⇔/g, '⇌').replace(/[_^]\s*(?=[{(\p{L}])|(?<!\d\s*)[_^]\s*(?=\d)/gu, '');
   out = out.replace(/[œæß]/g, (char) => LIGATURES[char]);
   if (stripAccents) out = out.normalize('NFD').replace(DIACRITICS, '').replace(/[øłđı]/g, (char) => STROKES[char]);
