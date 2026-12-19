@@ -685,7 +685,9 @@ function cardText(source, chemText, depth = 0) {
       at += 1 + name.length;
       if (STARRED.has(name) && text[at] === '*') at++;
       if (name.length === 1 && Object.hasOwn(ACCENTS, name)) {
-        if (/[a-z]/i.test(name)) while (text[at] === ' ') at++;
+        /* An accent takes its letter past the spaces, as TeX takes an
+           argument, so caf\' e is café. */
+        while (text[at] === ' ') at++;
         let letter = text[at] || '';
         if (letter === '{') {
           const end = close(at);
