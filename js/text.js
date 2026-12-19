@@ -1473,11 +1473,12 @@ function compare(typed, expected, options) {
   const card = gluedMinus(expected);
   if (ION_WORD.test(typed.trim()) && !/[-−–⁻][^\p{L}\d\-−–⁻]*$/u.test(card)) return WRONG;
   if (minuses(typed) < ions(card) || ions(typed) > minuses(card)) return WRONG;
-  /* A sign that opens the answer before a letter counts for a card of
-     single letters and functions that opens on none, punctuation aside,
-     as -sin x is no sin x and -x no x, while for a card of words it goes
-     as other punctuation does, as in -l'eau for l'eau or -ment for ment. */
-  if (/^[-−–+]\p{L}/u.test(typed.trim()) && !LETTER_WORD.test(expected)
+  /* A sign that opens the answer before a letter, brackets aside, counts
+     for a card of single letters and functions that opens on none,
+     punctuation aside, as -sin x and -(sin x) are no sin x and (-x) no x,
+     while for a card of words it goes as other punctuation does, as in
+     -l'eau for l'eau or -ment for ment. */
+  if (/^[([{]*[-−–+][([{]*\p{L}/u.test(typed.trim()) && !LETTER_WORD.test(expected)
     && !/^[^\p{L}\p{N}+\-−–]*[+\-−–]/u.test(expected.trim())) return WRONG;
   const strict = textKeyOf(expected, false);
   const loose = textKeyOf(expected, true);
