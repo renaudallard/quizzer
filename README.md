@@ -604,7 +604,8 @@ the semicolon of an interval: `f : R -> R` is right for `f : ℝ → ℝ` and
 `x in [0;1]` for `x ∈ [0 ; 1]`, while `x ∈ ]0 ; 1[` is wrong for it. Between
 brackets or braces the semicolon reads as a comma, so `x ∈ [0, 1]` is right as
 well, and an interval or a set of numbers alone is a formula too, so `0` and
-`]0 ; 1[` are wrong for `[0 ; 1]`. A semicolon elsewhere parts two answers, as
+`]0 ; 1[` are wrong for `[0 ; 1]`, with doubled brackets or a fraction as
+bound as well, as in `[[1 ; 10]]` or `[0 ; 1/2]`, and so is a union of them. A semicolon elsewhere parts two answers, as
 in `x-1 ; 1-x`.
 
 Between single letters, a slash with a space beside it and a bracket after a

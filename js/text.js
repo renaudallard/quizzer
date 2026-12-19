@@ -86,11 +86,14 @@ export function normalize(text, stripAccents = true) {
    "x-1 ; 1-x". */
 const MATH_SIGN = /[+=<>×÷*^√∑∏∫∬∮±∓≤≥≠≈≡≢∝∞∂∇⇌⇄⇋′∉∄⊄≮≯⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿ₀₁₂₃₄₅₆₇₈₉₊₋₌ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓ½¼¾⅓⅔]|\d!|(^|[^\p{Script=Greek}])π(?!\p{Script=Greek})|\p{Script=Greek}[a-z\d]|[a-z\d]\p{Script=Greek}/iu;
 const FORMULA = /^[\s\p{L}\d.,:()[\]{}+\-−*·⋅/^_=<>!|‖∥'′→←⇒⇔↔∈∉⊂⊆∪∩∀∃¬∧∨⊕⊖]*$/u;
-const BRACKETED = /[[\]{][^[\]{}]*[[\]}]/g;
+const BRACKETED = /(?:\[\[|\]\]|[[\]{])[^[\]{}]*(?:\[\[|\]\]|[[\]}])/g;
 const bracketComma = (text) => text.replace(BRACKETED, (found) => found.replaceAll(';', ','));
 /* An interval or a set of numbers is a formula too, though no letter sits
-   in it, as [0 ; 1], ]-1, 1[ or {1 ; 2}. */
-const NUMBER_SET = /^\s*[[\]{]\s*[-−+]?\d+(?:[.,]\d+)?(?:\s*(?:;|,(?=\s))\s*[-−+]?\d+(?:[.,]\d+)?)+\s*[[\]}]\s*$/;
+   in it, as [0 ; 1], ]-1, 1/2[, [[1 ; 10]] or {1 ; 2}, and so is a union of
+   them, as [1 ; 2] ∪ [3 ; 4]. */
+const SET_NUMBER = '[-−+]?\\d+(?:[.,]\\d+)?(?:\\/\\d+)?';
+const NUMBER_GROUP = '(?:\\[\\[|\\]\\]|[[\\]{])\\s*' + SET_NUMBER + '(?:\\s*(?:;|,(?=\\s))\\s*' + SET_NUMBER + ')+\\s*(?:\\[\\[|\\]\\]|[[\\]}])';
+const NUMBER_SET = new RegExp('^\\s*' + NUMBER_GROUP + '(?:\\s*[∪∩]\\s*' + NUMBER_GROUP + ')*\\s*$');
 const OPERATOR = /[-−*·⋅/^_=<>()[\]{}!|‖∥→←⇒⇔↔∈∉⊂⊆∪∩∀∃¬∧∨⊕⊖]/u;
 const FUNCTIONS = 'arcsin|arccos|arctan|sinh|cosh|tanh|sin|cos|tan|cot|ln|log|exp|sqrt';
 const FORMULA_POINT = new RegExp('(^|[^\\p{L}\\d.,)\\]]|(?<!\\p{L})(?:' + FUNCTIONS + '))(?:\\.|(?<![+-]),)(?=\\d)', 'gu');
