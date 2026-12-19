@@ -280,6 +280,9 @@ async function run() {
     assert([['ADN-> ARN', 'ADN → ARN'], ['ADN-> ARN', text.typeset('ADN-> ARN')], ['CO2-> gaz', text.typeset('CO2-> gaz')], ['ADN -> ARN', 'ADN → ARN']].every(([typed, card]) => text.grade(typed, card).verdict === 'correct'), 'flèche collée à un mot');
     assert([['Cl -', 'Cl'], ['Cl ⁻', 'Cl'], ['F -, Cl -', 'F, Cl'], ['F, Cl', 'F -, Cl -']].every(([typed, card]) => text.grade(typed, card).verdict === 'wrong')
       && [['F -, Cl -', 'F-, Cl-'], ['Paris - Londres', 'Paris - Londres']].every(([typed, card]) => text.grade(typed, card).verdict === 'correct'), 'moins d’un ion tapé après un espace');
+    assert([['-sin x', 'sin x'], ['-x', 'x'], ['−sin x', 'sin x'], ['+x', 'x'], ['-LN x', 'ln x']].every(([typed, card]) => text.grade(typed, card).verdict === 'wrong')
+      && [['- pomme', 'pomme'], ['ment', '-ment'], ['-ment', '-ment'], ['-ment', 'ment'], ['-ment', '« -ment »'], ['-x', '« -x »'], ['-Paris', 'Paris']]
+        .every(([typed, card]) => text.grade(typed, card).verdict === 'correct'), 'signe en tête d’une réponse en texte');
     assert([['xe^-x', 'xeˣ'], ['xe^(-x)', 'xeˣ'], ['xe^{-x}', 'xeˣ'], ['xe⁻ˣ', 'xeˣ'], ['te^-t', 'teᵗ']].every(([typed, card]) => text.grade(typed, card).verdict === 'wrong')
       && [['xe^x', 'xeˣ'], ['xex', 'xeˣ'], ['xe^-x', 'xe⁻ˣ']].every(([typed, card]) => text.grade(typed, card).verdict === 'correct'), 'moins d’un exposant tapé dans un texte');
     {
