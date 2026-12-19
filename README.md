@@ -632,7 +632,8 @@ as mhchem draws them:
 before the digits makes them the index too, after an element or a bracket with
 none, as `$\ce{Fe+3}$` and `$\ce{Fe^+3}$` read `Fe₃⁺`, while after an index
 they stay on the line, as `$\ce{CO3^-2}$` reads `CO₃⁻2`. An index
-in braces is its digits, so `$\ce{NO_{3}-/NO}$` reads `NO₃⁻/NO`, and a
+in braces is its digits, so `$\ce{NO_{3}-/NO}$` reads `NO₃⁻/NO`, a sign after
+any index in braces is the charge, as `$\ce{C_nH_{2n+1}-}$` reads `CₙH₂ₙ₊₁⁻`, and a
 decimal one is lowered with its point, as `$\ce{Na_{0.5}CoO2}$` reads
 `Na₀.₅CoO₂`. A radical dot in braces is the dot, as `$\ce{O2^{.-}}$` reads
 `O₂·-` as `$\ce{O2^.-}$` does, and spaces just inside the braces of an index

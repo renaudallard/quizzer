@@ -812,9 +812,11 @@ function molecule(part) {
     (found, mass, number, before, after) => '^{' + (mass ?? after) + '}' + (number ?? before ? '_{' + (number ?? before) + '}' : ''))
     .replace(LOWERED_STATE, '$1$2')
     /* An index in braces after an element is its digits, as mhchem reads
-       it, so that the sign after NO_{3}- is a charge, and a decimal one is
+       it, so that the sign after NO_{3}- is a charge, and so is one after an
+       underscore, so that CO_3^-2 reads as CO3^-2 does, and a decimal one is
        lowered with its point, as mhchem draws Na_{0.5}CoO2 as Na₀.₅CoO₂. */
     .replace(/(?<=[\p{L})\]])_\{(\d+)\}/gu, '$1')
+    .replace(/(?<=[\p{L})\]])_(\d+)/gu, '$1')
     .replace(/(?<=[\p{L})\]])_\{(\d+)\.(\d+)\}/gu, (found, whole, part) => raise('_', whole) + '.' + raise('_', part));
   /* A state comes after the charge, as in Cu^2+(aq), and so does another
      word in brackets after a sign, as in Cu^2+(cr). */
@@ -847,7 +849,9 @@ function molecule(part) {
      leaves a minus there on the line, as in SO4^{2}-. Without braces the
      caret takes a number or a letter and a sign, so x^n-1 ends on -1. */
   const explicit = caret < 0 ? null : body.slice(caret).match(/^\^(?:\{([^{}]*)\}(\+*)|((?:\d+|\p{L})?(?:\++|-+)?))$/u);
-  const bare = body.match(/(?<=[\p{L})\]\d])(?:\++|-)$/u);
+  /* A sign that ends the formula is its charge, after an index in braces
+     too, as in C_nH_{2n+1}-. */
+  const bare = body.match(/(?:(?<=[\p{L})\]\d])|(?<=[\p{L})\]]_\{[^{}]*\}))(?:\++|-)$/u);
   if (explicit) {
     charge = explicit[3] ?? explicit[1] + explicit[2];
     body = body.slice(0, caret);
