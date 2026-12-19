@@ -95,8 +95,9 @@ const SET_APART = /(?<!\s)\s+\/\s*|\/\s+|(?<!\s)\s+\([^()]*\)/g;
 
 /* A chemical formula alone that ends on a minus, as Cl- or NO3-, is an ion,
    its minus a charge: a word such as pré- or -ment holds none. The minus
-   may be a minus sign, a dash or a raised minus, as in Cl−, Cl– or Cl⁻. */
-const ION = '\\d*(?:[A-Z][a-z]?\\d*|[()[\\]]\\d*)+[-−–⁻]';
+   may be a minus sign, a dash or a raised minus, as in Cl−, Cl– or Cl⁻,
+   but not the start of an arrow, as in ADN-> ARN. */
+const ION = '\\d*(?:[A-Z][a-z]?\\d*|[()[\\]]\\d*)+[-−–⁻](?!>)';
 const ANION = new RegExp('^' + ION + '$');
 /* A word is one too with punctuation around it, as (Cl-) or Cl-. */
 const ION_WORD = new RegExp('^[^\\p{L}\\d()[\\]]*' + ION + '[^\\p{L}\\d\\-−–⁻]*$', 'u');
