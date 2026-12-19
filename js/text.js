@@ -1393,6 +1393,7 @@ function asTyped(text, capitals = false) {
    Co- et Ex- and F- et Cl-. A slash parts ions too, as in CH3COOH/CH3COO-. */
 const ions = (text) => text.split(/[\s,;/]+/).filter((word) => ION_WORD.test(word)).length;
 const minuses = (text) => text.match(/[-−–⁻]/g)?.length ?? 0;
+const gluedMinus = (text) => text.replace(/(?<=[\p{L}\d)\]])\s+([-−–⁻])(?=\s*(?:$|[,;.!?)\]]))/gu, '$1');
 
 function compare(typed, expected, options) {
   const { accents = true, typos = true } = options;
@@ -1439,10 +1440,12 @@ function compare(typed, expected, options) {
      where F, Cl is wrong, and in brackets too, as in chlorure (Cl-), while
      an answer types no more ions than the card has minuses, so that F-, Cl-
      is wrong for F, Cl as Cl- is for Cl. A minus typed after a caret, in
-     braces or brackets or not, is the same minus, as in F^- et Cl^{-}. */
-  typed = typed.replace(/\^\s*(?:\{\s*([-−–⁻])\s*\}|\(\s*([-−–⁻])\s*\)|([-−–⁻])(?![\p{L}\p{N}]))/gu, (found, braced, bracketed, bare) => braced ?? bracketed ?? bare);
-  if (ION_WORD.test(typed.trim()) && !/[-−–⁻][^\p{L}\d\-−–⁻]*$/u.test(expected)) return WRONG;
-  if (minuses(typed) < ions(expected) || ions(typed) > minuses(expected)) return WRONG;
+     braces or brackets or not, is the same minus, as in F^- et Cl^{-}, and
+     so is one typed apart from its ion, as in Cl - or F -, Cl -. */
+  typed = gluedMinus(typed.replace(/\^\s*(?:\{\s*([-−–⁻])\s*\}|\(\s*([-−–⁻])\s*\)|([-−–⁻])(?![\p{L}\p{N}]))/gu, (found, braced, bracketed, bare) => braced ?? bracketed ?? bare));
+  const card = gluedMinus(expected);
+  if (ION_WORD.test(typed.trim()) && !/[-−–⁻][^\p{L}\d\-−–⁻]*$/u.test(card)) return WRONG;
+  if (minuses(typed) < ions(card) || ions(typed) > minuses(card)) return WRONG;
   const strict = textKeyOf(expected, false);
   const loose = textKeyOf(expected, true);
   /* An answer made only of punctuation, such as "?", is compared as typed. */
