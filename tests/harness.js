@@ -1032,6 +1032,7 @@ async function run() {
       ['\\toprule[1pt] Nom & Sens \\\\ \\midrule[0.5pt] eau & water \\\\ \\cmidrule[1pt](lr){1-2} feu & fire \\\\* air & air \\\\ \\bottomrule[1pt]',
         'eau=water | feu=fire | air=air'],
       ['a & b \\\\ \\hhline{|=|=|} c & d \\\\ \\Xhline{2pt} e & f \\\\ \\cdashline{1-2} g & h \\\\', 'a=b | c=d | e=f | g=h'],
+      ['site & \\url{http://a.b/x%20y} \\\\ lien & \\url{http://a.b/~u} \\\\ ancre & \\url{http://a.b/\\#x} \\\\', 'site=http://a.b/x%20y | lien=http://a.b/~u | ancre=http://a.b/#x'],
     ];
     for (const [body, want] of rows) assert(pairs(table(body)) === want, body + ' donne ' + pairs(table(body)));
     assert(pairs(table('cost $5 & ok \\\\')) === 'cost \\$5=ok', 'dollar seul: ' + pairs(table('cost $5 & ok \\\\')));

@@ -32,10 +32,18 @@ export function isLatex(text) {
    the end of its line, which goes with it, and so do the spaces that start
    the next line, as in TeX: hydro% then gen on the next line is hydrogen.
    An empty line after it still ends the paragraph. */
+/* An address keeps its per cent signs, as \url{a.b/x%20y} does. */
+const LINK = /\\(?:url|href)[ \t]*\{[^{}\n]*\}/y;
+
 function uncomment(source) {
   let out = '';
   for (let at = 0; at < source.length; at++) {
-    if (source[at] === '\\') {
+    LINK.lastIndex = at;
+    const link = source[at] === '\\' ? LINK.exec(source) : null;
+    if (link) {
+      out += link[0];
+      at += link[0].length - 1;
+    } else if (source[at] === '\\') {
       out += source.slice(at, at + 2);
       at++;
     } else if (source[at] === '%') {
@@ -803,6 +811,12 @@ function cardText(source, chemText, depth = 0) {
       const measure = siunitx(name, args, chemText, depth + 1);
       if (measure !== null) {
         emit(measure, at);
+        continue;
+      }
+      /* An address is written as it stands, its tildes included, and
+         with the escapes hyperref reads, as \url{a.b/\#x}. */
+      if (name === 'url') {
+        put(args[0].replace(/\\([%#&_~$])/g, '$1').replace(/[*$]/g, '\\$&'));
         continue;
       }
       /* The last argument is the text, as in \textcolor{red}{word} or
