@@ -91,12 +91,12 @@ const bracketComma = (text) => text.replace(BRACKETED, (found) => found.replaceA
 /* An interval or a set of numbers is a formula too, though no letter sits
    in it, as [0 ; 1], ]-1, 1/2[, [[1 ; 10]] or {1 ; 2}, and so is a union of
    them, as [1 ; 2] ∪ [3 ; 4]. */
-const SET_NUMBER = '[-−+]?\\d+(?:[.,]\\d+)?(?:\\/\\d+)?';
+const SET_NUMBER = '[-−+]?(?:\\d+(?:[.,]\\d+)?|[.,]\\d+)(?:\\/\\d+)?';
 const NUMBER_GROUP = '(?:\\[\\[|\\]\\]|[[\\]{⟦⟧])\\s*' + SET_NUMBER + '(?:\\s*(?:;|,(?=\\s))\\s*' + SET_NUMBER + ')+\\s*(?:\\[\\[|\\]\\]|[[\\]}⟦⟧])';
 const NUMBER_SET = new RegExp('^\\s*' + NUMBER_GROUP + '(?:\\s*[∪∩]\\s*' + NUMBER_GROUP + ')*\\s*$');
 const OPERATOR = /[-−*·⋅/^_=<>()[\]{}⟦⟧!|‖∥→←⇒⇔↔∈∉⊂⊆∪∩∀∃¬∧∨⊕⊖]/u;
 const FUNCTIONS = 'arcsin|arccos|arctan|sinh|cosh|tanh|sin|cos|tan|cot|ln|log|exp|sqrt';
-const FORMULA_POINT = new RegExp('(^|[^\\p{L}\\d.,)\\]]|(?<!\\p{L})(?:' + FUNCTIONS + '))(?:\\.|(?<![+-]),)(?=\\d)', 'gu');
+const FORMULA_POINT = new RegExp('(^|[^\\p{L}\\d.,)\\]]|,(?=\\.)|(?<!\\p{L})(?:' + FUNCTIONS + '))(?:\\.|(?<![+-]),)(?=\\d)', 'gu');
 /* A function name counts as one letter, after a digit too, as in 2ln(x),
    and after a letter that it is called on, as in xln(x), but not before
    a digit, as in log2(n). */
@@ -294,9 +294,9 @@ function formula(text) {
      x_(n_(1)). A star that joins two terms may sit inside, as in e^(2*x),
      but not a times sign between two digits, as in 10^(2*3). */
   const out = innermost(products, /([\^_])\(([+-]?(?:[\p{L}\d]|_(?=\d)|\*(?=\p{L})|(?<!\d)\*(?=\d))+|\++|-+)\)/gu, '$1$2')
-    /* A point that starts a number stands for 0.5, as in x = .5, and so
-       does a comma, read as a point above, as in x = ,5, after a function
-       name too, as in ln .5 or √.5, once the brackets after a caret are
+    /* A point that starts a number stands for 0.5, as in x = .5 or
+       [0 ; .5], and so does a comma, read as a point above, as in x = ,5,
+       after a function name too, as in ln .5 or √.5, once the brackets after a caret are
        gone, so that Na^(+).5H2O reads as Na^+.5H2O. A comma after a sign
        parts two formulas instead, as in OH⁻, 2H⁺. */
     .replace(FORMULA_POINT, '$10.')

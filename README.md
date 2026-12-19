@@ -612,7 +612,8 @@ brackets or braces the semicolon reads as a comma, so `x ∈ [0, 1]` is right as
 well, and an interval or a set of numbers alone is a formula too, so `0` and
 `]0 ; 1[` are wrong for `[0 ; 1]`, with doubled brackets or a fraction as
 bound as well, as in `[[1 ; 10]]`, `⟦1 ; 10⟧` or `[0 ; 1/2]`, and so is a union of
-them.
+them. A bound that starts with its point gets its zero, so `[0 ; .5]` is right
+for `[0 ; 0,5]`.
 A semicolon elsewhere parts two answers in text, as in `x-1 ; 1-x`, while a
 card that holds a sign such as `+` or `=` is one formula, graded whole:
 `x = 2` alone is wrong for `x = 2 ; x = -2`.

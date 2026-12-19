@@ -579,6 +579,8 @@ async function run() {
       && ['⟦1', '10'].every((typed) => text.grade(typed, '⟦1 ; 10⟧').verdict === 'wrong'), 'crochets d’intervalle d’entiers');
     assert([['10', 'n ∈ [[1 ; 10]]'], ['5', 'pour tout k de [[1 ; 5]]'], [']0 ; 1/2[', '[0 ; 1/2]'], [']1 ; 2[ ∪ ]3 ; 4[', '[1 ; 2] ∪ [3 ; 4]']].every(([typed, card]) => text.grade(typed, card).verdict === 'wrong')
       && [['n in [[1;10]]', 'n ∈ [[1 ; 10]]'], ['[0;1/2]', '[0 ; 1/2]'], ['[1;2] ∪ [3;4]', '[1 ; 2] ∪ [3 ; 4]']].every(([typed, card]) => text.grade(typed, card).verdict === 'correct'), 'crochets doubles, fractions et réunions d’intervalles');
+    assert([['[0 ; .5]', '[0 ; 0,5]'], ['x ∈ [0 ; .5]', 'x ∈ [0 ; 0,5]'], ['[0, .5]', '[0, 0.5]'], ['[0 ; 0,5]', '[0 ; .5]']].every(([typed, card]) => text.grade(typed, card).verdict === 'correct')
+      && text.grade('[0 ; 5]', '[0 ; .5]').verdict === 'wrong', 'nombre commencé par son point dans un intervalle');
     assert([['1', 'pour tout x de [0 ; 1]'], ['3', 'solutions : {-2 ; 3}'], ['2', "l'ensemble {1 ; 2 ; 3}"], ['1', "l'intervalle [0, 1]"]].every(([typed, card]) => text.grade(typed, card).verdict === 'wrong')
       && [['oui', 'oui ; non'], ['heureux', 'heureux, heureusement'], ['pour tout x de [0 ; 1]', 'pour tout x de [0 ; 1]']].every(([typed, card]) => text.grade(typed, card).verdict !== 'wrong'), 'intervalle ou ensemble dans un texte');
     assert([["L'eau a pour formule H2O", text.typeset("L'eau a pour formule H2O.", true)], ['Cl-', 'Cl⁻.'], ['x = 5', 'x = 5 .'], ['(g)..', '(g). .'], ['0,333...', '0,333...']]
