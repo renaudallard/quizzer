@@ -513,7 +513,9 @@ comma are overlooked, and there is no typo allowance, since one sign more or
 less makes another formula. A point after a number that has its decimal mark
 already is a times sign, as French writes it: `6,02.10^23` is right for
 `6,02·10²³`. A star that ends a term is part of it, as in `ℕ*` or `z* + 1`, so
-`N` is wrong for `ℕ*`, while `N*` and `N^*` are right. An index or a charge makes the whole answer a
+`N` is wrong for `ℕ*`, while `N*` and `N^*` are right. A point that ends the
+answer as it ends a sentence is overlooked, so `Cl-` is right for `Cl⁻.`, while
+an ellipsis counts. An index or a charge makes the whole answer a
 formula, words included: `eau / H2O` is right for `eau / H₂O`, while `eau` or
 `H2O` alone is wrong, and `acide H2SO4` is right for `acide H₂SO₄`. The
 accents of its words are forgiven as in text, and its ligatures typed, so

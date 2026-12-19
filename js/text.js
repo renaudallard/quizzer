@@ -1345,8 +1345,13 @@ function compare(typed, expected, options) {
     /* The typed answer is read both ways too, so that a charge typed and
        one written can sit side by side, as in Na+, K⁺ et Cl-, and both
        answers in capitals as well, which the points of a hydrate look
-       for: case counts for none of them. */
-    const forms = (text) => [text, ...asTyped(text), ...asTyped(text.toUpperCase(), true)];
+       for: case counts for none of them. A point that ends the answer as
+       it ends a sentence goes, as in L'eau a pour formule H₂O., spaces
+       aside, but not an ellipsis, as in 0,333... */
+    const forms = (whole) => {
+      const text = whole.trimEnd().replace(/\.$(?<![.…]\s*\.)/u, '');
+      return [text, ...asTyped(text), ...asTyped(text.toUpperCase(), true)];
+    };
     const typedForms = forms(typed);
     const expectedForms = forms(expected);
     const keys = new Set(typedForms.map(formula));
