@@ -1413,6 +1413,9 @@ const HYDRATE_POINT = /([\p{L}\d₀-₉)\]}⁺⁻−+-])\s*[·⋅∙*]\s*(?=(?:\
    where there is one: looking back from every place would read a long
    run of digits again each time. */
 const SALT_POINT = /[·⋅∙*](?<=\p{Lu}\p{Ll}?[\d₀-₉]*\s*[·⋅∙*])\s*(?=\d+(?:[.,/]\d+)?\s*\p{Lu})/gu;
+/* So do a number and a capital after a charge, as in OH⁻·2H⁺, which a
+   chemistry set writes as mhchem draws OH^-.2H^+. */
+const CHARGE_POINT = /[·⋅∙*](?<=[⁺⁻]\s*[·⋅∙*])\s*(?=\d+(?:[.,/]\d+)?\s*\p{Lu})/gu;
 
 function asTyped(text, capitals = false) {
   const charges = (value) => value.replace(RAISED_LOOSE, (found, base, digits, sign) => base
@@ -1428,7 +1431,7 @@ function asTyped(text, capitals = false) {
       }
       return before + '.';
     });
-    return capitals ? hydrates : hydrates.replace(SALT_POINT, '.');
+    return (capitals ? hydrates : hydrates.replace(SALT_POINT, '.')).replace(CHARGE_POINT, '.');
   };
   /* Either may have been typed as written, or both. */
   return [charges(text), points(text), points(charges(text))];

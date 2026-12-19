@@ -350,8 +350,8 @@ each with at most one small letter after it, brackets and digits, that
 holds a digit after a letter or a bracket, a charge or a triple bond `#`
 changes this way, and so does the electron `e-`, `B12` included, which is why the setting belongs to a set and is off
 by default. A formula typed as it was written stays right, `CuSO4.5H2O` and
-`CuCl2.2KCl` for `CuSO₄·5H₂O` and `CuCl₂·2KCl`, and `CaSO4.1/2H2O` for
-`CaSO₄·½H₂O`. A card that then holds an
+`CuCl2.2KCl` for `CuSO₄·5H₂O` and `CuCl₂·2KCl`, `CaSO4.1/2H2O` for
+`CaSO₄·½H₂O` and `OH^-.2H^+` for `OH⁻·2H⁺`. A card that then holds an
 index or a charge is graded as one
 formula, words included, so a word beside it can no longer be left out,
 unless it is a precision in brackets at the end, as described under
