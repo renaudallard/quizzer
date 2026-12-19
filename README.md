@@ -694,7 +694,8 @@ the editor leaves `^14 6C` as typed rather than raise it into one.
 A quantity in `\pu{}` reads as mhchem draws it, its exponent as a power of ten
 and the signed number after a unit as its power: `$\pu{1.2e3 kJ}$` reads
 `1.2·10³ kJ`, `$\pu{1.2x10^3 kJ}$` and `$\pu{1.2E3 kJ}$` read `1.2×10³ kJ`,
-`$\pu{1.0e+3}$` reads `1.0·10⁺³`, `$\pu{1.2+-0.1 m}$` reads `1.2±0.1 m` and
+`$\pu{1.0e+3}$` reads `1.0·10⁺³`, `$\pu{1.2+-0.1 m}$` and `$\pu{1.2+/-0.1 m}$` read
+`1.2±0.1 m`, as `$\pu{+-0.1 m}$` reads `±0.1 m`, and
 `$\pu{8.314 J K-1 mol-1}$` reads `8.314 J K⁻¹ mol⁻¹`. A point or a star between
 units is their product: `$\pu{m.s-2}$` reads `m·s⁻²`, and a double slash is
 a fraction, read on one line: `$\pu{123 kJ//mol}$` reads `123 kJ/mol`.

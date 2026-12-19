@@ -658,11 +658,12 @@ function latex(tex, depth = 0) {
 
 /* A quantity as mhchem writes it in \pu{}: 1.2e3 kJ is 1.2·10³ kJ,
    1.2E3 kJ and 1.2x10^3 kJ are 1.2×10³ kJ, an exponent keeps its sign,
-   as in 1.0·10⁺³, +- after a number or an exponent is ±, the signed
-   number after a unit is its power, K-1 as K⁻¹ or m2 as m², and a point
-   or a star between units their product, m.s-2 as m·s⁻². Its commands
-   read as in LaTeX, which drops the spaces after a command word, so
-   \mu mol is μmol and 25 ^\circ C is 25 °C, and a tilde is a space. */
+   as in 1.0·10⁺³, +- or +/- that opens it or follows a number or an
+   exponent is ±, the signed number after a unit is its power, K-1 as
+   K⁻¹ or m2 as m², and a point or a star between units their product,
+   m.s-2 as m·s⁻². Its commands read as in LaTeX, which drops the spaces
+   after a command word, so \mu mol is μmol and 25 ^\circ C is 25 °C,
+   and a tilde is a space. */
 /* Stands after a command read as a letter, so that the number after it
    is no power, as mhchem draws \pu{1 \Omega-1}: Ω−1. What stands right
    before the command makes a unit of it, as mhchem draws them: a letter,
@@ -720,7 +721,7 @@ function physicalUnit(source) {
     /* A group in braces reads as what it holds, as in \pu{{n} mol}, and
        an empty one parts what is around it, as in 1.5{}e3, drawn 1.5 e³. */
     .replace(/\{\}|\{(?<![\^_]\s*\{)([^{}]*)\}/g, (found, inner) => inner ?? ' ')
-    .replace(/(?<=[\d})])\s*\+-\s*(?=[\d.])/g, '±')
+    .replace(/(?:^|(?<=[\d})]))\s*\+\/?-\s*(?=[\d.])/g, '±')
     .replace(/(\d)(?:([eE])|\s*([*x×·])\s*10\^)\{?([+-]?\d+)\}?/g,
       (found, digit, marker, times, exponent) => digit + (marker === 'E' || times === 'x' || times === '×' ? '×' : '·') + '10' + power(exponent))
     .replace(/\^\{?(-?\d+)\}?/g, (found, digits) => power(digits))
