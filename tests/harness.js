@@ -604,6 +604,7 @@ async function run() {
       && text.grade('CaSO4.0.5H2O', 'CaSO4·0.5H2O').verdict === 'correct' && text.grade('page 2.3', 'page 2·3').verdict !== 'correct', 'point d’hydrate dans un texte');
     assert([['Ni(NO3)2.6H2O', 'Ni(NO3)2·6H2O'], ['Ni(NO3)2·6H2O', 'Ni(NO3)2.6H2O'], ['(NH4)2Fe(SO4)2.6H2O', '(NH4)2Fe(SO4)2·6H2O'], ['Ba(OH)2*8H2O', 'Ba(OH)2·8H2O']]
       .every(([typed, card]) => text.grade(typed, card, { typos: false }).verdict === 'correct'), 'point d’hydrate après un crochet dans un texte');
+    assert([['CaSO_{4}.0.5H_2O', 'CaSO₄.0.5H₂O'], ['Na_{2}CO_{3}.1.5H_{2}O_{2}', 'Na₂CO₃.1.5H₂O₂'], ['6,02.10^23', '6,02·10²³']].every(([typed, card]) => text.grade(typed, card).verdict === 'correct'), 'indice suivi d’un point et d’un nombre décimal');
     assert([['CaSO4.1/2H2O', 'CaSO₄·½H₂O'], ['CaSO4.½H2O', 'CaSO₄ · ½ H₂O']].every(([typed, card]) => text.grade(typed, card).verdict === 'correct'), 'point d’un hémihydrate écrit avec ½');
     assert([['CaSO4·1/2H2O', 'CaSO4.1/2H2O'], ['CaSO4.1/2H2O', 'CaSO4·1/2H2O'], ['CaSO4 · 1/2H2O', 'CaSO4.1/2H2O'], ['CaSO4 · 1 / 2H2O', 'CaSO4 · 1/2H2O'], ['CaSO4·1 / 2H2O', 'CaSO4·1/2H2O']].every(([typed, card]) => text.grade(typed, card, { typos: false }).verdict === 'correct'), 'demi-hydrate dans un texte');
     {
