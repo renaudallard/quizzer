@@ -708,11 +708,17 @@ function cardText(source, chemText, depth = 0) {
           letter = text[at + 1];
           at += 2;
           while (text[at] === ' ') at++;
+        } else if (letter === '\\' && Object.hasOwn(LETTERS, text.slice(at + 1).match(/^[a-zA-Z]*/)[0])) {
+          /* A letter written as a command takes the accent too, as \'\o. */
+          const command = text.slice(at + 1).match(/^[a-zA-Z]*/)[0];
+          letter = LETTERS[command];
+          at += 1 + command.length;
+          while (text[at] === ' ') at++;
         } else at++;
         /* With nothing to sit on, as in \~{} or \^{}, an accent is the sign
            itself, the way LaTeX writes a tilde or a caret in text. */
         if (!letter) put(/[~^'`"]/.test(name) ? name : '');
-        else put((letter.replace(/^\\([ij])$/, '$1') + ACCENTS[name]).normalize('NFC'));
+        else put((letter.replace(/^\\([a-zA-Z]+)$/, (found, command) => (command === 'i' || command === 'j' ? command : LETTERS[command] ?? found)) + ACCENTS[name]).normalize('NFC'));
         continue;
       }
       if (Object.hasOwn(LETTERS, name) || Object.hasOwn(SIGNS, name)) {
