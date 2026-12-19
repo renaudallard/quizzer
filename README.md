@@ -745,7 +745,9 @@ item alone gives "presque", which counts as right just as a typo does. Each
 item gets its own accent and typo allowance. Two lists whose items, multiplied
 together, come to more than ten thousand, as a hundred against a hundred and
 one, are compared whole, in their order, so that grading stays fast.
-A comma between two digits is a decimal comma and separates nothing. In the
+A comma between two digits is a decimal comma and separates nothing, and a
+comma or a semicolon inside an interval or a set separates nothing either, so
+`1` alone is wrong for `pour tout x de [0 ; 1]`. In the
 samples this also applies to the irregular verbs, where `was` alone is
 "presque" for `was, been`, and to phrases such as `bien, merci`.
 

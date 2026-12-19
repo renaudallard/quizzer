@@ -534,6 +534,8 @@ async function run() {
       .every(([typed, card]) => text.grade(typed, card).verdict === 'correct') && text.grade('1 + 2 + n', '1 + 2 + … + n').verdict === 'wrong', 'points de suspension tapés');
     assert([['1', '[-1 ; 1]'], ['0', '[0 ; 1]'], [']0 ; 1[', '[0 ; 1]'], ['1', '{-1 ; 1}'], ['1', '[0, 1]']].every(([typed, card]) => text.grade(typed, card).verdict === 'wrong')
       && [['[0;1]', '[0 ; 1]'], ['[0, 1]', '[0 ; 1]'], ['{-1, 1}', '{-1 ; 1}']].every(([typed, card]) => text.grade(typed, card).verdict === 'correct') && text.textKey('[0 ; 1]') !== text.textKey(']0 ; 1['), 'intervalle de nombres sans lettre');
+    assert([['1', 'pour tout x de [0 ; 1]'], ['3', 'solutions : {-2 ; 3}'], ['2', "l'ensemble {1 ; 2 ; 3}"], ['1', "l'intervalle [0, 1]"]].every(([typed, card]) => text.grade(typed, card).verdict === 'wrong')
+      && [['oui', 'oui ; non'], ['heureux', 'heureux, heureusement'], ['pour tout x de [0 ; 1]', 'pour tout x de [0 ; 1]']].every(([typed, card]) => text.grade(typed, card).verdict !== 'wrong'), 'intervalle ou ensemble dans un texte');
     assert([["L'eau a pour formule H2O", text.typeset("L'eau a pour formule H2O.", true)], ['Cl-', 'Cl⁻.'], ['x = 5', 'x = 5 .'], ['(g)..', '(g). .'], ['0,333...', '0,333...']]
       .every(([typed, card]) => text.grade(typed, card).verdict === 'correct'), 'point final d’une formule');
     assert([['Fe^3+', 'Fe³⁺ (ion fer(III))'], ['FeCl3', 'FeCl₃ (chlorure de fer(III))'], ['chlorure de fer(III)', 'chlorure de fer(III) (FeCl₃)'], ['Fe^2+', 'Fe²⁺ (ion fer (II))'], ['CuSO4', 'CuSO₄ (sulfate de cuivre (II))']].every(([typed, card]) => text.grade(typed, card).verdict === 'correct')

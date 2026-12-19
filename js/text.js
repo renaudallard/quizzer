@@ -1130,16 +1130,21 @@ function compact(text) {
 }
 
 /* Splits on the separators that sit outside brackets, as told by
-   separates(text, i). */
+   separates(text, i). An interval or a set holds its own, as in
+   pour tout x de [0 ; 1] or l'ensemble {1, 2}. */
 function splitOutside(text, separates) {
   const parts = [];
+  const held = [...text.matchAll(BRACKETED)].map((found) => [found.index, found.index + found[0].length]);
+  let next = 0;
   let depth = 0;
   let start = 0;
   for (let i = 0; i < text.length; i++) {
+    while (next < held.length && held[next][1] <= i) next++;
+    const inside = next < held.length && held[next][0] < i;
     const char = text[i];
     if (char === '(') depth++;
     else if (char === ')') depth = Math.max(0, depth - 1);
-    else if (depth === 0 && separates(text, i)) {
+    else if (depth === 0 && !inside && separates(text, i)) {
       parts.push(text.slice(start, i));
       start = i + 1;
     }
