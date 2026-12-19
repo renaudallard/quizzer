@@ -48,6 +48,8 @@ const rightward = (angle) => Math.cos(rad(angle)) > 1e-9;
 
 /* What \phantom hides, a group inside it included, as \phantom{CH_{3}}. */
 const PHANTOM = /\\phantom\{((?:[^{}]|\{[^{}]*\})*)\}/g;
+/* An index after an underscore, a group in braces or a sign. */
+const INDEX = /_(\{(?:[^{}]|\{[^{}]*\})*\}|[^{])/g;
 
 /* An atom's width, guessed from its letters, since the layout is made
    before anything is drawn: capitals are wider than small letters, and
@@ -709,11 +711,14 @@ export function sameElements(text, counts) {
    multiplied out: H_3C is three H and a C, C(CH_3)_3 four C and nine H.
    What follows ^ is a charge, and \phantom holds nothing. A count after
    a dot counts what follows it as many times, as the five waters of
-   CuSO_4\cdot5H_2O, and only a whole one does: with a half, as in
-   0.5H_2O or 1/2H_2O, the label has no formula, and null is returned. */
+   CuSO_4\cdot5H_2O, and only a whole one does: with a count that is no
+   whole number, as in 0.5H_2O, 1/2H_2O, xH_2O or C_nH_{2n+1}, the label
+   has no formula, and null is returned. */
 function elements(raw) {
-  const text = raw.replace(PHANTOM, '').replace(/\^(\{[^{}]*\}|\\[a-zA-Z]+|.)/g, '')
-    .replace(/\\cdot(?![a-zA-Z])/g, '·').replace(/\\[a-zA-Z]+/g, '').replace(/[{}|\s_]/g, '');
+  const read = raw.replace(PHANTOM, '').replace(/\^(\{[^{}]*\}|\\[a-zA-Z]+|.)/g, '')
+    .replace(/\\cdot(?![a-zA-Z])/g, '·').replace(/\\[a-zA-Z]+/g, '');
+  if (/·[\s{}]*\p{Ll}/u.test(read) || [...read.matchAll(INDEX)].some(([, index]) => !/^\d+$/.test(index.replace(/[{}\s]/g, '')))) return null;
+  const text = read.replace(/[{}|\s_]/g, '');
   const total = new Map();
   const parts = text.split('·');
   for (let i = 0; i < parts.length; i++) {

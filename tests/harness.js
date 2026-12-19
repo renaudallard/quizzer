@@ -827,7 +827,7 @@ async function run() {
       ['NH4', 'N(-[2]H)(-[6]H)-H', 'wrong'], ['CH3CH2OH', '-[:30]-[:-30]OH', 'correct'], ['C2H6O2', '-[:30]-[:-30]OH', 'wrong'],
       ['NH³', 'N(-[2]H)(-[6]H)-H', 'wrong'], ['C2H6OH0', '-[:30]-[:-30]OH', 'wrong'], ['C02H6O', '-[:30]-[:-30]OH', 'wrong'], ['C₂H₆O', '-[:30]-[:-30]OH', 'correct'],
       ['CuSO4·5H2O', 'CuSO_4\\cdot5H_2O', 'correct'], ['CuSO4.5H2O', 'CuSO_4\\cdot5H_2O', 'correct'], ['CuH10O9S', 'CuSO_4\\cdot5H_2O', 'correct'],
-      ['CuSO4·H2O', 'CuSO_4\\cdot5H_2O', 'wrong'], ['CuSO4·05H2O', 'CuSO_4\\cdot5H_2O', 'wrong'], ['CaHO4S', 'CaSO_4\\cdot0.5H_2O', 'wrong'], ['CaH2O5S', 'CaSO_4\\cdot1/2H_2O', 'wrong']]) {
+      ['CuSO4·H2O', 'CuSO_4\\cdot5H_2O', 'wrong'], ['CuSO4·05H2O', 'CuSO_4\\cdot5H_2O', 'wrong'], ['CaHO4S', 'CaSO_4\\cdot0.5H_2O', 'wrong'], ['CaH2O5S', 'CaSO_4\\cdot1/2H_2O', 'wrong'], ['CuSO4·H2O', 'CuSO_4\\cdot{}xH_2O', 'wrong'], ['CnH3O', 'C_nH_{2n+1}-OH', 'wrong']]) {
       assert(text.grade(typed, '$\\chemfig{' + molecule + '}$').verdict === verdict, typed + ' pour ' + molecule);
     }
     for (const size of [8000, 32000]) {
