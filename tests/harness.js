@@ -526,7 +526,7 @@ async function run() {
       text.plain('$\\ce{H' + '₂'.repeat(20000) + '}$');
       assert(performance.now() - started < 1000, 'longue suite de chiffres abaissés lue en ' + Math.round(performance.now() - started) + ' ms');
     }
-    assert(text.plain('$\\pu{1 \\Omega-1.m-1}$') === '1 Ω-1·m⁻¹' && text.plain('$\\pu{1 m-1.s-1}$') === '1 m⁻¹·s⁻¹' && text.plain('$\\pu{-1.5 m}$') === '-1.5 m', 'point après une puissance laissée sur la ligne dans \\pu');
+    assert(text.plain('$\\pu{1 \\Omega-1.m-1}$') === '1 Ω-1·m⁻¹' && text.plain('$\\pu{1 \\Omega2.m}$') === '1 Ω2·m' && text.plain('$\\pu{1 \\Omega2.5}$') === '1 Ω2.5' && text.plain('$\\pu{1 m-1.s-1}$') === '1 m⁻¹·s⁻¹' && text.plain('$\\pu{-1.5 m}$') === '-1.5 m', 'point après une puissance laissée sur la ligne dans \\pu');
     assert(text.plain('$\\ce{O2^{. - }}$') === 'O₂·-' && text.plain('$\\ce{NO_{ 3 }-}$') === 'NO₃⁻' && text.plain('$\\ce{Na_{ 0.5 }CoO2}$') === 'Na₀.₅CoO₂'
       && text.plain('$\\ce{C_{ n }H_{ 2n+2 }}$') === text.plain('$\\ce{C_nH_{2n+2}}$') && text.plain('$\\ce{Cu^{2+ }}$') === 'Cu²⁺', 'espaces dans les accolades de \\ce');
     assert(text.plain('$\\ce{{A ->[\\Delta] B}}$') === 'A →[Δ] B' && text.plain('$\\ce{{->[\\Delta]} C ->[\\text{hv}] D}$') === '→[Δ] C →[hv] D', 'condition dans un groupe de \\ce');

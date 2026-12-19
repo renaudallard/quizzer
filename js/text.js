@@ -729,8 +729,8 @@ function physicalUnit(source) {
     .replace(/\^\{?(-?\d+)\}?/g, (found, digits) => power(digits))
     .replace(/(?<=\p{L})(-?\d+)(?!\d|[.,]\d)/gu, power)
     /* A point between units is a product, after a power left on the line
-       too, as in \Omega-1.m-1, drawn Ω-1·m⁻¹. */
-    .replace(/(?:(?<=[\p{L}⁰¹²³⁴-⁹⁻])|(?<=[-−]\d+))[.*](?=[\p{L}°])/gu, '·')
+       too, as in \Omega-1.m-1 or \Omega2.m, drawn Ω-1·m⁻¹ and Ω2·m. */
+    .replace(/(?:(?<=[\p{L}⁰¹²³⁴-⁹⁻])|(?<=[-−]\d+)|(?<=\uE003\d+))[.*](?=[\p{L}°])/gu, '·')
     .replaceAll(COMMAND_END, '')
     .replace(/\s+/g, ' ');
 }
