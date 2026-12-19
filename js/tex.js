@@ -692,8 +692,11 @@ function cardText(source, chemText, depth = 0) {
           letter = end < 0 ? '' : text.slice(at + 1, end - 1).trim();
           at = end < 0 ? text.length : end;
         } else if (letter === '\\' && /^\\[ij](?![a-zA-Z])/.test(text.slice(at))) {
+          /* \i and \j are control words: the spaces after them go, as
+             in na\"\i ve, read naïve. */
           letter = text[at + 1];
           at += 2;
+          while (text[at] === ' ') at++;
         } else at++;
         /* With nothing to sit on, as in \~{} or \^{}, an accent is the sign
            itself, the way LaTeX writes a tilde or a caret in text. */
