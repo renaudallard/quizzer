@@ -225,9 +225,10 @@ function formula(text) {
     .replace(/(?<![\p{L})\]₀-₉₋⁰¹²³⁴-⁹⁺⁻]\s*)([⁰¹²³⁴-⁹](?:\s*[⁰¹²³⁴-⁹])*)\s*([₀-₉₋](?:\s*[₀-₉₋])*|(?<!\d[⁰¹²³⁴-⁹\s]*)\d(?:\s*\d)*)(?=\s*\p{L})/gu,
       (found, raised, lowered) => NUCLIDE + (lowered + raised).replace(/\s+/g, ''))
     /* A mass number typed after a caret and an atomic number lowered, as in
-       ^14₆C, are the two numbers of a nuclide too. */
-    .replace(/(?<![\p{L})\]₀-₉₋⁰¹²³⁴-⁹⁺⁻]\s*)\^\s*(\d+)\s*([₀-₉₋](?:\s*[₀-₉₋])*)(?=\s*\p{L})/gu,
-      (found, mass, lowered) => '^' + mass + '_' + [...lowered.replace(/\s+/g, '')].map((char) => SUBSCRIPTS[char]).join(''))
+       ^14₆C, are the two numbers of a nuclide too, the mass in brackets or
+       braces or not, as in ^(14)₆C. */
+    .replace(/(?<![\p{L})\]₀-₉₋⁰¹²³⁴-⁹⁺⁻]\s*)\^\s*(?:\(\s*(\d+)\s*\)|\{\s*(\d+)\s*\}|(\d+))\s*([₀-₉₋](?:\s*[₀-₉₋])*)(?=\s*\p{L})/gu,
+      (found, bracketed, braced, mass, lowered) => '^' + (bracketed ?? braced ?? mass) + '_' + [...lowered.replace(/\s+/g, '')].map((char) => SUBSCRIPTS[char]).join(''))
     /* And so are a mass number after a caret, in brackets or braces, and
        an atomic number on the line, as in ^(14)6C or ^{14}6C, read as
        ¹⁴6C is, after no number either, as in 10^(2)3x. Without them a
