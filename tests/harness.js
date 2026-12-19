@@ -534,7 +534,7 @@ async function run() {
       && [['[0;1]', '[0 ; 1]'], ['[0, 1]', '[0 ; 1]'], ['{-1, 1}', '{-1 ; 1}']].every(([typed, card]) => text.grade(typed, card).verdict === 'correct') && text.textKey('[0 ; 1]') !== text.textKey(']0 ; 1['), 'intervalle de nombres sans lettre');
     assert([["L'eau a pour formule H2O", text.typeset("L'eau a pour formule H2O.", true)], ['Cl-', 'Cl⁻.'], ['x = 5', 'x = 5 .'], ['(g)..', '(g). .'], ['0,333...', '0,333...']]
       .every(([typed, card]) => text.grade(typed, card).verdict === 'correct'), 'point final d’une formule');
-    assert([['Fe^3+', 'Fe³⁺ (ion fer(III))'], ['FeCl3', 'FeCl₃ (chlorure de fer(III))'], ['chlorure de fer(III)', 'chlorure de fer(III) (FeCl₃)']].every(([typed, card]) => text.grade(typed, card).verdict === 'correct')
+    assert([['Fe^3+', 'Fe³⁺ (ion fer(III))'], ['FeCl3', 'FeCl₃ (chlorure de fer(III))'], ['chlorure de fer(III)', 'chlorure de fer(III) (FeCl₃)'], ['Fe^2+', 'Fe²⁺ (ion fer (II))'], ['CuSO4', 'CuSO₄ (sulfate de cuivre (II))']].every(([typed, card]) => text.grade(typed, card).verdict === 'correct')
       && text.grade('f(x)', 'f(x) (g(x))').verdict === 'wrong', 'précision avec un nombre d’oxydation');
     assert(text.grade('Na^+ et ethanoate', 'Na+ et éthanoate').verdict === 'correct' && text.grade('Na^+ et ethanoate', 'Na+ et éthanoate', { accents: false }).verdict === 'almost'
       && text.grade('x^+ y', 'x+y').verdict === 'wrong', 'accents pardonnés avec une charge tapée autrement');

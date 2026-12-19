@@ -1178,8 +1178,9 @@ const OPERATOR_ALONE = /^(?:det|var|cov|max|min|arg|lim|sup|inf|pgcd|ppcm|gcd|lc
    be given without it, as any answer may: H₂O for H₂O (eau), acide
    sulfurique for acide sulfurique (H₂SO₄). The precision is words, or the
    formula of the words before it. Words may hold the numeral of a charge
-   in brackets, as in Fe³⁺ (ion fer(III)), so the bracket that opens the
-   precision is found by depth. */
+   in brackets, glued or after a space, as in Fe³⁺ (ion fer(III)) or
+   Fe²⁺ (ion fer (II)), so the bracket that opens the precision is found
+   by depth. */
 function withoutPrecision(whole) {
   if (!whole.endsWith(')')) return null;
   let open = whole.length - 1;
@@ -1191,7 +1192,7 @@ function withoutPrecision(whole) {
   const inner = whole.slice(open + 1, -1).trim();
   const rest = whole.slice(0, open).trim();
   if (!rest) return null;
-  const words = (part) => WORDS.test(part.replace(/(?<=\p{L})\([IVX]+\)/gu, '')) && WORD.test(part) && !FUNCTION_ALONE.test(part.trim());
+  const words = (part) => WORDS.test(part.replace(/(?<=\p{L}\s?)\([IVX]+\)/gu, '')) && WORD.test(part) && !FUNCTION_ALONE.test(part.trim());
   if (OPERATOR_ALONE.test(rest) || MODULUS.test(inner)) return null;
   return words(inner) || (words(rest) && isMath(inner)) ? rest : null;
 }
