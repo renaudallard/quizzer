@@ -81,13 +81,13 @@ export function normalize(text, stripAccents = true) {
    reads as a comma, while one elsewhere parts two answers, as in
    "x-1 ; 1-x". */
 const MATH_SIGN = /[+=<>×÷*^√∑∏∫∬∮±∓≤≥≠≈≡≢∝∞∂∇⇌⇄⇋′∉∄⊄≮≯⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿ₀₁₂₃₄₅₆₇₈₉₊₋₌ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓ½¼¾⅓⅔]|\d!|(^|[^\p{Script=Greek}])π(?!\p{Script=Greek})|\p{Script=Greek}[a-z\d]|[a-z\d]\p{Script=Greek}/iu;
-const FORMULA = /^[\s\p{L}\d.,:()[\]{}+\-−*·⋅/^_=<>!|'′→←⇒⇔↔∈∉⊂⊆∪∩∀∃¬∧∨⊕⊖]*$/u;
+const FORMULA = /^[\s\p{L}\d.,:()[\]{}+\-−*·⋅/^_=<>!|‖∥'′→←⇒⇔↔∈∉⊂⊆∪∩∀∃¬∧∨⊕⊖]*$/u;
 const BRACKETED = /[[\]{][^[\]{}]*[[\]}]/g;
 const bracketComma = (text) => text.replace(BRACKETED, (found) => found.replaceAll(';', ','));
 /* An interval or a set of numbers is a formula too, though no letter sits
    in it, as [0 ; 1], ]-1, 1[ or {1 ; 2}. */
 const NUMBER_SET = /^\s*[[\]{]\s*[-−+]?\d+(?:[.,]\d+)?(?:\s*(?:;|,(?=\s))\s*[-−+]?\d+(?:[.,]\d+)?)+\s*[[\]}]\s*$/;
-const OPERATOR = /[-−*·⋅/^_=<>()[\]{}!|→←⇒⇔↔∈∉⊂⊆∪∩∀∃¬∧∨⊕⊖]/u;
+const OPERATOR = /[-−*·⋅/^_=<>()[\]{}!|‖∥→←⇒⇔↔∈∉⊂⊆∪∩∀∃¬∧∨⊕⊖]/u;
 const FUNCTIONS = 'arcsin|arccos|arctan|sinh|cosh|tanh|sin|cos|tan|cot|ln|log|exp|sqrt';
 const FORMULA_POINT = new RegExp('(^|[^\\p{L}\\d.,)\\]]|(?<!\\p{L})(?:' + FUNCTIONS + '))(?:\\.|(?<![+-]),)(?=\\d)', 'gu');
 const FUNCTION_NAME = new RegExp('\\b(?:' + FUNCTIONS + ')\\b', 'gi');
@@ -144,7 +144,7 @@ const SUBSCRIPT_RUN = run(SUBSCRIPTS);
 const SPELLED = {
   '×': '*', '·': '*', '⋅': '*', '∙': '*', '÷': '/', '⁄': '/', '−': '-', '–': '-', '≤': '<=', '≥': '>=', '≠': '!=', '√': 'sqrt', '′': "'", '’': "'", 'ʼ': "'",
   '±': '+-', '≈': '~=', '→': '->', '←': '<-', '⇒': '=>', '⇌': '<=>', '⇔': '<=>', '↔': '<->', '⇄': '<-->', '⇋': '<<=>', '≡': '#',
-  '↑': '^', '↓': 'v', '…': '...', '⋯': '...',
+  '↑': '^', '↓': 'v', '…': '...', '⋯': '...', '‖': '||', '∥': '||',
   '∞': 'inf', '∫': 'int', '∑': 'sum', '∏': 'prod', '∂': 'partial', '∇': 'nabla', '⊕': 'oplus', '⊖': 'ominus', '∈': 'in', 'ℕ': 'n', 'ℤ': 'z', 'ℚ': 'q', 'ℝ': 'r', 'ℂ': 'c',
   '½': '1/2', '¼': '1/4', '¾': '3/4', '⅓': '1/3', '⅔': '2/3',
   'α': 'alpha', 'β': 'beta', 'γ': 'gamma', 'δ': 'delta', 'ε': 'epsilon', 'ζ': 'zeta', 'η': 'eta',
@@ -481,7 +481,7 @@ const LATEX = {
   longrightarrow: '→', longleftarrow: '←', longleftrightarrow: '↔', Longrightarrow: '⇒', Longleftarrow: '⇐',
   Longleftrightarrow: '⇔', longmapsto: '↦', leftrightarrows: '⇄', rightleftarrows: '⇄', leftrightharpoons: '⇋',
   uparrow: '↑', downarrow: '↓', circ: '∘', degree: '°', prime: '′', ldots: '…', dots: '…', cdots: '⋯',
-  angle: '∠', perp: '⊥', parallel: '∥', mid: '|', vert: '|', lvert: '|', rvert: '|', langle: '⟨',
+  angle: '∠', perp: '⊥', parallel: '∥', mid: '|', vert: '|', lvert: '|', rvert: '|', Vert: '‖', lVert: '‖', rVert: '‖', '|': '‖', langle: '⟨',
   rangle: '⟩', lbrace: '{', rbrace: '}', hbar: 'ℏ', ell: 'ℓ', oplus: '⊕', ominus: '⊖',
   textbackslash: '\\', textasciicircum: '^', textasciitilde: '~', AA: 'Å',
 };

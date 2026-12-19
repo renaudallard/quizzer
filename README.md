@@ -545,7 +545,7 @@ and `<=>` for `→`, `⇒`, `↔` and `⇌` or `⇔`, `<-->` and `<<=>` for `⇄
 `<=>>` as `\ce` has it for `⇌` too, `<-` for `←`,
 `#` for the triple bond `≡`, `^` and `v` for the gas and precipitate arrows
 `↑` and `↓`, as in `CO2 ^` and `AgCl v`, `sqrt2` or `sqrt(2)` for `√2`,
-`1/2` for `½`, `...` for `…` or `⋯`, `inf` or `infinity` for `∞`, `int`, `sum`, `prod`, `partial`,
+`1/2` for `½`, `...` for `…` or `⋯`, `||` for `‖` or `∥`, `inf` or `infinity` for `∞`, `int`, `sum`, `prod`, `partial`,
 `nabla`, `oplus` and `ominus` for `∫`, `∑`, `∏`, `∂`, `∇`, `⊕` and `⊖`, `in`
 for `∈`, `R` for `ℝ` and the like, within a formula as in `x in R` for
 `x ∈ ℝ`, and `pi`, `alpha`, `theta` and the other Greek letters by name. The dot operator `⋅`, which KaTeX draws for mhchem, and
@@ -622,7 +622,7 @@ the space between them aside, as in TeX: `$\frac{\Delta x}{\Delta t}$` reads
 `Δx/Δt` and `$\pi r^2$` reads `πr²`. `\sqrt{x}` reads `√x`, which `sqrt x` matches, and a root of
 another index, as in `\sqrt[3]{x}`, reads `x^(1/3)`. Exponents and indices
 read as above, `$u_{n+1}$` as `uₙ₊₁`, and the commands as the signs they stand
-for, `\alpha` as `α`, `\leq` or `\leqslant` as `≤`, `\longrightarrow` as `→`,
+for, `\alpha` as `α`, `\leq` or `\leqslant` as `≤`, `\|` or `\Vert` as `‖`, `\longrightarrow` as `→`,
 `\mathbb{R}` as `ℝ`, `^\circ` as `°`, a charge `^\oplus` as `⊕`, `^{\prime}` as
 `′`, a star after a caret as a star, so `$\mathbb{N}^*$` reads `ℕ*`, and an arrow with its
 condition as in `\ce`, `\xrightarrow{\Delta}` as `→[Δ]`. In `\ce{}` the digits
