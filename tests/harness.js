@@ -566,6 +566,8 @@ async function run() {
       .every(([typed, card]) => text.grade(typed, card).verdict === 'correct') && text.grade('1 + 2 + n', '1 + 2 + … + n').verdict === 'wrong', 'points de suspension tapés');
     assert([['1', '[-1 ; 1]'], ['0', '[0 ; 1]'], [']0 ; 1[', '[0 ; 1]'], ['1', '{-1 ; 1}'], ['1', '[0, 1]']].every(([typed, card]) => text.grade(typed, card).verdict === 'wrong')
       && [['[0;1]', '[0 ; 1]'], ['[0, 1]', '[0 ; 1]'], ['{-1, 1}', '{-1 ; 1}']].every(([typed, card]) => text.grade(typed, card).verdict === 'correct') && text.textKey('[0 ; 1]') !== text.textKey(']0 ; 1['), 'intervalle de nombres sans lettre');
+    assert([['[[1 ; 10]]', '⟦1 ; 10⟧'], ['n in [[1;10]]', 'n ∈ ⟦1 ; 10⟧'], ['[[1 ; 10]]', '$\\llbracket 1 ; 10 \\rrbracket$']].every(([typed, card]) => text.grade(typed, card).verdict === 'correct')
+      && ['⟦1', '10'].every((typed) => text.grade(typed, '⟦1 ; 10⟧').verdict === 'wrong'), 'crochets d’intervalle d’entiers');
     assert([['10', 'n ∈ [[1 ; 10]]'], ['5', 'pour tout k de [[1 ; 5]]'], [']0 ; 1/2[', '[0 ; 1/2]'], [']1 ; 2[ ∪ ]3 ; 4[', '[1 ; 2] ∪ [3 ; 4]']].every(([typed, card]) => text.grade(typed, card).verdict === 'wrong')
       && [['n in [[1;10]]', 'n ∈ [[1 ; 10]]'], ['[0;1/2]', '[0 ; 1/2]'], ['[1;2] ∪ [3;4]', '[1 ; 2] ∪ [3 ; 4]']].every(([typed, card]) => text.grade(typed, card).verdict === 'correct'), 'crochets doubles, fractions et réunions d’intervalles');
     assert([['1', 'pour tout x de [0 ; 1]'], ['3', 'solutions : {-2 ; 3}'], ['2', "l'ensemble {1 ; 2 ; 3}"], ['1', "l'intervalle [0, 1]"]].every(([typed, card]) => text.grade(typed, card).verdict === 'wrong')
