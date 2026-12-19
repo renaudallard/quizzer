@@ -916,9 +916,9 @@ function skipArguments(text, at, name, close) {
 
 /* Rules between rows draw nothing on a card, with their width, as in
    \midrule[0.5pt], and the columns they cross, as in
-   \cmidrule[1pt](lr){1-2}. Their arguments are short, so every part of
-   the pattern is bounded, and none can be retried over a long run of
-   spaces. */
+   \cmidrule[1pt](lr){1-2}, \hhline{|=|=|} or \Xhline{2pt}. Their
+   arguments are short, so every part of the pattern is bounded, and none
+   can be retried over a long run of spaces. */
 const GAP = '[ \\t]{0,8}';
 const WIDTH = GAP + '(?:\\[[^\\]\\n]{0,32}\\])?';
 const COLUMNS = GAP + '\\{[^}\\n]{0,32}\\}';
@@ -928,6 +928,7 @@ const RULES = new RegExp([
   '\\\\(?:cmidrule|cline)(?![a-zA-Z])' + WIDTH + GAP + '(?:\\([^)\\n]{0,16}\\))?' + WIDTH + COLUMNS,
   '\\\\specialrule(?:' + COLUMNS + '){3}',
   '\\\\arrayrulecolor(?![a-zA-Z])' + WIDTH + COLUMNS,
+  '\\\\(?:hhline|Xhline|cdashline)(?![a-zA-Z])' + WIDTH + COLUMNS,
 ].join('|'), 'g');
 
 /* A \midrule under the first row, or a first row all in bold, makes it
