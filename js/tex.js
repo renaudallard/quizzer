@@ -303,8 +303,11 @@ function units(written, chemText, depth) {
   /* A prefix waits for its unit, and goes with it when none follows. */
   let prefix = '';
   let inverse = false;
+  /* A slash before a bracket puts every unit inside it under the line,
+     as in J/(\mole\kelvin). */
+  let under = false;
   const add = (unit) => {
-    parts.push({ unit: prefix + unit, power, inverse });
+    parts.push({ unit: prefix + unit, power, inverse: inverse || under });
     prefix = '';
     power = '';
     inverse = false;
@@ -316,11 +319,14 @@ function units(written, chemText, depth) {
   for (const [, name, argument, literal] of source.matchAll(/\\([a-zA-Z]+)(?:\s*\{((?:[^{}]|\{[^{}]*\})*)\})?|([^\\]+)/g)) {
     if (literal !== undefined) {
       /* Written among the commands, a power or a slash is one, as in
-         \metre^{2} or \metre/\second. */
-      for (const [, raise, slash, letters] of literal.matchAll(/\^\s*(?:\{\s*)?([-+]?\d+)\s*\}?|(\/)|([^\s{}^/]+)/g)) {
+         \metre^{2} or \metre/\second, while a point, a star, a spacing
+         or a bracket only sets units apart, as in m\,s^{-2}. */
+      for (const [, raise, slash, group, closing, letters] of literal.matchAll(/\^\s*(?:\{\s*)?([-+]?\d+)\s*\}?|(\/)\s*(\()?|(\))|([^\s{}^/.*~,;:!()]+)/g)) {
         if (raise !== undefined) after(raised('^', raise.replace(/^\+/, '')));
+        else if (slash && group) under = true;
         else if (slash) inverse = true;
-        else add(literalUnit(letters));
+        else if (closing) under = false;
+        else if (letters) add(literalUnit(letters));
       }
     } else if (name === 'per') {
       inverse = true;
