@@ -667,6 +667,7 @@ async function run() {
         ['\\begin{minipage}{5cm}[H+] ion\\end{minipage}', '[H+] ion'], ['\\begin{itemize}[ \\item pomme\\end{itemize}', '[\npomme'],
         ['\\begin{itemize}[nosep]\\item pomme \\item poire\\end{itemize}', 'pomme\npoire'], ['\\begin{minipage}{5cm}texte\\end{minipage}', 'texte'], ['\\begin{center}[H+] ion\\end{center}', '[H+] ion'],
         ['\\foreignlanguage{english}{cat}', 'cat'], ['\\scalebox{0.8}{x}', 'x'], ['\\fcolorbox{red}{blue}{t}', 't'], ['\\resizebox{2cm}{!}{y}', 'y'],
+        ['5\\,\\texteuro', '5 €'], ['A \\textrightarrow{} B', 'A → B'], ['2\\ieme{} rang', '2ᵉ rang'], ['1\\ier{} juin', '1ᵉʳ juin'],
         ['\\SI{5}{\\us}', '5 µs'], ['\\SI{5}{\\ug}', '5 µg'], ['\\SI{5}{\\kohm}', '5 kΩ'], ['\\SI{5}{\\decibel}', '5 dB'],
         ['\\SI{9.81}{m\\,s^{-2}}', '9.81 m·s⁻²'], ['\\SI{8.314}{J\\,K^{-1}\\,mol^{-1}}', '8.314 J·K⁻¹·mol⁻¹'], ['\\si{\\newton.\\metre}', 'N·m'], ['\\si{J/(\\mole\\kelvin)}', 'J/(mol·K)'],
         ['\\num{1e-05}', '1×10⁻⁵'], ['\\num{1.6E-019}', '1.6×10⁻¹⁹'], ['\\num{6.02e+023}', '6.02×10²³'], ['\\num{007}', '7'], ['\\num{00.5}', '0.5'],

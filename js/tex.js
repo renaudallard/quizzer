@@ -188,6 +188,7 @@ const SIGNS = {
   '&': '&', '%': '%', _: '_', '#': '#', '{': '{', '}': '}', $: '\\$', ',': ' ', ';': ' ', ':': ' ', ' ': ' ',
   '!': '', '-': '', '/': '', quad: ' ', qquad: ' ', ldots: '…', dots: '…', textendash: '–', textemdash: '—',
   og: '« ', fg: ' »', guillemotleft: '«', guillemotright: '»', textdegree: '°', degree: '°', euro: '€',
+  texteuro: '€', textrightarrow: '→', textleftarrow: '←', ieme: 'ᵉ', iemes: 'ᵉˢ', ier: 'ᵉʳ', iers: 'ᵉʳˢ', iere: 'ʳᵉ', ieres: 'ʳᵉˢ',
   newline: '\n', '\\': '\n', par: '\n', LaTeX: 'LaTeX', TeX: 'TeX', textasciitilde: '~', textbackslash: '\u0003',
   textasciicircum: '^', textmu: 'µ', textperthousand: '‰', textpertenthousand: '‱', pounds: '£', textsterling: '£',
   textyen: '¥', textcent: '¢', textdollar: '\\$', S: '§', textsection: '§', P: '¶', textparagraph: '¶',
