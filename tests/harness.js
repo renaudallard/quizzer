@@ -556,6 +556,9 @@ async function run() {
       && text.grade('(AB) || (CD)', '(AB) ∥ (CD)').verdict === 'correct', 'norme');
     assert([['sqrt(ln(x))', '$\\sqrt{\\ln(x)}$'], ['sqrt(sin(x))', '$\\sqrt{\\sin(x)}$'], ['ln(ln(x))', 'ln(ln x)'], ['cos(sin(x))', 'cos(sin x)'], ['sqrt(sqrt(x))', '√√x']]
       .every(([typed, card]) => text.grade(typed, card).verdict === 'correct'), 'fonction dans une fonction');
+    assert(text.plain('$x\\ln x - x$') === 'x ln x - x' && text.plain('$e^x\\sin x$') === 'eˣ sin x' && text.plain('$\\frac{\\ln x}{x}$') === 'ln x/x'
+      && ['-x ln x - x', 'x ln(x - x)', 'x ln x + x'].every((typed) => text.grade(typed, '$x\\ln x - x$').verdict === 'wrong')
+      && text.grade('xln(x) - x', '$x\\ln x - x$').verdict === 'correct', 'fonction écartée de ce qui la précède');
     assert([['sin(x)cos(x)', 'sin(x cos(x))'], ['ln(x)ln(x)', 'ln(x ln(x))'], ['sqrt(2)sqrt(3)', 'sqrt(2 sqrt(3))'], ['1/sin x cos x', '$\\frac{1}{\\sin x \\cos x}$'],
       ['1/sin(x)cos(x)', '1/(sin(x)cos(x))'], ['sqrt(ln(x))x', '√(ln(x)·x)'], ['sin(cos(x))cos(x)', 'sin(cos(x)cos(x))']].every(([typed, card]) => text.grade(typed, card).verdict === 'wrong'), 'produit de deux appels pris pour un appel');
     const powered = performance.now();

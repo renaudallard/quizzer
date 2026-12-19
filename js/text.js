@@ -104,6 +104,7 @@ const FUNCTION_NAME = new RegExp('(?<!\\p{L})(\\p{L}(?=(?:' + FUNCTIONS + ')\\()
 /* A word of two letters or more that is no function name, so that a
    card without one, as x y or sin x, reads as maths. */
 const LETTER_WORD = new RegExp('(?<!\\p{L})(?!(?:' + FUNCTIONS + ')(?!\\p{L}))\\p{L}{2}', 'iu');
+const FUNCTION_WORD = new RegExp('^(?:' + FUNCTIONS + ')$');
 const FUNCTION_SPACE = new RegExp('(?<!\\p{L})(' + FUNCTIONS + ') (?=[\\p{L}\\d(])', 'gu');
 const FUNCTION_CALL = new RegExp('(' + FUNCTIONS + ')(\\^[\\p{L}\\d]+)?\\(([\\p{L}\\d.]+)\\)', 'gu');
 /* A call whose whole content is another call, as sqrt(ln(x)), loses its
@@ -642,8 +643,12 @@ function latex(tex, depth = 0) {
   let out = '';
   while (at < tex.length) {
     const char = tex[at];
-    if (char === '\\') out += command();
-    else if (char === '{') out += latex(raw(), level + 1);
+    if (char === '\\') {
+      /* A function is set apart from what it follows, as TeX sets its
+         name, so that x\ln x reads x ln x. */
+      const read = command();
+      out += (FUNCTION_WORD.test(read) && /[\p{L}\p{N})\]]$/u.test(out.slice(-2)) ? ' ' : '') + read;
+    } else if (char === '{') out += latex(raw(), level + 1);
     else if (char === '^' || char === '_') {
       at++;
       const part = argument();
