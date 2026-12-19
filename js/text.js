@@ -321,10 +321,20 @@ function raise(mark, text) {
 
 /* A charge ends an exponent, not an index: NO_3- is NO₃-, as mhchem
    draws NO₃⁻, and not NO₃₋. A state lowered in braces is the state, as
-   \ce reads it: H2O_{(l)} is H2O(l). */
+   \ce reads it: H2O_{(l)} is H2O(l). A mass number after a caret that
+   follows no number, letter or bracket, with a space and an atomic number
+   before an element after it, stays as typed: ^14 6C would be raised
+   into the nuclide ¹⁴ 6C, which it does not read as. */
+const NUCLIDE_AFTER = /\s+\d+\p{L}/uy;
 function notation(text) {
   return text.replace(TYPED_SIGN, (found) => TYPED[found])
-    .replace(SCRIPT, (found, mark, bracketed, braced, bare) => {
+    .replace(SCRIPT, (found, mark, bracketed, braced, bare, at, whole) => {
+      if (mark === '^' && /^\d+$/.test(bare ?? '')) {
+        let before = at - 1;
+        while (before >= 0 && /\s/.test(whole[before])) before--;
+        NUCLIDE_AFTER.lastIndex = at + found.length;
+        if (!/[\p{L}\d)\]₀-₉⁰¹²³⁴-⁹]/u.test(whole[before] ?? '') && NUCLIDE_AFTER.test(whole)) return found;
+      }
       if (mark === '_' && /^\((?:aq|s|l|g)\)$/.test(braced ?? '')) return braced;
       if (mark === '_' && bare) {
         const [, index, sign] = bare.match(/^(.*?)([+\-−]?)$/u);

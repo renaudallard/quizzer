@@ -536,6 +536,8 @@ async function run() {
       text.grade('x', card);
       assert(performance.now() - started < 1000, 'longue suite de chiffres dans un texte lue en ' + Math.round(performance.now() - started) + ' ms');
     }
+    assert(text.typeset('^14 6C') === '^14 6C' && text.grade('^14 6C', text.typeset('^14 6C')).verdict === 'correct' && text.typeset('10^2 3x') === '10² 3x'
+      && text.typeset('^14_6C') === '¹⁴₆C' && ['x ^14 6C', '(^14 6C)'].every((typed) => text.grade(typed, text.typeset(typed, true)).verdict === 'correct'), 'nombre de masse tapé avant un espace et un numéro atomique');
     assert(text.grade('10^2 3x', '10² 3x').verdict === 'correct' && text.grade('3*10^2 5h', '3·10² 5h').verdict === 'correct'
       && text.grade('¹⁴6C', '¹⁴₆C').verdict === 'correct', 'puissance avant un nombre, pas un nucléide');
     assert(text.plain('$\\ce{NO_{3}-/NO}$') === 'NO₃⁻/NO' && text.grade('NO3^-/NO', '$\\ce{NO_{3}-/NO}$').verdict === 'correct'
