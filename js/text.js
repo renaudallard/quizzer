@@ -84,6 +84,9 @@ const MATH_SIGN = /[+=<>×÷*^√∑∏∫∬∮±∓≤≥≠≈≡≢∝∞∂
 const FORMULA = /^[\s\p{L}\d.,:()[\]{}+\-−*·⋅/^_=<>!|'′→←⇒⇔↔∈∉⊂⊆∪∩∀∃¬∧∨⊕⊖]*$/u;
 const BRACKETED = /[[\]{][^[\]{}]*[[\]}]/g;
 const bracketComma = (text) => text.replace(BRACKETED, (found) => found.replaceAll(';', ','));
+/* An interval or a set of numbers is a formula too, though no letter sits
+   in it, as [0 ; 1], ]-1, 1[ or {1 ; 2}. */
+const NUMBER_SET = /^\s*[[\]{]\s*[-−+]?\d+(?:[.,]\d+)?(?:\s*(?:;|,(?=\s))\s*[-−+]?\d+(?:[.,]\d+)?)+\s*[[\]}]\s*$/;
 const OPERATOR = /[-−*·⋅/^_=<>()[\]{}!|→←⇒⇔↔∈∉⊂⊆∪∩∀∃¬∧∨⊕⊖]/u;
 const FUNCTIONS = 'arcsin|arccos|arctan|sinh|cosh|tanh|sin|cos|tan|cot|ln|log|exp|sqrt';
 const FORMULA_POINT = new RegExp('(^|[^\\p{L}\\d.,)\\]]|(?<!\\p{L})(?:' + FUNCTIONS + '))(?:\\.|(?<![+-]),)(?=\\d)', 'gu');
@@ -106,7 +109,7 @@ const ION_WORD = new RegExp('^[^\\p{L}\\d()[\\]]*' + ION + '[^\\p{L}\\d\\-−–
 
 export function isMath(text) {
   const value = String(text).replace(ABBREVIATION, '');
-  if (MATH_SIGN.test(value) || ANION.test(value.trim())) return true;
+  if (MATH_SIGN.test(value) || ANION.test(value.trim()) || NUMBER_SET.test(value)) return true;
   const bare = value.replace(FUNCTION_NAME, 'f');
   const chars = [...bare];
   if (chars.some((char) => LETTER_EXPONENTS.includes(char))

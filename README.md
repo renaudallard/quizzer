@@ -602,7 +602,9 @@ sits in the answer, so `x → 0` is a formula and `cheval → chevaux` is text, 
 the semicolon of an interval: `f : R -> R` is right for `f : ℝ → ℝ` and
 `x in [0;1]` for `x ∈ [0 ; 1]`, while `x ∈ ]0 ; 1[` is wrong for it. Between
 brackets or braces the semicolon reads as a comma, so `x ∈ [0, 1]` is right as
-well. A semicolon elsewhere parts two answers, as in `x-1 ; 1-x`.
+well, and an interval or a set of numbers alone is a formula too, so `0` and
+`]0 ; 1[` are wrong for `[0 ; 1]`. A semicolon elsewhere parts two answers, as
+in `x-1 ; 1-x`.
 
 Between single letters, a slash with a space beside it and a bracket after a
 space mean what they mean in text: `y / e` lists two answers and `α (Α)`
