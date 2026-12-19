@@ -517,6 +517,8 @@ async function run() {
       && text.grade('x ∈ ]0 ; 1[', 'x ∈ [0 ; 1]').verdict === 'wrong' && !text.isMath('y ; e') && !text.isMath('a:b'), 'deux-points et point-virgule d’un intervalle dans une formule');
     assert([["L'eau a pour formule H2O", text.typeset("L'eau a pour formule H2O.", true)], ['Cl-', 'Cl⁻.'], ['x = 5', 'x = 5 .'], ['(g)..', '(g). .'], ['0,333...', '0,333...']]
       .every(([typed, card]) => text.grade(typed, card).verdict === 'correct'), 'point final d’une formule');
+    assert([['Fe^3+', 'Fe³⁺ (ion fer(III))'], ['FeCl3', 'FeCl₃ (chlorure de fer(III))'], ['chlorure de fer(III)', 'chlorure de fer(III) (FeCl₃)']].every(([typed, card]) => text.grade(typed, card).verdict === 'correct')
+      && text.grade('f(x)', 'f(x) (g(x))').verdict === 'wrong', 'précision avec un nombre d’oxydation');
     assert(['CuSO4.5H2O', 'CuSO4*5H2O', 'cuso4·5h2o'].every((typed) => text.grade(typed, 'CuSO4·5H2O').verdict === 'correct')
       && text.grade('CaSO4.0.5H2O', 'CaSO4·0.5H2O').verdict === 'correct' && text.grade('page 2.3', 'page 2·3').verdict !== 'correct', 'point d’hydrate dans un texte');
     assert([['Ni(NO3)2.6H2O', 'Ni(NO3)2·6H2O'], ['Ni(NO3)2·6H2O', 'Ni(NO3)2.6H2O'], ['(NH4)2Fe(SO4)2.6H2O', '(NH4)2Fe(SO4)2·6H2O'], ['Ba(OH)2*8H2O', 'Ba(OH)2·8H2O']]

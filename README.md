@@ -524,7 +524,8 @@ accents of its words are forgiven as in text, and its ligatures typed, so
 may be left out when it is words, commas included, or the formula of the
 words before it:
 `H2O` is right for `H₂O (eau)` and `acide sulfurique` for
-`acide sulfurique (H₂SO₄)`, while `eau` is wrong for both.
+`acide sulfurique (H₂SO₄)`, while `eau` is wrong for both. Its words may hold
+the numeral of a charge, as `Fe^3+` is right for `Fe³⁺ (ion fer(III))`.
 Superscript letters such as `ˣ` or `ᵐ` count as maths signs too, as in `eˣ`,
 `2ⁿ` or `eⁱᵗ`, unless a word sits beside them, as in `XIXᵉ siècle`, or they
 end an abbreviation: two or more of them, or a lone `ᵉ`, after a digit or a
