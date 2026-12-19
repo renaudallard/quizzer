@@ -267,12 +267,13 @@ function formula(text) {
     .replace(FORMULA_POINT, '$10.')
     .replace(/\^\(\*\)|\^\*/g, '*');
   /* A star between two digits is a times sign and stays, and so does one
-     that ends a term rather than joining two, as in ℕ* or z*, a star after
-     a caret reading as one on the line, while a run of them is markup, as
-     in **x**. One before a bar still joins, as in 2*|x|, since the bar may
-     open an absolute value. */
+     that ends a term rather than joining two, as in ℕ*, z* + 1 or ℕ* → ℝ,
+     a star after a caret reading as one on the line, while a run of them
+     is markup, as in **x**. It joins two terms only when one starts right
+     after it, as in 2*x, 2*(x+1) or 2*|x|, the bar opening an absolute
+     value, and so 2*-3 keeps it. */
   return out.replace(/\*/g, (star, at) => ((/\d/.test(out[at - 1] || '') && /\d/.test(out[at + 1] || ''))
-    || (out[at - 1] !== '*' && /^[_^)\]},;=<>]?$/.test(out[at + 1] || '')) ? star : ''))
+    || (out[at - 1] !== '*' && !/^[\p{L}\d([{|*]$/u.test(out[at + 1] || '')) ? star : ''))
     /* And so is a nuclide typed, ^14_6C as _6^14C. */
     .replace(/(?<![\p{L})\]])\^(\d+)_(-?\d+)(?=\p{L})/gu, '_$2^$1')
     .replace(/_(?=\d)/g, '')

@@ -202,6 +202,9 @@ async function run() {
       && text.grade('2*3', '2·3').verdict === 'correct' && text.grade('x*y', 'xy').verdict === 'correct', 'étoile qui termine un terme');
     assert([['2|x|', '2·|x|'], ['2|x|', '$2 \\times |x|$'], ['(x+1)|a|', '(x+1)·|a|'], ['|z1z2| = |z1||z2|', '$|z_1 z_2| = |z_1| \\cdot |z_2|$']]
       .every(([typed, card]) => text.grade(typed, card).verdict === 'correct'), 'produit avant une barre de valeur absolue');
+    assert([['u : N -> R', 'u : ℕ* → ℝ'], ['N ∪ {0}', '$\\mathbb{N}^* \\cup \\{0\\}$'], ['z + 1', '$z^* + 1$'], ['2 - 3', '2 × −3'], ['a - b', 'a·−b']]
+      .every(([typed, card]) => text.grade(typed, card).verdict === 'wrong')
+      && [['z^* + 1', '$z^* + 1$'], ['2*-3', '2 × −3'], ['2x', '2·x'], ['2(x+1)', '2·(x+1)']].every(([typed, card]) => text.grade(typed, card).verdict === 'correct'), 'étoile avant un signe');
     assert([['6,02.10^23', '6,02·10²³'], ['1,6.10^-19 C', '1,6·10⁻¹⁹ C'], ['6.02.10^23', '6,02×10²³'], ['6,02 .10^23 mol^-1', '6,02·10²³ mol⁻¹'], ['²,5.5', ' ²,5 .5']]
       .every(([typed, card]) => text.grade(typed, card).verdict === 'correct') && text.grade('6,0210^23', '6,02·10²³').verdict === 'wrong', 'point de multiplication après un nombre décimal');
     assert(text.grade('J.mol^-1.K^-1', 'J·mol⁻¹·K⁻¹').verdict === 'correct' && text.grade('NH3 . H2O', '$\\ce{NH3.H2O}$').verdict === 'correct'
