@@ -517,6 +517,8 @@ async function run() {
     assert([['x in [0;1]', 'x ∈ [0 ; 1]'], ['f : R -> R', 'f : ℝ → ℝ'], ['x-1', 'x-1 ; 1-x'], ['1-x', 'x-1 ; 1-x'], ['10:30', '10:30']].every(([typed, card]) => text.grade(typed, card).verdict === 'correct')
       && text.grade('x ∈ ]0 ; 1[', 'x ∈ [0 ; 1]').verdict === 'wrong' && !text.isMath('y ; e') && !text.isMath('a:b'), 'deux-points et point-virgule d’un intervalle dans une formule');
     assert([['x ∈ [0, 1]', 'x ∈ [0 ; 1]'], ['[a, b]', '[a ; b]'], ['x ∈ [-1, 1]', 'x ∈ [−1 ; 1]'], ['x ∈ {1, 2}', 'x ∈ {1 ; 2}']].every(([typed, card]) => text.grade(typed, card).verdict === 'correct'), 'virgule ou point-virgule dans un intervalle');
+    assert([['1 + 2 + ... + n', '1 + 2 + … + n'], ['1 + 2 + ... + n', '$1 + 2 + \\cdots + n$'], ['1 + 2 + … + n', '$1 + 2 + \\cdots + n$'], ['u0, u1, ..., u_n', 'u₀, u₁, …, uₙ']]
+      .every(([typed, card]) => text.grade(typed, card).verdict === 'correct') && text.grade('1 + 2 + n', '1 + 2 + … + n').verdict === 'wrong', 'points de suspension tapés');
     assert([['1', '[-1 ; 1]'], ['0', '[0 ; 1]'], [']0 ; 1[', '[0 ; 1]'], ['1', '{-1 ; 1}'], ['1', '[0, 1]']].every(([typed, card]) => text.grade(typed, card).verdict === 'wrong')
       && [['[0;1]', '[0 ; 1]'], ['[0, 1]', '[0 ; 1]'], ['{-1, 1}', '{-1 ; 1}']].every(([typed, card]) => text.grade(typed, card).verdict === 'correct') && text.textKey('[0 ; 1]') !== text.textKey(']0 ; 1['), 'intervalle de nombres sans lettre');
     assert([["L'eau a pour formule H2O", text.typeset("L'eau a pour formule H2O.", true)], ['Cl-', 'Cl⁻.'], ['x = 5', 'x = 5 .'], ['(g)..', '(g). .'], ['0,333...', '0,333...']]

@@ -545,7 +545,7 @@ and `<=>` for `→`, `⇒`, `↔` and `⇌` or `⇔`, `<-->` and `<<=>` for `⇄
 `<=>>` as `\ce` has it for `⇌` too, `<-` for `←`,
 `#` for the triple bond `≡`, `^` and `v` for the gas and precipitate arrows
 `↑` and `↓`, as in `CO2 ^` and `AgCl v`, `sqrt2` or `sqrt(2)` for `√2`,
-`1/2` for `½`, `inf` or `infinity` for `∞`, `int`, `sum`, `prod`, `partial`,
+`1/2` for `½`, `...` for `…` or `⋯`, `inf` or `infinity` for `∞`, `int`, `sum`, `prod`, `partial`,
 `nabla`, `oplus` and `ominus` for `∫`, `∑`, `∏`, `∂`, `∇`, `⊕` and `⊖`, `in`
 for `∈`, `R` for `ℝ` and the like, within a formula as in `x in R` for
 `x ∈ ℝ`, and `pi`, `alpha`, `theta` and the other Greek letters by name. The dot operator `⋅`, which KaTeX draws for mhchem, and
