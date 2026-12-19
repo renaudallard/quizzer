@@ -573,7 +573,8 @@ right for a card `Cl`. So each ion of a list or a text keeps its minus:
 `chlorure (Cl)` for `chlorure (Cl-)`, punctuation around an ion leaving it
 one, while `Cl-` is right for `Cl-.` or `(Cl-)`. Nor may an answer type more
 ions than the card has minuses: `F-, Cl-` is wrong for `F, Cl`, as `Cl-` is for
-`Cl`. The minus may be typed `−`,
+`Cl`, and so are `F^-, Cl^{-}`, a minus after a caret being the same minus, so
+`F^- et Cl^-` is right for `F- et Cl-`. The minus may be typed `−`,
 `–` or `⁻` as well: `F– et Cl⁻` is right for `F- et Cl-`. A
 minus before `>` is a charge too, as in `F- > Cl-`, unless it touches the `>`
 or has a space on both sides, as in `x - > 0`, an arrow. A

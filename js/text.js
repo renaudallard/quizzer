@@ -1371,7 +1371,9 @@ function compare(typed, expected, options) {
      So each ion of a text needs its minus, as in F-, Cl- or F- et Cl-,
      where F, Cl is wrong, and in brackets too, as in chlorure (Cl-), while
      an answer types no more ions than the card has minuses, so that F-, Cl-
-     is wrong for F, Cl as Cl- is for Cl. */
+     is wrong for F, Cl as Cl- is for Cl. A minus typed after a caret, in
+     braces or brackets or not, is the same minus, as in F^- et Cl^{-}. */
+  typed = typed.replace(/\^\s*(?:\{\s*([-−–⁻])\s*\}|\(\s*([-−–⁻])\s*\)|([-−–⁻]))/g, (found, braced, bracketed, bare) => braced ?? bracketed ?? bare);
   if (ION_WORD.test(typed.trim()) && !/[-−–⁻][^\p{L}\d\-−–⁻]*$/u.test(expected)) return WRONG;
   if (minuses(typed) < ions(expected) || ions(typed) > minuses(expected)) return WRONG;
   const strict = textKeyOf(expected, false);
