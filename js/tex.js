@@ -722,7 +722,13 @@ function cardText(source, chemText, depth = 0) {
            25~\textdegree C, read 25 °C. */
         else if (/[a-zA-Z]/.test(name)) while (text[at] === ' ') at++;
         if (name === '\\' && text[at] === '*') at++;
-        if (name === '\\' && text[at] === '[') at = Math.max(at, close(at));
+        /* A line break takes its option past spaces, as LaTeX does, as in
+           ligne 1 \\ [2pt] ligne 2. */
+        if (name === '\\') {
+          let option = at;
+          while (text[option] === ' ') option++;
+          if (text[option] === '[') at = Math.max(option, close(option));
+        }
         continue;
       }
       if (Object.hasOwn(SWITCHES, name)) {
