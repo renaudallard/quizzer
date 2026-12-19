@@ -676,6 +676,8 @@ a card that is a `\ce` formula or a `\pu` quantity alone, between single or
 double dollars, is right typed as its source too, its commands typed as
 their signs or not, a spacing as a space: `1 μm-1` and `1 \mu m-1` are right
 for `$\pu{1 \mu m-1}$`, and `1 mol Ω-1` for `$\pu{1 mol\,\Omega-1}$`.
+A quantity is right typed as `\pu` reads it as well, its notations mixed, so
+`6.02e23 mol^-1` and `6.02*10^23 mol-1` are right for `$\pu{6.02e23 mol-1}$`.
 The condition over an arrow is read too, so `$\ce{A ->[\Delta] B}$` reads
 `A →[Δ] B` and `->[\text{T = 300 K}]` reads `→[T = 300 K]`. A command
 elsewhere stands for its sign, as in `$\ce{^4_2\alpha}$`, read `⁴₂α`, an

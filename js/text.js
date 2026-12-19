@@ -1561,17 +1561,19 @@ function gradeRead(typed, expected, options) {
      8.314 J K⁻¹, compared as a formula, its signs typed for their
      commands or not, as 1 μm-1 or 1 \mu m-1 for 1 μm⁻¹, a spacing as a
      space and a text command as its text, as 1 mol Ω-1 for 1 mol\,\Omega-1
-     or 1 m-1 for 1 \mathrm{m}-1. */
-  const source = String(expected).trim().match(/^(\$\$?)\\(?:ce|pu)\{([^$]*)\}\1$/);
+     or 1 m-1 for 1 \mathrm{m}-1. A quantity is right typed as \pu reads
+     it too, its notations mixed, as 6.02e23 mol^-1 for 6.02e23 mol-1. */
+  const source = String(expected).trim().match(/^(\$\$?)\\(ce|pu)\{([^$]*)\}\1$/);
   if (source) {
     const key = formula(typed);
-    const signs = source[2].replace(/\\([a-zA-Z]+)(?:\{([^{}]*)\})?\s*|\\([,;:! ])|~/g, (command, name, group, spacing) => {
+    const signs = source[3].replace(/\\([a-zA-Z]+)(?:\{([^{}]*)\})?\s*|\\([,;:! ])|~/g, (command, name, group, spacing) => {
       if (spacing === '!') return '';
       if (name === undefined || LATEX_SPACE.has(name)) return ' ';
       if (group !== undefined) return LATEX_CONTENT.has(name) ? group : command;
       return Object.hasOwn(LATEX, name) ? LATEX[name] : command;
     });
-    if (key === formula(source[2]) || key === formula(signs)) return { verdict: 'correct', accent: false };
+    if (key === formula(source[3]) || key === formula(signs)
+      || (source[2] === 'pu' && formula(physicalUnit(typed)) === formula(physicalUnit(source[3])))) return { verdict: 'correct', accent: false };
   }
   /* A drawn molecule reads in Hill's order, ClH or H₃N, but its elements
      may be typed in any order, HCl or NH3. A precision in brackets after
