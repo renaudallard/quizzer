@@ -186,11 +186,15 @@ const SPELLED_SIGN = new RegExp('[' + Object.keys(SPELLED).join('') + ']', 'g');
 const STATE = '\\((?:aq|s|l|g)\\)';
 const NOT_ARROW = '(?!>|(?<=\\s[\\-−])\\s+>)';
 const CHARGE_SIGN = '(?:\\+(?:\\s*\\+)*|[\\-−]' + NOT_ARROW + ')';
-const CHARGE = CHARGE_SIGN + '(?=\\s*(?:$|[+\\-−=<>→⇌⇄⇋⇔↔]|\\(\\s*a\\s*q\\s*\\)))';
+const CHARGE_END = '(?=\\s*(?:$|[+\\-−=<>→⇌⇄⇋⇔↔]|\\(\\s*a\\s*q\\s*\\)))';
+const CHARGE = CHARGE_SIGN + CHARGE_END;
+/* After a caret the pluses of a charge are typed together, so that in
+   Mg^2+ + the last plus stands alone, as the editor writes Mg²⁺ +. */
+const RAISED_SIGN = '(?:\\++|[\\-−]' + NOT_ARROW + ')';
 /* The digits of a charge may sit in brackets, as in Mg^{2}+, and a
    letter may stand for them, as in M^n+ or M^{n}+. After its caret a
    charge may close a bracket too, as in [Fe^3+], read as [Fe³⁺] is. */
-const EXPONENT_CHARGE = new RegExp('\\^\\s*(?:\\(\\s*((?:\\d\\s*)+|\\p{L}\\s*)\\)\\s*|((?:\\d\\s*)*|\\p{L}\\s*))(' + CHARGE + '|' + CHARGE_SIGN + '(?=\\s*[)\\]]))', 'gu');
+const EXPONENT_CHARGE = new RegExp('\\^\\s*(?:\\(\\s*((?:\\d\\s*)+|\\p{L}\\s*)\\)\\s*|((?:\\d\\s*)*|\\p{L}\\s*))(' + RAISED_SIGN + CHARGE_END + '|' + RAISED_SIGN + '(?=\\s*[)\\]]))', 'gu');
 const BARE_CHARGE = new RegExp('([\\p{L}\\d)\\]])\\s*(' + CHARGE + ')', 'gu');
 
 /* A run of superscripts or subscripts as it is typed after its caret or
