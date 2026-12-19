@@ -272,7 +272,7 @@ function formula(text) {
      x^ {2}. */
   const products = innermost(braced, /([\^_])\s*\{([^{}]*)\}/g, '$1($2)')
     /* A state typed lowered, as H2O_{(l)}, is the state. */
-    .replace(/_\(\((aq|s|l|g)\)\)/g, '($1)')
+    .replace(/_\(\s*\(\s*(aq|s|l|g)\s*\)\s*\)/g, '($1)')
     .replace(SOLID_CHARGE, (found, base, digits, after, raised, sign) => (base + script('^', digits ? digits + after : raised ?? sign)).replace(/\s+/g, ''))
     .replace(EXPONENT_CHARGE, (found, bracketed, raised, sign) => {
       const digits = (bracketed ?? raised).replace(/\s+/g, '');
@@ -368,7 +368,7 @@ function notation(text) {
         NUCLIDE_AFTER.lastIndex = at + found.length;
         if (!/[\p{L}\d)\]₀-₉⁰¹²³⁴-⁹]/u.test(whole[before] ?? '') && NUCLIDE_AFTER.test(whole)) return found;
       }
-      if (mark === '_' && /^\((?:aq|s|l|g)\)$/.test(braced ?? '')) return braced;
+      if (mark === '_' && /^\s*\(\s*(?:aq|s|l|g)\s*\)\s*$/.test(braced ?? '')) return braced.replace(/\s+/g, '');
       if (mark === '_' && bare) {
         const [, index, sign] = bare.match(/^(.*?)([+\-−]*)$/u);
         if (sign && (!index || /^[+\-−]$/.test(index))) return found;

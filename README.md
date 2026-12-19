@@ -290,9 +290,10 @@ a comma, a closing bracket or a slash that a capital follows, as in
 `Cu^2+(s)`, `[Cu^2+]`, `Ca^++` or `Cu^2+/Cu`, while the sign
 of `10^3+/-5` stays as it is. An underscore takes none: `NO_3-` gives NO₃-,
 and NO₃⁻ in a chemistry set. A state lowered in braces is the state, as in
-`\ce`: `H2O_{(l)}` gives H2O(l). Unicode has no superscript or subscript form of
-some letters, such as q, and of signs such as `/`: those stay as typed, `x^q` or
-`x^(1/2)`, which the grading reads just as well. The title and the
+`\ce`: `H2O_{(l)}` and `H2O_{ (l) }` give H2O(l). Unicode has no superscript
+or subscript form of some letters, such as q, and of signs such as `/`: those
+stay as typed, `x^q` or `x^(1/2)`, which the grading reads just as well. The
+title and the
 description are never changed, and neither is a LaTeX document pasted in the
 bulk box, which is read as LaTeX.
 
