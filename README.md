@@ -688,8 +688,9 @@ The condition over an arrow is read too, so `$\ce{A ->[\Delta] B}$` reads
 elsewhere stands for its sign, as in `$\ce{^4_2\alpha}$`, read `⁴₂α`, an
 empty group is nothing, as in `$\ce{{}^{14}C}$`, read `¹⁴C`, and another
 group is written as it stands, as mhchem does. A point
-between digits at the start of a formula is a decimal point:
-`$\ce{0.5 O2}$` reads `0.5 O₂` and `$\ce{CaSO4.0.5H2O}$` `CaSO₄·0.5H₂O`, and
+between digits, or before them, at the start of a formula is a decimal point:
+`$\ce{0.5 O2}$` reads `0.5 O₂`, `$\ce{.5O2}$` `.5O₂` and `$\ce{CaSO4.0.5H2O}$`
+`CaSO₄·0.5H₂O`, and
 so is one whose digits are no index, as in `$\ce{x=0.5}$`, while digits after
 a charge sign are, as `$\ce{Fe+3.5H2O}$` reads `Fe₃⁺·5H₂O`. A
 nuclide starts with its numbers, braced or not: `$\ce{^14_6C}$` reads `¹⁴₆C`,
