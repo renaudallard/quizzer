@@ -867,16 +867,29 @@ function switched(text) {
 }
 
 /* The arguments after \begin{name} that hold no rows: the position and
-   the columns of a table, and its width first for those that have one. */
+   the columns of a table, and its width first for those that have one,
+   and the options and arguments of a list, a float or a box, as in
+   \begin{itemize}[nosep] or \begin{minipage}{5cm}. */
+const ENVIRONMENT_ARGUMENTS = { itemize: 0, enumerate: 0, description: 0, figure: 0, table: 0, minipage: 1, multicols: 1, otherlanguage: 1 };
 function skipArguments(text, at, name, close) {
-  const wanted = !TABLES.includes(name) ? 0 : name === 'tabular' || name === 'longtable' ? 1 : 2;
+  const table = TABLES.includes(name);
+  const plain = name.replace(/\*$/, '');
+  if (!table && !Object.hasOwn(ENVIRONMENT_ARGUMENTS, plain)) return at;
+  const wanted = table ? (name === 'tabular' || name === 'longtable' ? 1 : 2) : ENVIRONMENT_ARGUMENTS[plain];
   let next = at;
-  for (let taken = 0; taken < wanted;) {
+  let options = 0;
+  for (let taken = 0; ;) {
     while (/\s/.test(text[next] || '')) next++;
-    if (text[next] !== '{' && text[next] !== '[') break;
+    const char = text[next];
+    /* The options of a list, a float or a box come before its arguments,
+       one for a list or a float, so that a bracket after them is text,
+       as in \begin{minipage}{5cm}[H+], and so is one that does not close. */
+    const option = char === '[' && (table ? taken < wanted : taken === 0 && (wanted > 0 || options === 0));
+    if (char === '{' ? taken >= wanted : !option) break;
     const end = close(next);
-    if (end < 0) return text.length;
-    if (text[next] === '{') taken++;
+    if (end < 0) return table || char === '{' ? text.length : next;
+    if (char === '{') taken++;
+    else options++;
     next = end;
   }
   return next;
