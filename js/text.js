@@ -749,8 +749,9 @@ const BONDS = { '-': '-', 1: '-', '=': '=', 2: '=', '#': '≡', 3: '≡', '...':
 /* The parts of a hydrate, joined by a point or a star. A part may start
    with a decimal number, as in 0.5 O2, CaSO4.0.5H2O or (0.5 O2), and
    hold one where its digits follow no letter, bracket or underscore,
-   which would make them an index, as in x=0.5 but not CuSO_4.5H2O. */
-const HYDRATE_PART = /[([]*(?:\d+\.\d+)?(?:[^.*]|\.(?<=[^\p{L}\d)\].*_]\d+\.)(?=\d))*/yu;
+   which would make them an index, as in x=0.5 but not CuSO_4.5H2O, nor
+   a caret, or a charge after an element, as in Fe+3.5H2O or Fe^{+}3.5H2O. */
+const HYDRATE_PART = /[([]*(?:\d+\.\d+)?(?:[^.*]|\.(?<=(?:[^\p{L}\d)\].*_^}+]|(?<![\p{L})\]](?:\^(?:\{[^{}]*\})?)?)\+|(?<![\p{L})\]]\^\{[^{}]*)\})\d+\.)(?=\d))*/yu;
 
 /* A minus that no caret raises, as in X-*5H2O, is a bond before the
    point of a hydrate, and before a point and a number, as in X^2-.5H2O

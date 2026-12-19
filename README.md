@@ -688,7 +688,8 @@ empty group is nothing, as in `$\ce{{}^{14}C}$`, read `¹⁴C`, and another
 group is written as it stands, as mhchem does. A point
 between digits at the start of a formula is a decimal point:
 `$\ce{0.5 O2}$` reads `0.5 O₂` and `$\ce{CaSO4.0.5H2O}$` `CaSO₄·0.5H₂O`, and
-so is one whose digits are no index, as in `$\ce{x=0.5}$`. A
+so is one whose digits are no index, as in `$\ce{x=0.5}$`, while digits after
+a charge sign are, as `$\ce{Fe+3.5H2O}$` reads `Fe₃⁺·5H₂O`. A
 nuclide starts with its numbers, braced or not: `$\ce{^14_6C}$` reads `¹⁴₆C`,
 for which `^14_6C`, `_6^14C` and `₆¹⁴C` are all right, whichever order the card
 writes its numbers in, and so are `¹⁴6C` and `^(14)6C`, its atomic number on the
