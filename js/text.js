@@ -101,8 +101,9 @@ const FORMULA_POINT = new RegExp('(^|[^\\p{L}\\d.,)\\]]|(?<!\\p{L})(?:' + FUNCTI
    and after a letter that it is called on, as in xln(x), but not before
    a digit, as in log2(n). */
 const FUNCTION_NAME = new RegExp('(?<!\\p{L})(\\p{L}(?=(?:' + FUNCTIONS + ')\\())?(?:' + FUNCTIONS + ')(?![\\p{L}\\d])', 'giu');
-/* A sign before a lone letter or a function, as in -sin x or -x. */
-const LEADING_SIGN = new RegExp('^[-−–+](?:(?:' + FUNCTIONS + ')(?!\\p{L})|\\p{L}(?!\\p{L}))', 'iu');
+/* A word of two letters or more that is no function name, so that a
+   card without one, as x y or sin x, reads as maths. */
+const LETTER_WORD = new RegExp('(?<!\\p{L})(?!(?:' + FUNCTIONS + ')(?!\\p{L}))\\p{L}{2}', 'iu');
 const FUNCTION_SPACE = new RegExp('(?<!\\p{L})(' + FUNCTIONS + ') (?=[\\p{L}\\d(])', 'gu');
 const FUNCTION_CALL = new RegExp('(' + FUNCTIONS + ')(\\^[\\p{L}\\d]+)?\\(([\\p{L}\\d.]+)\\)', 'gu');
 /* A call whose whole content is another call, as sqrt(lnx), loses its
@@ -1471,11 +1472,12 @@ function compare(typed, expected, options) {
   const card = gluedMinus(expected);
   if (ION_WORD.test(typed.trim()) && !/[-−–⁻][^\p{L}\d\-−–⁻]*$/u.test(card)) return WRONG;
   if (minuses(typed) < ions(card) || ions(typed) > minuses(card)) return WRONG;
-  /* A sign that opens the answer before a lone letter or a function
-     counts where the card opens on none, punctuation aside, as -sin x is
-     no sin x and -x no x, while a dash before a word, as -ment for ment,
-     goes as other punctuation does. */
-  if (LEADING_SIGN.test(typed.trim()) && !/^[^\p{L}\p{N}+\-−–]*[+\-−–]/u.test(expected.trim())) return WRONG;
+  /* A sign that opens the answer before a letter counts for a card of
+     single letters and functions that opens on none, punctuation aside,
+     as -sin x is no sin x and -x no x, while for a card of words it goes
+     as other punctuation does, as in -l'eau for l'eau or -ment for ment. */
+  if (/^[-−–+]\p{L}/u.test(typed.trim()) && !LETTER_WORD.test(expected)
+    && !/^[^\p{L}\p{N}+\-−–]*[+\-−–]/u.test(expected.trim())) return WRONG;
   const strict = textKeyOf(expected, false);
   const loose = textKeyOf(expected, true);
   /* An answer made only of punctuation, such as "?", is compared as typed. */

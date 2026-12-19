@@ -494,8 +494,10 @@ Numbers keep their meaning. A point, comma or colon between digits still
 separates them, so `314` is wrong for `3,14` while `3.14` and `3 14` are
 right; a space before a group of three digits only groups them, so `1000`
 matches `1 000`; a minus sign in front of a number counts, so `5` is wrong
-for `-5`, and so does one that opens the answer before a lone letter or a
-function, so `-sin x` is wrong for `sin x`, while `-ment` is right for `ment`; a point or a comma that starts a number stands for `0.`, so `0.5` is
+for `-5`, and so does one that opens the answer before a letter, for a card
+made of single letters and functions, so `-sin x` is wrong for `sin x`,
+while `-ment` and `-l'eau` are right for `ment` and `l'eau`; a point or a
+comma that starts a number stands for `0.`, so `0.5` is
 right for `.5`, `(0.5)` for `(.5)` and `x = ,5` for `x = 0,5`, while `5` is
 not, though in a formula a comma after a sign parts two formulas, so
 `OH^-.2H^+` is wrong for `OH⁻, 2H⁺`; and a number gets no typo allowance,
