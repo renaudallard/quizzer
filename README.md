@@ -692,7 +692,8 @@ Its commands read as in LaTeX: `$\pu{1 \mu mol}$` reads `1 μmol`,
 `$\pu{25 ^\circ C}$` reads `25 °C`, `$\pu{1.5 \AA}$` reads `1.5 Å` and a tilde is
 a space, as `$\pu{1~m}$` reads `1 m`. As mhchem
 draws it, a number after a command is no power, as `$\pu{1 \Omega-1}$` reads
-`1 Ω-1`, unless a unit, a group or a spacing comes right before the command,
+`1 Ω-1`, and a point after it is a product, as `$\pu{1 \Omega-1.m-1}$` reads
+`1 Ω-1·m⁻¹`, unless a unit, a group or a spacing comes right before the command,
 as `$\pu{1 k\Omega-1}$` and `$\pu{1 mol\,\Omega-1}$` read `1 kΩ⁻¹` and
 `1 mol Ω⁻¹`, or the command takes a group, as `$\pu{1 \mathrm{m}2}$` reads
 `1 m²`. A group in braces reads as what it holds, as `$\pu{{n} mol}$` reads

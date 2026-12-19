@@ -501,6 +501,7 @@ async function run() {
       && text.grade('O2·-', '$\\ce{O2^{.-}}$').verdict === 'correct' && text.grade('Na0.5CoO2', '$\\ce{Na_{0.5}CoO2}$').verdict === 'correct', 'radical et indice décimal entre accolades dans \\ce');
     assert(text.plain('$\\ce{CO_3^-2}$') === 'CO₃⁻2' && text.plain('$\\ce{C_nH_{2n+1}-}$') === 'CₙH₂ₙ₊₁⁻' && text.plain('$\\ce{SO4^{2}-}$') === 'SO₄²-'
       && text.plain('$\\ce{H_2O}$') === 'H₂O' && text.plain('$\\ce{Na_{0.5}+}$') === 'Na₀.₅⁺', 'indice tapé après un tiret bas dans \\ce');
+    assert(text.plain('$\\pu{1 \\Omega-1.m-1}$') === '1 Ω-1·m⁻¹' && text.plain('$\\pu{1 m-1.s-1}$') === '1 m⁻¹·s⁻¹' && text.plain('$\\pu{-1.5 m}$') === '-1.5 m', 'point après une puissance laissée sur la ligne dans \\pu');
     assert(text.plain('$\\ce{O2^{. - }}$') === 'O₂·-' && text.plain('$\\ce{NO_{ 3 }-}$') === 'NO₃⁻' && text.plain('$\\ce{Na_{ 0.5 }CoO2}$') === 'Na₀.₅CoO₂'
       && text.plain('$\\ce{C_{ n }H_{ 2n+2 }}$') === text.plain('$\\ce{C_nH_{2n+2}}$') && text.plain('$\\ce{Cu^{2+ }}$') === 'Cu²⁺', 'espaces dans les accolades de \\ce');
     assert(text.plain('$\\ce{{A ->[\\Delta] B}}$') === 'A →[Δ] B' && text.plain('$\\ce{{->[\\Delta]} C ->[\\text{hv}] D}$') === '→[Δ] C →[hv] D', 'condition dans un groupe de \\ce');

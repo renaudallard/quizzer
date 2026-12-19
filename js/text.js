@@ -693,7 +693,9 @@ function physicalUnit(source) {
       (found, digit, marker, times, exponent) => digit + (marker === 'E' || times === 'x' || times === '×' ? '×' : '·') + '10' + power(exponent))
     .replace(/\^\{?(-?\d+)\}?/g, (found, digits) => power(digits))
     .replace(/(?<=\p{L})(-?\d+)(?!\d|[.,]\d)/gu, power)
-    .replace(/(?<=[\p{L}⁰¹²³⁴-⁹⁻])[.*](?=[\p{L}°])/gu, '·')
+    /* A point between units is a product, after a power left on the line
+       too, as in \Omega-1.m-1, drawn Ω-1·m⁻¹. */
+    .replace(/(?:(?<=[\p{L}⁰¹²³⁴-⁹⁻])|(?<=[-−]\d+))[.*](?=[\p{L}°])/gu, '·')
     .replaceAll(COMMAND_END, '')
     .replace(/\s+/g, ' ');
 }
