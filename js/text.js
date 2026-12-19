@@ -840,6 +840,10 @@ function molecule(part) {
      does a second one after a caret, as mhchem draws Fe^--3 as Fe⁻−3. A
      group in braces is left whole, as the index of C_nH_{2n+2}. */
   const rest = whole.slice(0, whole.length - state.length)
+    /* An index of letters, in braces or lowered already counts as one too,
+       as in S_n^-2, X_{n}+3 or Na₀.₅+3, drawn Sₙ⁻2, Xₙ⁺3 and Na₀.₅⁺3. */
+    .replace(/(_\{[^{}]*\}|_\p{L}|(?<![₀-₉])[₀-₉]+)(?:\^(?:\{(\++|-+)\}|(\++|-))|(\++))(\d+)/gu,
+      (found, index, braced, caret, plus, digits) => index + raise('^', braced ?? caret ?? plus) + digits)
     .replace(/\{[^{}]*\}|([\p{L})\]])(\d*)(?:\^(?:\{(\++|-+)\}|(\++|-))|(\++))(\d+)/gu, (found, base, index, braced, caret, plus, digits) => {
       if (base === undefined) return found;
       const sign = braced ?? caret ?? plus;

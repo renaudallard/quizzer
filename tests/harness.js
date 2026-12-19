@@ -508,6 +508,13 @@ async function run() {
       && text.grade('O2·-', '$\\ce{O2^{.-}}$').verdict === 'correct' && text.grade('Na0.5CoO2', '$\\ce{Na_{0.5}CoO2}$').verdict === 'correct', 'radical et indice décimal entre accolades dans \\ce');
     assert(text.plain('$\\ce{CO_3^-2}$') === 'CO₃⁻2' && text.plain('$\\ce{C_nH_{2n+1}-}$') === 'CₙH₂ₙ₊₁⁻' && text.plain('$\\ce{SO4^{2}-}$') === 'SO₄²-'
       && text.plain('$\\ce{H_2O}$') === 'H₂O' && text.plain('$\\ce{Na_{0.5}+}$') === 'Na₀.₅⁺', 'indice tapé après un tiret bas dans \\ce');
+    assert(text.plain('$\\ce{S_n^-2}$') === 'Sₙ⁻2' && text.plain('$\\ce{X_{n}+3}$') === 'Xₙ⁺3' && text.plain('$\\ce{Fe_{2n+1}^-2}$') === 'Fe₂ₙ₊₁⁻2'
+      && text.plain('$\\ce{Fe+3}$') === 'Fe₃⁺' && text.plain('$\\ce{Cl_n_{3}N2}$') === 'Clₙ₃N₂', 'signe avant des chiffres après un indice de lettres dans \\ce');
+    {
+      const started = performance.now();
+      text.plain('$\\ce{H' + '₂'.repeat(20000) + '}$');
+      assert(performance.now() - started < 1000, 'longue suite de chiffres abaissés lue en ' + Math.round(performance.now() - started) + ' ms');
+    }
     assert(text.plain('$\\pu{1 \\Omega-1.m-1}$') === '1 Ω-1·m⁻¹' && text.plain('$\\pu{1 m-1.s-1}$') === '1 m⁻¹·s⁻¹' && text.plain('$\\pu{-1.5 m}$') === '-1.5 m', 'point après une puissance laissée sur la ligne dans \\pu');
     assert(text.plain('$\\ce{O2^{. - }}$') === 'O₂·-' && text.plain('$\\ce{NO_{ 3 }-}$') === 'NO₃⁻' && text.plain('$\\ce{Na_{ 0.5 }CoO2}$') === 'Na₀.₅CoO₂'
       && text.plain('$\\ce{C_{ n }H_{ 2n+2 }}$') === text.plain('$\\ce{C_nH_{2n+2}}$') && text.plain('$\\ce{Cu^{2+ }}$') === 'Cu²⁺', 'espaces dans les accolades de \\ce');
