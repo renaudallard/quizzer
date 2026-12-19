@@ -1367,15 +1367,17 @@ function compare(typed, expected, options) {
        the other there: Na^+ et Cl- is right, and so is Na+ 2Cl^- (gaz),
        as Na^+ et Cl^- is for Na+ et Cl-, before a colon or a closing
        bracket too, as in Na+ : sodium, Cl^- : chlorure or (Na+) et (Cl^-). */
-    if (LOOSE_CHARGE.test(expected) || CARET_CHARGE.test(expected) || (CARET_CHARGE.test(typed) && PLAIN_CHARGE.test(expected))) {
-      const loose = (key) => key.replace(/\^\((\d*[+-])\)(?=[\p{L}(,;/:)\]])/gu, '^$1').replace(/\^([+-])(?=[\p{L}(,;/:)\]])/gu, '$1');
+    const loosely = LOOSE_CHARGE.test(expected) || CARET_CHARGE.test(expected) || (CARET_CHARGE.test(typed) && PLAIN_CHARGE.test(expected));
+    const loose = (key) => (loosely ? key.replace(/\^\((\d*[+-])\)(?=[\p{L}(,;/:)\]])/gu, '^$1').replace(/\^([+-])(?=[\p{L}(,;/:)\]])/gu, '$1') : key);
+    if (loosely) {
       const looseKeys = new Set([...keys].map(loose));
       if (expectedForms.some((form) => looseKeys.has(loose(formula(form))))) return { verdict: 'correct', accent: false };
     }
     /* The accents of words beside a formula are forgiven as in any text,
-       as in acide ethanoique CH3COOH. */
+       as in acide ethanoique CH3COOH, and so they are beside a charge
+       typed loose, as in Na^+ et ethanoate. */
     if (!/\p{L}{2}/u.test(expected)) return WRONG;
-    const bare = (text) => formula(text.normalize('NFD').replace(DIACRITICS, '').normalize('NFC'));
+    const bare = (text) => loose(formula(text.normalize('NFD').replace(DIACRITICS, '').normalize('NFC')));
     const bareKeys = new Set(typedForms.map(bare));
     if (expectedForms.some((form) => bareKeys.has(bare(form)))) return { verdict: accents ? 'correct' : 'almost', accent: true };
     return WRONG;
