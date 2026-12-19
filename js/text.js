@@ -284,8 +284,9 @@ function formula(text) {
   /* The brackets go before the stars, so that a^(2)*3 keeps its star
      as a^2*3 does. An index typed inside, as in e^(-k_1 t), reads as
      one lowered, as in e^(-k₁t), and brackets inside go first, as in
-     x_(n_(1)). */
-  const out = innermost(products, /([\^_])\(([+-]?(?:[\p{L}\d]|_(?=\d))+|\++|-+)\)/gu, '$1$2')
+     x_(n_(1)). A star that joins two terms may sit inside, as in e^(2*x),
+     but not a times sign between two digits, as in 10^(2*3). */
+  const out = innermost(products, /([\^_])\(([+-]?(?:[\p{L}\d]|_(?=\d)|\*(?=\p{L})|(?<!\d)\*(?=\d))+|\++|-+)\)/gu, '$1$2')
     /* A point that starts a number stands for 0.5, as in x = .5, and so
        does a comma, read as a point above, as in x = ,5, after a function
        name too, as in ln .5 or √.5, once the brackets after a caret are

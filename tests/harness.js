@@ -539,6 +539,12 @@ async function run() {
     assert([['x ∈ [0, 1]', 'x ∈ [0 ; 1]'], ['[a, b]', '[a ; b]'], ['x ∈ [-1, 1]', 'x ∈ [−1 ; 1]'], ['x ∈ {1, 2}', 'x ∈ {1 ; 2}']].every(([typed, card]) => text.grade(typed, card).verdict === 'correct'), 'virgule ou point-virgule dans un intervalle');
     assert(text.plain('$\\|\\vec{u}\\|$') === '‖u‖' && ['$\\|\\vec{u}\\|$', '$\\Vert u \\Vert$', '‖u‖'].every((card) => text.grade('||u||', card).verdict === 'correct')
       && text.grade('|u|', '$\\|\\vec{u}\\|$').verdict === 'wrong' && text.grade('|x|', '$|x|$').verdict === 'correct', 'norme');
+    assert([['e^(2*x)', 'e²ˣ'], ['x^(2*n)', 'x²ⁿ'], ['e^(i*pi)', '$e^{i\\pi}$'], ['N(t) = N0*e^(-lambda*t)', 'N(t) = N₀e^(-λt)'], ['e^(x.y)', 'eˣʸ'], ['e^(-2*x)', 'e⁻²ˣ']]
+      .every(([typed, card]) => text.grade(typed, card).verdict === 'correct') && text.grade('10^(2*3)', '10^6').verdict === 'wrong', 'étoile dans un exposant entre parenthèses');
+    const starred = performance.now();
+    text.grade('e^(-' + 'a.'.repeat(24) + 'a', 'x+1');
+    text.textKey('x^(' + 'a*'.repeat(24) + 'a+1)');
+    assert(performance.now() - starred < 1000, 'étoiles d’un exposant sans fin lues en ' + Math.round(performance.now() - starred) + ' ms');
     assert(text.isMath('2ln(x)') && text.isMath('xln(x) - x') && [['2ln(-x)', '2ln(x)'], ['2sin(x)', '2sin(-x)'], ['xln(x) + x', 'xln(x) - x']].every(([typed, card]) => text.grade(typed, card).verdict === 'wrong')
       && text.grade('xln(x) - x', 'xln(x) - x').verdict === 'correct' && !text.isMath('le cosinus de x'), 'nom de fonction collé à un chiffre ou une lettre');
     assert(text.plain('$\\frac{\\ln x}{x}$') === 'ln x/x' && [['ln(x)/x', '$\\frac{\\ln x}{x}$'], ['ln x/x', '$\\frac{\\ln x}{x}$'], ['sin(x)/cos(x)', '$\\frac{\\sin x}{\\cos x}$']]
