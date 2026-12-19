@@ -897,11 +897,12 @@ function molecule(part) {
     });
   /* A bracket may close after a charge, as in [Fe^3+] or (H+)2, another
      formula may follow a raised one, as in Na^+Cl^- or Ca^2+(OH)2, and a
-     plus between two ions is a charge too, as in Na+Cl-, and so is a sign
+     plus between two ions is a charge too, as in Na+Cl-, after an index
+     in braces or a decimal one as well, as in C_{n}+O2, and so is a sign
      before a state inside a formula, as in [Na+(aq)]. mhchem reads a
      bare minus before a round bracket as a bond, as in (OH-). A sign
      after a number alone is no charge, as in Fe(2+). */
-  let body = rest.replace(/\^\{?(\d*(?:\++|-+))\}?(?=[)\]([\p{Lu}])|(?<=[\p{L})\]]\d*)(?:\++(?=[)\]\p{L}]|\((?:aq|s|l|g)\))|-(?=\]|\((?:aq|s|l|g)\)))/gu,
+  let body = rest.replace(/\^\{?(\d*(?:\++|-+))\}?(?=[)\]([\p{Lu}])|(?<=[\p{L})\]](?:\d*|_\{[^{}]*\}|[₀-₉][₀-₉.]*))(?:\++(?=[)\]\p{L}]|\((?:aq|s|l|g)\))|-(?=\]|\((?:aq|s|l|g)\)))/gu,
     (found, charge) => raise('^', charge ?? found));
   let charge = '';
   /* The charge follows the last caret: looking for it after every caret
