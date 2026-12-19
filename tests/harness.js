@@ -513,6 +513,8 @@ async function run() {
       .every(([typed, card]) => text.grade(typed, card).verdict === 'correct') && text.grade('x^{+} y', 'x+y').verdict === 'wrong', 'charge tapée entre accolades ou après un indice parmi des mots');
     assert([['Ag^+ / Ag', 'Ag+ / Ag'], ['Na^+ ; Cl^-', 'Na+ ; Cl-'], ['Na^+ , Cl^-', 'Na+ , Cl-'], ['Ag^+/Ag', 'Ag+/Ag']].every(([typed, card]) => text.grade(typed, card).verdict === 'correct'), 'espace avant la ponctuation après une charge');
     assert([['\\{1,2\\}', '$\\{1,2\\}$'], ['50\\%', '$50\\%$'], ['A\\B', 'A\\B'], ['C:\\Users', 'C:\\Users'], ['a\\,b', 'a\\,b']].every(([typed, card]) => text.grade(typed, card).verdict === 'correct'), 'signe écrit en commande sans dollars');
+    assert([['x in [0;1]', 'x ∈ [0 ; 1]'], ['f : R -> R', 'f : ℝ → ℝ'], ['x-1', 'x-1 ; 1-x'], ['1-x', 'x-1 ; 1-x'], ['10:30', '10:30']].every(([typed, card]) => text.grade(typed, card).verdict === 'correct')
+      && text.grade('x ∈ ]0 ; 1[', 'x ∈ [0 ; 1]').verdict === 'wrong' && !text.isMath('y ; e') && !text.isMath('a:b'), 'deux-points et point-virgule d’un intervalle dans une formule');
     assert(['CuSO4.5H2O', 'CuSO4*5H2O', 'cuso4·5h2o'].every((typed) => text.grade(typed, 'CuSO4·5H2O').verdict === 'correct')
       && text.grade('CaSO4.0.5H2O', 'CaSO4·0.5H2O').verdict === 'correct' && text.grade('page 2.3', 'page 2·3').verdict !== 'correct', 'point d’hydrate dans un texte');
     assert([['Ni(NO3)2.6H2O', 'Ni(NO3)2·6H2O'], ['Ni(NO3)2·6H2O', 'Ni(NO3)2.6H2O'], ['(NH4)2Fe(SO4)2.6H2O', '(NH4)2Fe(SO4)2·6H2O'], ['Ba(OH)2*8H2O', 'Ba(OH)2·8H2O']]

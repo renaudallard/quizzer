@@ -595,7 +595,10 @@ a point or a star on a card of text too, as `CuSO4·5H2O`, for which
 `Ni(NO3)2.6H2O` is. Arrows and the
 signs of sets and logic, such as `∈` or `∪`, make a formula only when no word
 sits in the answer, so `x → 0` is a formula and `cheval → chevaux` is text, for which
-`cheval -> chevaux` is right as well.
+`cheval -> chevaux` is right as well. A colon may sit in a formula, and so may
+the semicolon of an interval: `f : R -> R` is right for `f : ℝ → ℝ` and
+`x in [0;1]` for `x ∈ [0 ; 1]`, while `x ∈ ]0 ; 1[` is wrong for it. A
+semicolon elsewhere parts two answers, as in `x-1 ; 1-x`.
 
 Between single letters, a slash with a space beside it and a bracket after a
 space mean what they mean in text: `y / e` lists two answers and `α (Α)`

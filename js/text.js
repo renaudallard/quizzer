@@ -75,9 +75,13 @@ export function normalize(text, stripAccents = true) {
    words, so "cheval → chevaux" stays text while "x → 0" does not. A
    slash with a space beside it and a bracket after a space are no
    operators: they set alternatives and a precision apart, as in any text,
-   so "y / e" and "α (Α)" are no formulas, while "u/v" and "f(x)" are. */
+   so "y / e" and "α (Α)" are no formulas, while "u/v" and "f(x)" are. A
+   colon may stand in a formula, as in "f : ℝ → ℝ", and so may the semicolon
+   of an interval, as in "x ∈ [0 ; 1]", while one elsewhere parts two
+   answers, as in "x-1 ; 1-x". */
 const MATH_SIGN = /[+=<>×÷*^√∑∏∫∬∮±∓≤≥≠≈≡≢∝∞∂∇⇌⇄⇋′∉∄⊄≮≯⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿ₀₁₂₃₄₅₆₇₈₉₊₋₌ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓ½¼¾⅓⅔]|\d!|(^|[^\p{Script=Greek}])π(?!\p{Script=Greek})|\p{Script=Greek}[a-z\d]|[a-z\d]\p{Script=Greek}/iu;
-const FORMULA = /^[\s\p{L}\d.,()[\]{}+\-−*·⋅/^_=<>!|'′→←⇒⇔↔∈∉⊂⊆∪∩∀∃¬∧∨⊕⊖]*$/u;
+const FORMULA = /^[\s\p{L}\d.,:()[\]{}+\-−*·⋅/^_=<>!|'′→←⇒⇔↔∈∉⊂⊆∪∩∀∃¬∧∨⊕⊖]*$/u;
+const INTERVAL = /[[\]][^[\];]*;[^[\];]*[[\]]/g;
 const OPERATOR = /[-−*·⋅/^_=<>()[\]{}!|→←⇒⇔↔∈∉⊂⊆∪∩∀∃¬∧∨⊕⊖]/u;
 const FUNCTIONS = 'arcsin|arccos|arctan|sinh|cosh|tanh|sin|cos|tan|cot|ln|log|exp|sqrt';
 const FORMULA_POINT = new RegExp('(^|[^\\p{L}\\d.,)\\]]|(?<!\\p{L})(?:' + FUNCTIONS + '))(?:\\.|(?<![+-]),)(?=\\d)', 'gu');
@@ -104,7 +108,7 @@ export function isMath(text) {
   const chars = [...bare];
   if (chars.some((char) => LETTER_EXPONENTS.includes(char))
     && !/\p{L}{2}/u.test(chars.filter((char) => !LETTER_EXPONENTS.includes(char)).join(''))) return true;
-  return FORMULA.test(bare) && /\p{L}/u.test(bare) && !/\p{L}{2}/u.test(bare)
+  return FORMULA.test(bare.replace(INTERVAL, (found) => found.replace(';', ','))) && /\p{L}/u.test(bare) && !/\p{L}{2}/u.test(bare)
     && OPERATOR.test(bare.replace(SET_APART, ' '));
 }
 
