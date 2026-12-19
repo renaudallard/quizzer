@@ -1171,6 +1171,9 @@ async function run() {
       input.value = '';
       insert.click();
       assert(toastNode.textContent === i18n.CATALOGS.fr['editor.chemEmpty'], 'champ vide: ' + toastNode.textContent);
+      input.value = '\\ce{}';
+      insert.click();
+      assert(toastNode.textContent === i18n.CATALOGS.fr['editor.chemEmpty'], 'formule vide: ' + toastNode.textContent);
     }
     input.value = '\\chemfig{H-O-H}';
     input.dispatchEvent(new Event('input', { bubbles: true }));

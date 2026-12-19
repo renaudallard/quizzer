@@ -904,7 +904,7 @@ const CONDITIONS = new RegExp('(' + ARROW + ')((?:\\[[^[\\]]*\\]){1,2})', 'g');
    molecule is drawn and has no text. A dollar left inside means nothing in
    a formula and is dropped. Null when there is no formula. */
 /* Whether the braces of LaTeX close as they open, an escaped one aside. */
-function balanced(tex) {
+export function balanced(tex) {
   let open = 0;
   for (let at = 0; at < tex.length; at++) {
     if (tex[at] === '\\') at++;

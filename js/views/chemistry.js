@@ -5,7 +5,7 @@
 
 import { el, toast, mount } from '../dom.js';
 import { t } from '../i18n/index.js';
-import { chemicalFormula } from '../text.js';
+import { balanced, chemicalFormula } from '../text.js';
 import { richText } from '../math.js';
 
 /* insert(text) puts the formula where the cursor was in a card, and says
@@ -41,7 +41,7 @@ export function chemistryPanel(insert) {
   const add = () => {
     const found = result();
     if (!found) {
-      toast(t(field.value.trim() ? 'editor.chemUnread' : 'editor.chemEmpty'));
+      toast(t(balanced(field.value) ? 'editor.chemEmpty' : 'editor.chemUnread'));
       field.focus();
       return;
     }
