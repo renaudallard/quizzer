@@ -102,6 +102,9 @@ const FORMULA_POINT = new RegExp('(^|[^\\p{L}\\d.,)\\]]|(?<!\\p{L})(?:' + FUNCTI
 const FUNCTION_NAME = new RegExp('(?<!\\p{L})(\\p{L}(?=(?:' + FUNCTIONS + ')\\())?(?:' + FUNCTIONS + ')(?!\\p{L})', 'giu');
 const FUNCTION_SPACE = new RegExp('(?<!\\p{L})(' + FUNCTIONS + ') (?=[\\p{L}\\d(])', 'gu');
 const FUNCTION_CALL = new RegExp('(' + FUNCTIONS + ')(\\^[\\p{L}\\d]+)?\\(([\\p{L}\\d.]+)\\)', 'gu');
+/* A call whose whole content is another call, as sqrt(lnx), loses its
+   brackets too, while one of a product, as sin(xcosx), keeps them. */
+const NESTED_CALL = new RegExp('(' + FUNCTIONS + ')(\\^[\\p{L}\\d]+)?\\(((?:' + FUNCTIONS + ')[\\p{L}\\d.]*)\\)', 'gu');
 /* Brackets around a function and its argument alone may go as well, as in
    (ln x)/x, unless a power or another term follows them, as in (sin x)^2. */
 const LONE_CALL = new RegExp('(?<![\\p{L}\\d)\\]\'′])\\(((?:' + FUNCTIONS + ')(?:\\^[\\p{L}\\d])?[\\p{L}\\d.]+)\\)(?![\\p{L}\\d(\\[^_!\'′])', 'gu');
@@ -300,13 +303,13 @@ function formula(text) {
      is markup, as in **x**. It joins two terms only when one starts right
      after it, as in 2*x, 2*(x+1) or 2*|x|, the bar opening an absolute
      value, and so 2*-3 keeps it. */
-  return out.replace(/\*/g, (star, at) => ((/\d/.test(out[at - 1] || '') && /\d/.test(out[at + 1] || ''))
+  const starred = out.replace(/\*/g, (star, at) => ((/\d/.test(out[at - 1] || '') && /\d/.test(out[at + 1] || ''))
     || (out[at - 1] !== '*' && !/^[\p{L}\d([{|*]$/u.test(out[at + 1] || '')) ? star : ''))
     /* And so is a nuclide typed, ^14_6C as _6^14C. */
     .replace(/(?<![\p{L})\]])\^(\d+)_(-?\d+)(?=\p{L})/gu, '_$2^$1')
-    .replace(/_(?=\d)/g, '')
-    .replace(FUNCTION_CALL, '$1$2$3')
-    .replace(LONE_CALL, '$1');
+    .replace(/_(?=\d)/g, '');
+  /* Calls inside calls go too, the innermost first, as in sqrt(ln(x)). */
+  return innermost(starred.replace(FUNCTION_CALL, '$1$2$3'), NESTED_CALL, '$1$2$3').replace(LONE_CALL, '$1');
 }
 
 /* Writes the notation typed on a keyboard with the signs it stands for, as

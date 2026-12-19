@@ -539,6 +539,9 @@ async function run() {
     assert([['x ∈ [0, 1]', 'x ∈ [0 ; 1]'], ['[a, b]', '[a ; b]'], ['x ∈ [-1, 1]', 'x ∈ [−1 ; 1]'], ['x ∈ {1, 2}', 'x ∈ {1 ; 2}']].every(([typed, card]) => text.grade(typed, card).verdict === 'correct'), 'virgule ou point-virgule dans un intervalle');
     assert(text.plain('$\\|\\vec{u}\\|$') === '‖u‖' && ['$\\|\\vec{u}\\|$', '$\\Vert u \\Vert$', '‖u‖'].every((card) => text.grade('||u||', card).verdict === 'correct')
       && text.grade('|u|', '$\\|\\vec{u}\\|$').verdict === 'wrong' && text.grade('|x|', '$|x|$').verdict === 'correct', 'norme');
+    assert([['sqrt(ln(x))', '$\\sqrt{\\ln(x)}$'], ['sqrt(sin(x))', '$\\sqrt{\\sin(x)}$'], ['ln(ln(x))', 'ln(ln x)'], ['cos(sin(x))', 'cos(sin x)'], ['sqrt(sqrt(x))', '√√x']]
+      .every(([typed, card]) => text.grade(typed, card).verdict === 'correct'), 'fonction dans une fonction');
+    assert([['sin(x)cos(x)', 'sin(x cos(x))'], ['ln(x)ln(x)', 'ln(x ln(x))'], ['sqrt(2)sqrt(3)', 'sqrt(2 sqrt(3))']].every(([typed, card]) => text.grade(typed, card).verdict === 'wrong'), 'produit de deux appels pris pour un appel');
     assert([['e^(2*x)', 'e²ˣ'], ['x^(2*n)', 'x²ⁿ'], ['e^(i*pi)', '$e^{i\\pi}$'], ['N(t) = N0*e^(-lambda*t)', 'N(t) = N₀e^(-λt)'], ['e^(x.y)', 'eˣʸ'], ['e^(-2*x)', 'e⁻²ˣ']]
       .every(([typed, card]) => text.grade(typed, card).verdict === 'correct') && text.grade('10^(2*3)', '10^6').verdict === 'wrong', 'étoile dans un exposant entre parenthèses');
     const starred = performance.now();
