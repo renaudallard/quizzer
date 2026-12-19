@@ -643,9 +643,13 @@ export function moleculeCounts(tex) {
     } else {
       /* Atoms are set apart, so that a command ending one, as \cdot, does
          not take the capital that starts the next. */
-      for (const [symbol, count] of elements(made.atoms.map((atom) => atom.raw).join(' '))) add(symbol, count);
+      const found = elements(made.atoms.map((atom) => atom.raw).join(' '));
+      if (!found) return null;
+      for (const [symbol, count] of found) add(symbol, count);
     }
   }
+  /* An element counted none, as in H_0, is no part of the formula. */
+  for (const [symbol, count] of counts) if (!count) counts.delete(symbol);
   return counts;
 }
 
@@ -705,15 +709,18 @@ export function sameElements(text, counts) {
    multiplied out: H_3C is three H and a C, C(CH_3)_3 four C and nine H.
    What follows ^ is a charge, and \phantom holds nothing. A count after
    a dot counts what follows it as many times, as the five waters of
-   CuSO_4\cdot5H_2O. */
+   CuSO_4\cdot5H_2O, and only a whole one does: with a half, as in
+   0.5H_2O or 1/2H_2O, the label has no formula, and null is returned. */
 function elements(raw) {
   const text = raw.replace(PHANTOM, '').replace(/\^(\{[^{}]*\}|\\[a-zA-Z]+|.)/g, '')
     .replace(/\\cdot(?![a-zA-Z])/g, '·').replace(/\\[a-zA-Z]+/g, '').replace(/[{}|\s_]/g, '');
   const total = new Map();
-  text.split('·').forEach((part, i) => {
-    const digits = i ? part.match(/^\d*/)[0] : '';
-    for (const [symbol, n] of counted(part.slice(digits.length))) total.set(symbol, (total.get(symbol) || 0) + n * Number(digits || 1));
-  });
+  const parts = text.split('·');
+  for (let i = 0; i < parts.length; i++) {
+    const digits = i ? parts[i].match(/^\d*/)[0] : '';
+    if (digits.startsWith('0') || (i && /^\d*[.,/]\d/.test(parts[i]))) return null;
+    for (const [symbol, n] of counted(parts[i].slice(digits.length))) total.set(symbol, (total.get(symbol) || 0) + n * Number(digits || 1));
+  }
   return total;
 }
 
