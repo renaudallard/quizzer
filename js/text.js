@@ -98,8 +98,9 @@ const OPERATOR = /[-−*·⋅/^_=<>()[\]{}⟦⟧!|‖∥→←⇒⇔↔∈∉⊂
 const FUNCTIONS = 'arcsin|arccos|arctan|sinh|cosh|tanh|sin|cos|tan|cot|ln|log|exp|sqrt';
 const FORMULA_POINT = new RegExp('(^|[^\\p{L}\\d.,)\\]]|(?<!\\p{L})(?:' + FUNCTIONS + '))(?:\\.|(?<![+-]),)(?=\\d)', 'gu');
 /* A function name counts as one letter, after a digit too, as in 2ln(x),
-   and after a letter that it is called on, as in xln(x). */
-const FUNCTION_NAME = new RegExp('(?<!\\p{L})(\\p{L}(?=(?:' + FUNCTIONS + ')\\())?(?:' + FUNCTIONS + ')(?!\\p{L})', 'giu');
+   and after a letter that it is called on, as in xln(x), but not before
+   a digit, as in log2(n). */
+const FUNCTION_NAME = new RegExp('(?<!\\p{L})(\\p{L}(?=(?:' + FUNCTIONS + ')\\())?(?:' + FUNCTIONS + ')(?![\\p{L}\\d])', 'giu');
 /* A sign before a lone letter or a function, as in -sin x or -x. */
 const LEADING_SIGN = new RegExp('^[-−–+](?:(?:' + FUNCTIONS + ')(?!\\p{L})|\\p{L}(?!\\p{L}))', 'iu');
 const FUNCTION_SPACE = new RegExp('(?<!\\p{L})(' + FUNCTIONS + ') (?=[\\p{L}\\d(])', 'gu');
