@@ -91,7 +91,11 @@ const OPERATOR = /[-−*·⋅/^_=<>()[\]{}!|→←⇒⇔↔∈∉⊂⊆∪∩∀
 const FUNCTIONS = 'arcsin|arccos|arctan|sinh|cosh|tanh|sin|cos|tan|cot|ln|log|exp|sqrt';
 const FORMULA_POINT = new RegExp('(^|[^\\p{L}\\d.,)\\]]|(?<!\\p{L})(?:' + FUNCTIONS + '))(?:\\.|(?<![+-]),)(?=\\d)', 'gu');
 const FUNCTION_NAME = new RegExp('\\b(?:' + FUNCTIONS + ')\\b', 'gi');
+const FUNCTION_SPACE = new RegExp('(?<!\\p{L})(' + FUNCTIONS + ') (?=[\\p{L}\\d(])', 'gu');
 const FUNCTION_CALL = new RegExp('(' + FUNCTIONS + ')(\\^[\\p{L}\\d]+)?\\(([\\p{L}\\d.]+)\\)', 'gu');
+/* Brackets around a function and its argument alone may go as well, as in
+   (ln x)/x, unless a power or another term follows them, as in (sin x)^2. */
+const LONE_CALL = new RegExp('(?<![\\p{L}\\d)\\]\'′])\\(((?:' + FUNCTIONS + ')(?:\\^[\\p{L}\\d])?[\\p{L}\\d.]+)\\)(?![\\p{L}\\d(\\[^_!\'′])', 'gu');
 const LETTER_EXPONENTS = 'ᵃᵇᶜᵈᵉⁱᵏᵐᵖᵗᵘᵛˣʸᶻ⁼⁽⁾';
 const ABBREVIATION = /(?<=[\d\p{Lu}])(?:\p{Lm}{2,}|ᵉ)(?!\p{Lm})/gu;
 /* A run of spaces is taken from its first one, or a long run with no
@@ -290,7 +294,8 @@ function formula(text) {
     /* And so is a nuclide typed, ^14_6C as _6^14C. */
     .replace(/(?<![\p{L})\]])\^(\d+)_(-?\d+)(?=\p{L})/gu, '_$2^$1')
     .replace(/_(?=\d)/g, '')
-    .replace(FUNCTION_CALL, '$1$2$3');
+    .replace(FUNCTION_CALL, '$1$2$3')
+    .replace(LONE_CALL, '$1');
 }
 
 /* Writes the notation typed on a keyboard with the signs it stands for, as
@@ -508,10 +513,10 @@ function latex(tex, depth = 0) {
   let level = depth;
   /* A side of a fraction goes in brackets when it holds more than one
      term, an operator or a space outside its own brackets, as in x+1, and
-     not for x^2 or [A]. */
+     not for x^2 or [A], nor for a function and its argument, as ln x. */
   const wrap = (part) => {
     let open = 0;
-    for (const char of part) {
+    for (const char of part.replace(FUNCTION_SPACE, '$1')) {
       if ('([{'.includes(char)) open++;
       else if (')]}'.includes(char)) open--;
       else if (open <= 0 && /[+\-−*/×·÷=<>±∓\s]/.test(char)) return '(' + part + ')';

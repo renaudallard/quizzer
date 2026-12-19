@@ -517,6 +517,15 @@ async function run() {
     assert([['x in [0;1]', 'x ∈ [0 ; 1]'], ['f : R -> R', 'f : ℝ → ℝ'], ['x-1', 'x-1 ; 1-x'], ['1-x', 'x-1 ; 1-x'], ['10:30', '10:30']].every(([typed, card]) => text.grade(typed, card).verdict === 'correct')
       && text.grade('x ∈ ]0 ; 1[', 'x ∈ [0 ; 1]').verdict === 'wrong' && !text.isMath('y ; e') && !text.isMath('a:b'), 'deux-points et point-virgule d’un intervalle dans une formule');
     assert([['x ∈ [0, 1]', 'x ∈ [0 ; 1]'], ['[a, b]', '[a ; b]'], ['x ∈ [-1, 1]', 'x ∈ [−1 ; 1]'], ['x ∈ {1, 2}', 'x ∈ {1 ; 2}']].every(([typed, card]) => text.grade(typed, card).verdict === 'correct'), 'virgule ou point-virgule dans un intervalle');
+    assert(text.plain('$\\frac{\\ln x}{x}$') === 'ln x/x' && [['ln(x)/x', '$\\frac{\\ln x}{x}$'], ['ln x/x', '$\\frac{\\ln x}{x}$'], ['sin(x)/cos(x)', '$\\frac{\\sin x}{\\cos x}$']]
+      .every(([typed, card]) => text.grade(typed, card).verdict === 'correct') && text.plain('$\\frac{\\ln x + 1}{x}$') === '(ln x + 1)/x'
+      && ['(ln x)/x', '(sin x)/(cos x)'].every((typed) => text.grade(typed, typed.startsWith('(ln') ? '$\\frac{\\ln x}{x}$' : '$\\frac{\\sin x}{\\cos x}$').verdict === 'correct')
+      && text.grade('sin x^2', '(sin x)^2').verdict === 'wrong', 'fonction et argument dans une fraction');
+    {
+      const started = performance.now();
+      text.textKey('(sin^' + 'x'.repeat(20000));
+      assert(performance.now() - started < 1000, 'puissance de fonction sans fin lue en ' + Math.round(performance.now() - started) + ' ms');
+    }
     assert([['1 + 2 + ... + n', '1 + 2 + … + n'], ['1 + 2 + ... + n', '$1 + 2 + \\cdots + n$'], ['1 + 2 + … + n', '$1 + 2 + \\cdots + n$'], ['u0, u1, ..., u_n', 'u₀, u₁, …, uₙ']]
       .every(([typed, card]) => text.grade(typed, card).verdict === 'correct') && text.grade('1 + 2 + n', '1 + 2 + … + n').verdict === 'wrong', 'points de suspension tapés');
     assert([['1', '[-1 ; 1]'], ['0', '[0 ; 1]'], [']0 ; 1[', '[0 ; 1]'], ['1', '{-1 ; 1}'], ['1', '[0, 1]']].every(([typed, card]) => text.grade(typed, card).verdict === 'wrong')
