@@ -217,6 +217,7 @@ const UNITS = {
   volt: 'V', ampere: 'A', hertz: 'Hz', coulomb: 'C', ohm: 'Ω', molar: 'M', bar: 'bar', hour: 'h',
   minute: 'min', percent: '%', degree: '°', electronvolt: 'eV', dalton: 'Da', tonne: 't',
   kg: 'kg', g: 'g', mg: 'mg', mol: 'mol', mmol: 'mmol', L: 'L', mL: 'mL', m: 'm', cm: 'cm', mm: 'mm',
+  us: 'µs', ug: 'µg', uL: 'µL', uA: 'µA', kohm: 'kΩ', decibel: 'dB',
   km: 'km', s: 's', ms: 'ms', K: 'K', J: 'J', kJ: 'kJ', Pa: 'Pa', kPa: 'kPa', hPa: 'hPa', Hz: 'Hz',
   N: 'N', V: 'V', W: 'W', A: 'A', dm: 'dm', nm: 'nm', um: 'µm', pm: 'pm', l: 'L', ml: 'mL', ul: 'µL',
   umol: 'µmol', arcminute: '′', arcsecond: '″', tesla: 'T', farad: 'F', becquerel: 'Bq', gray: 'Gy',
