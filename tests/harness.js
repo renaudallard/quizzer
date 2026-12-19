@@ -544,6 +544,7 @@ async function run() {
       && text.grade('CaSO4.0.5H2O', 'CaSO4·0.5H2O').verdict === 'correct' && text.grade('page 2.3', 'page 2·3').verdict !== 'correct', 'point d’hydrate dans un texte');
     assert([['Ni(NO3)2.6H2O', 'Ni(NO3)2·6H2O'], ['Ni(NO3)2·6H2O', 'Ni(NO3)2.6H2O'], ['(NH4)2Fe(SO4)2.6H2O', '(NH4)2Fe(SO4)2·6H2O'], ['Ba(OH)2*8H2O', 'Ba(OH)2·8H2O']]
       .every(([typed, card]) => text.grade(typed, card, { typos: false }).verdict === 'correct'), 'point d’hydrate après un crochet dans un texte');
+    assert([['CaSO4·1/2H2O', 'CaSO4.1/2H2O'], ['CaSO4.1/2H2O', 'CaSO4·1/2H2O'], ['CaSO4 · 1/2H2O', 'CaSO4.1/2H2O'], ['CaSO4 · 1 / 2H2O', 'CaSO4 · 1/2H2O'], ['CaSO4·1 / 2H2O', 'CaSO4·1/2H2O']].every(([typed, card]) => text.grade(typed, card, { typos: false }).verdict === 'correct'), 'demi-hydrate dans un texte');
     {
       const started = performance.now();
       const card = 'prix € ' + '1'.repeat(20000);
