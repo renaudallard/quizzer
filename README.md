@@ -507,7 +507,8 @@ Formulas are graded as formulas. An answer that holds an operator or a maths
 sign, such as `+`, `=`, `×`, `^`, `√`, `≤`, `²` or the prime `′`, a factorial
 such as `5!`, or that is built only from single letters, digits, operators and primes,
 such as `x-y`, `f(x)` or `u'/u`, a function name such as `sin`, `cos`, `ln`
-or `exp` counting as one letter, keeps its brackets, minus signs and primes:
+or `exp` counting as one letter, glued to a number or a letter too, as in
+`2ln(x)` or `xln(x)`, keeps its brackets, minus signs and primes:
 `2x+1` is wrong for `2(x+1)`, `xy` is wrong for `x-y`, `sin(x)` is wrong for
 `-sin(x)` and `u/u` is wrong for `u'/u`. Only case, spaces and a decimal
 comma are overlooked, and there is no typo allowance, since one sign more or

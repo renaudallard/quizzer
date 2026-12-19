@@ -97,7 +97,9 @@ const NUMBER_SET = new RegExp('^\\s*' + NUMBER_GROUP + '(?:\\s*[∪∩]\\s*' + N
 const OPERATOR = /[-−*·⋅/^_=<>()[\]{}!|‖∥→←⇒⇔↔∈∉⊂⊆∪∩∀∃¬∧∨⊕⊖]/u;
 const FUNCTIONS = 'arcsin|arccos|arctan|sinh|cosh|tanh|sin|cos|tan|cot|ln|log|exp|sqrt';
 const FORMULA_POINT = new RegExp('(^|[^\\p{L}\\d.,)\\]]|(?<!\\p{L})(?:' + FUNCTIONS + '))(?:\\.|(?<![+-]),)(?=\\d)', 'gu');
-const FUNCTION_NAME = new RegExp('\\b(?:' + FUNCTIONS + ')\\b', 'gi');
+/* A function name counts as one letter, after a digit too, as in 2ln(x),
+   and after a letter that it is called on, as in xln(x). */
+const FUNCTION_NAME = new RegExp('(?<!\\p{L})(\\p{L}(?=(?:' + FUNCTIONS + ')\\())?(?:' + FUNCTIONS + ')(?!\\p{L})', 'giu');
 const FUNCTION_SPACE = new RegExp('(?<!\\p{L})(' + FUNCTIONS + ') (?=[\\p{L}\\d(])', 'gu');
 const FUNCTION_CALL = new RegExp('(' + FUNCTIONS + ')(\\^[\\p{L}\\d]+)?\\(([\\p{L}\\d.]+)\\)', 'gu');
 /* Brackets around a function and its argument alone may go as well, as in
@@ -121,7 +123,7 @@ const ION_WORD = new RegExp('^[^\\p{L}\\d()[\\]]*' + ION + '[^\\p{L}\\d\\-−–
 export function isMath(text) {
   const value = String(text).replace(ABBREVIATION, '');
   if (MATH_SIGN.test(value) || ANION.test(value.trim()) || NUMBER_SET.test(value)) return true;
-  const bare = value.replace(FUNCTION_NAME, 'f');
+  const bare = value.replace(FUNCTION_NAME, (found, letter) => (letter ? letter + ' ' : '') + 'f');
   const chars = [...bare];
   if (chars.some((char) => LETTER_EXPONENTS.includes(char))
     && !/\p{L}{2}/u.test(chars.filter((char) => !LETTER_EXPONENTS.includes(char)).join(''))) return true;

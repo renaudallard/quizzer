@@ -530,6 +530,8 @@ async function run() {
     assert([['x ∈ [0, 1]', 'x ∈ [0 ; 1]'], ['[a, b]', '[a ; b]'], ['x ∈ [-1, 1]', 'x ∈ [−1 ; 1]'], ['x ∈ {1, 2}', 'x ∈ {1 ; 2}']].every(([typed, card]) => text.grade(typed, card).verdict === 'correct'), 'virgule ou point-virgule dans un intervalle');
     assert(text.plain('$\\|\\vec{u}\\|$') === '‖u‖' && ['$\\|\\vec{u}\\|$', '$\\Vert u \\Vert$', '‖u‖'].every((card) => text.grade('||u||', card).verdict === 'correct')
       && text.grade('|u|', '$\\|\\vec{u}\\|$').verdict === 'wrong' && text.grade('|x|', '$|x|$').verdict === 'correct', 'norme');
+    assert(text.isMath('2ln(x)') && text.isMath('xln(x) - x') && [['2ln(-x)', '2ln(x)'], ['2sin(x)', '2sin(-x)'], ['xln(x) + x', 'xln(x) - x']].every(([typed, card]) => text.grade(typed, card).verdict === 'wrong')
+      && text.grade('xln(x) - x', 'xln(x) - x').verdict === 'correct' && !text.isMath('le cosinus de x'), 'nom de fonction collé à un chiffre ou une lettre');
     assert(text.plain('$\\frac{\\ln x}{x}$') === 'ln x/x' && [['ln(x)/x', '$\\frac{\\ln x}{x}$'], ['ln x/x', '$\\frac{\\ln x}{x}$'], ['sin(x)/cos(x)', '$\\frac{\\sin x}{\\cos x}$']]
       .every(([typed, card]) => text.grade(typed, card).verdict === 'correct') && text.plain('$\\frac{\\ln x + 1}{x}$') === '(ln x + 1)/x'
       && ['(ln x)/x', '(sin x)/(cos x)'].every((typed) => text.grade(typed, typed.startsWith('(ln') ? '$\\frac{\\ln x}{x}$' : '$\\frac{\\sin x}{\\cos x}$').verdict === 'correct')
