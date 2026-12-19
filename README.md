@@ -483,8 +483,9 @@ quotes, dashes and hyphens included, with spaces ignored: `leau` matches
 `l'eau` and `pays bas` matches `Pays-Bas`. A minus sign `−` reads as the hyphen
 it looks like, so `Cl-·Fe` is right for `Cl−·Fe`, while one that opens a
 number stays a minus, as in `−5`. A raised minus `⁻` typed in a text answer
-reads as a hyphen too, so `ion chlorure Cl⁻` is right for `ion chlorure Cl-`.
-The ligatures œ, æ and ß always
+reads as a hyphen too, so `ion chlorure Cl⁻` is right for `ion chlorure Cl-`,
+but not the minus of an exponent, which counts: `xe^-x` and `xe⁻ˣ` are wrong
+for `xeˣ`. The ligatures œ, æ and ß always
 match oe, ae and ss, so `coeur` is right for `cœur`. Symbols that carry
 meaning, such as `#`, `/` or `%`, are kept, and an answer made only of
 punctuation, such as `?`, is compared exactly as typed.

@@ -48,8 +48,12 @@ const STARTING_POINT = /(?<=[([{«"“‘']\s*)([-–−+]?)([.,])(?=\d)/g;
    Ni(NO3)2·6H2O, the number a half too, as in CaSO4.1/2H2O. That point is found first and
    what stands before it looked at only there, so that a long run of
    digits is not read again from each of them. */
+const KEPT_MINUS = '\uE004';
 export function normalize(text, stripAccents = true) {
   let out = String(text).normalize('NFC').toLowerCase().trim();
+  /* The minus of an exponent stays a minus, as in xe^-x, xe^(-x) or xe⁻ˣ,
+     which are no xeˣ: it is held aside while punctuation goes. */
+  out = out.replace(/\^\s*(?:([({])\s*)?[-−–⁻](?=[\p{L}\p{N}])|⁻(?=[\p{L}\p{N}])/gu, (found, bracket) => (bracket ?? '') + KEPT_MINUS);
   out = out.replace(/\p{Lm}/gu, (char) => char.normalize('NFKC')).replace(/[↑↓]/g, (char) => SPELLED[char]).replace(/µ/g, 'μ')
     .replace(/[₀-₉]/g, (digit) => SUBSCRIPTS[digit]).replace(/[⋅∙]/g, '·')
     .replace(TYPED_SIGN, (found) => TYPED[found]).replace(/<-(?![\d.,])/g, '←').replace(/⇔/g, '⇌').replace(/[_^]\s*(?=[{(\p{L}])|(?<!\d\s*)[_^]\s*(?=\d)/gu, '');
@@ -57,7 +61,7 @@ export function normalize(text, stripAccents = true) {
   if (stripAccents) out = out.normalize('NFD').replace(DIACRITICS, '').replace(/[øłđı]/g, (char) => STROKES[char]);
   out = out.replace(/[−⁻]/g, '-').replace(LEADING_POINT, '$10$2').replace(STARTING_POINT, '$10$2').replace(SIGN, '$1−').replace(DIGIT_GROUP, '$1')
     .replace(/[.*·](?<=[\p{L})\]]\d+\s*[.*·])\s*(?=\d+(?:[.,]\d+|\s*\/\s*\d+)?\s*\p{L})/gu, ' ').replace(/(?<=\d)\s*[*·]\s*(?=\d)/g, '×').replace(/(?<=\p{L})\s*\*\s*(?=[\p{L}\d])|(?<=\d)\s*\*\s*(?=\p{L})/gu, '·')
-    .replace(PUNCT, ' ').replace(/\s+/g, ' ').trim();
+    .replace(PUNCT, ' ').replace(/\s+/g, ' ').trim().replaceAll(KEPT_MINUS, '−');
   return out;
 }
 
@@ -1427,7 +1431,7 @@ function compare(typed, expected, options) {
      an answer types no more ions than the card has minuses, so that F-, Cl-
      is wrong for F, Cl as Cl- is for Cl. A minus typed after a caret, in
      braces or brackets or not, is the same minus, as in F^- et Cl^{-}. */
-  typed = typed.replace(/\^\s*(?:\{\s*([-−–⁻])\s*\}|\(\s*([-−–⁻])\s*\)|([-−–⁻]))/g, (found, braced, bracketed, bare) => braced ?? bracketed ?? bare);
+  typed = typed.replace(/\^\s*(?:\{\s*([-−–⁻])\s*\}|\(\s*([-−–⁻])\s*\)|([-−–⁻])(?![\p{L}\p{N}]))/gu, (found, braced, bracketed, bare) => braced ?? bracketed ?? bare);
   if (ION_WORD.test(typed.trim()) && !/[-−–⁻][^\p{L}\d\-−–⁻]*$/u.test(expected)) return WRONG;
   if (minuses(typed) < ions(expected) || ions(typed) > minuses(expected)) return WRONG;
   const strict = textKeyOf(expected, false);

@@ -278,6 +278,13 @@ async function run() {
     assert([['F-, Cl-', 'F, Cl'], ['F- et Cl-', 'F et Cl'], ['Cl- et Na', 'Cl et Na']].every(([typed, card]) => text.grade(typed, card).verdict === 'wrong')
       && [['F- et Cl-', 'F- et Cl-'], ['Cl-, F-', 'F-, Cl-'], ['co- et ex-', 'Co- et Ex-'], ['pays-bas', 'Pays-Bas']].every(([typed, card]) => text.grade(typed, card).verdict === 'correct'), 'ions tapés pour des éléments');
     assert([['ADN-> ARN', 'ADN → ARN'], ['ADN-> ARN', text.typeset('ADN-> ARN')], ['CO2-> gaz', text.typeset('CO2-> gaz')], ['ADN -> ARN', 'ADN → ARN']].every(([typed, card]) => text.grade(typed, card).verdict === 'correct'), 'flèche collée à un mot');
+    assert([['xe^-x', 'xeˣ'], ['xe^(-x)', 'xeˣ'], ['xe^{-x}', 'xeˣ'], ['xe⁻ˣ', 'xeˣ'], ['te^-t', 'teᵗ']].every(([typed, card]) => text.grade(typed, card).verdict === 'wrong')
+      && [['xe^x', 'xeˣ'], ['xex', 'xeˣ'], ['xe^-x', 'xe⁻ˣ']].every(([typed, card]) => text.grade(typed, card).verdict === 'correct'), 'moins d’un exposant tapé dans un texte');
+    {
+      const started = performance.now();
+      text.grade('^' + ' '.repeat(20000) + 'x', 'chat');
+      assert(performance.now() - started < 1000, 'espaces après un accent circonflexe lus en ' + Math.round(performance.now() - started) + ' ms');
+    }
     assert([['F^- et Cl^-', 'F- et Cl-'], ['(Cl^-)', '(Cl-)'], ['ion chlorure Cl^-', 'ion chlorure Cl-']].every(([typed, card]) => text.grade(typed, card).verdict === 'correct')
       && [['Cl^{-}', 'Cl'], ['Cl^(-)', 'Cl'], ['F^{-}, Cl^{-}', 'F, Cl'], ['NO3^{-}', 'NO3']].every(([typed, card]) => text.grade(typed, card).verdict === 'wrong'), 'moins tapé après un accent circonflexe dans un texte');
     assert(text.grade('CuSO_{4}·5H2O et CaSO4.2H2O', text.typeset('CuSO_{4}·5H2O et CaSO4.2H2O', true)).verdict === 'correct', 'point d’hydrate après un indice entre accolades');
