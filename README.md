@@ -722,8 +722,8 @@ as `$\pu{1 k\Omega-1}$` and `$\pu{1 mol\,\Omega-1}$` read `1 kΩ⁻¹` and
 An `e3` that opens the quantity is a power of ten, as `$\pu{e3 g}$` reads
 `10³ g`, and so is one that opens a side of a fraction, after the number and
 a space or after the slash, as mhchem reads each side again:
-`$\pu{1.2 e3 g/L}$` reads `1.2 10³ g/L`, while `$\pu{1.2 e3 g}$` reads
-`1.2 e³ g`.
+`$\pu{1.2 e3 g/L}$` reads `1.2 10³ g/L`, a product, for which `1.2·10^3 g/L`
+is right and `1.210^3 g/L` is not, while `$\pu{1.2 e3 g}$` reads `1.2 e³ g`.
 An answer may also be typed in LaTeX, with or without its dollars:
 `\frac{1}{2}` is right for `1/2` and `\{1,2\}` for `$\{1,2\}$`, while a
 backslash that the card writes as it stands, as in `A\B`, is right typed as it

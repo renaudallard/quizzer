@@ -259,7 +259,8 @@ async function run() {
     assert(text.plain('$\\pu{1.2+/-0.1 m}$') === '1.2±0.1 m' && text.plain('$\\pu{+-0.1 m}$') === '±0.1 m' && text.plain('$\\pu{m +- 1}$') === 'm +- 1', 'plus ou moins de \\pu');
     assert([['\\pu{1.2 e3 g/L}', '1.2 10³ g/L'], ['\\pu{e3 g}', '10³ g'], ['\\pu{1 g/e3 L}', '1 g/10³ L'], ['\\pu{1.2 e3 g}', '1.2 e³ g'],
       ['\\pu{1.2\\,e3 g/L}', '1.2 e³ g/L'], ['\\pu{1.5{}e3 m}', '1.5 e³ m'], ['\\pu{1.2(3) e3 g/L}', '1.2(3) 10³ g/L'], ['\\pu{1.2+-0.1 e3 g/L}', '1.2±0.1 10³ g/L']].every(([tex, read]) => text.plain('$' + tex + '$') === read)
-      && text.grade('1.2 10^3 g/L', '$\\pu{1.2 e3 g/L}$').verdict === 'correct', 'puissance de dix en tête d’un côté de \\pu');
+      && text.grade('1.2 10^3 g/L', '$\\pu{1.2 e3 g/L}$').verdict === 'correct' && text.grade('1.2·10^3 g/L', '$\\pu{1.2 e3 g/L}$').verdict === 'correct'
+      && text.grade('1.210^3 g/L', '$\\pu{1.2 e3 g/L}$').verdict === 'wrong', 'puissance de dix en tête d’un côté de \\pu');
     assert(['6.02e23 mol^-1', '6.02*10^23 mol-1', '6.02x10^23 mol^-1'].every((typed) => text.grade(typed, '$\\pu{6.02e23 mol-1}$').verdict === 'correct')
       && ['6.02e23 mol1', '6.02e23 mol', '6.02e22 mol^-1'].every((typed) => text.grade(typed, '$\\pu{6.02e23 mol-1}$').verdict === 'wrong'), 'notations mêlées pour \\pu');
     assert(text.plain('$\\pu{123 kJ//mol}$') === '123 kJ/mol' && text.grade('123 kJ/mol', '$\\pu{123 kJ//mol}$').verdict === 'correct', 'fraction de \\pu');

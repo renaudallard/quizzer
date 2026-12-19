@@ -284,6 +284,10 @@ function formula(text) {
        [0 ; 1] for [0, 1]. */
     .replace(BRACKETED, (found) => found.replaceAll(';', ','))
     .replaceAll(NUCLIDE, '')
+    /* A number and a power of ten set apart are a product, as mhchem
+       draws \pu{2 e3 g/L} as 2 10³ g/L, rather than one number once the
+       spaces go. */
+    .replace(/(\d)\s+(?=10\^)/g, '$1*')
     .replace(/\s+/g, '')
     /* A point after a number that has its decimal mark already is a times
        sign, as French writes 6,02.10^23 for 6,02·10²³, an index being no
