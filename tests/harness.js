@@ -554,7 +554,11 @@ async function run() {
       && text.grade('|u|', '$\\|\\vec{u}\\|$').verdict === 'wrong' && text.grade('|x|', '$|x|$').verdict === 'correct', 'norme');
     assert([['sqrt(ln(x))', '$\\sqrt{\\ln(x)}$'], ['sqrt(sin(x))', '$\\sqrt{\\sin(x)}$'], ['ln(ln(x))', 'ln(ln x)'], ['cos(sin(x))', 'cos(sin x)'], ['sqrt(sqrt(x))', '√√x']]
       .every(([typed, card]) => text.grade(typed, card).verdict === 'correct'), 'fonction dans une fonction');
-    assert([['sin(x)cos(x)', 'sin(x cos(x))'], ['ln(x)ln(x)', 'ln(x ln(x))'], ['sqrt(2)sqrt(3)', 'sqrt(2 sqrt(3))']].every(([typed, card]) => text.grade(typed, card).verdict === 'wrong'), 'produit de deux appels pris pour un appel');
+    assert([['sin(x)cos(x)', 'sin(x cos(x))'], ['ln(x)ln(x)', 'ln(x ln(x))'], ['sqrt(2)sqrt(3)', 'sqrt(2 sqrt(3))'], ['1/sin x cos x', '$\\frac{1}{\\sin x \\cos x}$'],
+      ['1/sin(x)cos(x)', '1/(sin(x)cos(x))'], ['sqrt(ln(x))x', '√(ln(x)·x)'], ['sin(cos(x))cos(x)', 'sin(cos(x)cos(x))']].every(([typed, card]) => text.grade(typed, card).verdict === 'wrong'), 'produit de deux appels pris pour un appel');
+    const powered = performance.now();
+    text.textKey('sin(' + 'ln^lnlnlnln'.repeat(14) + 'x');
+    assert(performance.now() - powered < 1000, 'puissances de fonctions imbriquées lues en ' + Math.round(performance.now() - powered) + ' ms');
     assert([['e^(2*x)', 'e²ˣ'], ['x^(2*n)', 'x²ⁿ'], ['e^(i*pi)', '$e^{i\\pi}$'], ['N(t) = N0*e^(-lambda*t)', 'N(t) = N₀e^(-λt)'], ['e^(x.y)', 'eˣʸ'], ['e^(-2*x)', 'e⁻²ˣ']]
       .every(([typed, card]) => text.grade(typed, card).verdict === 'correct') && text.grade('10^(2*3)', '10^6').verdict === 'wrong', 'étoile dans un exposant entre parenthèses');
     const starred = performance.now();

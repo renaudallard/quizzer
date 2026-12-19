@@ -106,12 +106,16 @@ const FUNCTION_NAME = new RegExp('(?<!\\p{L})(\\p{L}(?=(?:' + FUNCTIONS + ')\\()
 const LETTER_WORD = new RegExp('(?<!\\p{L})(?!(?:' + FUNCTIONS + ')(?!\\p{L}))\\p{L}{2}', 'iu');
 const FUNCTION_SPACE = new RegExp('(?<!\\p{L})(' + FUNCTIONS + ') (?=[\\p{L}\\d(])', 'gu');
 const FUNCTION_CALL = new RegExp('(' + FUNCTIONS + ')(\\^[\\p{L}\\d]+)?\\(([\\p{L}\\d.]+)\\)', 'gu');
-/* A call whose whole content is another call, as sqrt(lnx), loses its
-   brackets too, while one of a product, as sin(xcosx), keeps them. */
-const NESTED_CALL = new RegExp('(' + FUNCTIONS + ')(\\^[\\p{L}\\d]+)?\\(((?:' + FUNCTIONS + ')[\\p{L}\\d.]*)\\)', 'gu');
+/* A call whose whole content is another call, as sqrt(ln(x)), loses its
+   brackets too, before the inner call does, while one of a product, as
+   sin(cos(x)cos(x)) or sin(x cos(x)), keeps them. The power of an inner
+   function holds no function name, so that the names read one way only. */
+const NESTED_CALL = new RegExp('(' + FUNCTIONS + ')(\\^[\\p{L}\\d]+)?\\(((?:(?:' + FUNCTIONS + ')(?:\\^(?:(?!(?:' + FUNCTIONS + '))[\\p{L}\\d])+)?)+\\([\\p{L}\\d.]+\\))\\)', 'gu');
 /* Brackets around a function and its argument alone may go as well, as in
-   (ln x)/x, unless a power or another term follows them, as in (sin x)^2. */
-const LONE_CALL = new RegExp('(?<![\\p{L}\\d)\\]\'′])\\(((?:' + FUNCTIONS + ')(?:\\^[\\p{L}\\d])?[\\p{L}\\d.]+)\\)(?![\\p{L}\\d(\\[^_!\'′])', 'gu');
+   (ln x)/x, unless a power or another term follows them, as in (sin x)^2,
+   or the argument holds another function, as in 1/(sin x cos x). */
+const ARGUMENT = '(?:(?!(?:' + FUNCTIONS + '))[\\p{L}\\d.])+';
+const LONE_CALL = new RegExp('(?<![\\p{L}\\d)\\]\'′])\\(((?:' + FUNCTIONS + ')(?:\\^[\\p{L}\\d])?' + ARGUMENT + ')\\)(?![\\p{L}\\d(\\[^_!\'′])', 'gu');
 const LETTER_EXPONENTS = 'ᵃᵇᶜᵈᵉⁱᵏᵐᵖᵗᵘᵛˣʸᶻ⁼⁽⁾';
 const ABBREVIATION = /(?<=[\d\p{Lu}])(?:\p{Lm}{2,}|ᵉ)(?!\p{Lm})/gu;
 /* A run of spaces is taken from its first one, or a long run with no
@@ -313,7 +317,7 @@ function formula(text) {
     .replace(/(?<![\p{L})\]])\^(\d+)_(-?\d+)(?=\p{L})/gu, '_$2^$1')
     .replace(/_(?=\d)/g, '');
   /* Calls inside calls go too, the innermost first, as in sqrt(ln(x)). */
-  return innermost(starred.replace(FUNCTION_CALL, '$1$2$3'), NESTED_CALL, '$1$2$3').replace(LONE_CALL, '$1');
+  return innermost(starred, NESTED_CALL, '$1$2$3').replace(FUNCTION_CALL, '$1$2$3').replace(LONE_CALL, '$1');
 }
 
 /* Writes the notation typed on a keyboard with the signs it stands for, as

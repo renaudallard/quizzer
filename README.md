@@ -630,7 +630,8 @@ rest of a formula is. `\frac{a}{b}` reads `a/b`, with brackets around a side
 that holds more than one term, so `(x+1)/2` is right for `$\frac{x+1}{2}$` and
 `x+1/2` is not, while `x^2/2` is right for `$\frac{x^2}{2}$`, `[A]/[B]` for
 `$\frac{[A]}{[B]}$` and `ln(x)/x` or `(ln x)/x` for `$\frac{\ln x}{x}$`, a
-function and its argument being one term. A command that reads as a letter takes the letter after it,
+function and its argument being one term, while two of them are not, so
+`1/sin x cos x` is wrong for `$\frac{1}{\sin x \cos x}$`. A command that reads as a letter takes the letter after it,
 the space between them aside, as in TeX: `$\frac{\Delta x}{\Delta t}$` reads
 `Δx/Δt` and `$\pi r^2$` reads `πr²`. `\sqrt{x}` reads `√x`, which `sqrt x` matches, and a root of
 another index, as in `\sqrt[3]{x}`, reads `x^(1/3)`. Exponents and indices
