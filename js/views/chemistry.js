@@ -41,7 +41,7 @@ export function chemistryPanel(insert) {
   const add = () => {
     const found = result();
     if (!found) {
-      toast(t('editor.chemEmpty'));
+      toast(t(field.value.trim() ? 'editor.chemUnread' : 'editor.chemEmpty'));
       field.focus();
       return;
     }

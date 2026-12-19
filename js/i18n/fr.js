@@ -210,6 +210,7 @@ export default {
   "editor.chemInsert": "Insérer",
   "editor.chemNoText": "Elle ne s’écrit pas en texte: elle sera insérée en LaTeX.",
   "editor.chemEmpty": "Tapez d’abord une formule.",
+  "editor.chemUnread": "Cette formule ne se lit pas: vérifiez que chaque accolade a sa paire.",
   "editor.image": "Image",
   "editor.addTermImage": "Ajouter une image au terme",
   "editor.addDefImage": "Ajouter une image à la définition",

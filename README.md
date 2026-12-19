@@ -333,7 +333,7 @@ before it goes in. It goes in as text,
 write, such as an arrow carrying a condition, `->[\Delta]`, goes in as LaTeX,
 and so does a `\chemfig` molecule. A per cent sign or an ampersand goes in as
 itself, `\%` or `\&` in LaTeX, and a formula whose braces do not close is
-refused. The formula is set apart from the text around it by a space.
+refused, with a message that says so. The formula is set apart from the text around it by a space.
 
 "Jeu de chimie", among the settings of a set, writes the formulas of its
 cards with their indices and charges once a field is left, as mhchem would

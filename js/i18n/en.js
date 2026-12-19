@@ -210,6 +210,7 @@ export default {
   "editor.chemInsert": "Insert",
   "editor.chemNoText": "It cannot be written as text, so it goes in as LaTeX.",
   "editor.chemEmpty": "Type a formula first.",
+  "editor.chemUnread": "This formula cannot be read: check that each brace has its pair.",
   "editor.image": "Image",
   "editor.addTermImage": "Add an image to the term",
   "editor.addDefImage": "Add an image to the definition",

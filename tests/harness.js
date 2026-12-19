@@ -1158,6 +1158,15 @@ async function run() {
     assert(def.value === 'acide $\\ce{2H2O}$ H₂SO₄ $\\ce{Fe^3+}$', 'formule collée à sa voisine: ' + def.value);
     tex.checked = false;
     panel.querySelector('input[value="text"]').checked = true;
+    const toastNode = document.getElementById('toast');
+    if (toastNode) {
+      input.value = '{H2O';
+      insert.click();
+      assert(toastNode.textContent === i18n.CATALOGS.fr['editor.chemUnread'], 'accolade sans paire: ' + toastNode.textContent);
+      input.value = '';
+      insert.click();
+      assert(toastNode.textContent === i18n.CATALOGS.fr['editor.chemEmpty'], 'champ vide: ' + toastNode.textContent);
+    }
     input.value = '\\chemfig{H-O-H}';
     input.dispatchEvent(new Event('input', { bubbles: true }));
     assert(panel.querySelector('.field-hint[aria-live]').textContent, 'pas de mot pour une molécule');

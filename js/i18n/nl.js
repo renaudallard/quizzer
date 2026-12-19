@@ -210,6 +210,7 @@ export default {
   "editor.chemInsert": "Invoegen",
   "editor.chemNoText": "Ze kan niet als tekst worden geschreven en komt er dus als LaTeX in.",
   "editor.chemEmpty": "Typ eerst een formule.",
+  "editor.chemUnread": "Deze formule kan niet gelezen worden: kijk na of elke accolade haar paar heeft.",
   "editor.image": "Afbeelding",
   "editor.addTermImage": "Afbeelding bij de term toevoegen",
   "editor.addDefImage": "Afbeelding bij de definitie toevoegen",
