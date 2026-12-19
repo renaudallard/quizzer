@@ -683,6 +683,7 @@ async function run() {
         ['\\begin{itemize}[nosep]\\item pomme \\item poire\\end{itemize}', 'pomme\npoire'], ['\\begin{minipage}{5cm}texte\\end{minipage}', 'texte'], ['\\begin{center}[H+] ion\\end{center}', '[H+] ion'],
         ['\\foreignlanguage{english}{cat}', 'cat'], ['\\scalebox{0.8}{x}', 'x'], ['\\fcolorbox{red}{blue}{t}', 't'], ['\\resizebox{2cm}{!}{y}', 'y'],
         ['\\small [H+]', '[H+]'], ['\\large [H+] et [OH-]', '[H+] et [OH-]'], ['\\scshape [x]', '[x]'],
+        ['\\centering [H+]', '[H+]'], ['\\hfill [H+]', '[H+]'], ['\\raggedright [H+] = 1', '[H+] = 1'], ['a\\enspace [x]', 'a [x]'],
         ["\\'{\\AE}", 'Ǽ'], ["\\'\\o", 'ǿ'], ['\\^{\\i}', 'î'],
         ['5\\,\\texteuro', '5 €'], ['A \\textrightarrow{} B', 'A → B'], ['2\\ieme{} rang', '2ᵉ rang'], ['1\\ier{} juin', '1ᵉʳ juin'],
         ['\\si{\\metre\\tothe{0.5}}', 'm^(0.5)'], ['\\si{\\per\\metre\\tothe{-2}}', 'm²'], ['\\si{\\per\\metre\\tothe{0.5}}', 'm^(-0.5)'],

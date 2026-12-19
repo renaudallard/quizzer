@@ -194,7 +194,7 @@ const ACCENTS = {
 const LETTERS = { oe: 'œ', OE: 'Œ', ae: 'æ', AE: 'Æ', ss: 'ß', o: 'ø', O: 'Ø', aa: 'å', AA: 'Å', l: 'ł', L: 'Ł', i: 'ı', j: 'ȷ' };
 const SIGNS = {
   '&': '&', '%': '%', _: '_', '#': '#', '{': '{', '}': '}', $: '\\$', ',': ' ', ';': ' ', ':': ' ', ' ': ' ',
-  '!': '', '-': '', '/': '', quad: ' ', qquad: ' ', ldots: '…', dots: '…', textendash: '–', textemdash: '—',
+  '!': '', '-': '', '/': '', quad: ' ', qquad: ' ', enspace: ' ', enskip: ' ', thinspace: ' ', ldots: '…', dots: '…', textendash: '–', textemdash: '—',
   og: '« ', fg: ' »', guillemotleft: '«', guillemotright: '»', textdegree: '°', degree: '°', euro: '€',
   texteuro: '€', textrightarrow: '→', textleftarrow: '←', ieme: 'ᵉ', iemes: 'ᵉˢ', ier: 'ᵉʳ', iers: 'ᵉʳˢ', iere: 'ʳᵉ', ieres: 'ʳᵉˢ',
   newline: '\n', '\\': '\n', par: '\n', LaTeX: 'LaTeX', TeX: 'TeX', textasciitilde: '~', textbackslash: '\u0003',
@@ -214,10 +214,13 @@ const MARKS = { textbf: '**', emph: '*', textit: '*', textsl: '*' };
 /* How many arguments in braces a command takes, its options in square
    brackets aside. A group after them is text again, as in \emph{a} {b}
    or \color{red}{cat}. A command not listed takes one. */
-/* A switch of size or style takes nothing after it, so that a bracket
-   there is text, as in \small [H+]. */
+/* A switch of size or style, and a command of layout, takes nothing
+   after it, so that a bracket there is text, as in \small [H+] or
+   \centering [H+]. */
 const PLAIN_SWITCHES = new Set(['tiny', 'scriptsize', 'footnotesize', 'small', 'normalsize', 'large', 'Large', 'LARGE', 'huge', 'Huge',
-  'mdseries', 'upshape', 'slshape', 'scshape', 'rmfamily', 'sffamily', 'ttfamily', 'normalfont']);
+  'mdseries', 'upshape', 'slshape', 'scshape', 'rmfamily', 'sffamily', 'ttfamily', 'normalfont',
+  'centering', 'raggedright', 'raggedleft', 'noindent', 'indent', 'hfill', 'hfil', 'vfill', 'relax', 'protect', 'leavevmode',
+  'strut', 'null', 'smallskip', 'medskip', 'bigskip', 'clearpage', 'newpage']);
 const ARITY = { textcolor: 2, colorbox: 2, href: 2, setlength: 2, rule: 2, parbox: 2, raisebox: 2, multicolumn: 3, multirow: 3,
   foreignlanguage: 2, scalebox: 2, fcolorbox: 3, resizebox: 3,
   SI: 2, qty: 2, SIlist: 2, qtylist: 2, SIrange: 3, qtyrange: 3, numrange: 2 };
