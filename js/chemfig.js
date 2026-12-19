@@ -46,11 +46,14 @@ const dir = (angle) => ({ x: Math.cos(rad(angle)), y: Math.sin(rad(angle)) });
    bond leaves from the first and reaches the last. */
 const rightward = (angle) => Math.cos(rad(angle)) > 1e-9;
 
+/* What \phantom hides, a group inside it included, as \phantom{CH_{3}}. */
+const PHANTOM = /\\phantom\{((?:[^{}]|\{[^{}]*\})*)\}/g;
+
 /* An atom's width, guessed from its letters, since the layout is made
    before anything is drawn: capitals are wider than small letters, and
    what follows ^ or _ is smaller. */
 function width(raw) {
-  const text = raw.replace(/\\phantom\{([^{}]*)\}/g, '$1').replace(/\\(?:mathrm|text|textrm|mathbf|mathit)/g, '')
+  const text = raw.replace(PHANTOM, '$1').replace(/\\(?:mathrm|text|textrm|mathbf|mathit)/g, '')
     .replace(/\\[a-zA-Z]+/g, 'x').replace(/[{}\s|]/g, '');
   let size = 0;
   let small = false;
@@ -693,7 +696,7 @@ export function sameElements(text, counts) {
    multiplied out: H_3C is three H and a C, C(CH_3)_3 four C and nine H.
    What follows ^ is a charge, and \phantom holds nothing. */
 function elements(raw) {
-  const text = raw.replace(/\\phantom\{[^{}]*\}/g, '').replace(/\^(\{[^{}]*\}|\\[a-zA-Z]+|.)/g, '')
+  const text = raw.replace(PHANTOM, '').replace(/\^(\{[^{}]*\}|\\[a-zA-Z]+|.)/g, '')
     .replace(/\\[a-zA-Z]+/g, '').replace(/[{}|\s_]/g, '');
   const stack = [new Map()];
   const count = (at) => {
