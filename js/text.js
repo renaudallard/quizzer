@@ -142,8 +142,8 @@ const NESTED_CALL = new RegExp('(' + FUNCTIONS + ')(\\^[\\p{L}\\d]+|' + BASE + '
 const ARGUMENT = '(?:(?!(?:' + FUNCTIONS + '))[\\p{L}\\d.])+';
 const LONE_CALL = new RegExp('(?<![\\p{L}\\d)\\]\'′' + JOINED + '])\\(((?:' + FUNCTIONS + ')(?:\\^[\\p{L}\\d]|' + BASE + '\\d+)?(?:' + ARGUMENT + '|\\([^()]*\\)))\\)(?![\\p{L}\\d(\\[^_!\'′' + JOINED + '])', 'gu');
 /* Brackets around a side of a slash may go too where they change
-   nothing: around a numerator that holds no sum, as in (x^2)/2 or
-   (2x)/3, and a denominator that holds a single factor, a letter, a
+   nothing: around a numerator that holds no sum, as in (x^2)/2, (2x)/3
+   or (-1)/x^2, and a denominator that holds a single factor, a letter, a
    number or an absolute value with its powers, indices, primes or
    factorial, or a letter and its argument, as in 1/(e^x), 1/(|x+1|) or
    1/(f(x)), the letter after a ∂ too, as in (∂f)/(∂x), while a product,
@@ -154,7 +154,7 @@ const LONE_CALL = new RegExp('(?<![\\p{L}\\d)\\]\'′' + JOINED + '])\\(((?:' + 
    that fails is not tried again. */
 const FACTOR = '(?:(?:partial)?\\p{L}\\d*(?:\\([^()+\\-−]*\\))?|\\d+(?:\\.\\d+)?|\\|[^|]*\\||‖[^‖]*‖)(?:[\\^_](?:[+\\-−]?(?:\\d+|\\p{L})|\\([^()]*\\))|[\'′!])*';
 const CALLED_ANYWHERE = new RegExp(FUNCTIONS);
-const NUMERATOR = '(?:[\\^_][+\\-−]?|[\\p{L}\\d.\'′!' + JOINED + ']|\\([^()]*\\)|\\|[^|]*\\||‖[^‖]*‖)+';
+const NUMERATOR = '[+\\-−]?(?:[\\^_][+\\-−]?|[\\p{L}\\d.\'′!' + JOINED + ']|\\([^()]*\\)|\\|[^|]*\\||‖[^‖]*‖)+';
 const SIDE = new RegExp('(?<=\\/)\\((' + FACTOR + ')\\)(?![\\p{L}\\d(\\[^_!\'′|‖' + JOINED + '])|(?<![\\p{L}\\d)\\]\'′!|‖/^_' + JOINED + '])\\((' + NUMERATOR + ')\\)(?=\\/)', 'gu');
 const LETTER_EXPONENTS = 'ᵃᵇᶜᵈᵉⁱᵏᵐᵖᵗᵘᵛˣʸᶻ⁼⁽⁾';
 const ABBREVIATION = /(?<=[\d\p{Lu}])(?:\p{Lm}{2,}|ᵉ)(?!\p{Lm})/gu;

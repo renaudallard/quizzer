@@ -646,10 +646,11 @@ right for `$\frac{x^2}{2}$`, `[A]/[B]` for `$\frac{[A]}{[B]}$` and `ln(x)/x`
 or `(ln x)/x` for `$\frac{\ln x}{x}$`, a function and its argument being one
 term, while two of them are not, so `1/sin x cos x` is wrong for
 `$\frac{1}{\sin x \cos x}$`. Brackets that change nothing may be typed too:
-around a numerator with no sum, so `(x^2)/2` is right for `$\frac{x^2}{2}$`,
-and around a denominator of a single factor, a letter, a number or an absolute
-value with its powers, indices or factorial, or a letter and its argument, so
-`1/(x^2)`, `1/(|x+1|)` and `1/(f(x))` are right for `$\frac{1}{x^2}$`,
+around a numerator with no sum, a sign before it aside, so `(x^2)/2` is right
+for `$\frac{x^2}{2}$` and `-1/x^2` for `$\frac{-1}{x^2}$`, and around a
+denominator of a single factor, a letter, a number or an absolute value with
+its powers, indices or factorial, or a letter and its argument, so `1/(x^2)`,
+`1/(|x+1|)` and `1/(f(x))` are right for `$\frac{1}{x^2}$`,
 `$\frac{1}{|x+1|}$` and `$\frac{1}{f(x)}$`, while brackets around a product
 stay, so `1/(2x)` is wrong for the text `1/2x`. A fraction may be typed with
 brackets that show how it groups too, around a denominator of several factors
