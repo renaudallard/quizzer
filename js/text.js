@@ -1546,8 +1546,9 @@ function compare(typed, expected, options) {
     && !/^[^\p{L}\p{N}+\-−–]*[+\-−–]/u.test(expected.trim())) return WRONG;
   const strict = textKeyOf(expected, false);
   const loose = textKeyOf(expected, true);
-  /* An answer made only of punctuation, such as "?", is compared as typed. */
-  if (!strict) return typed === expected ? { verdict: 'correct', accent: false } : WRONG;
+  /* An answer made only of punctuation, such as "?", is compared as typed,
+     a minus glued alike on both sides. */
+  if (!strict) return typed === card ? { verdict: 'correct', accent: false } : WRONG;
   const givenLoose = textKeyOf(typed, true);
   if (textKeyOf(typed, false) === strict) return { verdict: 'correct', accent: false };
   if (givenLoose === loose) return { verdict: accents ? 'correct' : 'almost', accent: true };

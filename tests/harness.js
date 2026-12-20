@@ -259,6 +259,7 @@ async function run() {
       && text.grade('5H2O', '$\\ce{.5H2O}$').verdict === 'wrong' && text.grade('0.5H2O', '$\\ce{.5H2O}$').verdict === 'correct', 'coefficient commencé par son point dans \\ce');
     assert(['Na^{+}.nH2O', 'Cl^{-}.nH2O', 'OH^(-).nNH3'].every((source) => text.grade(source, text.typeset(source)).verdict === 'correct')
       && text.grade('e^(x.y)', 'eˣʸ').verdict === 'correct', 'point après une charge entre accolades');
+    assert(text.grade(') -', ') -').verdict === 'correct' && text.grade('?', '?').verdict === 'correct' && text.grade('!', '?').verdict === 'wrong', 'carte de ponctuation seule');
     assert([['Cl : anion mono-atomique', 'Cl- : anion mono-atomique'], ['peut-être Cl', 'peut-être Cl-'], ['F-, Cl (mono-atomiques)', 'F, Cl (mono-atomiques)'], ['Cl- monoatomique', 'Cl mono-atomique'], ['Cl : anion mono-atomique', 'Cl- : anion monoatomique']].every(([typed, card]) => text.grade(typed, card).verdict === 'wrong')
       && [['F-etCl-', 'F- et Cl-'], ['co- et ex-', 'Co- et Ex-'], ['Cl-etF- monoatomiques', 'Cl- et F- mono-atomiques']].every(([typed, card]) => text.grade(typed, card).verdict === 'correct'), 'trait d’union d’un mot et moins d’un ion');
     assert([['Re', 'Re(z)'], ['ch', 'ch(x)'], ['ker', 'ker(f)'], ['abs', 'abs(x)'], ['tr', 'tr(A)'], ['rot', 'rot(F)'], ['div', 'div(F)']].every(([typed, card]) => text.grade(typed, card).verdict === 'wrong') && text.grade('ami', 'ami(e)').verdict === 'correct'
