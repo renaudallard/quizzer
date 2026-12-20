@@ -138,10 +138,11 @@ const LONE_CALL = new RegExp('(?<![\\p{L}\\d)\\]\'′' + JOINED + '])\\(((?:' + 
    (2x)/3, and a denominator that holds a single factor, a letter, a
    number or an absolute value with its powers, indices, primes or
    factorial, or a letter and its argument, as in 1/(e^x), 1/(|x+1|) or
-   1/(f(x)), while a product, as in 1/(2x), keeps them, and so does a
-   side with a term next to it, as in 1/(x^2)y. Each piece of either can
-   be read one way only, so a side that fails is not tried again. */
-const FACTOR = '(?:\\p{L}\\d*(?:\\([^()+\\-−]*\\))?|\\d+(?:\\.\\d+)?|\\|[^|]*\\||‖[^‖]*‖)(?:[\\^_](?:[+\\-−]?(?:\\d+|\\p{L})|\\([^()]*\\))|[\'′!])*';
+   1/(f(x)), the letter after a ∂ too, as in (∂f)/(∂x), while a product,
+   as in 1/(2x), keeps them, and so does a side with a term next to it,
+   as in 1/(x^2)y. Each piece of either can be read one way only, so a
+   side that fails is not tried again. */
+const FACTOR = '(?:(?:partial)?\\p{L}\\d*(?:\\([^()+\\-−]*\\))?|\\d+(?:\\.\\d+)?|\\|[^|]*\\||‖[^‖]*‖)(?:[\\^_](?:[+\\-−]?(?:\\d+|\\p{L})|\\([^()]*\\))|[\'′!])*';
 const NUMERATOR = '(?:[\\^_][+\\-−]?|[\\p{L}\\d.\'′!]|\\([^()]*\\)|\\|[^|]*\\||‖[^‖]*‖)+';
 const SIDE = new RegExp('(?<=\\/)\\((' + FACTOR + ')\\)(?![\\p{L}\\d(\\[^_!\'′|‖' + JOINED + '])|(?<![\\p{L}\\d)\\]\'′!|‖/^_' + JOINED + '])\\((' + NUMERATOR + ')\\)(?=\\/)', 'gu');
 const LETTER_EXPONENTS = 'ᵃᵇᶜᵈᵉⁱᵏᵐᵖᵗᵘᵛˣʸᶻ⁼⁽⁾';
@@ -662,8 +663,9 @@ function latex(tex, depth = 0) {
     at += name.length;
     if (Object.hasOwn(LATEX, name)) {
       /* A letter takes the letter after it as TeX does, the space between
-         them aside: \Delta x is Δx, so \frac{\Delta x}{\Delta t} is Δx/Δt. */
-      if (/^\p{L}$/u.test(LATEX[name])) {
+         them aside: \Delta x is Δx, so \frac{\Delta x}{\Delta t} is Δx/Δt,
+         and so do ∂ and ∇, which TeX sets as letters, \partial f as ∂f. */
+      if (/^[\p{L}∂∇]$/u.test(LATEX[name])) {
         LETTER_SPACE.lastIndex = at;
         if (LETTER_SPACE.test(tex)) at = LETTER_SPACE.lastIndex;
       }

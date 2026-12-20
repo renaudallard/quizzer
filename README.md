@@ -649,14 +649,15 @@ value with its powers, indices or factorial, or a letter and its argument, so
 `$\frac{1}{|x+1|}$` and `$\frac{1}{f(x)}$`, while `1/(2x)` is wrong for
 `$\frac{1}{2x}$`. A function is set apart from what it follows, as TeX sets
 it, so `$x\ln x - x$` reads `x ln x - x`, a formula in which `-x ln x - x` is
-wrong. A command that reads as a letter takes the letter after it, the space
-between them aside, as in TeX: `$\frac{\Delta x}{\Delta t}$` reads `Δx/Δt` and
-`$\pi r^2$` reads `πr²`. `\sqrt{x}` reads `√x`, which `sqrt x` matches, its
-content in brackets unless it is letters and digits, as `\sqrt{x^2}` reads
-`√(x²)`, and a root of another index, as in `\sqrt[3]{x}`, reads `x^(1/3)`, as
-`\sqrt[3]{x^2}` reads `(x²)^(1/3)`. Exponents and indices read as above,
-`$u_{n+1}$` as `uₙ₊₁`, and the commands as the signs they stand for, `\alpha`
-as `α`, `\leq` or `\leqslant` as `≤`, `\|` or `\Vert` as `‖`,
+wrong. A command that reads as a letter, or as `∂` or `∇`, takes the letter
+after it, the space between them aside, as in TeX:
+`$\frac{\Delta x}{\Delta t}$` reads `Δx/Δt`, `$\pi r^2$` reads `πr²` and
+`$\frac{\partial f}{\partial x}$` reads `∂f/∂x`. `\sqrt{x}` reads `√x`, which
+`sqrt x` matches, its content in brackets unless it is letters and digits, as
+`\sqrt{x^2}` reads `√(x²)`, and a root of another index, as in `\sqrt[3]{x}`,
+reads `x^(1/3)`, as `\sqrt[3]{x^2}` reads `(x²)^(1/3)`. Exponents and indices
+read as above, `$u_{n+1}$` as `uₙ₊₁`, and the commands as the signs they stand
+for, `\alpha` as `α`, `\leq` or `\leqslant` as `≤`, `\|` or `\Vert` as `‖`,
 `\longrightarrow` as `→`, `\mathbb{R}` as `ℝ`, `^\circ` as `°`, a charge
 `^\oplus` as `⊕`, `^{\prime}` as `′`, a star after a caret as a star, so
 `$\mathbb{N}^*$` reads `ℕ*`, and an arrow with its condition as in `\ce`,
