@@ -102,10 +102,12 @@ const NUMBERS_ONLY = /^[\d\s.,/()+\-−*·×]*$/;
 const NUMBER_FRACTION = /\d\([\d\s.,]*\/[\d\s.,]*\)/;
 /* A whole number and a fraction of whole numbers below one apart after
    it are a mixed number, as 2 1/3 or 2⅓, and no 21/3, though not a group
-   of thousands, as in 12 345/1000. It reads as the sum in brackets,
-   (2+1/3), so that nothing around it takes one part of it only. */
-const MIXED = /(?<![\p{L}\d.,/^_])(\d+)\s+(\d{1,2})\s*\/\s*(\d+)(?![\d/^_]|[.,]\d|\s*\/)/gu;
-const MIXED_VULGAR = /(?<![\p{L}\d.,/^_])(\d+)\s*([½¼¾⅓⅔])/gu;
+   of thousands, as in 12 345/1000, nor a denominator, spaces aside, as in
+   1 / 2 1/3. It reads as the sum in brackets, (2+1/3), so that nothing
+   around it takes one part of it only. A digit is looked for first, so
+   that a long run of spaces is not looked back over at each of them. */
+const MIXED = /(?=\d)(?<![\p{L}\d.,^_])(?<!\/\s*)(\d+)\s+(\d{1,2})\s*\/\s*(\d+)(?![\d/^_]|[.,]\d|\s*\/)/gu;
+const MIXED_VULGAR = /(?=\d)(?<![\p{L}\d.,^_])(?<!\/\s*)(\d+)\s*([½¼¾⅓⅔])/gu;
 const isMixed = (top, bottom) => Number(top) < Number(bottom);
 /* A mixed number alone, its sign aside, is a formula, while a list of
    them is read as a list. */
@@ -907,7 +909,9 @@ function latex(tex, depth = 0, strict = false, textual = false) {
     const digits = at;
     while (at > 0 && /\d/.test(tex[at - 1])) at--;
     const thin = at > 1 && tex[at - 2] === '\\' && /[,:;> ]/.test(tex[at - 1]);
-    return at < digits && (thin || !/[\p{L}\d.,/^_}]/u.test(tex[at - 1] || ''));
+    let before = at;
+    while (before > 0 && /\s/.test(tex[before - 1])) before--;
+    return at < digits && tex[before - 1] !== '/' && (thin || !/[\p{L}\d.,/^_}]/u.test(tex[at - 1] || ''));
   };
   const ends = (read) => {
     if (!/\S/.test(read)) return;
