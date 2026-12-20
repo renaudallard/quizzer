@@ -95,6 +95,12 @@ const bracketComma = (text) => text.replace(BRACKETED, (found) => found.replaceA
    them, as [1 ; 2] ∪ [3 ; 4]. */
 const SET_NUMBER = '[-−+]?(?:\\d+(?:[.,]\\d+)?|[.,]\\d+)(?:\\/\\d+)?';
 const NUMBER_GROUP = '(?:\\[\\[|\\]\\]|[[\\]{⟦⟧])\\s*' + SET_NUMBER + '(?:\\s*(?:;|,(?=\\s))\\s*' + SET_NUMBER + ')+\\s*(?:\\[\\[|\\]\\]|[[\\]}⟦⟧])';
+/* Numbers alone with a number glued before a fraction in brackets are a
+   formula too, as \frac reads 2\frac{1}{3}: 2(1/3), so that 2 1/3 is no
+   answer, while after a space the bracket stays a precision, as in
+   3 (1/2). */
+const NUMBERS_ONLY = /^[\d\s.,/()+\-−*·×]*$/;
+const NUMBER_FRACTION = /\d\([\d\s.,]*\/[\d\s.,]*\)/;
 const NUMBER_SET = new RegExp('^\\s*' + NUMBER_GROUP + '(?:\\s*[∪∩]\\s*' + NUMBER_GROUP + ')*\\s*$');
 const OPERATOR = /[-−–*·⋅/^_=<>()[\]{}⟦⟧!|‖∥→←⇒⇔↔∈∉⊂⊆∪∩∀∃¬∧∨⊕⊖]/u;
 const FUNCTIONS = 'arcsin|arccos|arctan|sinh|cosh|tanh|sin|cos|tan|cot|ln|log|exp|sqrt';
@@ -168,6 +174,7 @@ const ION_NAME = new RegExp('\\d*(' + ION_BODY + ')[-−–⁻]', 'u');
 export function isMath(text) {
   const value = String(text).replace(ABBREVIATION, '');
   if (MATH_SIGN.test(value) || ANION.test(value.trim()) || NUMBER_SET.test(value)) return true;
+  if (NUMBERS_ONLY.test(value) && NUMBER_FRACTION.test(value)) return true;
   const bare = value.replace(FUNCTION_NAME, (found, letter) => (letter ? letter + ' ' : '') + 'f');
   const chars = [...bare];
   if (chars.some((char) => LETTER_EXPONENTS.includes(char))
