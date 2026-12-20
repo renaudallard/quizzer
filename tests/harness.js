@@ -820,8 +820,9 @@ async function run() {
       assert(io.parseCards('\\begin{tabular},commence un tableau\n\\end{tabular},termine un tableau').length === 2
         && io.parseCards('\\begin{tabular}{ll} chat, chien & cat, dog \\\\ \\end{tabular}').length === 1, 'lignes délimitées sur des environnements LaTeX');
       for (const source of ['\\begin{tabular}{ll} chat & cat; kitten \\\\\nchien & dog; hound \\\\ \\end{tabular}',
-        '\\begin{description} \\item[chat] cat, kitten\n\\item[chien] dog, hound \\end{description}']) {
-        assert(io.parseCards(source).map((card) => card.term).join('|') === 'chat|chien', 'tableau LaTeX sur deux lignes: ' + source);
+        '\\begin{description} \\item[chat] cat, kitten\n\\item[chien] dog, hound \\end{description}',
+        '\\begin{tabular}{ll} Mot, a & Sens, b \\\\ \\midrule\n\\textit{chat} & cat, kitten \\\\\n\\textit{chien} & dog, hound \\\\ \\end{tabular}']) {
+        assert(io.parseCards(source).map((card) => card.term.replace(/\*/g, '')).join('|') === 'chat|chien', 'tableau LaTeX sur peu de lignes: ' + source);
       }
       assert(io.parseCards('\\section;crée une section\n\\begin{tabular};commence un tableau').length === 2
         && io.parseCards('\\usepackage{a,b}\\begin{tabular}{l} seul \\end{tabular}').length === 0, 'lignes de commandes LaTeX sans environnement fermé');
