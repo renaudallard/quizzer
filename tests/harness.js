@@ -268,6 +268,7 @@ async function run() {
     assert(['u_{n}^2 3x', 'H2O_{(l)}^14 6C'].every((source) => text.typeset(text.typeset(source)) === text.typeset(source)) && text.typeset('u_{n}^2 3x') === 'uₙ² 3x', 'notation stable après une accolade');
     assert(text.typeset('H2O_{ (l) }') === 'H2O(l)' && text.grade('H2O_{(l)}', 'H2O_{ (l) }').verdict === 'correct'
       && text.grade('Cu^{2+}_{(aq)}', 'Cu^{2+}_{ (aq) }').verdict === 'correct', 'état en indice avec des espaces');
+    assert(text.plain('$\\ce{SO4^-2.5H2O}$') === 'SO₄⁻2.5H₂O' && text.plain('$\\ce{CO3^-2.5}$') === 'CO₃⁻2.5', 'nombre décimal après un moins levé qui suit un indice dans \\ce');
     assert(text.plain('$\\ce{Fe^-3.5H2O}$') === 'Fe₃⁻·5H₂O' && text.plain('$\\ce{Fe++3.5H2O}$') === 'Fe₃⁺⁺·5H₂O' && text.plain('$\\ce{Cl-3.5H2O}$') === 'Cl-3.5H₂O', 'point d’hydrate après un moins levé ou une suite de plus');
     assert(['\\ce{Fe+3.5H2O}', '\\ce{Fe^+3.5H2O}', '\\ce{Fe^{+}3.5H2O}'].every((tex) => text.plain('$' + tex + '$') === 'Fe₃⁺·5H₂O')
       && text.plain('$\\ce{CaSO4.0.5H2O}$') === 'CaSO₄·0.5H₂O' && text.plain('$\\ce{^{+}0.5+3}$') === '⁺0.5+3', 'point d’hydrate après une charge');
