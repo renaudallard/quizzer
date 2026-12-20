@@ -239,7 +239,7 @@ const PLAIN_SWITCHES = new Set(['tiny', 'scriptsize', 'footnotesize', 'small', '
   'centering', 'raggedright', 'raggedleft', 'noindent', 'indent', 'hfill', 'hfil', 'vfill', 'relax', 'protect', 'leavevmode',
   'strut', 'null', 'smallskip', 'medskip', 'bigskip', 'clearpage', 'newpage']);
 const ARITY = { textcolor: 2, colorbox: 2, href: 2, setlength: 2, rule: 2, parbox: 2, raisebox: 2, multicolumn: 3, multirow: 3,
-  foreignlanguage: 2, scalebox: 2, fcolorbox: 3, resizebox: 3,
+  foreignlanguage: 2, scalebox: 2, fcolorbox: 3, resizebox: 3, rotatebox: 2, hyperlink: 2, hypertarget: 2,
   SI: 2, qty: 2, SIlist: 2, qtylist: 2, SIrange: 3, qtyrange: 3, numrange: 2 };
 /* The units of siunitx, as \SI{3}{\mole\per\litre} or \qty{3}{\mole}
    reads 3 mol/L, with their short forms, as \kg. Another unit command is
