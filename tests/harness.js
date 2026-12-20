@@ -267,6 +267,8 @@ async function run() {
       && [['F-etCl-', 'F- et Cl-'], ['co- et ex-', 'Co- et Ex-'], ['Cl-etF- monoatomiques', 'Cl- et F- mono-atomiques']].every(([typed, card]) => text.grade(typed, card).verdict === 'correct'), 'trait d’union d’un mot et moins d’un ion');
     assert([['Re', 'Re(z)'], ['ch', 'ch(x)'], ['ker', 'ker(f)'], ['abs', 'abs(x)'], ['tr', 'tr(A)'], ['rot', 'rot(F)'], ['div', 'div(F)'], ['ent', 'ent(x)']].every(([typed, card]) => text.grade(typed, card).verdict === 'wrong') && text.grade('ami', 'ami(e)').verdict === 'correct'
       && text.grade('ami', 'AMI(E)').verdict === 'correct' && text.grade('P', 'P(A)').verdict === 'wrong'
+      && text.grade('rang', 'rang(s)').verdict === 'correct' && text.grade('sec', 'sec(s)').verdict === 'correct' && text.grade('sec', 'sec(x)').verdict === 'wrong'
+      && text.grade('floor', 'floor(x)').verdict !== 'correct' && text.grade('re', 'Re(s)').verdict === 'wrong'
       && text.grade('cheveu', 'CHEVEU(X)').verdict === 'correct' && text.grade('chlorure de fer', 'CHLORURE DE FER(III)').verdict === 'wrong', 'argument d’un nom d’opérateur');
     assert(['S = 1', 'x ∈ 3'].every((typed, i) => text.grade(typed, ['S = {1}', 'x ∈ {3}'][i]).verdict === 'wrong') && text.grade('Fe^3+', '{Fe}^{3+}').verdict === 'correct', 'accolades d’un ensemble à un élément');
     assert(text.typeset('x^1.5') === 'x^1.5' && text.typeset('CuSO_4.5H2O') === 'CuSO₄.5H2O' && text.grade('x^(1.5)', 'x^1.5').verdict === 'correct'

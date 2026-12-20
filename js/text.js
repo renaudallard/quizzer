@@ -97,7 +97,7 @@ const NUMBER_SET = new RegExp('^\\s*' + NUMBER_GROUP + '(?:\\s*[∪∩]\\s*' + N
 const OPERATOR = /[-−*·⋅/^_=<>()[\]{}⟦⟧!|‖∥→←⇒⇔↔∈∉⊂⊆∪∩∀∃¬∧∨⊕⊖]/u;
 const FUNCTIONS = 'arcsin|arccos|arctan|sinh|cosh|tanh|sin|cos|tan|cot|ln|log|exp|sqrt';
 /* Operator names, whose bracket holds their argument, as in ker(f). */
-const OPERATORS = 'det|var|cov|max|min|arg|lim|sup|inf|pgcd|ppcm|gcd|lcm|card|deg|ker|dim|rang|rank|sgn|re|im|id|ch|sh|th|cotan|cotg|tg|sec|cosec|csc|argsh|argch|argth|arcsinh|arccosh|arctanh|abs|erf|rg|tr|lg|coth|sech|csch|arccot|arctg|arcsec|arccsc|arsinh|arcosh|artanh|grad|rot|div|conj|ceil|erfc|gamma|ent';
+const OPERATORS = 'det|var|cov|max|min|arg|lim|sup|inf|pgcd|ppcm|gcd|lcm|card|deg|ker|dim|rang|rank|sgn|re|im|id|ch|sh|th|cotan|cotg|tg|sec|cosec|csc|argsh|argch|argth|arcsinh|arccosh|arctanh|abs|erf|rg|tr|lg|coth|sech|csch|arccot|arctg|arcsec|arccsc|arsinh|arcosh|artanh|grad|rot|div|conj|ceil|erfc|gamma|ent|floor|sign';
 const FORMULA_POINT = new RegExp('(^|[^\\p{L}\\d.,)\\]]|,(?=\\.)|(?<!\\p{L})(?:' + FUNCTIONS + '))(?:\\.|(?<![+-]),)(?=\\d)', 'gu');
 /* A function name counts as one letter, after a digit too, as in 2ln(x),
    and after a letter that it is called on, as in xln(x), but not before
@@ -1377,6 +1377,8 @@ const MODULUS = /^(?:p?mod|modulo)(?![\p{L}\d])/iu;
 const OPERATOR_ALONE = new RegExp('^(?:' + OPERATORS + ')$', 'i');
 /* A Roman numeral, as of an oxidation state, other than the X of a plural. */
 const ROMAN = /^(?!X$)[IVXLCDM]+$/;
+/* Operator names that are words too, whose plural s may go. */
+const WORD_OPERATOR = /^(?:sec|rang|card|rank|floor|sign)$/i;
 
 /* A formula with a precision in brackets at its end, after a space, may
    be given without it, as any answer may: H₂O for H₂O (eau), acide
@@ -1407,9 +1409,10 @@ function withoutPrecision(whole) {
    marks a gender or a plural, as in ami(e), directeur(-trice) or
    ami(e)(s), and so does one of capitals after a word in capitals, as in
    AMI(E) or CHEVEU(X), but not a Roman numeral, as in FER(III), and may
-   go too, while f(x), P(A), ln(x), ker(f) or Fe(OH)3
-   keep theirs. A marker right after another one takes its verdict, so a
-   run of them is read once. */
+   go too, while f(x), P(A), ln(x), ker(f) or Fe(OH)3 keep theirs, as an
+   operator name keeps its argument unless it is a word too and the bracket
+   holds its plural, as in rang(s) beside rang(A). A marker right after
+   another one takes its verdict, so a run of them is read once. */
 function withoutPrecisions(text) {
   let after = -1;
   let gone = false;
@@ -1419,7 +1422,8 @@ function withoutPrecisions(text) {
       let start = at;
       while (start > 0 && /\p{L}/u.test(whole[start - 1])) start--;
       const word = whole.slice(start, at);
-      gone = word.length > 1 && !FUNCTION_ALONE.test(word) && !OPERATOR_ALONE.test(word)
+      gone = word.length > 1 && !FUNCTION_ALONE.test(word)
+        && (!OPERATOR_ALONE.test(word) || (WORD_OPERATOR.test(word) && /^s$/i.test(marker)))
         && (/\p{Ll}/u.test(marker) || (/^\p{Lu}+$/u.test(word) && !ROMAN.test(marker)));
     }
     after = at + found.length;
