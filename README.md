@@ -1030,57 +1030,58 @@ the storage figure in the settings counts it.
   `\endfoot`. Comments and the rules between rows, such as `\hline`,
   `\midrule` or `\cline`, are dropped, `\verb|…|` and `\lstinline` give their
   text as it stands, nothing in it starting a comment, a cell or a row, as
-  `\verb|50%|` gives `50%` and `\verb|&|` gives `&`, a line break of the
-  source is a space and `\\` or an empty line a new line. A table or a list
-  inside a cell or an item gives its text, a row or an entry on each line, the
-  cells of a row still apart by their `&`. `\textbf`, `\emph`, `\textit`,
-  `{\bf …}` and `{\em …}` become bold and italic, except where a card cannot
-  mark them: inside a word, around a formula, as italic around bold, or right
-  against another run, as in `\textbf{a}\emph{b}`, which leaves both plain.
-  Two runs of bold side by side, or bold inside bold, join into one. Where a
-  card would still show stars, as with `\emph{Note*}`, the text of the cell
-  between its formulas is left plain. Accents such as `\'e`, `\^{\i}` or
-  `\c{c}` and the letters `\oe` or `\ss` become letters, text symbols such as
-  `\textmu`, `\textperthousand`, `\pounds`, `\S` or `\textquoteright` their
-  signs, the spaces after a command's name going with it as in TeX, so
-  `25~\textdegree C` gives `25 °C`, `\textsuperscript` and `\textsubscript`
-  the raised or lowered signs Unicode has, as in `CO₂` or `XIXᵉ`, or plain
-  letters where it has none, as in `1er`, `--`, `---` and the TeX quotes,
-  double or single, a backquote opening one, become dashes and quotes,
-  siunitx's `\SI{3}{\mole\per\litre}` or `\qty` and `\si` or `\unit` give
-  `3 mol/L` and their unit, `\num{6.02e23}` or `\num{6.02d23}` gives
-  `6.02×10²³`, `\num{3.0 +- 0.1}` gives `3.0 ± 0.1`, `\num{1.5 +- 0.2 e3}`
-  gives `(1.5 ± 0.2)×10³`, `\num{\approx 3}` gives `≈ 3`, `\num{2x3}` gives
-  `2 × 3` and `\num{.5}` gives `0.5`, `\num{3.141 59}` gives `3.14159`,
-  `\num{+345}`, `\num{-0}`, `\num{007}`, `\num{12.3(0)}`, `\num{10.}`,
-  `\num{444e0}` and `\num{1e-05}` give `345`, `0`, `7`, `12.3`, `10`, `444`
-  and `1×10⁻⁵` as siunitx prints them by default, `\num{- 5}` gives `-5`,
-  `\of{Hg}` gives `(Hg)` after its unit, a `\ce` formula in a unit is written
-  as text, `\SIrange`, `\SIlist` and `\ang` give `1–2 m`, `1 m, 2 m` and
-  `90°`, the sign of the degrees going to the minutes when the degrees are
-  zero, as `\ang{-0;1;}` gives `-1′`, with the usual prefixes, units and short
-  forms such as `\kg`, and `\per`, `\squared`, `\cubic`, `\tothe`, `\pm` or
-  `\times` read, `\per` taking the next unit only, so that
-  `\joule\per\mole\kelvin` gives `J·mol⁻¹·K` while
-  `\joule\per\mole\per\kelvin` gives `J/(mol·K)`, a value with its uncertainty
-  set in brackets before its unit, `(3 ± 0.1) g`, `\text{…}` read as text,
-  another unit command kept by its name, as `\furlong` gives `furlong`, a unit
-  written out, as `m/s^2` or `entit\'es`, with its powers raised and its
-  accents read, `\multicolumn` and other commands give their last argument,
-  and `\label`, `\cite`, `\footnote`, colours and vertical spacing are
-  dropped, `\quad` and `\hspace` give a space. Math stays LaTeX between
-  dollars, a siunitx command inside it, which KaTeX does not know, written as
-  its text, as `$v = \SI{3}{\metre\per\second}$` gives `$v = \text{3 m/s}$`,
-  its signs that text mode does not take as they are escaped, as a caret,
-  `\(…\)` and `\[…\]` included, without the spaces just inside its dollars,
-  which a card would not read as LaTeX, and with a space before a digit that
-  follows it. So do `\ce`, `\pu` and `\chemfig` written in the text, with the
-  same space before a digit, math between dollars inside `\ce` or `\pu` going
-  in braces, as `\ce{$n$ H2O}` gives `$\ce{{n} H2O}$`, which reads `n H₂O`.
-  "Écrire la chimie du LaTeX en texte" writes as text a `\ce` formula alone
-  between its dollars or written in the text, when text can write it; math
-  that holds more than the formula stays LaTeX. Groups more than 8 deep are
-  read as the text they hold.
+  `\verb|50%|` gives `50%` and `\verb|&|` gives `&`, and in a formula as text,
+  as `$f = \verb|x|$` gives `$f = \text{x}$`, a line break of the source is a
+  space and `\\` or an empty line a new line. A table or a list inside a cell
+  or an item gives its text, a row or an entry on each line, the cells of a
+  row still apart by their `&`. `\textbf`, `\emph`, `\textit`, `{\bf …}` and
+  `{\em …}` become bold and italic, except where a card cannot mark them:
+  inside a word, around a formula, as italic around bold, or right against
+  another run, as in `\textbf{a}\emph{b}`, which leaves both plain. Two runs
+  of bold side by side, or bold inside bold, join into one. Where a card would
+  still show stars, as with `\emph{Note*}`, the text of the cell between its
+  formulas is left plain. Accents such as `\'e`, `\^{\i}` or `\c{c}` and the
+  letters `\oe` or `\ss` become letters, text symbols such as `\textmu`,
+  `\textperthousand`, `\pounds`, `\S` or `\textquoteright` their signs, the
+  spaces after a command's name going with it as in TeX, so `25~\textdegree C`
+  gives `25 °C`, `\textsuperscript` and `\textsubscript` the raised or lowered
+  signs Unicode has, as in `CO₂` or `XIXᵉ`, or plain letters where it has
+  none, as in `1er`, `--`, `---` and the TeX quotes, double or single, a
+  backquote opening one, become dashes and quotes, siunitx's
+  `\SI{3}{\mole\per\litre}` or `\qty` and `\si` or `\unit` give `3 mol/L` and
+  their unit, `\num{6.02e23}` or `\num{6.02d23}` gives `6.02×10²³`,
+  `\num{3.0 +- 0.1}` gives `3.0 ± 0.1`, `\num{1.5 +- 0.2 e3}` gives
+  `(1.5 ± 0.2)×10³`, `\num{\approx 3}` gives `≈ 3`, `\num{2x3}` gives `2 × 3`
+  and `\num{.5}` gives `0.5`, `\num{3.141 59}` gives `3.14159`, `\num{+345}`,
+  `\num{-0}`, `\num{007}`, `\num{12.3(0)}`, `\num{10.}`, `\num{444e0}` and
+  `\num{1e-05}` give `345`, `0`, `7`, `12.3`, `10`, `444` and `1×10⁻⁵` as
+  siunitx prints them by default, `\num{- 5}` gives `-5`, `\of{Hg}` gives
+  `(Hg)` after its unit, a `\ce` formula in a unit is written as text,
+  `\SIrange`, `\SIlist` and `\ang` give `1–2 m`, `1 m, 2 m` and `90°`, the
+  sign of the degrees going to the minutes when the degrees are zero, as
+  `\ang{-0;1;}` gives `-1′`, with the usual prefixes, units and short forms
+  such as `\kg`, and `\per`, `\squared`, `\cubic`, `\tothe`, `\pm` or `\times`
+  read, `\per` taking the next unit only, so that `\joule\per\mole\kelvin`
+  gives `J·mol⁻¹·K` while `\joule\per\mole\per\kelvin` gives `J/(mol·K)`, a
+  value with its uncertainty set in brackets before its unit, `(3 ± 0.1) g`,
+  `\text{…}` read as text, another unit command kept by its name, as
+  `\furlong` gives `furlong`, a unit written out, as `m/s^2` or `entit\'es`,
+  with its powers raised and its accents read, `\multicolumn` and other
+  commands give their last argument, and `\label`, `\cite`, `\footnote`,
+  colours and vertical spacing are dropped, `\quad` and `\hspace` give a
+  space. Math stays LaTeX between dollars, a siunitx command inside it, which
+  KaTeX does not know, written as its text, as
+  `$v = \SI{3}{\metre\per\second}$` gives `$v = \text{3 m/s}$`, its signs that
+  text mode does not take as they are escaped, as a caret, `\(…\)` and `\[…\]`
+  included, without the spaces just inside its dollars, which a card would not
+  read as LaTeX, and with a space before a digit that follows it. So do `\ce`,
+  `\pu` and `\chemfig` written in the text, with the same space before a
+  digit, math between dollars inside `\ce` or `\pu` going in braces, as
+  `\ce{$n$ H2O}` gives `$\ce{{n} H2O}$`, which reads `n H₂O`. "Écrire la
+  chimie du LaTeX en texte" writes as text a `\ce` formula alone between its
+  dollars or written in the text, when text can write it; math that holds more
+  than the formula stays LaTeX. Groups more than 8 deep are read as the text
+  they hold.
 - **CSV and LaTeX files** open into the same box as pasted text, so the lines
   can be checked before the set is created. The file name becomes the title
   unless one was typed. UTF-16 files with a byte order mark, such as Excel's

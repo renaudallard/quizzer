@@ -537,6 +537,7 @@ function argumentsAt(text, at, close, count) {
 /* The signs that text mode writes with a command, the others with a
    backslash before them. */
 const TEXT_ESCAPES = { '\\': '\\textbackslash{}', '^': '\\textasciicircum{}', '~': '\\textasciitilde{}' };
+const textMode = (text) => '\\text{' + text.replace(/[\\%#&_{}$^~]/g, (char) => TEXT_ESCAPES[char] || '\\' + char) + '}';
 /* The commands of siunitx, which KaTeX does not know, as their text in
    math: $v = \SI{3}{\metre\per\second}$ is $v = \text{3 m/s}$. An
    argument left open ends the reading, so that nothing is read twice. */
@@ -584,7 +585,7 @@ function measuresInMath(math, chemText) {
     }
     const measure = args.length ? siunitx(name, args, chemText, 1) : null;
     out += measure === null ? math.slice(at, next)
-      : '\\text{' + measure.replace(/\\\$/g, '$').replace(/[\\%#&_{}$^~]/g, (char) => TEXT_ESCAPES[char] || '\\' + char) + '}';
+      : textMode(measure.replace(/\\\$/g, '$'));
     at = next;
   }
   return out;
@@ -611,7 +612,10 @@ function mhchemMath(text) {
   return out + text.slice(at);
 }
 
-function formula(math, chemText) {
+function formula(written, chemText) {
+  /* Verbatim text set aside is text in a formula, as in $f = \\verb|x|$,
+     which is $f = \\text{x}$. */
+  const math = written.replace(/\uE010([^\uE011]*)\uE011/g, (span, held) => textMode(release(held)));
   const display = math.startsWith('$$') || math.startsWith('\\[');
   const fence = display ? '$$' : '$';
   /* A dollar inside \(…\) would open a formula of its own on the card:
