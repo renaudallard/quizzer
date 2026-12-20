@@ -562,6 +562,7 @@ async function run() {
     assert(text.plain('$\\pu{1 mol\\,\\%-1}$') === '1 mol %⁻¹' && text.plain('$\\pu{1 \\%-1}$') === '1 %-1' && text.plain('$\\pu{2 \\%2.K}$') === '2 %2·K', 'puissance après un pourcentage');
     assert(text.plain('$\\pu{0.4 \\%.K-1}$') === '0.4 %·K⁻¹' && text.plain('$\\pu{2 m . s-1}$') === '2 m·s⁻¹'
       && text.grade('0.4 % ⋅ K⁻¹', '$\\pu{0.4 \\%.K-1}$').verdict === 'correct', 'produit d’unités avec un pourcentage');
+    assert(text.plain('$\\chemfig{R1-O-R2}$') === 'R1-O-R2' && text.plain('$\\chemfig{R_1-O-R1}$') === 'OR₂', 'groupes numérotés sur la ligne');
     assert(text.grade('NH_{3}', '$\\chemfig{H-N(-[2]H)-H}$').verdict === 'correct' && text.grade('C_{2}H_{5}OH', '$\\chemfig{H_3C-CH_2-OH}$').verdict === 'correct'
       && text.grade('NH_{4}', '$\\chemfig{H-N(-[2]H)-H}$').verdict === 'wrong', 'indice entre accolades pour une molécule dessinée');
     for (const [source, chemistry] of [['Fe^3+.6H2O et Cl^-.6H2O', false], ['Cu^2+.6H2O + Cl^-.6H2O', false], ['Cu^2+.nH2O + 2Cl^-.nH2O', true], ['Fe^3+_(aq) + 3OH^-_(aq)', true], ['Ca^(2+)_(aq) + CO3^2-_(aq)', true]]) {

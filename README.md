@@ -768,24 +768,24 @@ carbon, so `$\chemfig{H-Cl}$` reads `ClH`. A count after a dot counts what
 follows it that many times, so `$\chemfig{CuSO_4\cdot5H_2O}$` reads
 `CuH₁₀O₉S`, and a molecule with a count that is no whole number, as
 `\cdot0.5H_2O`, `\cdot xH_2O` or `C_nH_{2n+1}`, or with groups told apart by a
-number or a prime wherever they stand, as `R_1` and `R_2`, `R^1` and `R^2` or
-`R` and `R'`, has no formula and reads as its code. When the drawing is the
-whole answer, a precision in brackets aside, its elements may be typed in any
-order and any case, with their counts, so `HCl`, `NH3` and `CH3CH2OH` are
-right for the molecules drawn, though not with groups in brackets, an index
-typed in braces or brackets after its underscore aside, as in `NH_{3}`, and so
-are `CuSO4·5H2O` and `CuSO4.5H2O` for the hydrate. A bond typed between two
-atoms is left out and a group the molecule is drawn with counts as an element,
-so `CH3-CH2-OH` and `R-OH` are right as well. With text around the drawing, as
-in `acide $\chemfig{H-Cl}$`, it is typed in Hill order: `acide ClH`. A
-precision in brackets after the drawing, as `(gaz)`, may be typed or left out.
-An empty vertex is a carbon with the hydrogens its four bonds leave room for,
-a vertex of a ring with a circle sharing one more unless a double bond is
-written there, and a labelled atom counts as written, its charge aside, so a
-drawn ion is typed without its charge, `NH4` for `$\chemfig{NH_4^+}$`, and
-`C2H6O` is right for `$\chemfig{-[:30]-[:-30]OH}$`. Two isomers share their
-formula, but a multiple choice and a match tell them apart by how they are
-drawn.
+number or a prime wherever they stand, as `R_1` and `R_2`, `R1` and `R2`,
+`R^1` and `R^2` or `R` and `R'`, has no formula and reads as its code. When
+the drawing is the whole answer, a precision in brackets aside, its elements
+may be typed in any order and any case, with their counts, so `HCl`, `NH3` and
+`CH3CH2OH` are right for the molecules drawn, though not with groups in
+brackets, an index typed in braces or brackets after its underscore aside, as
+in `NH_{3}`, and so are `CuSO4·5H2O` and `CuSO4.5H2O` for the hydrate. A bond
+typed between two atoms is left out and a group the molecule is drawn with
+counts as an element, so `CH3-CH2-OH` and `R-OH` are right as well. With text
+around the drawing, as in `acide $\chemfig{H-Cl}$`, it is typed in Hill order:
+`acide ClH`. A precision in brackets after the drawing, as `(gaz)`, may be
+typed or left out. An empty vertex is a carbon with the hydrogens its four
+bonds leave room for, a vertex of a ring with a circle sharing one more unless
+a double bond is written there, and a labelled atom counts as written, its
+charge aside, so a drawn ion is typed without its charge, `NH4` for
+`$\chemfig{NH_4^+}$`, and `C2H6O` is right for `$\chemfig{-[:30]-[:-30]OH}$`.
+Two isomers share their formula, but a multiple choice and a match tell them
+apart by how they are drawn.
 
 Two tolerances are on by default and can be turned off in the settings:
 

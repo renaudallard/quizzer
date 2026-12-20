@@ -647,11 +647,11 @@ export function moleculeCounts(tex) {
   const add = (symbol, count) => counts.set(symbol, (counts.get(symbol) || 0) + count);
   /* Groups told apart by a number or a prime, as R_1 and R_2, R^1 and R^2
      or R and R', make no one formula, wherever they stand, as in
-     R_1-C(=O)-OR_2: R_{1} and R_1 are one. */
+     R_1-C(=O)-OR_2 or R1-O-R2: R_{1}, R_1 and R1 are one. */
   const forms = new Set();
   for (const made of nodes) {
     for (const atom of made.atoms) {
-      const group = atom.raw.match(/^R(?:_\{?(\d+)\}?|\^\{?(\d+)\}?|('+))?$/);
+      const group = atom.raw.match(/^R(?:_?\{?(\d+)\}?|\^\{?(\d+)\}?|('+))?$/);
       if (group) forms.add(group[1] ? '_' + group[1] : group[2] ? '^' + group[2] : group[3] ?? '');
     }
   }
