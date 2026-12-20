@@ -263,6 +263,8 @@ async function run() {
     assert(text.grade('u/u', 'u’/u').verdict === 'wrong' && text.grade('u′/u', 'u’/u').verdict === 'correct' && text.grade('leau', 'l’eau').verdict === 'correct', 'prime en apostrophe courbe');
     assert(text.grade('x*_2', text.typeset('x*_2')).verdict === 'correct' && text.grade('N*', 'ℕ*').verdict === 'correct', 'étoile avant un indice tapé');
     assert(text.grade(') -', ') -').verdict === 'correct' && text.grade('?', '?').verdict === 'correct' && text.grade('!', '?').verdict === 'wrong', 'carte de ponctuation seule');
+    assert(text.grade('CL : ANION MONO-ATOMIQUE', 'Cl- : anion mono-atomique').verdict === 'wrong' && text.grade('CL-ET F-', 'Cl- et F-').verdict === 'correct'
+      && text.grade('MONO-ATOMIQUE', 'O- monoatomique').verdict === 'wrong', 'trait d’union en capitales');
     assert(text.grade('cl-et f-', 'Cl- et F-').verdict === 'correct' && text.grade('lesionsCl-etOH-', 'les ions Cl- et OH-').verdict === 'correct'
       && text.grade('mono-atomique', 'O- monoatomique').verdict === 'wrong', 'moins d’un ion collé au mot suivant');
     assert([['Cl : anion mono-atomique', 'Cl- : anion mono-atomique'], ['peut-être Cl', 'peut-être Cl-'], ['F-, Cl (mono-atomiques)', 'F, Cl (mono-atomiques)'], ['Cl- monoatomique', 'Cl mono-atomique'], ['Cl : anion mono-atomique', 'Cl- : anion monoatomique']].every(([typed, card]) => text.grade(typed, card).verdict === 'wrong')

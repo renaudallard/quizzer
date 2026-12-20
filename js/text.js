@@ -1660,18 +1660,20 @@ function asTyped(text, capitals = false) {
    Co- et Ex- and F- et Cl-. A slash parts ions too, as in CH3COOH/CH3COO-. */
 const ions = (text) => text.split(/[\s,;/]+/).filter((word) => ION_WORD.test(word));
 const minuses = (text) => text.match(/[-−–⁻]/g)?.length ?? 0;
-/* A hyphen inside a word, after a small letter, as in mono-atomique, is
-   no ion's minus, while the minus of an ion of the card glued to a word
+/* A hyphen inside a word, as in mono-atomique or MONO-ATOMIQUE, is no
+   ion's minus, while the minus of an ion of the card glued to a word
    is, as in F-etCl-, cl-et f- or lesionsCl-etOH-: the letters before it
    are those of the ion, case aside, or end on them as the card writes
-   them, so that the o of mono-atomique is no O-. */
+   them, so that the o of mono-atomique is no O-, a word in capitals
+   showing no case to tell them by. */
 const hyphens = (text, names) => {
   let count = 0;
-  for (const found of text.matchAll(/(?<=\p{Ll})[-−–](?=\p{L})/gu)) {
+  for (const found of text.matchAll(/(?<=\p{L})[-−–](?=\p{L})/gu)) {
     let start = found.index;
     while (start > 0 && /\p{L}/u.test(text[start - 1])) start--;
     const word = text.slice(start, found.index);
-    if (!names.some((name) => word.toLowerCase() === name.toLowerCase() || word.endsWith(name))) count++;
+    const capitals = word === word.toUpperCase();
+    if (!names.some((name) => word.toLowerCase() === name.toLowerCase() || (!capitals && word.endsWith(name)))) count++;
   }
   return count;
 };
