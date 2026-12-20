@@ -567,6 +567,7 @@ async function run() {
     for (const [source, chemistry] of [['Fe^3+.6H2O et Cl^-.6H2O', false], ['Cu^2+.6H2O + Cl^-.6H2O', false], ['Cu^2+.nH2O + 2Cl^-.nH2O', true], ['Fe^3+_(aq) + 3OH^-_(aq)', true], ['Ca^(2+)_(aq) + CO3^2-_(aq)', true]]) {
       assert(text.grade(source, text.typeset(source, { chemistry }), { chemistry }).verdict === 'correct', 'source juste pour sa carte: ' + source);
     }
+    assert(text.plain('$\\ce{SO4^{2}-.5H2O}$') === 'SO₄²-.5H₂O' && text.plain('$\\ce{SO4^{2-}.5H2O}$') === 'SO₄²⁻·5H₂O', 'point après une charge aux chiffres entre accolades');
     assert(text.typeset('Cu^2+_{(aq)}') === 'Cu²⁺(aq)' && text.typeset('Na^+_{(aq)}') === 'Na⁺(aq)', 'charge avant un état en indice entre accolades');
     assert(text.grade('Cu^2+(s)', 'Cu²⁺(s)').verdict === 'correct' && text.grade('Mg^2- + (S)', 'Mg²⁻ + (S)').verdict === 'correct'
       && text.grade('Mg^2+ + (s)', 'Mg²⁺ + (s)').verdict === 'correct' && text.grade('^ (s) - (s)', '^(s)-(s)').verdict === 'correct', 'charge suivie de (s)');

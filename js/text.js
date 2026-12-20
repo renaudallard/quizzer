@@ -987,7 +987,7 @@ const HYDRATE_PART = /[([]*(?:\d+\.\d+|(?<!\.\.)(?:^[+\-−])?\.\d+)?(?:[^.*]|\.
 const BOND_MINUS = /(?<=[\p{L})\]](?:_?\d*|_\{[^{}]*\})|\^\d*-+)(?<!\^\p{L})-$/u;
 
 function compound(piece) {
-  return piece.split(/(?<=[\p{L})\]](?:_?\d*|_\{[^{}]*\})(?:\^\d+|\^\d*-+)?-)\.(?=\d)/u).map((section, i, sections) => {
+  return piece.split(/(?<=[\p{L})\]](?:_?\d*|_\{[^{}]*\})(?:\^\d+|\^\{\d+\}|\^\d*-+)?-)\.(?=\d)/u).map((section, i, sections) => {
     const parts = hydrate(section);
     return parts.map((part, j) => ((j < parts.length - 1 || i < sections.length - 1) && BOND_MINUS.test(part)
       ? molecule(part.slice(0, -1)) + '−' : molecule(part))).join('·');
