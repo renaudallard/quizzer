@@ -292,12 +292,13 @@ function formula(text) {
     /* A number and a power of ten set apart are a product, as mhchem
        draws \pu{2 e3 g/L} as 2 10³ g/L, rather than one number once the
        spaces go. */
+    /* A point after a number that has its decimal mark already is a times
+       sign, as French writes 6,02.10^23 for 6,02·10²³, spaces aside, an
+       index being no such number, as in CaSO4.0.5H2O. It is read while the
+       spaces still part a word from the number, as in environ 6,02.10^23. */
+    .replace(/(?<![\p{L}\d)\]_^])(\d+\.\d+)\s*\.\s*(?=\d)/gu, '$1*')
     .replace(/(\d)\s+(?=10\^)/g, '$1*')
     .replace(/\s+/g, '')
-    /* A point after a number that has its decimal mark already is a times
-       sign, as French writes 6,02.10^23 for 6,02·10²³, an index being no
-       such number, as in CaSO4.0.5H2O. */
-    .replace(/(?<![\p{L}\d)\]_^])(\d+\.\d+)\.(?=\d)/gu, '$1*')
     /* A point before a letter or a bracket is a product, as in mol.L,
        NH3.H2O or J.mol^-1.K^-1, after a letter, a digit or a bracket, but
        not after the bracket of a charge, as in Na^(+).nH2O, read as
