@@ -827,9 +827,10 @@ function latex(tex, depth = 0, strict = false, textual = false) {
   let out = '';
   /* Whether what is read so far ends on a digit, spaces aside, so that a
      fraction after it goes in brackets, as 2\frac{1}{3} reads 2(1/3), not
-     21/3, and \frac{1}{2}\frac{1}{3} reads 1/2(1/3), and whether it ends
-     on a term, after which the strict reading brackets a fraction too, as
-     x\frac{1}{2} as x(1/2). */
+     21/3, and \frac{1}{2}\frac{1}{3} reads 1/2(1/3), whether it ends on a
+     slash, after which a fraction goes in brackets too, as x/\frac{1}{2}
+     reads x/(1/2), and whether it ends on a term, after which the strict
+     reading brackets a fraction too, as x\frac{1}{2} as x(1/2). */
   let digit = false;
   let term = false;
   let slash = false;
@@ -866,7 +867,7 @@ function latex(tex, depth = 0, strict = false, textual = false) {
       /* A function is set apart from what it follows, as TeX sets its
          name, so that x\ln x reads x ln x. */
       let read = command();
-      if (fraction && !read.startsWith('(') && ((digit && /^\d/.test(read)) || (strict && term))) read = '(' + read + ')';
+      if (fraction && !read.startsWith('(') && ((digit && /^\d/.test(read)) || slash || (strict && term))) read = '(' + read + ')';
       out += (FUNCTION_WORD.test(read) && /[\p{L}\p{N})\]]$/u.test(out.slice(-2)) ? ' ' : '') + read;
       ends(read);
     } else if (char === '{') {
