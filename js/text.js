@@ -430,7 +430,7 @@ const TYPED_SIGN = /<-->|<<=>|<=>|<->|->|=>|<=|>=|!=/g;
    grading read one. The slash, the bar of a cell, set apart by spaces, and
    the point need a capital after them, a count before it or not, since
    10^3+/-5, x^2+|X| and 2^3-.1 hold no charge. */
-const WRITTEN_CHARGE = '(?:\\++|[\\-−]+' + NOT_ARROW + ')(?=[^\\S\\n]*(?:$|[\\n\\t"]|[+\\-−=<>→⇌⇄⇋⇔↔]|_?\\{?\\s*\\(\\s*(?:aq|s|l|g)\\s*\\)|[,;·)\\]]|/\\s*[\\p{Lu}([]|(?<=\\s)\\|{1,2}\\s+\\p{Lu}|\\.(?:\\d+(?:[.,/]\\d+)?|[½¼¾⅓⅔]|\\p{Ll})?\\p{Lu}))';
+const WRITTEN_CHARGE = '(?:\\++|[\\-−]+' + NOT_ARROW + ')(?=[^\\S\\n]*(?:$|[\\n\\t"]|[+\\-−=<>→⇌⇄⇋⇔↔]|(?:_\\{?\\s*|\\{\\s*)?\\(\\s*(?:aq|s|l|g)\\s*\\)|[,;·)\\]]|/\\s*[\\p{Lu}([]|(?<=\\s)\\|{1,2}\\s+\\p{Lu}|\\.(?:\\d+(?:[.,/]\\d+)?|[½¼¾⅓⅔]|\\p{Ll})?\\p{Lu}))';
 const SCRIPT = new RegExp('([\\^_])(?:\\(([^()]+)\\)|\\{([^{}]+)\\}|((?:[+\\-−]?(?:\\d+(?![.,]?\\d)|(?<=_[+\\-−]?)\\d+|\\p{L}(?![\\p{L}\\d])))(?:'
   + WRITTEN_CHARGE + ')?|' + WRITTEN_CHARGE + '))', 'gu');
 const invert = (table) => Object.fromEntries(Object.entries(table).map(([sign, plain]) => [plain, sign]));

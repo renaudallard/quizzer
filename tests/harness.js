@@ -638,6 +638,12 @@ async function run() {
       text.typeset('Ca' + '+'.repeat(20000) + 'x', true);
       assert(performance.now() - started < 1000, 'longue suite de plus lue en ' + Math.round(performance.now() - started) + ' ms');
     }
+    {
+      const started = performance.now();
+      text.typeset('x^2+' + ' '.repeat(40000) + 'y');
+      text.typeset('Cl^-' + '\u00a0'.repeat(40000) + 'y', true);
+      assert(performance.now() - started < 1000, 'longue suite d’espaces après une charge lue en ' + Math.round(performance.now() - started) + ' ms');
+    }
     for (const [typed, line] of [['pKa_1', 'pKa₁'], ['pH_{1}', 'pH₁'], ['ΔH_1', 'ΔH₁']]) {
       assert(text.typeset(typed, true) === line && text.grade(typed, line).verdict === 'correct', 'indice après un mot dans un jeu de chimie: ' + typed);
     }
