@@ -115,7 +115,7 @@ const JOINED = '\uE005';
    log2(x) or log2 x, so that it stays apart from the argument: log₂(x) is
    no log(2x), while log2 = 0,301 holds no base. */
 const BASE = '\uE007';
-const LOG_BASE = /(?<!\p{L})log(?:([₀-₉]+)|_\s*\{?\s*(\d+)\s*\}?|(\d+)(?=\s*\(|\s+[\p{L}\d(√|]))/gu;
+const LOG_BASE = /log(?:([₀-₉]+)|_\s*\{?\s*(\d+)\s*\}?)|(?<!\p{L})log(\d+)(?=\s*\(|\s+[\p{L}\d(√|])/gu;
 const CALL_ARGUMENT = '(?:' + JOINED + '*[\\p{L}\\d.])+' + JOINED + '*';
 const FUNCTION_CALL = new RegExp('(' + FUNCTIONS + ')(\\^[\\p{L}\\d]+|' + BASE + '\\d+)?' + JOINED + '?\\((' + CALL_ARGUMENT + ')\\)', 'gu');
 /* A call whose whole content is another call, as sqrt(ln(x)), loses its
