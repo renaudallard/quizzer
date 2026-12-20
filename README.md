@@ -509,27 +509,28 @@ numbers of a longer answer: `14 juilet 1789` is "presque" for
 
 Formulas are graded as formulas. An answer that holds an operator or a maths
 sign, such as `+`, `=`, `×`, `^`, `√`, `≤`, `²` or the prime `′`, a factorial
-such as `5!`, or that is built only from single letters, digits, operators and primes,
-such as `x-y`, `f(x)` or `u'/u`, a function name such as `sin`, `cos`, `ln`
-or `exp` counting as one letter, glued after a number or a letter too, as in
-`2ln(x)` or `xln(x)`, but not before a digit, as in `log2(n)`, keeps its
-brackets, minus signs and primes:
-`2x+1` is wrong for `2(x+1)`, `xy` is wrong for `x-y`, `sin(x)` is wrong for
-`-sin(x)` and `u/u` is wrong for `u'/u`. Only case, spaces and a decimal
-comma are overlooked, and there is no typo allowance, since one sign more or
-less makes another formula. A point after a number that has its decimal mark
-already is a times sign, as French writes it: `6,02.10^23` is right for
-`6,02·10²³`. A star that ends a term is part of it, as in `ℕ*` or `z* + 1`, so
-`N` is wrong for `ℕ*`, while `N*` and `N^*` are right. A point that ends the
-answer as it ends a sentence is overlooked, so `Cl-` is right for `Cl⁻.`, while
-an ellipsis counts. An index or a charge makes the whole answer a
-formula, words included: `eau / H2O` is right for `eau / H₂O`, while `eau` or
-`H2O` alone is wrong, and `acide H2SO4` is right for `acide H₂SO₄`. The
-accents of its words are forgiven as in text, and its ligatures typed, so
-`acide ethanoique CH3COOH` is right for `acide éthanoïque CH₃COOH`,
-`Na^+ et ethanoate` for `Na+ et éthanoate` and `oeuf H2O` for `œuf H₂O`, and a precision in brackets at its end
-may be left out when it is words, commas included, or the formula of the
-words before it:
+such as `5!`, or that is built only from single letters, digits, operators and
+primes, such as `x-y`, `f(x)` or `u'/u`, a function name such as `sin`, `cos`,
+`ln` or `exp` counting as one letter, glued after a number or a letter too, as
+in `2ln(x)` or `xln(x)`, but not before a digit, as in `log2(n)`, keeps its
+brackets, minus signs and primes: `2x+1` is wrong for `2(x+1)`, `xy` is wrong
+for `x-y`, `sin(x)` is wrong for `-sin(x)` and `u/u` is wrong for `u'/u`. Only
+case, spaces and a decimal comma are overlooked, and there is no typo
+allowance, since one sign more or less makes another formula, nor for a
+formula of `\ce` or a quantity of `\pu` alone on its card, so `100 Pa` is
+wrong for `$\pu{100 kPa}$` and `NaCO` for `$\ce{NaClO}$`. A point after a
+number that has its decimal mark already is a times sign, as French writes it:
+`6,02.10^23` is right for `6,02·10²³`. A star that ends a term is part of it,
+as in `ℕ*` or `z* + 1`, so `N` is wrong for `ℕ*`, while `N*` and `N^*` are
+right. A point that ends the answer as it ends a sentence is overlooked, so
+`Cl-` is right for `Cl⁻.`, while an ellipsis counts. An index or a charge
+makes the whole answer a formula, words included: `eau / H2O` is right for
+`eau / H₂O`, while `eau` or `H2O` alone is wrong, and `acide H2SO4` is right
+for `acide H₂SO₄`. The accents of its words are forgiven as in text, and its
+ligatures typed, so `acide ethanoique CH3COOH` is right for
+`acide éthanoïque CH₃COOH`, `Na^+ et ethanoate` for `Na+ et éthanoate` and
+`oeuf H2O` for `œuf H₂O`, and a precision in brackets at its end may be left
+out when it is words, commas included, or the formula of the words before it:
 `H2O` is right for `H₂O (eau)` and `acide sulfurique` for
 `acide sulfurique (H₂SO₄)`, while `eau` is wrong for both. Its words may hold
 the numeral of a charge, as `Fe^3+` is right for `Fe³⁺ (ion fer(III))`.
@@ -538,12 +539,12 @@ Superscript letters such as `ˣ` or `ᵐ` count as maths signs too, as in `eˣ`,
 end an abbreviation: two or more of them, or a lone `ᵉ`, after a digit or a
 capital, as in `1ᵉʳ`, `2ᵉ`, `2ⁿᵈ` or `Mᵐᵉ`. In text they count as their plain
 letters, so `1er` is right for `1ᵉʳ` and `Mlle` for `Mˡˡᵉ`, as `Ksp`, `K_sp`
-or `K_{sp}` is for `Kₛₚ`, and a lowered digit as a digit, so `H₂O` is right for a
-card written `H2O`, as one of a chemistry set is until its fields are edited.
-The underscore of an index and the caret of an exponent may be left out in
-text, so `V_max`, `Vmax` and `V_{max}` are all right for one another, as
-`snakecase` is for `snake_case`, and `xe^x` is right for `xeˣ`, but not between
-two digits, so `2^10` is wrong for `210`.
+or `K_{sp}` is for `Kₛₚ`, and a lowered digit as a digit, so `H₂O` is right
+for a card written `H2O`, as one of a chemistry set is until its fields are
+edited. The underscore of an index and the caret of an exponent may be left
+out in text, so `V_max`, `Vmax` and `V_{max}` are all right for one another,
+as `snakecase` is for `snake_case`, and `xe^x` is right for `xeˣ`, but not
+between two digits, so `2^10` is wrong for `210`.
 
 Signs a keyboard lacks are typed the usual way: `x^2` for `x²`, `H2O` or
 `H_2O` for `H₂O`, `x_n` for `xₙ`, `*` for `×` or `·`, `/` for `÷`, `<=`, `>=`

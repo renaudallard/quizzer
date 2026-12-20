@@ -573,6 +573,7 @@ async function run() {
     assert(text.grade('x - (s)', 'x-(s)').verdict === 'correct', '(s) pris pour un état en maths');
     assert(text.grade('Na+(g)', '$\\ce{Na+(g)}$').verdict === 'correct', 'charge suivie de (g)');
     assert(text.grade('6.02X10^23 mol^-1', '$\\pu{6.02e23 mol-1}$').verdict === 'correct', 'X majuscule comme signe de multiplication');
+    assert(text.grade('100 Pa', '$\\pu{100 kPa}$').verdict === 'wrong' && text.grade('NaCO', '$\\ce{NaClO}$').verdict === 'wrong' && text.grade('100 kpa', '$\\pu{100 kPa}$').verdict === 'correct', 'pas de faute de frappe pour une formule ou une grandeur seule');
     assert(text.plain('$\\pu{1 mol\\,\\%-1}$') === '1 mol %⁻¹' && text.plain('$\\pu{1 \\%-1}$') === '1 %-1' && text.plain('$\\pu{2 \\%2.K}$') === '2 %2·K', 'puissance après un pourcentage');
     assert(text.plain('$\\pu{0.4 \\%.K-1}$') === '0.4 %·K⁻¹' && text.plain('$\\pu{2 m . s-1}$') === '2 m·s⁻¹'
       && text.grade('0.4 % ⋅ K⁻¹', '$\\pu{0.4 \\%.K-1}$').verdict === 'correct', 'produit d’unités avec un pourcentage');

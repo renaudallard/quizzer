@@ -1936,8 +1936,11 @@ function gradeRead(typed, expected, options) {
     const noted = open < 0 || normalize(typed.slice(open + 1, -1)) === normalize(molecule[3]);
     if (noted && sameElements(open < 0 ? typed : typed.slice(0, open), counts)) return { verdict: 'correct', accent: false };
   }
+  /* A formula or a quantity alone has no near miss: 100 Pa is no 100 kPa
+     and NaCO no NaClO. */
+  const compared = source ? { ...options, typos: false } : options;
   for (const variant of acceptedAnswers(expected)) {
-    for (const result of [compareText(typed, variant, options), compareList(typed, variant, options)]) {
+    for (const result of [compareText(typed, variant, compared), compareList(typed, variant, compared)]) {
       if (rank(result) > rank(best)) best = result;
     }
     if (rank(best) === 4) break;
