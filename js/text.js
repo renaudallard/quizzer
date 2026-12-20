@@ -250,7 +250,7 @@ const CHARGE_SIGN = '(?:\\+(?:\\s*\\+)*|[\\-−]' + NOT_ARROW + ')';
    is read once. */
 const HYDRATE_MARK = '\uE008';
 const CHARGED_HYDRATE = new RegExp('([⁺⁻]|(?<![⁰¹²³⁴-⁹])[⁰¹²³⁴-⁹]+\\s*[+\\-−]|\\^\\s*(?:\\(\\s*\\d+\\s*\\)\\s*[+\\-−]+|\\{\\s*\\d+\\s*\\}\\s*[+\\-−]+|\\(\\s*\\d*\\s*[+\\-−]+\\s*\\)|\\{\\s*\\d*\\s*[+\\-−]+\\s*\\}|(?:\\d\\s*)*[+\\-−]+))\\s*[.·⋅∙*]\\s*(?=(?:\\d+(?:[.,/]\\d+)?\\s*|[½¼¾⅓⅔]\\s*|\\p{Ll})?\\p{Lu})', 'gu');
-const CHARGE_END = '(?=\\s*(?:$|[+\\-−=<>→⇌⇄⇋⇔↔' + HYDRATE_MARK + ']|\\(\\s*a\\s*q\\s*\\)|_\\s*\\{?\\s*\\(?\\s*(?:aq|s|l|g)(?![a-z])))';
+const CHARGE_END = '(?=\\s*(?:$|[+\\-−=<>→⇌⇄⇋⇔↔' + HYDRATE_MARK + ']|\\(\\s*a\\s*q\\s*\\)|_\\s*(?:\\{\\s*)?(?:\\(\\s*)?(?:aq|s|l|g)(?![a-z])))';
 const CHARGE = CHARGE_SIGN + CHARGE_END;
 /* After a caret the pluses of a charge are typed together, so that in
    Mg^2+ + the last plus stands alone, as the editor writes Mg²⁺ +. */
