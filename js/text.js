@@ -226,6 +226,7 @@ const SPELLED = {
   'ψ': 'psi', 'ω': 'omega',
 };
 const SPELLED_SIGN = new RegExp('[' + Object.keys(SPELLED).join('') + ']', 'g');
+const VULGAR = /[½¼¾⅓⅔]/;
 /* A sign that ends an exponent or a chemical formula is a charge, as in
    SO4^2- or Na+ + Cl-, spaces aside, when nothing or another operator
    follows it, or the state of a solution, as in Cu^2+(aq), and so is a
@@ -334,7 +335,15 @@ function formula(text) {
       const plain = [...found].map((char) => SUBSCRIPTS[char]).join('');
       return /^\d+$/.test(plain) ? plain : script('_', plain);
     })
-    .replace(SPELLED_SIGN, (char) => SPELLED[char])
+    /* A fraction after a number, spaces aside, stays apart from it, as
+       \frac reads it, so that 2⅓ is 2(1/3), not 21/3, while one after a
+       word or a letter does not, as in environ ⅓. */
+    .replace(SPELLED_SIGN, (char, at, whole) => {
+      if (!VULGAR.test(char)) return SPELLED[char];
+      let before = at - 1;
+      while (before >= 0 && /\s/.test(whole[before])) before--;
+      return /\d/.test(whole[before] || '') ? '(' + SPELLED[char] + ')' : SPELLED[char];
+    })
     .replace(/infinity/g, 'inf')
     /* An empty group is nothing and a group of a name alone before a
        caret or an underscore is the name, as in {}^{14}C or {Fe}^{3+}, as
