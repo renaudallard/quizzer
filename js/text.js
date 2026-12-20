@@ -590,6 +590,7 @@ const COMMAND_NAME = /[a-zA-Z]+/y;
 /* Space between two terms, as TeX sets it: a space, a tilde or a spacing
    command. */
 const SPACING_AFTER = /(?:\s|~|\\[,;:! ]|\\q?quad(?![a-zA-Z]))+/y;
+const FRACTION_AT = /\\[dtc]?frac(?![a-zA-Z])/y;
 /* One factor of a product as LaTeX reads before its scripts are raised:
    a number, a letter and its argument, a function and its own, or a group
    in brackets or bars, after a root or not, each with its powers, indices,
@@ -824,8 +825,25 @@ function latex(tex, depth = 0, strict = false) {
     digit = /\d\s*$/.test(read);
     term = /[\p{L}\p{N})\]|!′'*]\s*$/u.test(read);
   };
+  /* The end of a run of spaces already looked past, so that a long one is
+     looked at once. */
+  let spaced = -1;
   while (at < tex.length) {
     const char = tex[at];
+    /* A space between a number and a fraction goes, as TeX sets none, so
+       that 3\,\frac{1}{2} reads 3(1/2), as 3\frac{1}{2} does, and so does
+       one between a term and a fraction in the strict reading. */
+    if ((digit || (strict && term)) && at >= spaced) {
+      SPACING_AFTER.lastIndex = at;
+      if (SPACING_AFTER.test(tex)) {
+        spaced = SPACING_AFTER.lastIndex;
+        FRACTION_AT.lastIndex = spaced;
+        if (FRACTION_AT.test(tex)) {
+          at = spaced;
+          continue;
+        }
+      }
+    }
     if (char === '\\') {
       COMMAND_NAME.lastIndex = at + 1;
       const fraction = LATEX_FRACTIONS.has(COMMAND_NAME.exec(tex)?.[0]);

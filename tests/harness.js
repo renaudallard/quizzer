@@ -429,6 +429,7 @@ async function run() {
       && text.grade('E_c = (1/2)mv^2', '$E_c = \\frac{1}{2}\\,mv^2$').verdict === 'correct'
       && text.grade('1/(2x)', '1/2x').verdict === 'wrong'
       && text.grade('2 1/3', '$2\\frac{1}{3}$').verdict === 'wrong' && text.grade('2*(1/3)', '$2\\frac{1}{3}$').verdict === 'correct' && text.grade('3', '3 (1/2)').verdict === 'correct'
+      && text.grade('3', '$3\\,\\frac{1}{2}$').verdict === 'wrong' && text.plain('$3 \\frac{1}{2}$') === '3(1/2)' && text.grade('1/2', '$\\frac{1}{2} \\frac{1}{3}$').verdict === 'wrong'
       && text.plain('$2\\frac{1}{3}$') === '2(1/3)' && text.grade('21/3', '$2\\frac{1}{3}$').verdict === 'wrong' && text.plain('$\\frac{1}{2}\\frac{1}{3}$') === '1/2(1/3)'
       && text.grade('(x^2)/2', '$\\frac{x^2}{2}$').verdict === 'correct' && text.grade('1/(x^2)', '$\\frac{1}{x^2}$').verdict === 'correct'
       && text.grade('1/(|x+1|)', '$\\frac{1}{|x+1|}$').verdict === 'correct' && text.grade('1/|x+1|', '$\\frac{1}{|x+1|}$').verdict === 'correct'
