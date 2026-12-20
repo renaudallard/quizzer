@@ -656,8 +656,10 @@ after it, the space between them aside, as in TeX:
 `sqrt x` matches, its content in brackets unless it is letters and digits, as
 `\sqrt{x^2}` reads `√(x²)`, and a root of another index, as in `\sqrt[3]{x}`,
 reads `x^(1/3)`, as `\sqrt[3]{x^2}` reads `(x²)^(1/3)`. Exponents and indices
-read as above, `$u_{n+1}$` as `uₙ₊₁`, and the commands as the signs they stand
-for, `\alpha` as `α`, `\leq` or `\leqslant` as `≤`, `\|` or `\Vert` as `‖`,
+read as above, `$u_{n+1}$` as `uₙ₊₁`, an index after a power before it, as
+KaTeX draws them, so `$x^2_1$` reads `x₁²` while `$Cu^{2+}_{(aq)}$` keeps its
+state after its charge, and the commands as the signs they stand for, `\alpha`
+as `α`, `\leq` or `\leqslant` as `≤`, `\|` or `\Vert` as `‖`,
 `\longrightarrow` as `→`, `\mathbb{R}` as `ℝ`, `^\circ` as `°`, a charge
 `^\oplus` as `⊕`, `^{\prime}` as `′`, a star after a caret as a star, so
 `$\mathbb{N}^*$` reads `ℕ*`, and an arrow with its condition as in `\ce`,

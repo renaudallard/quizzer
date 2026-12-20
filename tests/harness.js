@@ -402,6 +402,7 @@ async function run() {
       && text.grade('(x^2)/2', '$\\frac{x^2}{2}$').verdict === 'correct' && text.grade('1/(x^2)', '$\\frac{1}{x^2}$').verdict === 'correct'
       && text.grade('1/(|x+1|)', '$\\frac{1}{|x+1|}$').verdict === 'correct' && text.grade('1/|x+1|', '$\\frac{1}{|x+1|}$').verdict === 'correct'
       && text.grade('1/(x^2)', '$\\frac{1}{x}^2$').verdict === 'wrong' && text.grade('a/2x/3', 'a/(2x)/3').verdict === 'wrong'
+      && text.plain('$x^2_1$') === 'x₁²' && text.grade('Cu^2+(aq)', '$Cu^{2+}_{(aq)}$').verdict === 'correct' && text.plain('$^{14}_{6}C$') === '¹⁴₆C'
       && text.grade('∂f/∂x', '$\\frac{\\partial f}{\\partial x}$').verdict === 'correct' && text.grade('(∂f)/(∂x)', '$\\frac{\\partial f}{\\partial x}$').verdict === 'correct'
       && text.grade('1/(n(n+1))', '$\\frac{1}{n(n+1)}$').verdict === 'correct' && text.grade('m/ρV', '$\\frac{m}{\\rho V}$').verdict === 'correct', 'crochets d’une fraction');
     assert(text.plain('$f^{\\prime}(x)$') === 'f′(x)' && text.grade("f'(x)", '$f^{\\prime}(x)$').verdict === 'correct'

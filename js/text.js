@@ -556,6 +556,7 @@ const LABELLED_ARROWS = { xrightarrow: '→', xleftarrow: '←', xleftrightarrow
   xLeftrightarrow: '⇔', xRightarrow: '⇒' };
 const LETTER_SPACE = /\s+(?=[\p{L}\\])/uy;
 const SCRIPT_AFTER = /\s*[\^_]/y;
+const INDEX_AFTER = /\s*_/y;
 const LATEX_SPACE = new Set(['quad', 'qquad', ',', ';', ':', ' ', '\\']);
 const LATEX_DROP = new Set(['big', 'Big', 'bigg', 'Bigg', 'bigl', 'bigr', 'Bigl', 'Bigr', 'displaystyle',
   'textstyle', 'limits', 'nolimits', '!']);
@@ -746,6 +747,7 @@ function latex(tex, depth = 0) {
       out += (FUNCTION_WORD.test(read) && /[\p{L}\p{N})\]]$/u.test(out.slice(-2)) ? ' ' : '') + read;
     } else if (char === '{') out += latex(raw(), level + 1);
     else if (char === '^' || char === '_') {
+      const base = at > 0 && /[\p{L}\p{N})\]}|!′']/u.test(tex[at - 1]) && tex.slice(at - 2, at) !== '{}';
       at++;
       const part = argument();
       /* Unicode raises no circle: a degree and a circled charge stand
@@ -754,7 +756,17 @@ function latex(tex, depth = 0) {
          cannot raise, \mathbb{N}^* as ℕ*. */
       if (char === '^' && part === '∘') out += '°';
       else if (char === '^' && (part === '⊕' || part === '⊖' || part === '*' || /^′+$/.test(part))) out += part;
-      else out += char + '(' + part + ')';
+      else {
+        /* An index after a power reads before it, as KaTeX draws x^2_1
+           as x_1^2: x₁². A nuclide keeps its order, as in {}^{14}_{6}C,
+           and so does a charge before its state, as in Cu^{2+}_{(aq)}. */
+        INDEX_AFTER.lastIndex = at;
+        if (char === '^' && base && !/[+\-−]$/.test(part) && INDEX_AFTER.test(tex)) {
+          at = INDEX_AFTER.lastIndex;
+          out += '_(' + argument() + ')';
+        }
+        out += char + '(' + part + ')';
+      }
     } else {
       out += char === '~' || char === '&' ? ' ' : char === '}' ? '' : char;
       at++;
