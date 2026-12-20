@@ -660,23 +660,23 @@ read as above, `$u_{n+1}$` as `uₙ₊₁`, an index after a power before it, as
 KaTeX draws them, so `$x^2_1$` reads `x₁²` while `$Cu^{2+}_{(aq)}$` keeps its
 state after its charge, and the commands as the signs they stand for, `\alpha`
 as `α`, `\leq` or `\leqslant` as `≤`, `\|` or `\Vert` as `‖`,
-`\longrightarrow` as `→`, `\mathbb{R}` as `ℝ`, `^\circ` as `°`, a charge
-`^\oplus` as `⊕`, `^{\prime}` as `′`, a star after a caret as a star, so
-`$\mathbb{N}^*$` reads `ℕ*`, and an arrow with its condition as in `\ce`,
-`\xrightarrow{\Delta}` as `→[Δ]`. In `\ce{}` the digits after an element or a
-bracket are its index and a final sign is the charge, as mhchem draws them:
-`$\ce{Fe3+}$` reads `Fe₃⁺`, so write `$\ce{Fe^3+}$` for the iron ion. A sign
-before the digits makes them the index too, after an element or a bracket with
-none, as `$\ce{Fe+3}$` and `$\ce{Fe^+3}$` read `Fe₃⁺`, while after an index
-they stay on the line, as `$\ce{CO3^-2}$` reads `CO₃⁻2` and `$\ce{S_n^-2}$`
-reads `Sₙ⁻2`. An index in braces is its digits, so `$\ce{NO_{3}-/NO}$` reads
-`NO₃⁻/NO`, a sign after any index in braces is the charge, as
-`$\ce{C_nH_{2n+1}-}$` reads `CₙH₂ₙ₊₁⁻`, and a decimal one is lowered with its
-point, as `$\ce{Na_{0.5}CoO2}$` reads `Na₀.₅CoO₂`. A radical dot in braces is
-the dot, as `$\ce{O2^{.-}}$` reads `O₂·-` as `$\ce{O2^.-}$` does, and spaces
-just inside the braces of an index or an exponent count for nothing, as
-`$\ce{NO_{ 3 }-}$` reads `NO₃⁻`. A state, `(aq)`, `(s)`, `(l)` or `(g)`, may
-follow the charge: `$\ce{Cu^2+(aq)}$` reads `Cu²⁺(aq)`, and so does
+`\longrightarrow` as `→`, `\mathbb{R}` as `ℝ`, `\binom{n}{k}` as `C(n,k)`,
+`^\circ` as `°`, a charge `^\oplus` as `⊕`, `^{\prime}` as `′`, a star after a
+caret as a star, so `$\mathbb{N}^*$` reads `ℕ*`, and an arrow with its
+condition as in `\ce`, `\xrightarrow{\Delta}` as `→[Δ]`. In `\ce{}` the digits
+after an element or a bracket are its index and a final sign is the charge, as
+mhchem draws them: `$\ce{Fe3+}$` reads `Fe₃⁺`, so write `$\ce{Fe^3+}$` for the
+iron ion. A sign before the digits makes them the index too, after an element
+or a bracket with none, as `$\ce{Fe+3}$` and `$\ce{Fe^+3}$` read `Fe₃⁺`, while
+after an index they stay on the line, as `$\ce{CO3^-2}$` reads `CO₃⁻2` and
+`$\ce{S_n^-2}$` reads `Sₙ⁻2`. An index in braces is its digits, so
+`$\ce{NO_{3}-/NO}$` reads `NO₃⁻/NO`, a sign after any index in braces is the
+charge, as `$\ce{C_nH_{2n+1}-}$` reads `CₙH₂ₙ₊₁⁻`, and a decimal one is
+lowered with its point, as `$\ce{Na_{0.5}CoO2}$` reads `Na₀.₅CoO₂`. A radical
+dot in braces is the dot, as `$\ce{O2^{.-}}$` reads `O₂·-` as `$\ce{O2^.-}$`
+does, and spaces just inside the braces of an index or an exponent count for
+nothing, as `$\ce{NO_{ 3 }-}$` reads `NO₃⁻`. A state, `(aq)`, `(s)`, `(l)` or
+`(g)`, may follow the charge: `$\ce{Cu^2+(aq)}$` reads `Cu²⁺(aq)`, and so does
 `$\ce{Cu^{2+}_{(aq)}}$`, its state lowered. So may a slash, a comma, a
 semicolon, a bar or a closing bracket, as mhchem draws them: `$\ce{Cu^2+/Cu}$`
 reads `Cu²⁺/Cu` and `$\ce{[H+]}$` `[H⁺]`, but a minus before a round bracket

@@ -566,6 +566,7 @@ const LATEX_CONTENT = new Set(['text', 'textrm', 'textit', 'textbf', 'textnormal
 /* What is drawn as nothing reads as nothing. */
 const LATEX_HIDDEN = new Set(['phantom', 'hphantom', 'vphantom']);
 const LATEX_FRACTIONS = new Set(['frac', 'dfrac', 'tfrac', 'cfrac']);
+const LATEX_BINOMIALS = new Set(['binom', 'dbinom', 'tbinom']);
 const DOUBLE_STRUCK = { N: 'ℕ', Z: 'ℤ', Q: 'ℚ', R: 'ℝ', C: 'ℂ' };
 
 /* Groups and arguments nested deeper than this read as the text they
@@ -694,6 +695,12 @@ function latex(tex, depth = 0) {
          \frac{a}{b}^2 reads (a/b)², not a/b². */
       SCRIPT_AFTER.lastIndex = at;
       return SCRIPT_AFTER.test(tex) ? '(' + fraction + ')' : fraction;
+    }
+    /* A binomial coefficient reads as typed on one line, \binom{n}{k} as
+       C(n,k). */
+    if (LATEX_BINOMIALS.has(name)) {
+      const top = argument();
+      return 'C(' + top + ',' + argument() + ')';
     }
     if (name === 'sqrt') {
       let index = '';
