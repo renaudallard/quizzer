@@ -572,7 +572,7 @@ async function run() {
       && ['-x ln x - x', 'x ln(x - x)', 'x ln x + x'].every((typed) => text.grade(typed, '$x\\ln x - x$').verdict === 'wrong')
       && text.grade('xln(x) - x', '$x\\ln x - x$').verdict === 'correct', 'fonction écartée de ce qui la précède');
     assert([['sin(x)cos(x)', 'sin(x cos(x))'], ['ln(x)ln(x)', 'ln(x ln(x))'], ['sqrt(2)sqrt(3)', 'sqrt(2 sqrt(3))'], ['1/sin x cos x', '$\\frac{1}{\\sin x \\cos x}$'],
-      ['1/sin(x)cos(x)', '1/(sin(x)cos(x))'], ['sqrt(ln(x))x', '√(ln(x)·x)'], ['sin(cos(x))cos(x)', 'sin(cos(x)cos(x))']].every(([typed, card]) => text.grade(typed, card).verdict === 'wrong'), 'produit de deux appels pris pour un appel');
+      ['1/sin(x)cos(x)', '1/(sin(x)cos(x))'], ['sqrt(ln(x))x', '√(ln(x)·x)'], ['sin(cos(x))cos(x)', 'sin(cos(x)cos(x))'], ['1/sqrt(2x)', '1/(√2·x)']].every(([typed, card]) => text.grade(typed, card).verdict === 'wrong'), 'produit de deux appels pris pour un appel');
     const powered = performance.now();
     text.textKey('sin(' + 'ln^lnlnlnln'.repeat(14) + 'x');
     assert(performance.now() - powered < 1000, 'puissances de fonctions imbriquées lues en ' + Math.round(performance.now() - powered) + ' ms');
