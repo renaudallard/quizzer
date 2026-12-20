@@ -379,7 +379,7 @@ function notation(text) {
         let before = at - 1;
         while (before >= 0 && /\s/.test(whole[before])) before--;
         NUCLIDE_AFTER.lastIndex = at + found.length;
-        if (!/[\p{L}\d)\]₀-₉⁰¹²³⁴-⁹]/u.test(whole[before] ?? '') && NUCLIDE_AFTER.test(whole)) return found;
+        if (!/[\p{L}\d)\]}₀-₉⁰¹²³⁴-⁹]/u.test(whole[before] ?? '') && NUCLIDE_AFTER.test(whole)) return found;
       }
       if (mark === '_' && /^\s*\(\s*(?:aq|s|l|g)\s*\)\s*$/.test(braced ?? '')) return braced.replace(/\s+/g, '');
       if (mark === '_' && bare) {

@@ -259,6 +259,7 @@ async function run() {
     assert(['Na^{+}.nH2O', 'Cl^{-}.nH2O', 'OH^(-).nNH3'].every((source) => text.grade(source, text.typeset(source)).verdict === 'correct')
       && text.grade('e^(x.y)', 'eˣʸ').verdict === 'correct', 'point après une charge entre accolades');
     assert(['S = 1', 'x ∈ 3'].every((typed, i) => text.grade(typed, ['S = {1}', 'x ∈ {3}'][i]).verdict === 'wrong') && text.grade('Fe^3+', '{Fe}^{3+}').verdict === 'correct', 'accolades d’un ensemble à un élément');
+    assert(['u_{n}^2 3x', 'H2O_{(l)}^14 6C'].every((source) => text.typeset(text.typeset(source)) === text.typeset(source)) && text.typeset('u_{n}^2 3x') === 'uₙ² 3x', 'notation stable après une accolade');
     assert(text.typeset('H2O_{ (l) }') === 'H2O(l)' && text.grade('H2O_{(l)}', 'H2O_{ (l) }').verdict === 'correct'
       && text.grade('Cu^{2+}_{(aq)}', 'Cu^{2+}_{ (aq) }').verdict === 'correct', 'état en indice avec des espaces');
     assert(['\\ce{Fe+3.5H2O}', '\\ce{Fe^+3.5H2O}', '\\ce{Fe^{+}3.5H2O}'].every((tex) => text.plain('$' + tex + '$') === 'Fe₃⁺·5H₂O')
