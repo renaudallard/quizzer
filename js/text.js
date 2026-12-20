@@ -938,8 +938,8 @@ function physicalUnit(source) {
        an empty one parts what is around it, as in 1.5{}e3, drawn 1.5 e³. */
     .replace(/\{\}|\{(?<![\^_]\s*\{)([^{}]*)\}/g, (found, inner) => inner ?? ' ')
     .replace(/(?:^|(?<=[\d})]))\s*\+\/?-\s*(?=[\d.])/g, '±')
-    .replace(/(\d|(?<=\d\(\d+)\))(?:([eE])|\s*([*x×·])\s*10\^)\{?([+-]?\d+)\}?/g,
-      (found, digit, marker, times, exponent) => digit + (marker === 'E' || times === 'x' || times === '×' ? '×' : '·') + '10' + power(exponent))
+    .replace(/(\d|(?<=\d\(\d+)\))(?:([eE])|\s*([*xX×·])\s*10\^)\{?([+-]?\d+)\}?/g,
+      (found, digit, marker, times, exponent) => digit + (marker === 'E' || /[xX×]/.test(times ?? '') ? '×' : '·') + '10' + power(exponent))
     .replace(/\^\{?(-?\d+)\}?/g, (found, digits) => power(digits))
     .replace(/(?<=[\p{L}%])(-?\d+)(?!\d|[.,]\d)/gu, power)
     /* A point between units is a product, after a power left on the line
