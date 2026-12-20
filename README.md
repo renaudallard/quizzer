@@ -634,28 +634,29 @@ are formulas, and so is anything that holds another operator, such as
 
 LaTeX is graded as it reads on one line, so the answer is typed the way the
 rest of a formula is. `\frac{a}{b}` reads `a/b`, in brackets when a power or
-an index follows it, as `$\frac{a}{b}^2$` reads `(a/b)²`, or a number before
-it, as `$2\frac{1}{3}$` reads `2(1/3)` and not `21/3`, with brackets around a
-side that holds more than one term, so `(x+1)/2` is right for
-`$\frac{x+1}{2}$` and `x+1/2` is not, and around a denominator in which a root
-or a sum in brackets follows a term, so `1/(2√x)` is right for
-`$\frac{1}{2\sqrt{x}}$` and `1/2√x` is not, as `1/(x(x^2+1))` and
-`1/(2!(n-2)!)` are, a function called on a sum being one term, so `1/ln(1+x)`
-is right for `$\frac{1}{\ln(1+x)}$` as `1/(ln(1+x))` is, while `x^2/2` is
-right for `$\frac{x^2}{2}$`, `[A]/[B]` for `$\frac{[A]}{[B]}$` and `ln(x)/x`
-or `(ln x)/x` for `$\frac{\ln x}{x}$`, a function and its argument being one
-term, while two of them are not, so `1/sin x cos x` is wrong for
-`$\frac{1}{\sin x \cos x}$`. Brackets that change nothing may be typed too:
-around a numerator with no sum, a sign before it aside, so `(x^2)/2` is right
-for `$\frac{x^2}{2}$` and `-1/x^2` for `$\frac{-1}{x^2}$`, and around a
-denominator of a single factor, a letter, a number or an absolute value with
-its powers, indices or factorial, or a letter and its argument, so `1/(x^2)`,
-`1/(|x+1|)` and `1/(f(x))` are right for `$\frac{1}{x^2}$`,
-`$\frac{1}{|x+1|}$` and `$\frac{1}{f(x)}$`, while brackets around a product
-stay, so `1/(2x)` is wrong for the text `1/2x`. A fraction may be typed with
-brackets that show how it groups too, around a denominator of several factors
-or around the fraction beside a term, so `1/(2x)` is right for
-`$\frac{1}{2x}$`, `h/(2π)` for `$\frac{h}{2\pi}$` and `(1/2)x` for
+an index follows it, as `$\frac{a}{b}^2$` reads `(a/b)²`, and so do a group
+that holds a power or a fraction, as `${x^2}^3$` reads `(x²)³`, and a root of
+another index, as `$\sqrt[3]{x}^2$` reads `(x^(1/3))²`, or a number before it,
+as `$2\frac{1}{3}$` reads `2(1/3)` and not `21/3`, with brackets around a side
+that holds more than one term, so `(x+1)/2` is right for `$\frac{x+1}{2}$` and
+`x+1/2` is not, and around a denominator in which a root or a sum in brackets
+follows a term, so `1/(2√x)` is right for `$\frac{1}{2\sqrt{x}}$` and `1/2√x`
+is not, as `1/(x(x^2+1))` and `1/(2!(n-2)!)` are, a function called on a sum
+being one term, so `1/ln(1+x)` is right for `$\frac{1}{\ln(1+x)}$` as
+`1/(ln(1+x))` is, while `x^2/2` is right for `$\frac{x^2}{2}$`, `[A]/[B]` for
+`$\frac{[A]}{[B]}$` and `ln(x)/x` or `(ln x)/x` for `$\frac{\ln x}{x}$`, a
+function and its argument being one term, while two of them are not, so
+`1/sin x cos x` is wrong for `$\frac{1}{\sin x \cos x}$`. Brackets that change
+nothing may be typed too: around a numerator with no sum, a sign before it
+aside, so `(x^2)/2` is right for `$\frac{x^2}{2}$` and `-1/x^2` for
+`$\frac{-1}{x^2}$`, and around a denominator of a single factor, a letter, a
+number or an absolute value with its powers, indices or factorial, or a letter
+and its argument, so `1/(x^2)`, `1/(|x+1|)` and `1/(f(x))` are right for
+`$\frac{1}{x^2}$`, `$\frac{1}{|x+1|}$` and `$\frac{1}{f(x)}$`, while brackets
+around a product stay, so `1/(2x)` is wrong for the text `1/2x`. A fraction
+may be typed with brackets that show how it groups too, around a denominator
+of several factors or around the fraction beside a term, so `1/(2x)` is right
+for `$\frac{1}{2x}$`, `h/(2π)` for `$\frac{h}{2\pi}$` and `(1/2)x` for
 `$\frac{1}{2}x$`, while `1/2x`, which a calculator reads as `(1/2)x` and a
 hand often writes for `1/(2x)`, stays right for both. A function is set apart
 from what it follows, as TeX sets it, so `$x\ln x - x$` reads `x ln x - x`, a

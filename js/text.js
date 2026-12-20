@@ -778,7 +778,12 @@ function latex(tex, depth = 0, strict = false) {
         at = end < 0 ? tex.length : end + 1;
       }
       const radicand = argument();
-      return index ? root(radicand) + '^(1/' + index + ')' : '√' + radical(radicand);
+      if (!index) return '√' + radical(radicand);
+      /* A root read as a power takes a power after it whole, as
+         \sqrt[3]{x}^2 reads (x^(1/3))². */
+      const power = root(radicand) + '^(1/' + index + ')';
+      SCRIPT_AFTER.lastIndex = at;
+      return SCRIPT_AFTER.test(tex) ? '(' + power + ')' : power;
     }
     if (name === 'mathbb') return [...argument()].map((char) => DOUBLE_STRUCK[char] || char).join('');
     /* An arrow carrying a condition reads as in \ce, the condition over
@@ -854,7 +859,12 @@ function latex(tex, depth = 0, strict = false) {
       out += (FUNCTION_WORD.test(read) && /[\p{L}\p{N})\]]$/u.test(out.slice(-2)) ? ' ' : '') + read;
       ends(read);
     } else if (char === '{') {
-      const group = latex(raw(), level + 1, strict);
+      let group = latex(raw(), level + 1, strict);
+      /* A power or an index after a group that holds a power or a
+         fraction takes it whole, as {x^2}^3 reads (x²)³ and
+         {\frac{a}{b}}^2 (a/b)², while {x_1}^2 stays x₁². */
+      SCRIPT_AFTER.lastIndex = at;
+      if (/[\^/]/.test(group) && SCRIPT_AFTER.test(tex)) group = '(' + group + ')';
       out += group;
       ends(group);
     } else if (char === '^' || char === '_') {

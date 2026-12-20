@@ -424,6 +424,7 @@ async function run() {
       && text.grade('1/ln(1+x)', '$\\frac{1}{\\ln(1+x)}$').verdict === 'correct' && text.grade('1/(ln(1+x))', '$\\frac{1}{\\ln(1+x)}$').verdict === 'correct'
       && text.plain('$\\frac{1}{x((a+b)+c)}$') === '1/(x((a+b)+c))'
       && text.plain('$\\frac{a}{b}^2$') === '(a/b)²' && text.grade('a/b^2', '$\\frac{a}{b}^2$').verdict === 'wrong'
+      && text.plain('${x^2}^3$') === '(x²)³' && text.plain('${x_1}^2$') === 'x₁²' && text.grade('(x^(1/3))^2', '$\\sqrt[3]{x}^2$').verdict === 'correct'
       && text.grade('1/(2x)', '$\\frac{1}{2x}$').verdict === 'correct' && text.grade('1/2x', '$\\frac{1}{2x}$').verdict === 'correct' && text.grade('(1/2)x', '$\\frac{1}{2x}$').verdict === 'wrong'
       && text.grade('(1/2)x', '$\\frac{1}{2}x$').verdict === 'correct' && text.grade('1/(2x)', '$\\frac{1}{2}x$').verdict === 'wrong' && text.grade('h/2π', '$\\frac{h}{2\\pi}$').verdict === 'correct'
       && text.grade('E_c = (1/2)mv^2', '$E_c = \\frac{1}{2}\\,mv^2$').verdict === 'correct'
