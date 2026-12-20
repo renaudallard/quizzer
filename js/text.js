@@ -634,7 +634,7 @@ function factors(part) {
 }
 const LATEX_SPACE = new Set(['quad', 'qquad', ',', ';', ':', ' ', '\\']);
 const LATEX_DROP = new Set(['big', 'Big', 'bigg', 'Bigg', 'bigl', 'bigr', 'Bigl', 'Bigr', 'displaystyle',
-  'textstyle', 'limits', 'nolimits', '!']);
+  'textstyle', 'limits', 'nolimits', '!', 'rm', 'bf', 'it', 'sf', 'tt', 'cal']);
 const LATEX_CONTENT = new Set(['text', 'textrm', 'textit', 'textbf', 'textnormal', 'mathrm', 'mathit',
   'mathbf', 'mathsf', 'mathtt', 'mathcal', 'boldsymbol', 'operatorname', 'mbox', 'vec', 'overline',
   'underline', 'hat', 'bar', 'tilde', 'dot', 'ddot', 'widehat', 'overrightarrow']);
@@ -771,7 +771,12 @@ function latex(tex, depth = 0, strict = false, textual = false) {
       return LATEX[name];
     }
     if (LATEX_SPACE.has(name)) return ' ';
-    if (LATEX_DROP.has(name)) return '';
+    if (LATEX_DROP.has(name)) {
+      /* As in TeX, the spaces after a command word go with it, as in
+         {\rm d}x, read dx. */
+      if (/^[a-zA-Z]/.test(name)) while (/\s/.test(tex[at] || '')) at++;
+      return '';
+    }
     if (LATEX_HIDDEN.has(name)) {
       raw();
       return '';
