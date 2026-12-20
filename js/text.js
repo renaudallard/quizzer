@@ -575,6 +575,12 @@ function latex(tex, depth = 0) {
     }
     return part;
   };
+  /* The content of a root goes in brackets unless it is letters, digits
+     and points alone, as √2 or √x, so that √(x²) is no (√x)², and the
+     base of a power of a root unless it is a letter or a number, as
+     (x²)^(1/3) or (2x)^(1/3). */
+  const radical = (part) => (/^[\p{L}\p{N}.]*$/u.test(part) ? part : '(' + part + ')');
+  const root = (part) => (/^(?:\p{L}|\d+(?:\.\d+)?)$/u.test(part) ? part : '(' + part + ')');
   /* The source of the next argument: a group in braces or one character. */
   function raw() {
     while (/\s/.test(tex[at] || '')) at++;
@@ -635,7 +641,7 @@ function latex(tex, depth = 0) {
         at = end < 0 ? tex.length : end + 1;
       }
       const radicand = argument();
-      return index ? wrap(radicand) + '^(1/' + index + ')' : '√' + wrap(radicand);
+      return index ? root(radicand) + '^(1/' + index + ')' : '√' + radical(radicand);
     }
     if (name === 'mathbb') return [...argument()].map((char) => DOUBLE_STRUCK[char] || char).join('');
     /* An arrow carrying a condition reads as in \ce, the condition over

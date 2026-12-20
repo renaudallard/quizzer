@@ -383,6 +383,8 @@ async function run() {
     assert(text.grade('2 · 3', '2·3').verdict === 'correct' && text.grade('N * m', 'N·m').verdict === 'correct', 'espaces autour d’un produit');
     assert(text.grade('x^2/2', '$\\frac{x^2}{2}$').verdict === 'correct' && text.grade('[A]/[B]', '$\\frac{[A]}{[B]}$').verdict === 'correct'
       && text.grade('(x+1)/2', '$\\frac{x+1}{2}$').verdict === 'correct' && text.grade('x+1/2', '$\\frac{x+1}{2}$').verdict === 'wrong'
+      && text.grade('sqrt(x^2)', '$\\sqrt{x^2}$').verdict === 'correct' && text.grade('sqrt(x)^2', '$\\sqrt{x^2}$').verdict === 'wrong'
+      && text.grade('(x^2)^(1/3)', '$\\sqrt[3]{x^2}$').verdict === 'correct'
       && text.grade('1/(2√x)', '$\\frac{1}{2\\sqrt{x}}$').verdict === 'correct' && text.grade('1/2√x', '$\\frac{1}{2\\sqrt{x}}$').verdict === 'wrong'
       && text.grade('1/(n(n+1))', '$\\frac{1}{n(n+1)}$').verdict === 'correct' && text.grade('m/ρV', '$\\frac{m}{\\rho V}$').verdict === 'correct', 'crochets d’une fraction');
     assert(text.plain('$f^{\\prime}(x)$') === 'f′(x)' && text.grade("f'(x)", '$f^{\\prime}(x)$').verdict === 'correct'
