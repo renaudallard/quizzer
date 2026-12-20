@@ -610,6 +610,8 @@ const LATEX = {
 const LABELLED_ARROWS = { xrightarrow: '→', xleftarrow: '←', xleftrightarrow: '↔', xrightleftharpoons: '⇌',
   xLeftrightarrow: '⇔', xRightarrow: '⇒' };
 const LETTER_SPACE = /\s+(?=[\p{L}\\])/uy;
+const COMMAND_WORD = /\\([a-zA-Z]+)/y;
+const GREEK_LETTER = /^\p{Script=Greek}$/u;
 const SCRIPT_AFTER = /\s*[\^_]/y;
 const INDEX_AFTER = /\s*_/y;
 const COMMAND_NAME = /[a-zA-Z]+/y;
@@ -763,10 +765,16 @@ function latex(tex, depth = 0, strict = false, textual = false) {
     if (Object.hasOwn(LATEX, name)) {
       /* A letter takes the letter after it as TeX does, the space between
          them aside: \Delta x is Δx, so \frac{\Delta x}{\Delta t} is Δx/Δt,
-         and so do ∂ and ∇, which TeX sets as letters, \partial f as ∂f. */
+         and so do ∂ and ∇, which TeX sets as letters, \partial f as ∂f.
+         Two Greek letters keep it, so that \alpha \pi, α π, reads as a
+         product and not as a Greek word. */
       if (/^[\p{L}∂∇]$/u.test(LATEX[name])) {
         LETTER_SPACE.lastIndex = at;
-        if (LETTER_SPACE.test(tex)) at = LETTER_SPACE.lastIndex;
+        if (LETTER_SPACE.test(tex)) {
+          COMMAND_WORD.lastIndex = LETTER_SPACE.lastIndex;
+          const next = COMMAND_WORD.exec(tex);
+          if (!(GREEK_LETTER.test(LATEX[name]) && next && GREEK_LETTER.test(LATEX[next[1]] || ''))) at = LETTER_SPACE.lastIndex;
+        }
       }
       return LATEX[name];
     }
