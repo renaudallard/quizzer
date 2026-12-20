@@ -119,7 +119,7 @@ const JOINED = '\uE005';
    log2(x) or log2 x, so that it stays apart from the argument: log₂(x) is
    no log(2x), while log2 = 0,301 holds no base. */
 const BASE = '\uE007';
-const LOG_BASE = /log(?:([₀-₉]+)|_\s*[{(]?\s*(\d+)\s*[})]?)|(?<!\p{L}\p{L})log(\d+)(?=\s*\(|\s+[\p{L}\d(√|])/gu;
+const LOG_BASE = /log(?:([₀-₉]+)|_\s*(?:\{\s*(\d+)\s*\}|\(\s*(\d+)\s*\)|(\d+)))|(?<!\p{L}\p{L})log(\d+)(?=\s*\(|\s+[\p{L}\d(√|])/gu;
 const CALL_ARGUMENT = '(?:' + JOINED + '*[\\p{L}\\d.])+' + JOINED + '*';
 const FUNCTION_CALL = new RegExp('(' + FUNCTIONS + ')(\\^[\\p{L}\\d]+|' + BASE + '\\d+)?' + JOINED + '?\\((' + CALL_ARGUMENT + ')\\)', 'gu');
 /* A call whose whole content is another call, as sqrt(ln(x)), loses its
@@ -281,7 +281,7 @@ function innermost(text, pattern, replacement) {
 function formula(text) {
   const braced = String(text).normalize('NFC').replaceAll(NUCLIDE, '')
     .toLowerCase()
-    .replace(LOG_BASE, (found, lowered, typed, glued) => 'log' + BASE + (lowered ? [...lowered].map((char) => SUBSCRIPTS[char]).join('') : typed ?? glued))
+    .replace(LOG_BASE, (found, lowered, braced, bracketed, typed, glued) => 'log' + BASE + (lowered ? [...lowered].map((char) => SUBSCRIPTS[char]).join('') : braced ?? bracketed ?? typed ?? glued))
     /* Ligatures are spelling, typed as a keyboard does: oeuf for œuf. */
     .replace(/[œæß]/g, (char) => LIGATURES[char])
     /* A nuclide is read with its atomic number first, ¹⁴₆C as ₆¹⁴C, so
