@@ -96,14 +96,16 @@ const NUMBER_GROUP = '(?:\\[\\[|\\]\\]|[[\\]{⟦⟧])\\s*' + SET_NUMBER + '(?:\\
 const NUMBER_SET = new RegExp('^\\s*' + NUMBER_GROUP + '(?:\\s*[∪∩]\\s*' + NUMBER_GROUP + ')*\\s*$');
 const OPERATOR = /[-−*·⋅/^_=<>()[\]{}⟦⟧!|‖∥→←⇒⇔↔∈∉⊂⊆∪∩∀∃¬∧∨⊕⊖]/u;
 const FUNCTIONS = 'arcsin|arccos|arctan|sinh|cosh|tanh|sin|cos|tan|cot|ln|log|exp|sqrt';
+/* Operator names, whose bracket holds their argument, as in ker(f). */
+const OPERATORS = 'det|var|cov|max|min|arg|lim|sup|inf|pgcd|ppcm|gcd|lcm|card|deg|ker|dim|rang|rank|sgn|re|im|id|ch|sh|th|cotan|cotg|tg|sec|cosec|csc|argsh|argch|argth|arcsinh|arccosh|arctanh|abs|erf|rg|tr|lg|coth|sech|csch|arccot|arctg|arcsec|arccsc|arsinh|arcosh|artanh|grad|rot|div|conj';
 const FORMULA_POINT = new RegExp('(^|[^\\p{L}\\d.,)\\]]|,(?=\\.)|(?<!\\p{L})(?:' + FUNCTIONS + '))(?:\\.|(?<![+-]),)(?=\\d)', 'gu');
 /* A function name counts as one letter, after a digit too, as in 2ln(x),
    and after a letter that it is called on, as in xln(x), but not before
    a digit, as in log2(n). */
 const FUNCTION_NAME = new RegExp('(?<!\\p{L})(\\p{L}(?=(?:' + FUNCTIONS + ')\\())?(?:' + FUNCTIONS + ')(?![\\p{L}\\d])', 'giu');
-/* A word of two letters or more that is no function name, so that a
-   card without one, as x y or sin x, reads as maths. */
-const LETTER_WORD = new RegExp('(?<!\\p{L})(?!(?:' + FUNCTIONS + ')(?!\\p{L}))\\p{L}{2}', 'iu');
+/* A word of two letters or more that is no function or operator name, so
+   that a card without one, as x y, sin x or sh x, reads as maths. */
+const LETTER_WORD = new RegExp('(?<!\\p{L})(?!(?:' + FUNCTIONS + '|' + OPERATORS + ')(?!\\p{L}))\\p{L}{2}', 'iu');
 const FUNCTION_WORD = new RegExp('^(?:' + FUNCTIONS + ')$');
 const FUNCTION_SPACE = new RegExp('(?<!\\p{L})(' + FUNCTIONS + ') (?=[\\p{L}\\d(])', 'gu');
 /* Stands for a star that joins two terms once it is taken away, so that
@@ -1269,7 +1271,7 @@ const FUNCTION_ALONE = new RegExp('^(?:' + FUNCTIONS + ')$', 'i');
    holds no precision, while 50 km/h (max) does. */
 /* A modulus belongs to its congruence, as in a ≡ b (mod n). */
 const MODULUS = /^(?:p?mod|modulo)(?![\p{L}\d])/iu;
-const OPERATOR_ALONE = /^(?:det|var|cov|max|min|arg|lim|sup|inf|pgcd|ppcm|gcd|lcm|card|deg|ker|dim|rang|rank|sgn|re|im|id|ch|sh|th|cotan|cotg|tg|sec|cosec|csc|argsh|argch|argth|arcsinh|arccosh|arctanh|abs|erf|rg|tr|lg|coth|sech|csch|arccot|arctg|arcsec|arccsc|arsinh|arcosh|artanh|grad|rot|div|conj)$/i;
+const OPERATOR_ALONE = new RegExp('^(?:' + OPERATORS + ')$', 'i');
 
 /* A formula with a precision in brackets at its end, after a space, may
    be given without it, as any answer may: H₂O for H₂O (eau), acide
