@@ -606,7 +606,8 @@ written, all of it or part of it, a charge with its caret or without it:
 one written without it, either way: `Na^+ et Cl^-` is right for `Na+ et Cl-`,
 and so are `Na^{+} et Cl^{-}` and, after an index, `NO_3^- et Na^+` for
 `NO3- et Na+`, a space before the sign after it aside, as `Ag^+ / Ag` is for
-`Ag+ / Ag`. The point of a hydrate may be typed as a point or a star on a card
+`Ag+ / Ag`, and so is one before the bar of a cell, as `Ag^+ | Ag` is for
+`Ag+ | Ag`. The point of a hydrate may be typed as a point or a star on a card
 of text too, as `CuSO4·5H2O`, for which `CuSO4.5H2O` and `CuSO4*5H2O` are
 right, or `Ni(NO3)2·6H2O`, for which `Ni(NO3)2.6H2O` is, and after a charge,
 as `Fe^3+.6H2O` is right for `Fe³⁺·6H₂O`, the point ending the charge and its

@@ -582,6 +582,8 @@ async function run() {
     }
     assert(text.plain('$\\ce{SO4^{2}-.5H2O}$') === 'SO₄²-.5H₂O' && text.plain('$\\ce{SO4^{2-}.5H2O}$') === 'SO₄²⁻·5H₂O', 'point après une charge aux chiffres entre accolades');
     assert(text.typeset('Cu^2+\nFe^3+') === 'Cu²⁺\nFe³⁺', 'charge en fin de ligne');
+    assert(text.typeset('Cu^2+ | Cu') === 'Cu²⁺ | Cu' && text.typeset('x^2+|x|') === 'x²+|x|' && text.grade('Ag^+ | Ag', 'Ag+ | Ag').verdict === 'correct'
+      && text.grade('Zn | Zn^(2+) || Cu^(2+) | Cu', 'Zn | Zn^2+ || Cu^2+ | Cu').verdict === 'correct', 'charge avant la barre d’une pile');
     assert(text.typeset('Cu^2+.nH2O') === 'Cu²⁺.nH2O' && text.typeset('2^3-.1') === '2³-.1', 'charge avant le point d’un hydrate compté par une lettre');
     assert(text.typeset('NO3-_{(aq)}', true) === 'NO₃⁻(aq)' && text.typeset('CuSO4_{(s)}.5H2O', true) === 'CuSO₄(s)·5H₂O', 'état en indice entre accolades dans un jeu de chimie');
     assert(text.typeset('Cu^2+_{(aq)}') === 'Cu²⁺(aq)' && text.typeset('Na^+_{(aq)}') === 'Na⁺(aq)', 'charge avant un état en indice entre accolades');

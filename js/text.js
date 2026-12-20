@@ -414,10 +414,11 @@ const TYPED_SIGN = /<-->|<<=>|<=>|<->|->|=>|<=|>=|!=/g;
 /* A charge as written also ends a line, and before a state, lowered in
    braces or not, a comma, a semicolon, a closing bracket, a slash or the
    point of a hydrate, as in Cu^2+(s), Cu^2+_{(aq)}, Fe^3+, Fe^2+,
-   [Cu^2+], Cu^2+/Cu or Cu^2+.nH2O, where mhchem and the grading read
-   one. The slash and the point need a capital after them, a count before
-   it or not, since 10^3+/-5 and 2^3-.1 hold no charge. */
-const WRITTEN_CHARGE = '(?:\\++|[\\-−]+' + NOT_ARROW + ')(?=[^\\S\\n]*(?:$|\\n|[+\\-−=<>→⇌⇄⇋⇔↔]|_?\\{?\\s*\\(\\s*(?:aq|s|l|g)\\s*\\)|[,;·)\\]]|/\\s*[\\p{Lu}([]|\\.(?:\\d+(?:[.,/]\\d+)?|[½¼¾⅓⅔]|\\p{Ll})?\\p{Lu}))';
+   [Cu^2+], Cu^2+/Cu, Cu^2+ | Cu or Cu^2+.nH2O, where mhchem and the
+   grading read one. The slash, the bar of a cell and the point need a
+   capital after them, a count before it or not, since 10^3+/-5, x^2+|x|
+   and 2^3-.1 hold no charge. */
+const WRITTEN_CHARGE = '(?:\\++|[\\-−]+' + NOT_ARROW + ')(?=[^\\S\\n]*(?:$|\\n|[+\\-−=<>→⇌⇄⇋⇔↔]|_?\\{?\\s*\\(\\s*(?:aq|s|l|g)\\s*\\)|[,;·)\\]]|/\\s*[\\p{Lu}([]|\\|{1,2}\\s*\\p{Lu}|\\.(?:\\d+(?:[.,/]\\d+)?|[½¼¾⅓⅔]|\\p{Ll})?\\p{Lu}))';
 const SCRIPT = new RegExp('([\\^_])(?:\\(([^()]+)\\)|\\{([^{}]+)\\}|((?:[+\\-−]?(?:\\d+(?![.,]?\\d)|(?<=_[+\\-−]?)\\d+|\\p{L}(?![\\p{L}\\d])))(?:'
   + WRITTEN_CHARGE + ')?|' + WRITTEN_CHARGE + '))', 'gu');
 const invert = (table) => Object.fromEntries(Object.entries(table).map(([sign, plain]) => [plain, sign]));
@@ -1669,7 +1670,7 @@ const LOOSE_CHARGE = new RegExp(RAISED_LOOSE.source, 'iu');
    not x+y. Its formula may end on an index, typed or lowered,
    and its charge sit in braces, as in NO_3^-, NO₃^- or Na^{+}. */
 const CARET_CHARGE = /(?:\p{L}|[)\]])(?:_?\{?\d*\}?|[₀-₉]*)\^(?:[({]\d*[+-][)}]|[({]\d+[)}][+-]|\d*[+-])(?![\p{L}\d])(?=\s*\S)(?!\s*(?:[+\-−=<>→⇌⇄⇋⇔↔^_]|\(\s*(?:aq|s|l|g)\s*\)))/u;
-const PLAIN_CHARGE = /(?:\p{L}|[)\]])(?:_?\{?\d*\}?|[₀-₉]*)[+-](?:\s+[\p{L}(]|\s*[,;/:)\]])/u;
+const PLAIN_CHARGE = /(?:\p{L}|[)\]])(?:_?\{?\d*\}?|[₀-₉]*)[+-](?:\s+[\p{L}(]|\s*[,;/:)\]|])/u;
 
 /* The point of a hydrate comes before a formula that holds an index,
    typed with an underscore or not, with its number or its letter, as
@@ -1768,7 +1769,7 @@ function compare(typed, expected, options) {
        as Na^+ et Cl^- is for Na+ et Cl-, before a colon or a closing
        bracket too, as in Na+ : sodium, Cl^- : chlorure or (Na+) et (Cl^-). */
     const loosely = LOOSE_CHARGE.test(expected) || CARET_CHARGE.test(expected) || (CARET_CHARGE.test(typed) && PLAIN_CHARGE.test(expected));
-    const loose = (key) => (loosely ? key.replace(/\^\((\d*[+-])\)(?=[\p{L}(,;/:)\]])/gu, '^$1').replace(/\^([+-])(?=[\p{L}(,;/:)\]])/gu, '$1') : key);
+    const loose = (key) => (loosely ? key.replace(/\^\((\d*[+-])\)(?=[\p{L}(,;/:)\]|])/gu, '^$1').replace(/\^([+-])(?=[\p{L}(,;/:)\]|])/gu, '$1') : key);
     if (loosely) {
       const looseKeys = new Set([...keys].map(loose));
       if (expectedForms.some((form) => looseKeys.has(loose(formula(form))))) return { verdict: 'correct', accent: false };
