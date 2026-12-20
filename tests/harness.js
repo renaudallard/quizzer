@@ -390,6 +390,12 @@ async function run() {
       assert(performance.now() - started < 2000, 'liste longue lue une fois: ' + Math.round(performance.now() - started) + ' ms');
     }
     {
+      /* The hyphens of a long answer are held against the ions of a long card in one pass. */
+      const started = performance.now();
+      text.grade('a-'.repeat(10000), 'Cl- '.repeat(5000));
+      assert(performance.now() - started < 1000, 'traits d’union et ions lus en ' + Math.round(performance.now() - started) + ' ms');
+    }
+    {
       /* A long number in a quantity is read once. */
       const started = performance.now();
       text.grade('1'.repeat(20000) + ' Ω', '$\\pu{1 m}$');

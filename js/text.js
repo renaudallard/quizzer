@@ -1704,13 +1704,18 @@ const minuses = (text) => text.match(/[-−–⁻]/g)?.length ?? 0;
    them, so that the o of mono-atomique is no O-, a word in capitals
    showing no case to tell them by. */
 const hyphens = (text, names) => {
+  /* The names are looked up, not gone through, so that a card of many
+     ions and an answer of many hyphens cost their length. */
+  const lower = new Set(names.map((name) => name.toLowerCase()));
+  const exact = new Set(names);
+  const lengths = [...new Set(names.map((name) => name.length))];
   let count = 0;
   for (const found of text.matchAll(/(?<=\p{L})[-−–](?=\p{L})/gu)) {
     let start = found.index;
     while (start > 0 && /\p{L}/u.test(text[start - 1])) start--;
     const word = text.slice(start, found.index);
     const capitals = word === word.toUpperCase();
-    if (!names.some((name) => word.toLowerCase() === name.toLowerCase() || (!capitals && word.endsWith(name)))) count++;
+    if (!lower.has(word.toLowerCase()) && (capitals || !lengths.some((length) => length <= word.length && exact.has(word.slice(-length))))) count++;
   }
   return count;
 };
