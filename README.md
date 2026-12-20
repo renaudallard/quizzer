@@ -823,7 +823,8 @@ opens the answer or follows a space is a precision: `f(x) (fonction)` accepts
 `ami(e)(s)`, `directeur(-trice)` or `AMI(E)`, may be left out too, though not
 the argument of an operator name, as in `Re(z)`, `ker(f)`, `ch(x)` or
 `rang(A)`, unless the name is a word too and the bracket holds its plural, as
-in `rang(s)` or `floor(s)`, nor a Roman numeral, as in `fer(III)` or
+in `rang(s)` or `floor(s)`, or the name is in capitals and the bracket in
+small letters, as in `ID(s)`, nor a Roman numeral, as in `fer(III)` or
 `FER(III)`. A modulus, as in `3 (mod 7)`, is never optional.
 
 A comma separates the items of a list, which all belong in the answer:
