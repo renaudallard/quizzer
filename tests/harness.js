@@ -538,6 +538,8 @@ async function run() {
     assert(text.grade('Na+(g)', '$\\ce{Na+(g)}$').verdict === 'correct', 'charge suivie de (g)');
     assert(text.plain('$\\pu{0.4 \\%.K-1}$') === '0.4 %·K⁻¹' && text.plain('$\\pu{2 m . s-1}$') === '2 m·s⁻¹'
       && text.grade('0.4 % ⋅ K⁻¹', '$\\pu{0.4 \\%.K-1}$').verdict === 'correct', 'produit d’unités avec un pourcentage');
+    assert(text.grade('NH_{3}', '$\\chemfig{H-N(-[2]H)-H}$').verdict === 'correct' && text.grade('C_{2}H_{5}OH', '$\\chemfig{H_3C-CH_2-OH}$').verdict === 'correct'
+      && text.grade('NH_{4}', '$\\chemfig{H-N(-[2]H)-H}$').verdict === 'wrong', 'indice entre accolades pour une molécule dessinée');
     assert(text.grade('Cu^2+(s)', 'Cu²⁺(s)').verdict === 'correct' && text.grade('Mg^2- + (S)', 'Mg²⁻ + (S)').verdict === 'correct'
       && text.grade('Mg^2+ + (s)', 'Mg²⁺ + (s)').verdict === 'correct' && text.grade('^ (s) - (s)', '^(s)-(s)').verdict === 'correct', 'charge suivie de (s)');
     for (const [typed, expected] of [['x^2-(s)', 'x²-(s)'], ['x^(2) - (s)', 'x² - (s)'], ['x^2-(s)', '$x^2-(s)$'], ['inf-(s)', '∞-(s)'], ['Mg^{2}+(s)', 'Mg²⁺(s)']]) {

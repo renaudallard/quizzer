@@ -692,11 +692,14 @@ const MAX_ELEMENT_STEPS = 1000;
    any case: HCl and hcl for ClH, NH3 or NH₃ for H₃N. A group the molecule
    is drawn with, as R, counts as an element, and a bond typed between
    two atoms, as in CH3-CH2-OH, is left out, and a dot may part a hydrate,
-   as in CuSO4·5H2O or CuSO4.5H2O. A count has no leading zero. Each way
+   as in CuSO4·5H2O or CuSO4.5H2O. A count has no leading zero, and may
+   sit in braces or brackets after its underscore, as in NH_{3}. Each way
    of reading it as elements and their counts is tried, once for each
    count reached. */
 export function sameElements(text, counts) {
-  const value = String(text).toLowerCase().replace(/[\s_]+/g, '')
+  const value = String(text).toLowerCase()
+    .replace(/_\s*(?:\{\s*(\d+)\s*\}|\(\s*(\d+)\s*\))/g, (found, braced, bracketed) => braced ?? bracketed)
+    .replace(/[\s_]+/g, '')
     .replace(/[₀-₉]/g, (digit) => String(digit.charCodeAt(0) - 0x2080))
     .replace(/(?<=[a-z\d])[-=≡#](?=[a-z])/g, '').replace(/[·⋅*]/g, '.');
   if (value.length > MAX_ELEMENTS_TEXT || !/^[a-z][a-z\d]*(?:\.(?:[1-9]\d*)?[a-z][a-z\d]*)*$/.test(value)) return false;
