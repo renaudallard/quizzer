@@ -1594,7 +1594,8 @@ function withoutPrecision(whole) {
    go too, while f(x), P(A), ln(x), ker(f) or Fe(OH)3 keep theirs, as an
    operator name keeps its argument unless it is a word too and the bracket
    holds its plural, as in rang(s) beside rang(A), or it is written in
-   capitals and the bracket in small letters, as in ID(s). A marker right
+   capitals and the bracket holds a plural or a gender in small letters,
+   as in ID(s) beside KER(f). A marker right
    after another one takes its verdict, so a run of them is read once. */
 function withoutPrecisions(text) {
   let after = -1;
@@ -1606,7 +1607,7 @@ function withoutPrecisions(text) {
       while (start > 0 && /\p{L}/u.test(whole[start - 1])) start--;
       const word = whole.slice(start, at);
       gone = word.length > 1 && !FUNCTION_ALONE.test(word)
-        && (!OPERATOR_ALONE.test(word) || (WORD_OPERATOR.test(word) && /^s$/i.test(marker)) || (/^\p{Lu}+$/u.test(word) && /\p{Ll}/u.test(marker)))
+        && (!OPERATOR_ALONE.test(word) || (WORD_OPERATOR.test(word) && /^s$/i.test(marker)) || (/^\p{Lu}+$/u.test(word) && /^(?:s|e|es)$/.test(marker)))
         && (/\p{Ll}/u.test(marker) || (/^\p{Lu}+$/u.test(word) && !ROMAN.test(marker)));
     }
     after = at + found.length;
