@@ -1613,7 +1613,7 @@ function typoBudget(length) {
    the Dutch and Italian courses drill their articles, and only the definite
    one, since "a few" is not "few". A set with no language takes both. */
 const ARTICLES = {
-  fr: /^(?:(?:le|la|les)\s+|l['’]\s*)(?=\p{L})/iu,
+  fr: /^(?:(?:le|la|les)\s+|l['’ʼ]\s*)(?=\p{L})/iu,
   en: /^the\s+(?=\p{L})/iu,
 };
 
