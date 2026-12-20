@@ -787,6 +787,8 @@ async function run() {
       assert(read('ligne 1 \\\\ [2pt] ligne 2') === 'ligne 1\nligne 2', 'option d’un saut de ligne après un espace');
       assert(read('fin\\\n\nsuite') === 'fin\nsuite', 'barre oblique inverse en fin de ligne');
       assert(io.parseCards('\\begin{description}\\item[' + 'a'.repeat(400) + '] texte\\end{description}')[0]?.term.length === 400, 'terme long d’une liste description');
+      assert(io.parseCards('\\begin{tabular},commence un tableau\n\\end{tabular},termine un tableau').length === 2
+        && io.parseCards('\\begin{tabular}{ll} chat, chien & cat, dog \\\\ \\end{tabular}').length === 1, 'lignes délimitées sur des environnements LaTeX');
       assert(io.parseCards('\\section;crée une section\n\\begin{tabular};commence un tableau').length === 2
         && io.parseCards('\\usepackage{a,b}\\begin{tabular}{l} seul \\end{tabular}').length === 0, 'lignes de commandes LaTeX sans environnement fermé');
       assert(read('\\SI{3}{mol} et \\si{\\mole\\per\\litre}') === '3 mol et mol/L' && read('\\qty{9.81}{\\metre\\per\\second\\squared}') === '9.81 m/s²'

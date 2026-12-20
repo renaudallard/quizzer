@@ -138,16 +138,23 @@ export async function readText(file) {
 /* Lines end on a line feed, a carriage return or both, as Unix, the old
    Mac format Excel still offers and Windows write them. */
 export function parseDelimited(source) {
+  return delimited(source).cards;
+}
+
+/* The cards of delimited lines, and whether each of two rows or more
+   gave one, as no LaTeX document does. */
+function delimited(source) {
   const text = source.replace(/\r\n?/g, '\n');
   const rows = parseRows(text, detectDelimiter(text));
   if (rows.length && looksLikeHeader(rows[0])) rows.shift();
-  return rows
+  const cards = rows
     .map((cells) => ({
       term: (cells[0] || '').trim(),
       def: (cells[1] || '').trim(),
       hint: (cells[2] || '').trim(),
     }))
     .filter((card) => card.term && card.def);
+  return { cards, whole: rows.length > 1 && cards.length === rows.length };
 }
 
 /* Cards from delimited lines, or from the tables and description lists
@@ -160,10 +167,11 @@ export function parseCards(source, options = {}) {
     .flatMap(({ rows, header }) => (rows.length && (header || looksLikeHeader(rows[0])) ? rows.slice(1) : rows))
     .map((cells) => ({ term: cells[0] || '', def: cells[1] || '', hint: cells[2] || '' }))
     .filter((card) => card.term && card.def);
-  /* Lines that only start with commands, as cards about LaTeX itself,
-     close no environment and give no card read as LaTeX: they are read
-     as delimited lines then. */
-  return cards.length || /\\end\s*\{/.test(source) ? cards : parseDelimited(source);
+  /* Lines that only start with commands, as cards about LaTeX itself, are
+     read as delimited lines when each of two or more gives a card so, or
+     when they close no environment and give no card read as LaTeX. */
+  const lines = delimited(source);
+  return lines.whole || (!cards.length && !/\\end\s*\{/.test(source)) ? lines.cards : cards;
 }
 
 /* Quoted when it holds a separator or a line break, or when it starts with

@@ -1016,10 +1016,11 @@ the storage figure in the settings counts it.
   `tabularx`, `tabulary` and `longtable` environments, the first cell the
   term, the second the definition and the third the hint, and one for each
   `\item[term]` of their `description` lists. Lines that start with a command
-  but close no environment and give no card that way, as cards about LaTeX
-  commands, are read as delimited lines. A first row whose cells are all bold,
-  or that a `\midrule` follows, or whose first two cells name the columns as a
-  CSV header does, is a header and no card, and so are the rows a `longtable`
+  are read as delimited lines when each of two or more gives a card that way,
+  as cards about LaTeX commands do, or when they close no environment and give
+  no card read as LaTeX. A first row whose cells are all bold, or that a
+  `\midrule` follows, or whose first two cells name the columns as a CSV
+  header does, is a header and no card, and so are the rows a `longtable`
   repeats on its pages, before its `\endhead` or `\endfoot`. Comments and the
   rules between rows, such as `\hline`, `\midrule` or `\cline`, are dropped,
   `\verb|…|` and `\lstinline` give their text as it stands, nothing in it
