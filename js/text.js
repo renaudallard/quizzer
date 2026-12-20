@@ -193,6 +193,15 @@ const SUBSCRIPTS = {
 const run = (table) => new RegExp('[' + Object.keys(table).join('') + ']+', 'g');
 const SUPERSCRIPT_RUN = run(SUPERSCRIPTS);
 const SUBSCRIPT_RUN = run(SUBSCRIPTS);
+/* An index after a power on its base, each raised or lowered, or typed
+   after its caret or underscore, as in x²₁, x^2_1, x²_1 or v^2_max, so
+   that it may go before the power, as it is drawn, and not pass for more
+   digits of it. A raised run is taken from its first character, so that
+   one with no index after it is read once. */
+const RAISED_CHARS = Object.keys(SUPERSCRIPTS).join('');
+const TYPED_GROUP = '\\([^()]*\\)|\\{[^{}]*\\}';
+const POWER_INDEX = new RegExp('(?<=[\\p{L}\\d)\\]}])(?<![' + RAISED_CHARS + '])([' + RAISED_CHARS + ']+|\\^[+\\-−]?(?:\\d+(?:[.,]\\d+)?(?![.,]?\\d)|' + TYPED_GROUP + '|\\p{L}(?![\\p{L}\\d])))'
+  + '([' + Object.keys(SUBSCRIPTS).join('') + ']+|_(?:' + TYPED_GROUP + '|\\d+(?![.,]?\\d)|\\p{L}+(?![\\p{L}\\d])))', 'gu');
 const SPELLED = {
   '×': '*', '·': '*', '⋅': '*', '∙': '*', '÷': '/', '⁄': '/', '−': '-', '–': '-', '≤': '<=', '≥': '>=', '≠': '!=', '√': 'sqrt', '′': "'", '’': "'", 'ʼ': "'",
   '±': '+-', '≈': '~=', '→': '->', '←': '<-', '⇒': '=>', '⇌': '<=>', '⇔': '<=>', '↔': '<->', '⇄': '<-->', '⇋': '<<=>', '≡': '#',
@@ -292,6 +301,9 @@ function formula(text) {
        space alone would part the numbers, as in ^14 6C and ^146C. */
     .replace(/(?<![\p{L})\]₀-₉₋⁰¹²³⁴-⁹⁺⁻\d]\s*)\^\s*(?:\(\s*(\d+)\s*\)|\{\s*(\d+)\s*\})\s*(\d+)(?=\s*\p{L})/gu,
       (found, bracketed, braced, number) => '^' + (bracketed ?? braced) + '_' + number)
+    /* A power before an index reads after it, as KaTeX draws x^2_1 as
+       x_1^2, unless it is a charge before a state, as in Cu²⁺₍ₐq₎. */
+    .replace(POWER_INDEX, (found, power, index) => (/[+\-−⁺⁻][)}]?$/.test(power) ? found : index + power))
     .replace(SUPERSCRIPT_RUN, (found) => script('^', [...found].map((char) => SUPERSCRIPTS[char]).join('')))
     .replace(SUBSCRIPT_RUN, (found) => {
       const plain = [...found].map((char) => SUBSCRIPTS[char]).join('');

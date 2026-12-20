@@ -383,6 +383,12 @@ async function run() {
       assert(performance.now() - started < 2000, 'liste longue lue une fois: ' + Math.round(performance.now() - started) + ' ms');
     }
     {
+      /* A long run of raised letters is read once. */
+      const started = performance.now();
+      text.grade('x', 'x' + 'ⁿ'.repeat(5000));
+      assert(performance.now() - started < 1000, 'lettres en exposant lues en ' + Math.round(performance.now() - started) + ' ms');
+    }
+    {
       /* A long denominator is read in one pass. */
       const below = '$\\frac{1}{' + 'x^{2}+(1+x)'.repeat(8000) + '}$';
       const started = performance.now();
@@ -403,6 +409,8 @@ async function run() {
       && text.grade('1/(|x+1|)', '$\\frac{1}{|x+1|}$').verdict === 'correct' && text.grade('1/|x+1|', '$\\frac{1}{|x+1|}$').verdict === 'correct'
       && text.grade('1/(x^2)', '$\\frac{1}{x}^2$').verdict === 'wrong' && text.grade('a/2x/3', 'a/(2x)/3').verdict === 'wrong'
       && text.plain('$\\binom{n}{k}$') === 'C(n,k)' && text.grade('C(n, k)', '$\\binom{n}{k}$').verdict === 'correct' && text.grade('C(k,n)', '$\\binom{n}{k}$').verdict === 'wrong'
+      && text.grade('x²₁', 'x₁²').verdict === 'correct' && text.grade('x^2_1', 'x₁²').verdict === 'correct' && text.grade('x²₁', 'x²¹').verdict === 'wrong'
+      && text.grade('x²_1', 'x²₁').verdict === 'correct' && text.grade('x^2₁', 'x²₁').verdict === 'correct' && text.grade('v^2_max', 'v²ₘₐₓ').verdict === 'correct'
       && text.plain('$x^2_1$') === 'x₁²' && text.grade('Cu^2+(aq)', '$Cu^{2+}_{(aq)}$').verdict === 'correct' && text.plain('$^{14}_{6}C$') === '¹⁴₆C'
       && text.grade('∂f/∂x', '$\\frac{\\partial f}{\\partial x}$').verdict === 'correct' && text.grade('(∂f)/(∂x)', '$\\frac{\\partial f}{\\partial x}$').verdict === 'correct'
       && text.grade('1/(n(n+1))', '$\\frac{1}{n(n+1)}$').verdict === 'correct' && text.grade('m/ρV', '$\\frac{m}{\\rho V}$').verdict === 'correct', 'crochets d’une fraction');
@@ -806,7 +814,7 @@ async function run() {
     for (const [typed, expected] of [['²2 2H', '²22H'], ['2, ²2Na', '2,²2Na'], ['¹ ⁴₆C', '¹⁴₆C'], ['2, ^14_6C', '2,¹⁴₆C']]) {
       assert(text.grade(typed, expected).verdict === 'correct', 'espaces autour d’un nucléide: ' + typed);
     }
-    assert(text.grade('x_1^2y', 'x²₁y').verdict === 'wrong', 'indice puis exposant hors nucléide');
+    assert(text.grade('x_1^2y', 'x²₁y').verdict === 'correct' && text.grade('x^21y', 'x²₁y').verdict === 'wrong', 'indice et exposant dans les deux ordres hors nucléide');
     assert(text.grade('A <=>> B', '$\\ce{A <=>> B}$').verdict === 'correct' && text.grade('A <=> B', '$\\ce{A <=>> B}$').verdict === 'correct'
       && text.grade('A -> B', '$\\ce{A <=>> B}$').verdict === 'wrong', 'équilibre écrit <=>>');
     assert(text.grade('CaCO3 -> CaO + CO2 ^', '$\\ce{CaCO3 -> CaO + CO2 ^}$').verdict === 'correct'
