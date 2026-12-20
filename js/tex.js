@@ -46,6 +46,9 @@ const VERBATIM_END = '\uE011';
 const HELD = 0xF0000;
 const hold = (text) => text.replace(/[^]/g, (unit) => String.fromCodePoint(HELD + unit.charCodeAt(0)));
 const release = (text) => text.replace(/[\u{F0000}-\u{FFFFF}]/gu, (char) => String.fromCharCode(char.codePointAt(0) - HELD));
+const HELD_SPAN = /\uE010([^\uE011]*)\uE011/g;
+/* Verbatim text as a card writes it, its stars and dollars escaped. */
+const verbatimText = (held) => release(held).replace(/[*$]/g, '\\$&');
 
 function uncomment(source) {
   let out = '';
@@ -615,7 +618,7 @@ function mhchemMath(text) {
 function formula(written, chemText) {
   /* Verbatim text set aside is text in a formula, as in $f = \\verb|x|$,
      which is $f = \\text{x}$. */
-  const math = written.replace(/\uE010([^\uE011]*)\uE011/g, (span, held) => textMode(release(held)));
+  const math = written.replace(HELD_SPAN, (span, held) => textMode(release(held)));
   const display = math.startsWith('$$') || math.startsWith('\\[');
   const fence = display ? '$$' : '$';
   /* A dollar inside \(…\) would open a formula of its own on the card:
@@ -749,7 +752,7 @@ function cardText(source, chemText, depth = 0) {
     if (char === VERBATIM) {
       const stop = text.indexOf(VERBATIM_END, at + 1);
       const end = stop < 0 ? text.length : stop;
-      put(release(text.slice(at + 1, end)).replace(/[*$]/g, '\\$&'));
+      put(verbatimText(text.slice(at + 1, end)));
       at = end + 1;
       continue;
     }
@@ -783,7 +786,7 @@ function cardText(source, chemText, depth = 0) {
         /* With nothing to sit on, as in \~{} or \^{}, an accent is the sign
            itself, the way LaTeX writes a tilde or a caret in text. */
         if (!letter) put(/[~^'`"]/.test(name) ? name : '');
-        else put((letter.replace(/^\\([a-zA-Z]+)$/, (found, command) => (command === 'i' || command === 'j' ? command : LETTERS[command] ?? found)) + ACCENTS[name]).normalize('NFC'));
+        else put((letter.replace(HELD_SPAN, (span, held) => release(held)).replace(/^\\([a-zA-Z]+)$/, (found, command) => (command === 'i' || command === 'j' ? command : LETTERS[command] ?? found)) + ACCENTS[name]).normalize('NFC'));
         continue;
       }
       if (Object.hasOwn(LETTERS, name) || Object.hasOwn(SIGNS, name)) {
@@ -905,7 +908,9 @@ function cardText(source, chemText, depth = 0) {
   if (pending) parts.push(pending);
   /* Only the whole cell loses the spaces at its edges: inside it they
      part a group from the words around. */
-  const written = switched(parts.join('')).replace(/[ \t]+/g, ' ').replace(/ ?\n ?/g, '\n').replace(/\n{2,}/g, '\n');
+  /* Verbatim text that a command took as it stands, as \url does, reads
+     as written too. */
+  const written = switched(parts.join('').replace(HELD_SPAN, (span, held) => verbatimText(held))).replace(/[ \t]+/g, ' ').replace(/ ?\n ?/g, '\n').replace(/\n{2,}/g, '\n');
   /* Marks taken off by readable() may leave a digit right after a
      formula, so the spaces go in again after it. */
   return depth ? written : apart(readable(apart(backslashes(written.trim()))));

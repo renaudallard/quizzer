@@ -1226,6 +1226,7 @@ async function run() {
       ['\\verb|printf| & affiche \\\\ \\verb|50%| & pour cent \\\\ \\lstinline{f(x)} & appel \\\\', 'printf=affiche | 50%=pour cent | f(x)=appel'],
       ['\\verb|&| & sépare \\\\ \\verb|\\hline| & filet \\\\ \\lstinline{50%} & pour cent \\\\ x & y \\\\', '&=sépare | \\hline=filet | 50%=pour cent | x=y'],
       ['$f = \\verb|x|$ & fonction \\\\ \\(\\verb|50%|\\) & pour cent \\\\', '$f = \\text{x}$=fonction | $\\text{50\\%}$=pour cent'],
+      ["\\url{a{b}\\verb|x|} & lien \\\\ \\'{\\verb|e|} & accent \\\\", 'a{b}x=lien | é=accent'],
     ];
     for (const [body, want] of rows) assert(pairs(table(body)) === want, body + ' donne ' + pairs(table(body)));
     assert(pairs(table('cost $5 & ok \\\\')) === 'cost \\$5=ok', 'dollar seul: ' + pairs(table('cost $5 & ok \\\\')));
