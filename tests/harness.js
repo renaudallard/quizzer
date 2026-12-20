@@ -579,6 +579,7 @@ async function run() {
       && text.grade('||AB||', '$\\|\\vec{AB}\\|$').verdict === 'correct' && text.grade('|AB|', '$\\|\\vec{AB}\\|$').verdict === 'wrong'
       && text.grade('(AB) || (CD)', '(AB) ∥ (CD)').verdict === 'correct', 'norme');
     assert([['log₂(x)', 'log₂ x'], ['log_2 x', 'log₂(x)'], ['log_2(x)/x', '$\\frac{\\log_2 x}{x}$'], ['sqrt(log_2(x))', '√log₂(x)'], ['log2(x)', 'log₂(x)'], ['log2 x', 'log₂ x']].every(([typed, card]) => text.grade(typed, card).verdict === 'correct')
+      && [['log2 = 0,301', 'log 2 = 0,301'], ['log2 + log3 = log6', 'log(2) + log(3) = log(6)']].every(([typed, card]) => text.grade(typed, card).verdict === 'correct')
       && [['log(2x)', 'log₂(x)'], ['log(2x)', 'log₂ x'], ['log(28)', 'log₂(8)']].every(([typed, card]) => text.grade(typed, card).verdict === 'wrong'), 'crochets après une fonction et son indice');
     assert([['sqrt(ln(x))', '$\\sqrt{\\ln(x)}$'], ['sqrt(sin(x))', '$\\sqrt{\\sin(x)}$'], ['ln(ln(x))', 'ln(ln x)'], ['cos(sin(x))', 'cos(sin x)'], ['sqrt(sqrt(x))', '√√x']]
       .every(([typed, card]) => text.grade(typed, card).verdict === 'correct'), 'fonction dans une fonction');

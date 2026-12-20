@@ -111,11 +111,11 @@ const FUNCTION_SPACE = new RegExp('(?<!\\p{L})(' + FUNCTIONS + ') (?=[\\p{L}\\d(
    product do not pass for a lone call, as in (√2·x). */
 const JOINED = '\uE005';
 /* Stands for the underscore of a base of log, lowered, after an underscore
-   or glued before its bracket or a space, as in log₂(x), log_2 x, log2(x)
-   or log2 x, so that it stays apart from the argument: log₂(x) is no
-   log(2x). */
+   or glued before its bracket or its argument, as in log₂(x), log_2 x,
+   log2(x) or log2 x, so that it stays apart from the argument: log₂(x) is
+   no log(2x), while log2 = 0,301 holds no base. */
 const BASE = '\uE007';
-const LOG_BASE = /(?<!\p{L})log(?:([₀-₉]+)|_\s*\{?\s*(\d+)\s*\}?|(\d+)(?=\s*\(|\s+\S))/gu;
+const LOG_BASE = /(?<!\p{L})log(?:([₀-₉]+)|_\s*\{?\s*(\d+)\s*\}?|(\d+)(?=\s*\(|\s+[\p{L}\d(√|]))/gu;
 const CALL_ARGUMENT = '(?:' + JOINED + '*[\\p{L}\\d.])+' + JOINED + '*';
 const FUNCTION_CALL = new RegExp('(' + FUNCTIONS + ')(\\^[\\p{L}\\d]+|' + BASE + '\\d+)?' + JOINED + '?\\((' + CALL_ARGUMENT + ')\\)', 'gu');
 /* A call whose whole content is another call, as sqrt(ln(x)), loses its
