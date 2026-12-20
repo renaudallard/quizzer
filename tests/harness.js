@@ -1169,6 +1169,7 @@ async function run() {
       ['a & b \\\\ \\hhline{|=|=|} c & d \\\\ \\Xhline{2pt} e & f \\\\ \\cdashline{1-2} g & h \\\\', 'a=b | c=d | e=f | g=h'],
       ['site & \\url{http://a.b/x%20y} \\\\ lien & \\url{http://a.b/~u} \\\\ ancre & \\url{http://a.b/\\#x} \\\\', 'site=http://a.b/x%20y | lien=http://a.b/~u | ancre=http://a.b/#x'],
       ['\\rotatebox{90}{chien} & dog \\\\ \\hyperlink{s1}{voir} & see \\\\', 'chien=dog | voir=see'],
+      ["`chien' & dog \\\\ l'eau & water \\\\", "‘chien’=dog | l'eau=water"],
       ['\\verb|printf| & affiche \\\\ \\verb|50%| & pour cent \\\\ \\lstinline{f(x)} & appel \\\\', 'printf=affiche | 50%=pour cent | f(x)=appel'],
       ['\\verb|&| & sépare \\\\ \\verb|\\hline| & filet \\\\ \\lstinline{50%} & pour cent \\\\ x & y \\\\', '&=sépare | \\hline=filet | 50%=pour cent | x=y'],
     ];

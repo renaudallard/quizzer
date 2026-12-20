@@ -677,6 +677,7 @@ function cardText(source, chemText, depth = 0) {
      a run of another kind loses its marks, and only its own. */
   let opened = -1;
   let opener = 0;
+  let quoted = false;
   const unmark = () => {
     if (opened >= 0) parts[opened] = parts[opened].slice(opener);
     pending = '';
@@ -876,6 +877,15 @@ function cardText(source, chemText, depth = 0) {
     if (text.startsWith('``', at) || text.startsWith("''", at)) {
       put(text[at] === '`' ? '“' : '”');
       at += 2;
+      continue;
+    }
+    /* A single backquote opens a quote as in TeX, `chien' as ‘chien’, and
+       the straight quote after it closes it, while another one stays an
+       apostrophe. */
+    if (char === '`' || (char === "'" && quoted)) {
+      put(char === '`' ? '‘' : '’');
+      quoted = char === '`';
+      at++;
       continue;
     }
     /* A dollar that opens no formula is a dollar sign, written \$ on a
