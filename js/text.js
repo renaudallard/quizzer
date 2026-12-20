@@ -101,6 +101,12 @@ const NUMBER_GROUP = '(?:\\[\\[|\\]\\]|[[\\]{⟦⟧])\\s*' + SET_NUMBER + '(?:\\
    3 (1/2). */
 const NUMBERS_ONLY = /^[\d\s.,/()+\-−*·×]*$/;
 const NUMBER_FRACTION = /\d\([\d\s.,]*\/[\d\s.,]*\)/;
+/* A whole number and a fraction of whole numbers below one apart after
+   it are a mixed number, as 2 1/3 is 2⅓ and no 21/3, though not a group
+   of thousands, as in 12 345/1000. */
+const MIXED = /(?<![\p{L}\d.,/^_])(\d+)\s+(\d{1,2})\/(\d+)(?![\p{L}\d.,/(^_])/gu;
+const isMixed = (top, bottom) => Number(top) < Number(bottom);
+const hasMixed = (text) => [...String(text).matchAll(MIXED)].some(([, , top, bottom]) => isMixed(top, bottom));
 const NUMBER_SET = new RegExp('^\\s*' + NUMBER_GROUP + '(?:\\s*[∪∩]\\s*' + NUMBER_GROUP + ')*\\s*$');
 const OPERATOR = /[-−–*·⋅/^_=<>()[\]{}⟦⟧!|‖∥→←⇒⇔↔∈∉⊂⊆∪∩∀∃¬∧∨⊕⊖]/u;
 const FUNCTIONS = 'arcsin|arccos|arctan|sinh|cosh|tanh|sin|cos|tan|cot|ln|log|exp|sqrt';
@@ -180,7 +186,7 @@ export function isMath(text) {
      letter: uʼ/u is u’/u. */
   const value = String(text).replace(ABBREVIATION, '').replaceAll('ʼ', '’');
   if (MATH_SIGN.test(value) || ANION.test(value.trim()) || NUMBER_SET.test(value)) return true;
-  if (NUMBERS_ONLY.test(value) && NUMBER_FRACTION.test(value)) return true;
+  if (NUMBERS_ONLY.test(value) && (NUMBER_FRACTION.test(value) || hasMixed(value))) return true;
   const bare = value.replace(FUNCTION_NAME, (found, letter) => (letter ? letter + ' ' : '') + 'f');
   const chars = [...bare];
   if (chars.some((char) => LETTER_EXPONENTS.includes(char))
@@ -338,15 +344,12 @@ function formula(text) {
       const plain = [...found].map((char) => SUBSCRIPTS[char]).join('');
       return /^\d+$/.test(plain) ? plain : script('_', plain);
     })
-    /* A fraction after a number, spaces aside, stays apart from it, as
-       \frac reads it, so that 2⅓ is 2(1/3), not 21/3, while one after a
-       word or a letter does not, as in environ ⅓. */
-    .replace(SPELLED_SIGN, (char, at, whole) => {
-      if (!VULGAR.test(char)) return SPELLED[char];
-      let before = at - 1;
-      while (before >= 0 && /\s/.test(whole[before])) before--;
-      return /\d/.test(whole[before] || '') ? '(' + SPELLED[char] + ')' : SPELLED[char];
-    })
+    /* A fraction right after a number stays apart from it, so that 2⅓
+       is the mixed number 2 1/3, not 21/3, while one after a word or a
+       letter does not, as in environ ⅓. */
+    .replace(SPELLED_SIGN, (char, at, whole) => (VULGAR.test(char) && /\d/.test(whole[at - 1] || '') ? ' ' : '') + SPELLED[char])
+    /* A mixed number is the sum it stands for, as 2 1/3 is 2+1/3. */
+    .replace(MIXED, (found, number, top, bottom) => (isMixed(top, bottom) ? number + '+' + top + '/' + bottom : found))
     .replace(/infinity/g, 'inf')
     /* An empty group is nothing and a group of a name alone before a
        caret or an underscore is the name, as in {}^{14}C or {Fe}^{3+}, as
@@ -862,8 +865,10 @@ function latex(tex, depth = 0, strict = false, textual = false) {
   }
   let out = '';
   /* Whether what is read so far ends on a digit, spaces aside, so that a
-     fraction after it goes in brackets, as 2\frac{1}{3} reads 2(1/3), not
-     21/3, and \frac{1}{2}\frac{1}{3} reads 1/2(1/3), whether it ends on a
+     fraction after it goes in brackets, as 2\frac{1}{x} reads 2(1/x), not
+     21/x, and \frac{1}{2}\frac{1}{3} reads 1/2(1/3), unless a fraction of
+     whole numbers below one follows a whole number, a mixed number set
+     apart from it, as 2\frac{1}{3} reads 2 1/3, whether it ends on a
      slash, after which a fraction goes in brackets too, as x/\frac{1}{2}
      reads x/(1/2), and whether it ends on a term, after which the strict
      reading brackets a fraction too, as x\frac{1}{2} as x(1/2). */
@@ -872,7 +877,26 @@ function latex(tex, depth = 0, strict = false, textual = false) {
   let slash = false;
   /* A fraction that what is read so far would run into goes in brackets,
      in braces or after \mathrm too, as 2{\frac{1}{3}} reads 2(1/3). */
-  const apart = (read) => (!read.startsWith('(') && ((digit && /^\d/.test(read)) || slash || (strict && term)) ? '(' + read + ')' : read);
+  const apart = (read, begin) => {
+    const fraction = /^(\d{1,2})\/(\d+)$/.exec(read);
+    if (fraction && isMixed(fraction[1], fraction[2]) && wholeBefore(begin)) return ' ' + read;
+    return !read.startsWith('(') && ((digit && /^\d/.test(read)) || slash || (strict && term)) ? '(' + read + ')' : read;
+  };
+  /* Whether the source ends on a whole number before end, spaces and thin
+     spaces aside. The source is read, not what is read from it, so that
+     each fraction looks at what stands right before it only. */
+  const wholeBefore = (end) => {
+    let at = end;
+    for (;;) {
+      if (at > 0 && /\s/.test(tex[at - 1])) at--;
+      else if (at > 1 && tex[at - 2] === '\\' && /[,:;> ]/.test(tex[at - 1])) at -= 2;
+      else break;
+    }
+    const digits = at;
+    while (at > 0 && /\d/.test(tex[at - 1])) at--;
+    const thin = at > 1 && tex[at - 2] === '\\' && /[,:;> ]/.test(tex[at - 1]);
+    return at < digits && (thin || !/[\p{L}\d.,/^_}]/u.test(tex[at - 1] || ''));
+  };
   const ends = (read) => {
     if (!/\S/.test(read)) return;
     digit = /\d\s*$/.test(read);
@@ -885,7 +909,7 @@ function latex(tex, depth = 0, strict = false, textual = false) {
   while (at < tex.length) {
     const char = tex[at];
     /* A space between a number and a fraction goes, as TeX sets none, so
-       that 3\,\frac{1}{2} reads 3(1/2), as 3\frac{1}{2} does, and so does
+       that 3\,\frac{1}{2} reads 3 1/2, as 3\frac{1}{2} does, and so does
        one between a term and a fraction in the strict reading, or one
        around a slash, so that $1 / 2$ reads 1/2, a division and not two
        answers. */
@@ -903,20 +927,22 @@ function latex(tex, depth = 0, strict = false, textual = false) {
     if (char === '\\') {
       COMMAND_NAME.lastIndex = at + 1;
       const name = COMMAND_NAME.exec(tex)?.[0];
+      const begin = at;
       /* A function is set apart from what it follows, as TeX sets its
          name, so that x\ln x reads x ln x. */
       let read = command();
-      if (LATEX_FRACTIONS.has(name) || (LATEX_CONTENT.has(name) && read.includes('/'))) read = apart(read);
+      if (LATEX_FRACTIONS.has(name) || (LATEX_CONTENT.has(name) && read.includes('/'))) read = apart(read, begin);
       out += (FUNCTION_WORD.test(read) && /[\p{L}\p{N})\]]$/u.test(out.slice(-2)) ? ' ' : '') + read;
       ends(read);
     } else if (char === '{') {
+      const begin = at;
       let group = latex(raw(), level + 1, strict, textual);
       /* A power or an index after a group that holds a power or a
          fraction takes it whole, as {x^2}^3 reads (x²)³ and
          {\frac{a}{b}}^2 (a/b)², while {x_1}^2 stays x₁². */
       SCRIPT_AFTER.lastIndex = at;
       if (/[\^/]/.test(group) && SCRIPT_AFTER.test(tex)) group = '(' + group + ')';
-      else if (group.includes('/')) group = apart(group);
+      else if (group.includes('/')) group = apart(group, begin);
       out += group;
       ends(group);
     } else if (char === '^' || char === '_') {

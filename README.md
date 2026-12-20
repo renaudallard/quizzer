@@ -555,27 +555,28 @@ and `!=` for `≤`, `≥` and `≠`, the first two also for the slanted `⩽` an
 `⇌` or `⇔`, `<-->` and `<<=>` for `⇄` and `⇋`, `<=>>` as `\ce` has it for `⇌`
 too, `<-` for `←`, `#` for the triple bond `≡`, `^` and `v` for the gas and
 precipitate arrows `↑` and `↓`, as in `CO2 ^` and `AgCl v`, `sqrt2` or
-`sqrt(2)` for `√2`, `1/2` for `½`, in brackets after a number, as `2(1/3)` for
-`2⅓`, `...` for `…` or `⋯`, `||` for `‖` or `∥`, `inf` or `infinity` for `∞`,
-`int`, `sum`, `prod`, `partial`, `nabla`, `oplus` and `ominus` for `∫`, `∑`,
-`∏`, `∂`, `∇`, `⊕` and `⊖`, `in` for `∈`, `R` for `ℝ` and the like, within a
-formula as in `x in R` for `x ∈ ℝ`, and `pi`, `alpha`, `theta` and the other
-Greek letters by name. The dot operator `⋅`, which KaTeX draws for mhchem, and
-the bullet `∙` are the point `·`. The micro sign `µ` of a keyboard is the
-letter `μ`, so `5 µmol` and `5 mumol` are both right for `5 μmol`. In a
-formula, a star between anything but two digits may be left out, so `2*x+1` is
-`2x+1`, and so may a point before a letter, so `mol.L^-1` is `mol·L⁻¹`,
-`J.mol^-1.K^-1` is `J·mol⁻¹·K⁻¹` and `NH3.H2O` is `NH₃·H₂O`. After a function
-name the brackets around a single term may be left out too, so `sin x` is
-`sin(x)` and `log_2 x` is `log₂(x)`, a base staying apart from the argument,
-so `log(2x)` is not, and a straight quote `'`, or a curly one `’`, stands for
-the prime `′`. An exponent is typed after a caret, letters included, `e^x` for
-`eˣ`, and an index after an underscore, `x_1` or `x1` for `x₁`, the two in
-either order on one base, so `x^2_1`, `x²_1` and `x²₁` are right for `x₁²` and
-not for `x²¹`, as `v^2_max` is for `v²ₘₐₓ`, while a charge keeps its state
-after it. One with a sign inside goes in brackets: `x^(n-1)` is right for
-`xⁿ⁻¹`, `x^n-1` is not, and `u_(n+1)` is right for `uₙ₊₁`. A sign that comes
-first needs none: `10^-3` and `10^(-3)` are both right for `10⁻³`.
+`sqrt(2)` for `√2`, `1/2` for `½`, apart from a number before it, as `2 1/3`
+for `2⅓`, a mixed number, for which `2+1/3` is right too and `21/3` or
+`2(1/3)` is not, `...` for `…` or `⋯`, `||` for `‖` or `∥`, `inf` or
+`infinity` for `∞`, `int`, `sum`, `prod`, `partial`, `nabla`, `oplus` and
+`ominus` for `∫`, `∑`, `∏`, `∂`, `∇`, `⊕` and `⊖`, `in` for `∈`, `R` for `ℝ`
+and the like, within a formula as in `x in R` for `x ∈ ℝ`, and `pi`, `alpha`,
+`theta` and the other Greek letters by name. The dot operator `⋅`, which KaTeX
+draws for mhchem, and the bullet `∙` are the point `·`. The micro sign `µ` of
+a keyboard is the letter `μ`, so `5 µmol` and `5 mumol` are both right for
+`5 μmol`. In a formula, a star between anything but two digits may be left
+out, so `2*x+1` is `2x+1`, and so may a point before a letter, so `mol.L^-1`
+is `mol·L⁻¹`, `J.mol^-1.K^-1` is `J·mol⁻¹·K⁻¹` and `NH3.H2O` is `NH₃·H₂O`.
+After a function name the brackets around a single term may be left out too,
+so `sin x` is `sin(x)` and `log_2 x` is `log₂(x)`, a base staying apart from
+the argument, so `log(2x)` is not, and a straight quote `'`, or a curly one
+`’`, stands for the prime `′`. An exponent is typed after a caret, letters
+included, `e^x` for `eˣ`, and an index after an underscore, `x_1` or `x1` for
+`x₁`, the two in either order on one base, so `x^2_1`, `x²_1` and `x²₁` are
+right for `x₁²` and not for `x²¹`, as `v^2_max` is for `v²ₘₐₓ`, while a charge
+keeps its state after it. One with a sign inside goes in brackets: `x^(n-1)`
+is right for `xⁿ⁻¹`, `x^n-1` is not, and `u_(n+1)` is right for `uₙ₊₁`. A sign
+that comes first needs none: `10^-3` and `10^(-3)` are both right for `10⁻³`.
 
 A sign at the end of a chemical formula is its charge when nothing or another
 operator follows it, or a state, `(aq)` always and `(s)`, `(l)` or `(g)` after
@@ -642,13 +643,15 @@ rest of a formula is. `\frac{a}{b}` reads `a/b`, in brackets when a power or
 an index follows it, as `$\frac{a}{b}^2$` reads `(a/b)²`, and so do a group
 that holds a power or a fraction, as `${x^2}^3$` reads `(x²)³`, and a root of
 another index, as `$\sqrt[3]{x}^2$` reads `(x^(1/3))²`, or a number or a slash
-before it, as `$2\frac{1}{3}$` reads `2(1/3)` and not `21/3`, and
-`$x/\frac{1}{2}$` reads `x/(1/2)`, spaces counting for nothing in math as in
-TeX, so `$3\,\frac{1}{2}$` reads `3(1/2)` and `$1 / 2$` reads `1/2`, a
-division and not two answers, while `\text{…}` keeps its spaces, with brackets
-around a side that holds more than one term, so `(x+1)/2` is right for
-`$\frac{x+1}{2}$` and `x+1/2` is not, and around a denominator in which a root
-or a sum in brackets follows a term, so `1/(2√x)` is right for
+before it, as `$2\frac{1}{x}$` reads `2(1/x)` and not `21/x`, and
+`$x/\frac{1}{2}$` reads `x/(1/2)`, while a fraction of whole numbers below one
+after a whole number makes a mixed number with it, set apart, as
+`$2\frac{1}{3}$` reads `2 1/3`, spaces counting for nothing in math as in TeX,
+so `$3\,\frac{1}{2}$` reads as `$3\frac{1}{2}$` does and `$1 / 2$` reads
+`1/2`, a division and not two answers, while `\text{…}` keeps its spaces, with
+brackets around a side that holds more than one term, so `(x+1)/2` is right
+for `$\frac{x+1}{2}$` and `x+1/2` is not, and around a denominator in which a
+root or a sum in brackets follows a term, so `1/(2√x)` is right for
 `$\frac{1}{2\sqrt{x}}$` and `1/2√x` is not, as `1/(x(x^2+1))` and
 `1/(2!(n-2)!)` are, a function called on a sum being one term, so `1/ln(1+x)`
 is right for `$\frac{1}{\ln(1+x)}$` as `1/(ln(1+x))` is, while `x^2/2` is
