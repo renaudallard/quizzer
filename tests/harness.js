@@ -554,6 +554,7 @@ async function run() {
     assert(text.grade('Cu^2+(aq)', '$\\ce{Cu^2+(aq)}$').verdict === 'correct', 'charge suivie de son état');
     assert(text.grade('x - (s)', 'x-(s)').verdict === 'correct', '(s) pris pour un état en maths');
     assert(text.grade('Na+(g)', '$\\ce{Na+(g)}$').verdict === 'correct', 'charge suivie de (g)');
+    assert(text.plain('$\\pu{1 mol\\,\\%-1}$') === '1 mol %⁻¹' && text.plain('$\\pu{1 \\%-1}$') === '1 %-1' && text.plain('$\\pu{2 \\%2.K}$') === '2 %2·K', 'puissance après un pourcentage');
     assert(text.plain('$\\pu{0.4 \\%.K-1}$') === '0.4 %·K⁻¹' && text.plain('$\\pu{2 m . s-1}$') === '2 m·s⁻¹'
       && text.grade('0.4 % ⋅ K⁻¹', '$\\pu{0.4 \\%.K-1}$').verdict === 'correct', 'produit d’unités avec un pourcentage');
     assert(text.grade('NH_{3}', '$\\chemfig{H-N(-[2]H)-H}$').verdict === 'correct' && text.grade('C_{2}H_{5}OH', '$\\chemfig{H_3C-CH_2-OH}$').verdict === 'correct'

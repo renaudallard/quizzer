@@ -746,9 +746,10 @@ and a double slash is a fraction, read on one line: `$\pu{123 kJ//mol}$` reads
 `$\pu{1 \Omega-1}$` reads `1 Ω-1`, and a point after it is a product, as
 `$\pu{1 \Omega-1.m-1}$` reads `1 Ω-1·m⁻¹`, unless a unit, a group or a spacing
 comes right before the command, as `$\pu{1 k\Omega-1}$` and
-`$\pu{1 mol\,\Omega-1}$` read `1 kΩ⁻¹` and `1 mol Ω⁻¹`, or the command takes a
-group, as `$\pu{1 \mathrm{m}2}$` reads `1 m²`. A group in braces reads as what
-it holds, as `$\pu{{n} mol}$` reads `n mol`, and an empty one as a space, as
+`$\pu{1 mol\,\Omega-1}$` read `1 kΩ⁻¹` and `1 mol Ω⁻¹`, and so does `\%`, as
+`$\pu{1 mol\,\%-1}$` reads `1 mol %⁻¹`, or the command takes a group, as
+`$\pu{1 \mathrm{m}2}$` reads `1 m²`. A group in braces reads as what it holds,
+as `$\pu{{n} mol}$` reads `n mol`, and an empty one as a space, as
 `$\pu{1.5{}e3 m}$` reads `1.5 e³ m`. An `e3` that opens the quantity is a
 power of ten, as `$\pu{e3 g}$` reads `10³ g`, and so is one that opens a side
 of a fraction, after the number and a space or after the slash, as mhchem

@@ -932,7 +932,7 @@ function physicalUnit(source) {
       const unit = at === after ? carried : unitBefore(whole, at);
       after = at + command.length;
       carried = unit || grouped || command === '~' || /^\\[,;:!]$/.test(command);
-      return read + (!unit && !grouped && /\p{L}$/u.test(read) && /^-?\d/.test(whole.slice(after, after + 2)) ? COMMAND_END : '');
+      return read + (!unit && !grouped && /[\p{L}%]$/u.test(read) && /^-?\d/.test(whole.slice(after, after + 2)) ? COMMAND_END : '');
     })
     /* A group in braces reads as what it holds, as in \pu{{n} mol}, and
        an empty one parts what is around it, as in 1.5{}e3, drawn 1.5 e³. */
@@ -941,7 +941,7 @@ function physicalUnit(source) {
     .replace(/(\d|(?<=\d\(\d+)\))(?:([eE])|\s*([*x×·])\s*10\^)\{?([+-]?\d+)\}?/g,
       (found, digit, marker, times, exponent) => digit + (marker === 'E' || times === 'x' || times === '×' ? '×' : '·') + '10' + power(exponent))
     .replace(/\^\{?(-?\d+)\}?/g, (found, digits) => power(digits))
-    .replace(/(?<=\p{L})(-?\d+)(?!\d|[.,]\d)/gu, power)
+    .replace(/(?<=[\p{L}%])(-?\d+)(?!\d|[.,]\d)/gu, power)
     /* A point between units is a product, after a power left on the line
        too, as in \Omega-1.m-1 or \Omega2.m, drawn Ω-1·m⁻¹ and Ω2·m, a
        percent being a unit, as in \%.K-1, drawn %·K⁻¹, and spaces around
