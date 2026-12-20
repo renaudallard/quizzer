@@ -86,7 +86,7 @@ export function normalize(text, stripAccents = true) {
    between brackets or braces, as in "x ∈ [0 ; 1]" or "{1 ; 2}", where it
    reads as a comma, while one elsewhere parts two answers, as in
    "x-1 ; 1-x". */
-const MATH_SIGN = /[+=<>×÷*^√∑∏∫∬∮±∓≤≥≠≈≡≢∝∞∂∇⇌⇄⇋′∉∄⊄≮≯⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿ₀₁₂₃₄₅₆₇₈₉₊₋₌ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓ½¼¾⅓⅔]|\d!|(^|[^\p{Script=Greek}])π(?!\p{Script=Greek})|\p{Script=Greek}[a-z\d]|[a-z\d]\p{Script=Greek}/iu;
+const MATH_SIGN = /[+=<>×÷*^√∑∏∫∬∮±∓≤≥⩽⩾≠≈≡≢∝∞∂∇⇌⇄⇋′∉∄⊄≮≯⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿ₀₁₂₃₄₅₆₇₈₉₊₋₌ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓ½¼¾⅓⅔]|\d!|(^|[^\p{Script=Greek}])π(?!\p{Script=Greek})|\p{Script=Greek}[a-z\d]|[a-z\d]\p{Script=Greek}/iu;
 const FORMULA = /^[\s\p{L}\d.,:()[\]{}⟦⟧+\-−–*·⋅/^_=<>!|‖∥'’ʼ′→←⇒⇔↔∈∉⊂⊆∪∩∀∃¬∧∨⊕⊖]*$/u;
 const BRACKETED = /(?:\[\[|\]\]|[[\]{⟦⟧])[^[\]{}⟦⟧]*(?:\[\[|\]\]|[[\]}⟦⟧])/g;
 const bracketComma = (text) => text.replace(BRACKETED, (found) => found.replaceAll(';', ','));
@@ -217,7 +217,7 @@ const TYPED_GROUP = '\\([^()]*\\)|\\{[^{}]*\\}';
 const POWER_INDEX = new RegExp('(?<=[\\p{L}\\d)\\]}])(?<![' + RAISED_CHARS + '])([' + RAISED_CHARS + ']+|\\^[+\\-−]?(?:\\d+(?:[.,]\\d+)?(?![.,]?\\d)|' + TYPED_GROUP + '|\\p{L}(?![\\p{L}\\d])))'
   + '([' + Object.keys(SUBSCRIPTS).join('') + ']+|_(?:' + TYPED_GROUP + '|\\d+(?![.,]?\\d)|\\p{L}+(?![\\p{L}\\d])))', 'gu');
 const SPELLED = {
-  '×': '*', '·': '*', '⋅': '*', '∙': '*', '÷': '/', '⁄': '/', '−': '-', '–': '-', '≤': '<=', '≥': '>=', '≠': '!=', '√': 'sqrt', '′': "'", '’': "'", 'ʼ': "'",
+  '×': '*', '·': '*', '⋅': '*', '∙': '*', '÷': '/', '⁄': '/', '−': '-', '–': '-', '≤': '<=', '≥': '>=', '⩽': '<=', '⩾': '>=', '≠': '!=', '√': 'sqrt', '′': "'", '’': "'", 'ʼ': "'",
   '±': '+-', '≈': '~=', '→': '->', '←': '<-', '⇒': '=>', '⇌': '<=>', '⇔': '<=>', '↔': '<->', '⇄': '<-->', '⇋': '<<=>', '≡': '#',
   '↑': '^', '↓': 'v', '…': '...', '⋯': '...', '‖': '||', '∥': '||', '⟦': '[[', '⟧': ']]',
   '∞': 'inf', '∫': 'int', '∑': 'sum', '∏': 'prod', '∂': 'partial', '∇': 'nabla', '⊕': 'oplus', '⊖': 'ominus', '∈': 'in', 'ℕ': 'n', 'ℤ': 'z', 'ℚ': 'q', 'ℝ': 'r', 'ℂ': 'c',

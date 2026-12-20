@@ -548,31 +548,32 @@ between two digits, so `2^10` is wrong for `210`.
 
 Signs a keyboard lacks are typed the usual way: `x^2` for `x²`, `H2O` or
 `H_2O` for `H₂O`, `x_n` for `xₙ`, `*` for `×` or `·`, `/` for `÷`, `<=`, `>=`
-and `!=` for `≤`, `≥` and `≠`, `+-` for `±`, `~=` for `≈`, `->`, `=>`, `<->`
-and `<=>` for `→`, `⇒`, `↔` and `⇌` or `⇔`, `<-->` and `<<=>` for `⇄` and `⇋`,
-`<=>>` as `\ce` has it for `⇌` too, `<-` for `←`, `#` for the triple bond `≡`,
-`^` and `v` for the gas and precipitate arrows `↑` and `↓`, as in `CO2 ^` and
-`AgCl v`, `sqrt2` or `sqrt(2)` for `√2`, `1/2` for `½`, in brackets after a
-number, as `2(1/3)` for `2⅓`, `...` for `…` or `⋯`, `||` for `‖` or `∥`, `inf`
-or `infinity` for `∞`, `int`, `sum`, `prod`, `partial`, `nabla`, `oplus` and
-`ominus` for `∫`, `∑`, `∏`, `∂`, `∇`, `⊕` and `⊖`, `in` for `∈`, `R` for `ℝ`
-and the like, within a formula as in `x in R` for `x ∈ ℝ`, and `pi`, `alpha`,
-`theta` and the other Greek letters by name. The dot operator `⋅`, which KaTeX
-draws for mhchem, and the bullet `∙` are the point `·`. The micro sign `µ` of
-a keyboard is the letter `μ`, so `5 µmol` and `5 mumol` are both right for
-`5 μmol`. In a formula, a star between anything but two digits may be left
-out, so `2*x+1` is `2x+1`, and so may a point before a letter, so `mol.L^-1`
-is `mol·L⁻¹`, `J.mol^-1.K^-1` is `J·mol⁻¹·K⁻¹` and `NH3.H2O` is `NH₃·H₂O`.
-After a function name the brackets around a single term may be left out too,
-so `sin x` is `sin(x)` and `log_2 x` is `log₂(x)`, a base staying apart from
-the argument, so `log(2x)` is not, and a straight quote `'`, or a curly one
-`’`, stands for the prime `′`. An exponent is typed after a caret, letters
-included, `e^x` for `eˣ`, and an index after an underscore, `x_1` or `x1` for
-`x₁`, the two in either order on one base, so `x^2_1`, `x²_1` and `x²₁` are
-right for `x₁²` and not for `x²¹`, as `v^2_max` is for `v²ₘₐₓ`, while a charge
-keeps its state after it. One with a sign inside goes in brackets: `x^(n-1)`
-is right for `xⁿ⁻¹`, `x^n-1` is not, and `u_(n+1)` is right for `uₙ₊₁`. A sign
-that comes first needs none: `10^-3` and `10^(-3)` are both right for `10⁻³`.
+and `!=` for `≤`, `≥` and `≠`, the first two also for the slanted `⩽` and `⩾`,
+`+-` for `±`, `~=` for `≈`, `->`, `=>`, `<->` and `<=>` for `→`, `⇒`, `↔` and
+`⇌` or `⇔`, `<-->` and `<<=>` for `⇄` and `⇋`, `<=>>` as `\ce` has it for `⇌`
+too, `<-` for `←`, `#` for the triple bond `≡`, `^` and `v` for the gas and
+precipitate arrows `↑` and `↓`, as in `CO2 ^` and `AgCl v`, `sqrt2` or
+`sqrt(2)` for `√2`, `1/2` for `½`, in brackets after a number, as `2(1/3)` for
+`2⅓`, `...` for `…` or `⋯`, `||` for `‖` or `∥`, `inf` or `infinity` for `∞`,
+`int`, `sum`, `prod`, `partial`, `nabla`, `oplus` and `ominus` for `∫`, `∑`,
+`∏`, `∂`, `∇`, `⊕` and `⊖`, `in` for `∈`, `R` for `ℝ` and the like, within a
+formula as in `x in R` for `x ∈ ℝ`, and `pi`, `alpha`, `theta` and the other
+Greek letters by name. The dot operator `⋅`, which KaTeX draws for mhchem, and
+the bullet `∙` are the point `·`. The micro sign `µ` of a keyboard is the
+letter `μ`, so `5 µmol` and `5 mumol` are both right for `5 μmol`. In a
+formula, a star between anything but two digits may be left out, so `2*x+1` is
+`2x+1`, and so may a point before a letter, so `mol.L^-1` is `mol·L⁻¹`,
+`J.mol^-1.K^-1` is `J·mol⁻¹·K⁻¹` and `NH3.H2O` is `NH₃·H₂O`. After a function
+name the brackets around a single term may be left out too, so `sin x` is
+`sin(x)` and `log_2 x` is `log₂(x)`, a base staying apart from the argument,
+so `log(2x)` is not, and a straight quote `'`, or a curly one `’`, stands for
+the prime `′`. An exponent is typed after a caret, letters included, `e^x` for
+`eˣ`, and an index after an underscore, `x_1` or `x1` for `x₁`, the two in
+either order on one base, so `x^2_1`, `x²_1` and `x²₁` are right for `x₁²` and
+not for `x²¹`, as `v^2_max` is for `v²ₘₐₓ`, while a charge keeps its state
+after it. One with a sign inside goes in brackets: `x^(n-1)` is right for
+`xⁿ⁻¹`, `x^n-1` is not, and `u_(n+1)` is right for `uₙ₊₁`. A sign that comes
+first needs none: `10^-3` and `10^(-3)` are both right for `10⁻³`.
 
 A sign at the end of a chemical formula is its charge when nothing or another
 operator follows it, or a state, `(aq)` always and `(s)`, `(l)` or `(g)` after
