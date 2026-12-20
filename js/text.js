@@ -1262,7 +1262,7 @@ const FUNCTION_ALONE = new RegExp('^(?:' + FUNCTIONS + ')$', 'i');
    holds no precision, while 50 km/h (max) does. */
 /* A modulus belongs to its congruence, as in a ≡ b (mod n). */
 const MODULUS = /^(?:p?mod|modulo)(?![\p{L}\d])/iu;
-const OPERATOR_ALONE = /^(?:det|var|cov|max|min|arg|lim|sup|inf|pgcd|ppcm|gcd|lcm|card|deg|ker|dim|rang|rank|sgn)$/i;
+const OPERATOR_ALONE = /^(?:det|var|cov|max|min|arg|lim|sup|inf|pgcd|ppcm|gcd|lcm|card|deg|ker|dim|rang|rank|sgn|re|im|id|ch|sh|th)$/i;
 
 /* A formula with a precision in brackets at its end, after a space, may
    be given without it, as any answer may: H₂O for H₂O (eau), acide
