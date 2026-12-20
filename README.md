@@ -796,9 +796,10 @@ right and must be typed whole. In `collègue (m/f)` the slash stays inside the
 optional precision: `collègue` is right, `m` alone is not. Only a bracket that
 opens the answer or follows a space is a precision: `f(x) (fonction)` accepts
 `f(x)`, not `f`, while a gender or a plural glued to a word, as in `ami(e)`,
-`ami(e)(s)`, `directeur(-trice)` or `AMI(E)`, may be left out too, though not the
-argument of an operator name, as in `Re(z)`, `ker(f)` or `ch(x)`. A modulus,
-as in `3 (mod 7)`, is never optional.
+`ami(e)(s)`, `directeur(-trice)` or `AMI(E)`, may be left out too, though not
+the argument of an operator name, as in `Re(z)`, `ker(f)` or `ch(x)`, nor a
+Roman numeral, as in `fer(III)` or `FER(III)`. A modulus, as in `3 (mod 7)`,
+is never optional.
 
 A comma separates the items of a list, which all belong in the answer:
 `heureux, heureusement` is right with both items, in either order, and one

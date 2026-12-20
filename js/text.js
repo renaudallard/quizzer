@@ -1370,6 +1370,8 @@ const FUNCTION_ALONE = new RegExp('^(?:' + FUNCTIONS + ')$', 'i');
 /* A modulus belongs to its congruence, as in a ≡ b (mod n). */
 const MODULUS = /^(?:p?mod|modulo)(?![\p{L}\d])/iu;
 const OPERATOR_ALONE = new RegExp('^(?:' + OPERATORS + ')$', 'i');
+/* A Roman numeral, as of an oxidation state, other than the X of a plural. */
+const ROMAN = /^(?!X$)[IVXLCDM]+$/;
 
 /* A formula with a precision in brackets at its end, after a space, may
    be given without it, as any answer may: H₂O for H₂O (eau), acide
@@ -1399,7 +1401,8 @@ function withoutPrecision(whole) {
    3 (mod 7). One of small letters glued to a word of two letters or more
    marks a gender or a plural, as in ami(e), directeur(-trice) or
    ami(e)(s), and so does one of capitals after a word in capitals, as in
-   AMI(E), and may go too, while f(x), P(A), ln(x), ker(f) or Fe(OH)3
+   AMI(E) or CHEVEU(X), but not a Roman numeral, as in FER(III), and may
+   go too, while f(x), P(A), ln(x), ker(f) or Fe(OH)3
    keep theirs. A marker right after another one takes its verdict, so a
    run of them is read once. */
 function withoutPrecisions(text) {
@@ -1412,7 +1415,7 @@ function withoutPrecisions(text) {
       while (start > 0 && /\p{L}/u.test(whole[start - 1])) start--;
       const word = whole.slice(start, at);
       gone = word.length > 1 && !FUNCTION_ALONE.test(word) && !OPERATOR_ALONE.test(word)
-        && (/\p{Ll}/u.test(marker) || /^\p{Lu}+$/u.test(word));
+        && (/\p{Ll}/u.test(marker) || (/^\p{Lu}+$/u.test(word) && !ROMAN.test(marker)));
     }
     after = at + found.length;
     return gone ? '' : found;
