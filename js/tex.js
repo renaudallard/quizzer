@@ -786,7 +786,7 @@ function cardText(source, chemText, depth = 0) {
         /* With nothing to sit on, as in \~{} or \^{}, an accent is the sign
            itself, the way LaTeX writes a tilde or a caret in text. */
         if (!letter) put(/[~^'`"]/.test(name) ? name : '');
-        else put((letter.replace(HELD_SPAN, (span, held) => release(held)).replace(/^\\([a-zA-Z]+)$/, (found, command) => (command === 'i' || command === 'j' ? command : LETTERS[command] ?? found)) + ACCENTS[name]).normalize('NFC'));
+        else put((letter.replace(HELD_SPAN, (span, held) => verbatimText(held)).replace(/^\\([a-zA-Z]+)$/, (found, command) => (command === 'i' || command === 'j' ? command : LETTERS[command] ?? found)) + ACCENTS[name]).normalize('NFC'));
         continue;
       }
       if (Object.hasOwn(LETTERS, name) || Object.hasOwn(SIGNS, name)) {
