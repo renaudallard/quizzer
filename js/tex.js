@@ -646,6 +646,9 @@ function joinLines(source) {
     let content = line;
     if (i > 0) content = content.trimStart();
     if (i < lines.length - 1) content = content.trimEnd();
+    /* A backslash that ends a line is a control space, as in TeX: fin\
+       before an empty line is fin and a new line. */
+    if (i < lines.length - 1 && /(?:^|[^\\])(?:\\\\)*\\$/.test(content)) content += ' ';
     if (!content.trim()) {
       if (i > 0) blank = true;
       return;

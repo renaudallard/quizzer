@@ -773,6 +773,7 @@ async function run() {
     {
       const read = (tex) => io.parseCards('\\begin{description}\\item[a] ' + tex + '\\end{description}')[0].def;
       assert(read('ligne 1 \\\\ [2pt] ligne 2') === 'ligne 1\nligne 2', 'option d’un saut de ligne après un espace');
+      assert(read('fin\\\n\nsuite') === 'fin\nsuite', 'barre oblique inverse en fin de ligne');
       assert(read('\\SI{3}{mol} et \\si{\\mole\\per\\litre}') === '3 mol et mol/L' && read('\\qty{9.81}{\\metre\\per\\second\\squared}') === '9.81 m/s²'
         && read('\\SI{1}{\\cubic\\centi\\metre}') === '1 cm³' && read('\\si{\\newton\\metre}') === 'N·m', 'unités de siunitx');
       for (const [source, line] of [['\\SI{5}{\\kilogram}', '5 kg'], ['\\SI{9.81 \\pm 0.01}{\\metre}', '(9.81 ± 0.01) m'], ['\\num{6.02e23}', '6.02×10²³'],
