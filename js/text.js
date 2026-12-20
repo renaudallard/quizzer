@@ -618,6 +618,8 @@ const LATEX_CONTENT = new Set(['text', 'textrm', 'textit', 'textbf', 'textnormal
   'underline', 'hat', 'bar', 'tilde', 'dot', 'ddot', 'widehat', 'overrightarrow']);
 /* What is drawn as nothing reads as nothing. */
 const LATEX_HIDDEN = new Set(['phantom', 'hphantom', 'vphantom']);
+/* Commands whose argument is set in text mode, where spaces count. */
+const TEXT_MODE = new Set(['text', 'textrm', 'textit', 'textbf', 'textnormal', 'mbox']);
 const LATEX_FRACTIONS = new Set(['frac', 'dfrac', 'tfrac', 'cfrac']);
 const LATEX_BINOMIALS = new Set(['binom', 'dbinom', 'tbinom']);
 /* Commands that read as a term, which a fraction before them meets. */
@@ -636,8 +638,9 @@ const LATEX_DEPTH = 16;
    a calculator would read otherwise: a denominator of several factors, as
    \frac{1}{2x} as 1/(2x), and a fraction beside a term, as \frac{1}{2}x as
    (1/2)x, so that such forms are right too where the plain reading, 1/2x
-   for both, says nothing of how it groups. */
-function latex(tex, depth = 0, strict = false) {
+   for both, says nothing of how it groups. Text set in text mode, as in
+   \text{oui / non}, keeps the spaces that math drops. */
+function latex(tex, depth = 0, strict = false, textual = false) {
   if (depth > LATEX_DEPTH) return tex.replace(/[{}]/g, '');
   let at = 0;
   let level = depth;
@@ -723,11 +726,11 @@ function latex(tex, depth = 0, strict = false) {
     }
     return tex.slice(begin, at++);
   }
-  function argument() {
+  function argument(textMode = textual) {
     while (/\s/.test(tex[at] || '')) at++;
     if (level >= LATEX_DEPTH) return raw().replace(/[{}]/g, '');
     level++;
-    const part = tex[at] === '\\' ? command() : latex(raw(), level, strict);
+    const part = tex[at] === '\\' ? command() : latex(raw(), level, strict, textMode);
     level--;
     return part;
   }
@@ -759,7 +762,7 @@ function latex(tex, depth = 0, strict = false) {
       raw();
       return ' ';
     }
-    if (LATEX_CONTENT.has(name)) return argument();
+    if (LATEX_CONTENT.has(name)) return argument(textual || TEXT_MODE.has(name));
     if (LATEX_FRACTIONS.has(name)) {
       const top = argument();
       const fraction = wrap(top) + '/' + wrap(argument(), true);
@@ -778,7 +781,7 @@ function latex(tex, depth = 0, strict = false) {
       let index = '';
       if (tex[at] === '[') {
         const end = tex.indexOf(']', at);
-        index = latex(tex.slice(at + 1, end < 0 ? tex.length : end), level + 1, strict);
+        index = latex(tex.slice(at + 1, end < 0 ? tex.length : end), level + 1, strict, textual);
         at = end < 0 ? tex.length : end + 1;
       }
       const radicand = argument();
@@ -796,7 +799,7 @@ function latex(tex, depth = 0, strict = false) {
       let below = '';
       if (tex[at] === '[') {
         const end = tex.indexOf(']', at);
-        below = latex(tex.slice(at + 1, end < 0 ? tex.length : end), level + 1, strict).trim();
+        below = latex(tex.slice(at + 1, end < 0 ? tex.length : end), level + 1, strict, textual).trim();
         at = end < 0 ? tex.length : end + 1;
       }
       const above = argument().trim();
@@ -829,10 +832,12 @@ function latex(tex, depth = 0, strict = false) {
      x\frac{1}{2} as x(1/2). */
   let digit = false;
   let term = false;
+  let slash = false;
   const ends = (read) => {
     if (!/\S/.test(read)) return;
     digit = /\d\s*$/.test(read);
     term = /[\p{L}\p{N})\]|!′'*]\s*$/u.test(read);
+    slash = /\/\s*$/.test(read);
   };
   /* The end of a run of spaces already looked past, so that a long one is
      looked at once. */
@@ -841,13 +846,15 @@ function latex(tex, depth = 0, strict = false) {
     const char = tex[at];
     /* A space between a number and a fraction goes, as TeX sets none, so
        that 3\,\frac{1}{2} reads 3(1/2), as 3\frac{1}{2} does, and so does
-       one between a term and a fraction in the strict reading. */
-    if ((digit || (strict && term)) && at >= spaced) {
+       one between a term and a fraction in the strict reading, or one
+       around a slash, so that $1 / 2$ reads 1/2, a division and not two
+       answers. */
+    if (at >= spaced) {
       SPACING_AFTER.lastIndex = at;
       if (SPACING_AFTER.test(tex)) {
         spaced = SPACING_AFTER.lastIndex;
         FRACTION_AT.lastIndex = spaced;
-        if (FRACTION_AT.test(tex)) {
+        if (((digit || (strict && term)) && FRACTION_AT.test(tex)) || (!textual && (slash || tex[spaced] === '/'))) {
           at = spaced;
           continue;
         }
@@ -863,7 +870,7 @@ function latex(tex, depth = 0, strict = false) {
       out += (FUNCTION_WORD.test(read) && /[\p{L}\p{N})\]]$/u.test(out.slice(-2)) ? ' ' : '') + read;
       ends(read);
     } else if (char === '{') {
-      let group = latex(raw(), level + 1, strict);
+      let group = latex(raw(), level + 1, strict, textual);
       /* A power or an index after a group that holds a power or a
          fraction takes it whole, as {x^2}^3 reads (x²)³ and
          {\frac{a}{b}}^2 (a/b)², while {x_1}^2 stays x₁². */
