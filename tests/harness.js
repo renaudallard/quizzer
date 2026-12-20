@@ -261,6 +261,8 @@ async function run() {
       && text.grade('e^(x.y)', 'eˣʸ').verdict === 'correct', 'point après une charge entre accolades');
     assert([['Re', 'Re(z)'], ['ch', 'ch(x)'], ['ker', 'ker(f)'], ['abs', 'abs(x)'], ['tr', 'tr(A)']].every(([typed, card]) => text.grade(typed, card).verdict === 'wrong') && text.grade('ami', 'ami(e)').verdict === 'correct', 'argument d’un nom d’opérateur');
     assert(['S = 1', 'x ∈ 3'].every((typed, i) => text.grade(typed, ['S = {1}', 'x ∈ {3}'][i]).verdict === 'wrong') && text.grade('Fe^3+', '{Fe}^{3+}').verdict === 'correct', 'accolades d’un ensemble à un élément');
+    assert(text.typeset('x^1.5') === 'x^1.5' && text.typeset('CuSO_4.5H2O') === 'CuSO₄.5H2O' && text.grade('x^(1.5)', 'x^1.5').verdict === 'correct'
+      && text.grade('x^{1.5}', 'x^1.5').verdict === 'correct', 'puissance décimale laissée comme tapée');
     assert(['u_{n}^2 3x', 'H2O_{(l)}^14 6C'].every((source) => text.typeset(text.typeset(source)) === text.typeset(source)) && text.typeset('u_{n}^2 3x') === 'uₙ² 3x', 'notation stable après une accolade');
     assert(text.typeset('H2O_{ (l) }') === 'H2O(l)' && text.grade('H2O_{(l)}', 'H2O_{ (l) }').verdict === 'correct'
       && text.grade('Cu^{2+}_{(aq)}', 'Cu^{2+}_{ (aq) }').verdict === 'correct', 'état en indice avec des espaces');

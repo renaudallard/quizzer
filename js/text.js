@@ -316,7 +316,7 @@ function formula(text) {
      one lowered, as in e^(-k₁t), and brackets inside go first, as in
      x_(n_(1)). A star that joins two terms may sit inside, as in e^(2*x),
      but not a times sign between two digits, as in 10^(2*3). */
-  const out = innermost(products, /([\^_])\(([+-]?(?:[\p{L}\d]|_(?=\d)|\*(?=\p{L})|(?<!\d)\*(?=\d))+|\++|-+)\)/gu, '$1$2')
+  const out = innermost(products, /([\^_])\(([+-]?(?:[\p{L}\d]|_(?=\d)|\*(?=\p{L})|(?<!\d)\*(?=\d)|(?<=\d)\.(?=\d))+|\++|-+)\)/gu, '$1$2')
     /* A point that starts a number stands for 0.5, as in x = .5 or
        [0 ; .5], and so does a comma, read as a point above, as in x = ,5,
        after a function name too, as in ln .5 or √.5, once the brackets after a caret are
@@ -353,7 +353,7 @@ const TYPED_SIGN = /<-->|<<=>|<=>|<->|->|=>|<=|>=|!=/g;
    one. The slash and the point need a capital or a number and a capital
    after them, since 10^3+/-5 and 2^3-.1 hold no charge. */
 const WRITTEN_CHARGE = '(?:\\++|[\\-−]+' + NOT_ARROW + ')(?=\\s*(?:$|[+\\-−=<>→⇌⇄⇋⇔↔]|\\(\\s*(?:aq|s|l|g)\\s*\\)|[,;·)\\]]|/\\s*[\\p{Lu}([]|\\.\\d+(?:[.,]\\d+)?\\p{Lu}))';
-const SCRIPT = new RegExp('([\\^_])(?:\\(([^()]+)\\)|\\{([^{}]+)\\}|((?:[+\\-−]?(?:\\d+|\\p{L}(?![\\p{L}\\d])))(?:'
+const SCRIPT = new RegExp('([\\^_])(?:\\(([^()]+)\\)|\\{([^{}]+)\\}|((?:[+\\-−]?(?:\\d+(?![.,]?\\d)|(?<=_[+\\-−]?)\\d+|\\p{L}(?![\\p{L}\\d])))(?:'
   + WRITTEN_CHARGE + ')?|' + WRITTEN_CHARGE + '))', 'gu');
 const invert = (table) => Object.fromEntries(Object.entries(table).map(([sign, plain]) => [plain, sign]));
 const SCRIPTS = { '^': invert(SUPERSCRIPTS), '_': invert(SUBSCRIPTS) };
