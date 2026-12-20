@@ -796,10 +796,10 @@ const HYDRATE_PART = /[([]*(?:\d+\.\d+|(?<!\.\.)(?:^[+\-−])?\.\d+)?(?:[^.*]|\.
    formula: the point stays a point, as mhchem draws them. The last of
    several minuses after a caret is a bond there too, as in X^--*5H2O,
    drawn X⁻−·5H₂O. */
-const BOND_MINUS = /(?<=[\p{L})\]](?:_?\d*|_\{\d+\})|\^\d*-+)(?<!\^\p{L})-$/u;
+const BOND_MINUS = /(?<=[\p{L})\]](?:_?\d*|_\{[^{}]*\})|\^\d*-+)(?<!\^\p{L})-$/u;
 
 function compound(piece) {
-  return piece.split(/(?<=[\p{L})\]](?:_?\d*|_\{\d+\})(?:\^\d+|\^\d*-+)?-)\.(?=\d)/u).map((section, i, sections) => {
+  return piece.split(/(?<=[\p{L})\]](?:_?\d*|_\{[^{}]*\})(?:\^\d+|\^\d*-+)?-)\.(?=\d)/u).map((section, i, sections) => {
     const parts = hydrate(section);
     return parts.map((part, j) => ((j < parts.length - 1 || i < sections.length - 1) && BOND_MINUS.test(part)
       ? molecule(part.slice(0, -1)) + '−' : molecule(part))).join('·');

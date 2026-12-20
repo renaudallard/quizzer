@@ -252,6 +252,7 @@ async function run() {
       && text.grade('8.314 J K^-1 mol^-1', '$\\pu{8.314 J K-1 mol-1}$').verdict === 'correct'
       && text.grade('8.314 J K-1 mol-1', '$\\pu{8.314 J K-1 mol-1}$').verdict === 'correct' && text.plain('$\\pu{8.314JK-1mol-1}$') === '8.314JK⁻¹mol⁻¹'
       && text.plain('$\\pu{J.mol-1.K-1}$') === 'J·mol⁻¹·K⁻¹' && text.plain('$\\pu{kg*m/s2}$') === 'kg·m/s²' && text.plain('$\\pu{m2.5}$') === 'm2.5', 'grandeur de \\pu');
+    assert(text.plain('$\\ce{C_{n}-*5H2O}$') === 'Cₙ−·5H₂O' && text.plain('$\\ce{Na_{0.5}-->X}$') === 'Na₀.₅−→X' && text.plain('$\\ce{C_{n}^2-.5H2O}$') === 'Cₙ²⁻.5H₂O', 'liaison après un indice entre accolades dans \\ce');
     assert(text.plain('$\\ce{C_{n}+O2}$') === 'Cₙ⁺O₂' && text.plain('$\\ce{Na_{0.5}+Cl}$') === 'Na₀.₅⁺Cl' && text.plain('$\\ce{H_{2}+O}$') === 'H₂⁺O', 'plus après un indice entre accolades dans \\ce');
     assert(text.plain('$\\ce{H2 +.5O2}$') === 'H₂ +.5O₂' && text.plain('$\\ce{H2+.5O2}$') === 'H₂⁺·5O₂', 'signe collé à un coefficient commencé par son point dans \\ce');
     assert(text.plain('$\\ce{H2 + .5O2 -> H2O}$') === 'H₂ + .5O₂ → H₂O' && text.plain('$\\ce{CaSO4..5H2O}$') === 'CaSO₄·.5H₂O' && text.plain('$\\ce{O...5}$') === 'O···5'
