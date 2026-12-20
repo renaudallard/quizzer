@@ -1471,8 +1471,10 @@ function asTyped(text, capitals = false) {
 const ions = (text) => text.split(/[\s,;/]+/).filter((word) => ION_WORD.test(word)).length;
 const minuses = (text) => text.match(/[-−–⁻]/g)?.length ?? 0;
 /* A hyphen inside a word, after a small letter, as in mono-atomique, is
-   no ion's minus, while the minus of F in F-etCl- is. */
-const hyphens = (text) => text.match(/(?<=\p{Ll})[-−–](?=\p{L})/gu)?.length ?? 0;
+   no ion's minus, while the minus of an ion glued to a word is, as in
+   F-etCl- or Cl-etF-. */
+const hyphens = (text) => (text.match(/(?<=\p{Ll})[-−–](?=\p{L})/gu)?.length ?? 0)
+  - (text.match(/(?<!\p{L})\p{Lu}\p{Ll}[-−–](?=\p{Ll})/gu)?.length ?? 0);
 const gluedMinus = (text) => text.replace(/(?<=[\p{L}\d)\]])\s+([-−–⁻])(?=\s*(?:$|[,;.!?)\]]))/gu, '$1');
 
 function compare(typed, expected, options) {
@@ -1528,7 +1530,7 @@ function compare(typed, expected, options) {
   /* The hyphens of words pay for no ion, so that Cl : anion mono-atomique
      is wrong for Cl- : anion mono-atomique and Cl- monoatomique for
      Cl mono-atomique. */
-  const typedMinuses = minuses(typed) - Math.min(hyphens(typed), minuses(card) - ions(card));
+  const typedMinuses = minuses(typed) - hyphens(typed);
   const cardMinuses = minuses(card) - hyphens(card);
   if (typedMinuses < ions(card) || ions(typed) > cardMinuses) return WRONG;
   /* A sign that opens the answer before a letter, brackets aside, counts
