@@ -319,7 +319,7 @@ function formula(text) {
       (found, bracketed, braced, number) => '^' + (bracketed ?? braced) + '_' + number)
     /* A power before an index reads after it, as KaTeX draws x^2_1 as
        x_1^2, unless it is a charge before a state, as in Cu²⁺₍ₐq₎. */
-    .replace(POWER_INDEX, (found, power, index) => (/[+\-−⁺⁻][)}]?$/.test(power) ? found : index + power))
+    .replace(POWER_INDEX, (found, power, index) => (/[+\-−⁺⁻]\s*[)}]?$/.test(power) ? found : index + power))
     .replace(SUPERSCRIPT_RUN, (found) => script('^', [...found].map((char) => SUPERSCRIPTS[char]).join('')))
     .replace(SUBSCRIPT_RUN, (found) => {
       const plain = [...found].map((char) => SUBSCRIPTS[char]).join('');
@@ -855,7 +855,7 @@ function latex(tex, depth = 0, strict = false) {
            as x_1^2: x₁². A nuclide keeps its order, as in {}^{14}_{6}C,
            and so does a charge before its state, as in Cu^{2+}_{(aq)}. */
         INDEX_AFTER.lastIndex = at;
-        if (char === '^' && base && !/[+\-−]$/.test(part) && INDEX_AFTER.test(tex)) {
+        if (char === '^' && base && !/[+\-−]\s*$/.test(part) && INDEX_AFTER.test(tex)) {
           at = INDEX_AFTER.lastIndex;
           out += '_(' + argument() + ')';
         }
