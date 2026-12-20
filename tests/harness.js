@@ -261,7 +261,8 @@ async function run() {
       && text.grade('e^(x.y)', 'eˣʸ').verdict === 'correct', 'point après une charge entre accolades');
     assert(text.grade('eau', 'lʼeau', { lang: 'fr' }).verdict === 'correct' && text.grade('eau', 'l’eau', { lang: 'fr' }).verdict === 'correct', 'article élidé avec une apostrophe modificative');
     assert(text.grade('x 1', 'x – 1').verdict === 'wrong' && text.grade('x - 1', 'x – 1').verdict === 'correct' && text.grade('Paris Lyon', 'Paris – Lyon').verdict === 'correct', 'moins en tiret demi-cadratin');
-    assert(text.grade('u/u', 'u’/u').verdict === 'wrong' && text.grade('u′/u', 'u’/u').verdict === 'correct' && text.grade('leau', 'l’eau').verdict === 'correct', 'prime en apostrophe courbe');
+    assert(text.grade('u/u', 'u’/u').verdict === 'wrong' && text.grade('u′/u', 'u’/u').verdict === 'correct' && text.grade('leau', 'l’eau').verdict === 'correct'
+      && text.grade('u/u', 'uʼ/u').verdict === 'wrong' && text.grade('u′/u', 'uʼ/u').verdict === 'correct', 'prime en apostrophe courbe');
     assert(text.grade('x*_2', text.typeset('x*_2')).verdict === 'correct' && text.grade('N*', 'ℕ*').verdict === 'correct', 'étoile avant un indice tapé');
     assert(text.grade(') -', ') -').verdict === 'correct' && text.grade('?', '?').verdict === 'correct' && text.grade('!', '?').verdict === 'wrong', 'carte de ponctuation seule');
     assert(text.grade('CL : ANION MONO-ATOMIQUE', 'Cl- : anion mono-atomique').verdict === 'wrong' && text.grade('CL-ET F-', 'Cl- et F-').verdict === 'correct'

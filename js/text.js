@@ -175,7 +175,9 @@ const ION_WORD = new RegExp('^[^\\p{L}\\d()[\\]]*' + ION + '[^\\p{L}\\d\\-−–
 const ION_NAME = new RegExp('\\d*(' + ION_BODY + ')[-−–⁻]', 'u');
 
 export function isMath(text) {
-  const value = String(text).replace(ABBREVIATION, '');
+  /* A modifier apostrophe is one, as a prime, though Unicode makes it a
+     letter: uʼ/u is u’/u. */
+  const value = String(text).replace(ABBREVIATION, '').replaceAll('ʼ', '’');
   if (MATH_SIGN.test(value) || ANION.test(value.trim()) || NUMBER_SET.test(value)) return true;
   if (NUMBERS_ONLY.test(value) && NUMBER_FRACTION.test(value)) return true;
   const bare = value.replace(FUNCTION_NAME, (found, letter) => (letter ? letter + ' ' : '') + 'f');
