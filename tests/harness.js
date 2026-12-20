@@ -584,7 +584,7 @@ async function run() {
       assert(text.grade(source, text.typeset(source, { chemistry }), { chemistry }).verdict === 'correct', 'source juste pour sa carte: ' + source);
     }
     assert(text.plain('$\\ce{SO4^{2}-.5H2O}$') === 'SO₄²-.5H₂O' && text.plain('$\\ce{SO4^{2-}.5H2O}$') === 'SO₄²⁻·5H₂O', 'point après une charge aux chiffres entre accolades');
-    assert(text.typeset('Cu^2+\nFe^3+') === 'Cu²⁺\nFe³⁺', 'charge en fin de ligne');
+    assert(text.typeset('Cu^2+\nFe^3+') === 'Cu²⁺\nFe³⁺' && text.typeset('Cu^2+\tcuivre') === 'Cu²⁺\tcuivre' && text.typeset('"Cu^2+","ion"') === '"Cu²⁺","ion"', 'charge en fin de ligne');
     assert(text.typeset('Cu^2+ | Cu') === 'Cu²⁺ | Cu' && text.typeset('x^2+|x|') === 'x²+|x|' && text.typeset('x^2+|X|') === 'x²+|X|' && text.grade('Ag^+ | Ag', 'Ag+ | Ag').verdict === 'correct'
       && text.grade('Zn | Zn^(2+) || Cu^(2+) | Cu', 'Zn | Zn^2+ || Cu^2+ | Cu').verdict === 'correct', 'charge avant la barre d’une pile');
     assert(text.typeset('Cu^2+.nH2O') === 'Cu²⁺.nH2O' && text.typeset('2^3-.1') === '2³-.1', 'charge avant le point d’un hydrate compté par une lettre');
