@@ -634,8 +634,9 @@ are formulas, and so is anything that holds another operator, such as
 
 LaTeX is graded as it reads on one line, so the answer is typed the way the
 rest of a formula is. `\frac{a}{b}` reads `a/b`, in brackets when a power or
-an index follows it, as `$\frac{a}{b}^2$` reads `(a/b)²`, with brackets around
-a side that holds more than one term, so `(x+1)/2` is right for
+an index follows it, as `$\frac{a}{b}^2$` reads `(a/b)²`, or a number before
+it, as `$2\frac{1}{3}$` reads `2(1/3)` and not `21/3`, with brackets around a
+side that holds more than one term, so `(x+1)/2` is right for
 `$\frac{x+1}{2}$` and `x+1/2` is not, and around a denominator in which a root
 or a sum in brackets follows a term, so `1/(2√x)` is right for
 `$\frac{1}{2\sqrt{x}}$` and `1/2√x` is not, as `1/(x(x^2+1))` and

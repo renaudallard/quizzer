@@ -414,6 +414,7 @@ async function run() {
       && text.grade('1/ln(1+x)', '$\\frac{1}{\\ln(1+x)}$').verdict === 'correct' && text.grade('1/(ln(1+x))', '$\\frac{1}{\\ln(1+x)}$').verdict === 'correct'
       && text.plain('$\\frac{1}{x((a+b)+c)}$') === '1/(x((a+b)+c))'
       && text.plain('$\\frac{a}{b}^2$') === '(a/b)²' && text.grade('a/b^2', '$\\frac{a}{b}^2$').verdict === 'wrong'
+      && text.plain('$2\\frac{1}{3}$') === '2(1/3)' && text.grade('21/3', '$2\\frac{1}{3}$').verdict === 'wrong' && text.plain('$\\frac{1}{2}\\frac{1}{3}$') === '1/2(1/3)'
       && text.grade('(x^2)/2', '$\\frac{x^2}{2}$').verdict === 'correct' && text.grade('1/(x^2)', '$\\frac{1}{x^2}$').verdict === 'correct'
       && text.grade('1/(|x+1|)', '$\\frac{1}{|x+1|}$').verdict === 'correct' && text.grade('1/|x+1|', '$\\frac{1}{|x+1|}$').verdict === 'correct'
       && text.grade('1/(x^2)', '$\\frac{1}{x}^2$').verdict === 'wrong' && text.grade('a/2x/3', 'a/(2x)/3').verdict === 'wrong'

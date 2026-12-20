@@ -572,6 +572,7 @@ const LABELLED_ARROWS = { xrightarrow: '→', xleftarrow: '←', xleftrightarrow
 const LETTER_SPACE = /\s+(?=[\p{L}\\])/uy;
 const SCRIPT_AFTER = /\s*[\^_]/y;
 const INDEX_AFTER = /\s*_/y;
+const COMMAND_NAME = /[a-zA-Z]+/y;
 const LATEX_SPACE = new Set(['quad', 'qquad', ',', ';', ':', ' ', '\\']);
 const LATEX_DROP = new Set(['big', 'Big', 'bigg', 'Bigg', 'bigl', 'bigr', 'Bigl', 'Bigr', 'displaystyle',
   'textstyle', 'limits', 'nolimits', '!']);
@@ -760,15 +761,30 @@ function latex(tex, depth = 0) {
     return name;
   }
   let out = '';
+  /* Whether what is read so far ends on a digit, spaces aside, so that a
+     fraction after it goes in brackets, as 2\frac{1}{3} reads 2(1/3), not
+     21/3, and \frac{1}{2}\frac{1}{3} reads 1/2(1/3). */
+  let digit = false;
+  const ends = (read) => {
+    if (/\S/.test(read)) digit = /\d\s*$/.test(read);
+  };
   while (at < tex.length) {
     const char = tex[at];
     if (char === '\\') {
+      COMMAND_NAME.lastIndex = at + 1;
+      const fraction = LATEX_FRACTIONS.has(COMMAND_NAME.exec(tex)?.[0]);
       /* A function is set apart from what it follows, as TeX sets its
          name, so that x\ln x reads x ln x. */
-      const read = command();
+      let read = command();
+      if (fraction && digit && /^\d/.test(read)) read = '(' + read + ')';
       out += (FUNCTION_WORD.test(read) && /[\p{L}\p{N})\]]$/u.test(out.slice(-2)) ? ' ' : '') + read;
-    } else if (char === '{') out += latex(raw(), level + 1);
-    else if (char === '^' || char === '_') {
+      ends(read);
+    } else if (char === '{') {
+      const group = latex(raw(), level + 1);
+      out += group;
+      ends(group);
+    } else if (char === '^' || char === '_') {
+      digit = false;
       const base = at > 0 && /[\p{L}\p{N})\]}|!′']/u.test(tex[at - 1]) && tex.slice(at - 2, at) !== '{}';
       at++;
       const part = argument();
@@ -791,6 +807,7 @@ function latex(tex, depth = 0) {
       }
     } else {
       out += char === '~' || char === '&' ? ' ' : char === '}' ? '' : char;
+      ends(char === '~' || char === '&' || char === '}' ? '' : char);
       at++;
     }
   }
