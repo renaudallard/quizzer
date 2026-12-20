@@ -266,6 +266,8 @@ async function run() {
       && text.grade('u/u', 'uʼ/u').verdict === 'wrong' && text.grade('u′/u', 'uʼ/u').verdict === 'correct', 'prime en apostrophe courbe');
     assert(text.grade('x*_2', text.typeset('x*_2')).verdict === 'correct' && text.grade('N*', 'ℕ*').verdict === 'correct', 'étoile avant un indice tapé');
     assert(text.grade(') -', ') -').verdict === 'correct' && text.grade('?', '?').verdict === 'correct' && text.grade('!', '?').verdict === 'wrong', 'carte de ponctuation seule');
+    assert(text.grade('X- ray', 'X-ray').verdict === 'correct' && text.grade('Co- auteur', 'Co-auteur').verdict === 'correct'
+      && text.grade('Cl- monoatomique', 'Cl mono-atomique').verdict === 'wrong', 'trait d’union suivi d’une espace');
     assert(text.grade('CL : ANION MONO-ATOMIQUE', 'Cl- : anion mono-atomique').verdict === 'wrong' && text.grade('CL-ET F-', 'Cl- et F-').verdict === 'correct'
       && text.grade('MONO-ATOMIQUE', 'O- monoatomique').verdict === 'wrong', 'trait d’union en capitales');
     assert(text.grade('cl-et f-', 'Cl- et F-').verdict === 'correct' && text.grade('lesionsCl-etOH-', 'les ions Cl- et OH-').verdict === 'correct'

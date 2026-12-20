@@ -1757,22 +1757,22 @@ const minuses = (text) => text.match(/[-−–⁻]/g)?.length ?? 0;
    is, as in F-etCl-, cl-et f- or lesionsCl-etOH-: the letters before it
    are those of the ion, case aside, or end on them as the card writes
    them, so that the o of mono-atomique is no O-, a word in capitals
-   showing no case to tell them by. */
+   showing no case to tell them by. These are the words before them. */
 const hyphens = (text, names) => {
   /* The names are looked up, not gone through, so that a card of many
      ions and an answer of many hyphens cost their length. */
   const lower = new Set(names.map((name) => name.toLowerCase()));
   const exact = new Set(names);
   const lengths = [...new Set(names.map((name) => name.length))];
-  let count = 0;
+  const words = [];
   for (const found of text.matchAll(/(?<=\p{L})[-−–](?=\p{L})/gu)) {
     let start = found.index;
     while (start > 0 && /\p{L}/u.test(text[start - 1])) start--;
     const word = text.slice(start, found.index);
     const capitals = word === word.toUpperCase();
-    if (!lower.has(word.toLowerCase()) && (capitals || !lengths.some((length) => length <= word.length && exact.has(word.slice(-length))))) count++;
+    if (!lower.has(word.toLowerCase()) && (capitals || !lengths.some((length) => length <= word.length && exact.has(word.slice(-length))))) words.push(word);
   }
-  return count;
+  return words;
 };
 const gluedMinus = (text) => text.replace(/(?<=[\p{L}\d)\]])\s+([-−–⁻])(?=\s*(?:$|[,;.!?)\]]))/gu, '$1');
 
@@ -1831,9 +1831,14 @@ function compare(typed, expected, options) {
      Cl mono-atomique. */
   const cardIons = ions(card);
   const names = cardIons.map((word) => word.match(ION_NAME)[1].replace(/[()[\]]/g, ''));
-  const typedMinuses = minuses(typed) - hyphens(typed, names);
-  const cardMinuses = minuses(card) - hyphens(card, names);
-  if (typedMinuses < cardIons.length || ions(typed).length > cardMinuses) return WRONG;
+  const cardHyphens = hyphens(card, names);
+  const typedMinuses = minuses(typed) - hyphens(typed, names).length;
+  const cardMinuses = minuses(card) - cardHyphens.length;
+  /* A hyphen of a word of the card typed with a space after it is that
+     hyphen and no ion, as in X- ray for X-ray. */
+  const spaced = new Set(cardHyphens.map((word) => word.toLowerCase()));
+  const typedIons = ions(typed).filter((word) => !spaced.has(word.match(ION_NAME)[1].toLowerCase()));
+  if (typedMinuses < cardIons.length || typedIons.length > cardMinuses) return WRONG;
   /* A sign that opens the answer before a letter, brackets aside, counts
      for a card of single letters and functions that opens on none,
      punctuation aside, as -sin x and -(sin x) are no sin x and (-x) no x,
