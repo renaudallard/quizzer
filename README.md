@@ -650,12 +650,17 @@ around a numerator with no sum, so `(x^2)/2` is right for `$\frac{x^2}{2}$`,
 and around a denominator of a single factor, a letter, a number or an absolute
 value with its powers, indices or factorial, or a letter and its argument, so
 `1/(x^2)`, `1/(|x+1|)` and `1/(f(x))` are right for `$\frac{1}{x^2}$`,
-`$\frac{1}{|x+1|}$` and `$\frac{1}{f(x)}$`, while `1/(2x)` is wrong for
-`$\frac{1}{2x}$`. A function is set apart from what it follows, as TeX sets
-it, so `$x\ln x - x$` reads `x ln x - x`, a formula in which `-x ln x - x` is
-wrong. A command that reads as a letter, or as `∂` or `∇`, takes the letter
-after it, the space between them aside, as in TeX:
-`$\frac{\Delta x}{\Delta t}$` reads `Δx/Δt`, `$\pi r^2$` reads `πr²` and
+`$\frac{1}{|x+1|}$` and `$\frac{1}{f(x)}$`, while brackets around a product
+stay, so `1/(2x)` is wrong for the text `1/2x`. A fraction may be typed with
+brackets that show how it groups too, around a denominator of several factors
+or around the fraction beside a term, so `1/(2x)` is right for
+`$\frac{1}{2x}$`, `h/(2π)` for `$\frac{h}{2\pi}$` and `(1/2)x` for
+`$\frac{1}{2}x$`, while `1/2x`, which a calculator reads as `(1/2)x` and a
+hand often writes for `1/(2x)`, stays right for both. A function is set apart
+from what it follows, as TeX sets it, so `$x\ln x - x$` reads `x ln x - x`, a
+formula in which `-x ln x - x` is wrong. A command that reads as a letter, or
+as `∂` or `∇`, takes the letter after it, the space between them aside, as in
+TeX: `$\frac{\Delta x}{\Delta t}$` reads `Δx/Δt`, `$\pi r^2$` reads `πr²` and
 `$\frac{\partial f}{\partial x}$` reads `∂f/∂x`. `\sqrt{x}` reads `√x`, which
 `sqrt x` matches, its content in brackets unless it is letters and digits, as
 `\sqrt{x^2}` reads `√(x²)`, and a root of another index, as in `\sqrt[3]{x}`,

@@ -573,6 +573,24 @@ const LETTER_SPACE = /\s+(?=[\p{L}\\])/uy;
 const SCRIPT_AFTER = /\s*[\^_]/y;
 const INDEX_AFTER = /\s*_/y;
 const COMMAND_NAME = /[a-zA-Z]+/y;
+/* Space between two terms, as TeX sets it: a space, a tilde or a spacing
+   command. */
+const SPACING_AFTER = /(?:\s|~|\\[,;:! ]|\\q?quad(?![a-zA-Z]))+/y;
+/* One factor of a product as LaTeX reads before its scripts are raised:
+   a number, a letter and its argument, a function and its own, or a group
+   in brackets or bars, after a root or not, each with its powers, indices,
+   primes or factorial, so that 2x, ρV or x^(2)y hold two. */
+const FACTOR_READ = new RegExp('(?:(?:' + FUNCTIONS + ')(?!\\p{L})(?:[\\^_]\\([^()]*\\))*(?:\\([^()]*\\))?|√?(?:\\d+(?:[.,]\\d+)?|\\p{L}(?:\\([^()]*\\))?|\\([^()]*\\)|\\[[^\\]]*\\]|\\|[^|]*\\||‖[^‖]*‖))(?:[\\^_](?:\\([^()]*\\)|[\\p{L}\\d])|[′\'!⁰¹²³⁴-⁹₀-₉])*', 'uy');
+/* How many factors a side of a fraction holds, one when it cannot tell. */
+function factors(part) {
+  let count = 0;
+  for (let at = 0; at < part.length; count++) {
+    FACTOR_READ.lastIndex = at;
+    if (!FACTOR_READ.test(part)) return 1;
+    at = FACTOR_READ.lastIndex;
+  }
+  return count;
+}
 const LATEX_SPACE = new Set(['quad', 'qquad', ',', ';', ':', ' ', '\\']);
 const LATEX_DROP = new Set(['big', 'Big', 'bigg', 'Bigg', 'bigl', 'bigr', 'Bigl', 'Bigr', 'displaystyle',
   'textstyle', 'limits', 'nolimits', '!']);
@@ -583,6 +601,8 @@ const LATEX_CONTENT = new Set(['text', 'textrm', 'textit', 'textbf', 'textnormal
 const LATEX_HIDDEN = new Set(['phantom', 'hphantom', 'vphantom']);
 const LATEX_FRACTIONS = new Set(['frac', 'dfrac', 'tfrac', 'cfrac']);
 const LATEX_BINOMIALS = new Set(['binom', 'dbinom', 'tbinom']);
+/* Commands that read as a term, which a fraction before them meets. */
+const TERM_COMMANDS = new Set(['sqrt', 'left', 'mathrm', 'mathbf', 'mathit', 'mathsf', 'mathcal', 'mathbb', 'operatorname', 'text', ...LATEX_FRACTIONS, ...LATEX_BINOMIALS]);
 const DOUBLE_STRUCK = { N: 'ℕ', Z: 'ℤ', Q: 'ℚ', R: 'ℝ', C: 'ℂ' };
 
 /* Groups and arguments nested deeper than this read as the text they
@@ -593,7 +613,12 @@ const LATEX_DEPTH = 16;
 /* LaTeX written on one line, the way the rest of a card is: \frac{a+b}{2}
    is (a+b)/2, \sqrt{x} is √x and x^{n-1} is xⁿ⁻¹. depth is how deep tex
    sits in the formula. */
-function latex(tex, depth = 0) {
+/* LaTeX read on one line. The strict reading sets apart, in brackets, what
+   a calculator would read otherwise: a denominator of several factors, as
+   \frac{1}{2x} as 1/(2x), and a fraction beside a term, as \frac{1}{2}x as
+   (1/2)x, so that such forms are right too where the plain reading, 1/2x
+   for both, says nothing of how it groups. */
+function latex(tex, depth = 0, strict = false) {
   if (depth > LATEX_DEPTH) return tex.replace(/[{}]/g, '');
   let at = 0;
   let level = depth;
@@ -605,7 +630,7 @@ function latex(tex, depth = 0) {
      read as 1/2 √x, a function called on a sum being one term, as in
      ln(1+x). */
   const wrap = (part, below = false) => {
-    if (below && product(part)) return '(' + part + ')';
+    if (below && (product(part) || (strict && factors(part) > 1))) return '(' + part + ')';
     let open = 0;
     for (const char of part.replace(FUNCTION_SPACE, '$1')) {
       if ('([{'.includes(char)) open++;
@@ -655,6 +680,18 @@ function latex(tex, depth = 0) {
      (x²)^(1/3) or (2x)^(1/3). */
   const radical = (part) => (/^[\p{L}\p{N}.]*$/u.test(part) ? part : '(' + part + ')');
   const root = (part) => (/^(?:\p{L}|\d+(?:\.\d+)?)$/u.test(part) ? part : '(' + part + ')');
+  /* Whether a term follows from, spaces and spacing commands aside, as x,
+     (x+1) or \pi after a fraction, or \,mv^2, which the strict reading
+     then puts in brackets. */
+  const termAfter = (from) => {
+    SPACING_AFTER.lastIndex = from;
+    const next = SPACING_AFTER.test(tex) ? SPACING_AFTER.lastIndex : from;
+    if (/^[\p{L}\p{N}([{|√]/u.test(tex.slice(next, next + 2))) return true;
+    if (tex[next] !== '\\') return false;
+    COMMAND_NAME.lastIndex = next + 1;
+    const name = COMMAND_NAME.exec(tex)?.[0] ?? '';
+    return TERM_COMMANDS.has(name) || FUNCTION_WORD.test(name) || (Object.hasOwn(LATEX, name) && /^[\p{L}∂∇]$/u.test(LATEX[name]));
+  };
   /* The source of the next argument: a group in braces or one character. */
   function raw() {
     while (/\s/.test(tex[at] || '')) at++;
@@ -671,7 +708,7 @@ function latex(tex, depth = 0) {
     while (/\s/.test(tex[at] || '')) at++;
     if (level >= LATEX_DEPTH) return raw().replace(/[{}]/g, '');
     level++;
-    const part = tex[at] === '\\' ? command() : latex(raw(), level);
+    const part = tex[at] === '\\' ? command() : latex(raw(), level, strict);
     level--;
     return part;
   }
@@ -710,7 +747,7 @@ function latex(tex, depth = 0) {
       /* A power or an index after a fraction takes it whole, as
          \frac{a}{b}^2 reads (a/b)², not a/b². */
       SCRIPT_AFTER.lastIndex = at;
-      return SCRIPT_AFTER.test(tex) ? '(' + fraction + ')' : fraction;
+      return SCRIPT_AFTER.test(tex) || (strict && termAfter(at)) ? '(' + fraction + ')' : fraction;
     }
     /* A binomial coefficient reads as typed on one line, \binom{n}{k} as
        C(n, k), the space keeping \binom{5}{2} from the decimal C(5,2). */
@@ -722,7 +759,7 @@ function latex(tex, depth = 0) {
       let index = '';
       if (tex[at] === '[') {
         const end = tex.indexOf(']', at);
-        index = latex(tex.slice(at + 1, end < 0 ? tex.length : end), level + 1);
+        index = latex(tex.slice(at + 1, end < 0 ? tex.length : end), level + 1, strict);
         at = end < 0 ? tex.length : end + 1;
       }
       const radicand = argument();
@@ -735,7 +772,7 @@ function latex(tex, depth = 0) {
       let below = '';
       if (tex[at] === '[') {
         const end = tex.indexOf(']', at);
-        below = latex(tex.slice(at + 1, end < 0 ? tex.length : end), level + 1).trim();
+        below = latex(tex.slice(at + 1, end < 0 ? tex.length : end), level + 1, strict).trim();
         at = end < 0 ? tex.length : end + 1;
       }
       const above = argument().trim();
@@ -756,17 +793,22 @@ function latex(tex, depth = 0) {
       if (formula) return formula;
       /* With no element in it, a molecule reads as its labels, and as
          nothing when none of them shows. */
-      return formula === '' ? latex(atomLabels(source), level + 1).trim() : code;
+      return formula === '' ? latex(atomLabels(source), level + 1, strict).trim() : code;
     }
     return name;
   }
   let out = '';
   /* Whether what is read so far ends on a digit, spaces aside, so that a
      fraction after it goes in brackets, as 2\frac{1}{3} reads 2(1/3), not
-     21/3, and \frac{1}{2}\frac{1}{3} reads 1/2(1/3). */
+     21/3, and \frac{1}{2}\frac{1}{3} reads 1/2(1/3), and whether it ends
+     on a term, after which the strict reading brackets a fraction too, as
+     x\frac{1}{2} as x(1/2). */
   let digit = false;
+  let term = false;
   const ends = (read) => {
-    if (/\S/.test(read)) digit = /\d\s*$/.test(read);
+    if (!/\S/.test(read)) return;
+    digit = /\d\s*$/.test(read);
+    term = /[\p{L}\p{N})\]|!′'*]\s*$/u.test(read);
   };
   while (at < tex.length) {
     const char = tex[at];
@@ -776,15 +818,16 @@ function latex(tex, depth = 0) {
       /* A function is set apart from what it follows, as TeX sets its
          name, so that x\ln x reads x ln x. */
       let read = command();
-      if (fraction && digit && /^\d/.test(read)) read = '(' + read + ')';
+      if (fraction && !read.startsWith('(') && ((digit && /^\d/.test(read)) || (strict && term))) read = '(' + read + ')';
       out += (FUNCTION_WORD.test(read) && /[\p{L}\p{N})\]]$/u.test(out.slice(-2)) ? ' ' : '') + read;
       ends(read);
     } else if (char === '{') {
-      const group = latex(raw(), level + 1);
+      const group = latex(raw(), level + 1, strict);
       out += group;
       ends(group);
     } else if (char === '^' || char === '_') {
       digit = false;
+      term = true;
       const base = at > 0 && /[\p{L}\p{N})\]}|!′']/u.test(tex[at - 1]) && tex.slice(at - 2, at) !== '{}';
       at++;
       const part = argument();
@@ -1267,21 +1310,21 @@ export function hasEmphasis(text) {
 
 /* One line of text as it reads: its LaTeX on one line, and its bold and
    italic as plain words. */
-function plainLine(text) {
+function plainLine(text, strict = false) {
   return segments(text).map((part) => (part.tex === undefined
     ? runs(part.text).map((run) => run.text).join('')
-    : notation(latex(part.tex)).replace(/\s+/g, ' ').trim())).join('');
+    : notation(latex(part.tex, 0, strict)).replace(/\s+/g, ' ').trim())).join('');
 }
 
 /* Text with its LaTeX written on one line, for grading, reading aloud and
    wherever it cannot be drawn. A table reads as its cells one after the
    other, a row on each line, the empty ones left out. */
-export function plain(text) {
+export function plain(text, strict = false) {
   return blocks(text).map((block) => (block.table
     ? [block.table.head, ...block.table.rows]
-      .map((row) => row.map(plainLine).filter((cell) => cell.trim()).join(' '))
+      .map((row) => row.map((cell) => plainLine(cell, strict)).filter((cell) => cell.trim()).join(' '))
       .filter(Boolean).join('\n')
-    : plainLine(block.text))).join('\n');
+    : plainLine(block.text, strict))).join('\n');
 }
 
 /* A typed answer may be LaTeX too, with or without its dollars, a command
@@ -1451,8 +1494,13 @@ function withoutPrecisions(text) {
 export function acceptedAnswers(definition) {
   const whole = plain(definition).trim();
   if (isMath(whole)) {
-    const rest = withoutPrecision(whole);
-    return rest ? [whole, rest] : [whole];
+    /* A fraction is right read strictly too, as 1/(2x) for \frac{1}{2x}. */
+    const readings = new Set([whole]);
+    if (/\\[dtc]?frac(?![a-zA-Z])/.test(definition)) readings.add(plain(definition, true).trim());
+    return [...readings].flatMap((reading) => {
+      const rest = withoutPrecision(reading);
+      return rest ? [reading, rest] : [reading];
+    });
   }
   const variants = new Set();
   for (const part of [whole, ...splitAlternatives(whole)]) {
