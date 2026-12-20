@@ -110,18 +110,23 @@ const FUNCTION_SPACE = new RegExp('(?<!\\p{L})(' + FUNCTIONS + ') (?=[\\p{L}\\d(
    a call reads across it, as sin(2*x) as sin(2x), and brackets around a
    product do not pass for a lone call, as in (√2·x). */
 const JOINED = '\uE005';
+/* Stands for the underscore of a base of log, lowered, after an underscore
+   or glued before its bracket, as in log₂(x), log_2 x or log2(x), so that
+   it stays apart from the argument: log₂(x) is no log(2x). */
+const BASE = '\uE007';
+const LOG_BASE = /(?<!\p{L})log(?:([₀-₉]+)|_\s*\{?\s*(\d+)\s*\}?|(\d+)(?=\s*\())/gu;
 const CALL_ARGUMENT = '(?:' + JOINED + '*[\\p{L}\\d.])+' + JOINED + '*';
-const FUNCTION_CALL = new RegExp('(' + FUNCTIONS + ')(\\^[\\p{L}\\d]+|_?\\d+)?' + JOINED + '?\\((' + CALL_ARGUMENT + ')\\)', 'gu');
+const FUNCTION_CALL = new RegExp('(' + FUNCTIONS + ')(\\^[\\p{L}\\d]+|' + BASE + '\\d+)?' + JOINED + '?\\((' + CALL_ARGUMENT + ')\\)', 'gu');
 /* A call whose whole content is another call, as sqrt(ln(x)), loses its
    brackets too, before the inner call does, while one of a product, as
    sin(cos(x)cos(x)) or sin(x cos(x)), keeps them. The power of an inner
    function holds no function name, so that the names read one way only. */
-const NESTED_CALL = new RegExp('(' + FUNCTIONS + ')(\\^[\\p{L}\\d]+|_?\\d+)?\\(((?:(?:' + FUNCTIONS + ')(?:\\^(?:(?!(?:' + FUNCTIONS + '))[\\p{L}\\d])+|_?\\d+)?)+\\(' + CALL_ARGUMENT + '\\))\\)', 'gu');
+const NESTED_CALL = new RegExp('(' + FUNCTIONS + ')(\\^[\\p{L}\\d]+|' + BASE + '\\d+)?\\(((?:(?:' + FUNCTIONS + ')(?:\\^(?:(?!(?:' + FUNCTIONS + '))[\\p{L}\\d])+|' + BASE + '\\d+)?)+\\(' + CALL_ARGUMENT + '\\))\\)', 'gu');
 /* Brackets around a function and its argument alone may go as well, as in
    (ln x)/x, unless a power or another term follows them, as in (sin x)^2,
    or the argument holds another function, as in 1/(sin x cos x). */
 const ARGUMENT = '(?:(?!(?:' + FUNCTIONS + '))[\\p{L}\\d.])+';
-const LONE_CALL = new RegExp('(?<![\\p{L}\\d)\\]\'′' + JOINED + '])\\(((?:' + FUNCTIONS + ')(?:\\^[\\p{L}\\d])?' + ARGUMENT + ')\\)(?![\\p{L}\\d(\\[^_!\'′' + JOINED + '])', 'gu');
+const LONE_CALL = new RegExp('(?<![\\p{L}\\d)\\]\'′' + JOINED + '])\\(((?:' + FUNCTIONS + ')(?:\\^[\\p{L}\\d]|' + BASE + '\\d+)?' + ARGUMENT + ')\\)(?![\\p{L}\\d(\\[^_!\'′' + JOINED + '])', 'gu');
 const LETTER_EXPONENTS = 'ᵃᵇᶜᵈᵉⁱᵏᵐᵖᵗᵘᵛˣʸᶻ⁼⁽⁾';
 const ABBREVIATION = /(?<=[\d\p{Lu}])(?:\p{Lm}{2,}|ᵉ)(?!\p{Lm})/gu;
 /* A run of spaces is taken from its first one, or a long run with no
@@ -243,6 +248,7 @@ function innermost(text, pattern, replacement) {
 function formula(text) {
   const braced = String(text).normalize('NFC').replaceAll(NUCLIDE, '')
     .toLowerCase()
+    .replace(LOG_BASE, (found, lowered, typed, glued) => 'log' + BASE + (lowered ? [...lowered].map((char) => SUBSCRIPTS[char]).join('') : typed ?? glued))
     /* Ligatures are spelling, typed as a keyboard does: oeuf for œuf. */
     .replace(/[œæß]/g, (char) => LIGATURES[char])
     /* A nuclide is read with its atomic number first, ¹⁴₆C as ₆¹⁴C, so
@@ -336,7 +342,7 @@ function formula(text) {
     .replace(/(?<![\p{L})\]])\^(\d+)_(-?\d+)(?=\p{L})/gu, '_$2^$1')
     .replace(/_(?=\d)/g, '');
   /* Calls inside calls go too, the innermost first, as in sqrt(ln(x)). */
-  return innermost(starred, NESTED_CALL, '$1$2$3').replace(FUNCTION_CALL, '$1$2$3').replace(LONE_CALL, '$1').replaceAll(JOINED, '');
+  return innermost(starred, NESTED_CALL, '$1$2$3').replace(FUNCTION_CALL, '$1$2$3').replace(LONE_CALL, '$1').replaceAll(JOINED, '').replaceAll(BASE, '_');
 }
 
 /* Writes the notation typed on a keyboard with the signs it stands for, as

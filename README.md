@@ -561,7 +561,8 @@ the bullet `∙` are the point `·`. The micro sign `µ` of a keyboard is the le
 between anything but two digits may be left out, so `2*x+1` is `2x+1`, and so
 may a point before a letter, so `mol.L^-1` is `mol·L⁻¹`, `J.mol^-1.K^-1` is `J·mol⁻¹·K⁻¹` and
 `NH3.H2O` is `NH₃·H₂O`. After a function name the brackets around a single term
-may be left out too, so `sin x` is `sin(x)` and `log_2 x` is `log₂(x)`, and a
+may be left out too, so `sin x` is `sin(x)` and `log_2 x` is `log₂(x)`, a base
+staying apart from the argument, so `log(2x)` is not, and a
 straight quote `'`, or a curly one `’`, stands for the prime `′`. An exponent is
 typed after a caret, letters included, `e^x` for `eˣ`, and an index after an
 underscore, `x_1` or `x1` for `x₁`. One with a sign inside goes in brackets:
