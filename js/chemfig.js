@@ -645,12 +645,23 @@ export function moleculeCounts(tex) {
   }
   const counts = new Map();
   const add = (symbol, count) => counts.set(symbol, (counts.get(symbol) || 0) + count);
+  const groups = new Set();
   for (const made of new Set(nodes.map(same))) {
     if (made.empty) {
       add('C', 1);
       const hydrogens = 4 - (valence.get(made) || 0) - (aromatic.has(made) && !multiple.has(made) ? 1 : 0);
       if (hydrogens > 0) add('H', hydrogens);
     } else {
+      /* A group alone is one, whatever number tells it apart, as R_1, and
+         groups told apart, as R_1 and R_2 or R and R', make no one
+         formula. */
+      const label = made.atoms.map((atom) => atom.raw).join('');
+      if (/^R(?:_?\{?\d+\}?|'+)?$/.test(label)) {
+        groups.add(label);
+        add('R', 1);
+        continue;
+      }
+      if (/R'/.test(label)) return null;
       /* Atoms are set apart, so that a command ending one, as \cdot, does
          not take the capital that starts the next. */
       const found = elements(made.atoms.map((atom) => atom.raw).join(' '));
@@ -658,6 +669,7 @@ export function moleculeCounts(tex) {
       for (const [symbol, count] of found) add(symbol, count);
     }
   }
+  if (groups.size > 1) return null;
   /* An element counted none, as in H_0, is no part of the formula. */
   for (const [symbol, count] of counts) if (!count) counts.delete(symbol);
   return counts;
