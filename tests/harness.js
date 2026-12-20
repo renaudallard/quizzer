@@ -259,7 +259,7 @@ async function run() {
       && text.grade('5H2O', '$\\ce{.5H2O}$').verdict === 'wrong' && text.grade('0.5H2O', '$\\ce{.5H2O}$').verdict === 'correct', 'coefficient commencé par son point dans \\ce');
     assert(['Na^{+}.nH2O', 'Cl^{-}.nH2O', 'OH^(-).nNH3'].every((source) => text.grade(source, text.typeset(source)).verdict === 'correct')
       && text.grade('e^(x.y)', 'eˣʸ').verdict === 'correct', 'point après une charge entre accolades');
-    assert([['Re', 'Re(z)'], ['ch', 'ch(x)'], ['ker', 'ker(f)']].every(([typed, card]) => text.grade(typed, card).verdict === 'wrong') && text.grade('ami', 'ami(e)').verdict === 'correct', 'argument d’un nom d’opérateur');
+    assert([['Re', 'Re(z)'], ['ch', 'ch(x)'], ['ker', 'ker(f)'], ['abs', 'abs(x)'], ['tr', 'tr(A)']].every(([typed, card]) => text.grade(typed, card).verdict === 'wrong') && text.grade('ami', 'ami(e)').verdict === 'correct', 'argument d’un nom d’opérateur');
     assert(['S = 1', 'x ∈ 3'].every((typed, i) => text.grade(typed, ['S = {1}', 'x ∈ {3}'][i]).verdict === 'wrong') && text.grade('Fe^3+', '{Fe}^{3+}').verdict === 'correct', 'accolades d’un ensemble à un élément');
     assert(['u_{n}^2 3x', 'H2O_{(l)}^14 6C'].every((source) => text.typeset(text.typeset(source)) === text.typeset(source)) && text.typeset('u_{n}^2 3x') === 'uₙ² 3x', 'notation stable après une accolade');
     assert(text.typeset('H2O_{ (l) }') === 'H2O(l)' && text.grade('H2O_{(l)}', 'H2O_{ (l) }').verdict === 'correct'
