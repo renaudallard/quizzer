@@ -234,11 +234,12 @@ const SPELLED_SIGN = new RegExp('[' + Object.keys(SPELLED).join('') + ']', 'g');
    before >, or with spaces around it before >, as in x - > 0, is an
    arrow, but F- > Cl- orders two ions. The other states, (s), (l) and
    (g), could be letters in brackets in maths: only chemistry, in \ce and
-   in a chemistry set, reads them after a charge. */
+   in a chemistry set, reads them after a charge. A state lowered after
+   its underscore ends a charge too, as in CO3^2-_(aq). */
 const STATE = '\\((?:aq|s|l|g)\\)';
 const NOT_ARROW = '(?!>|(?<=\\s[\\-−])\\s+>)';
 const CHARGE_SIGN = '(?:\\+(?:\\s*\\+)*|[\\-−]' + NOT_ARROW + ')';
-const CHARGE_END = '(?=\\s*(?:$|[+\\-−=<>→⇌⇄⇋⇔↔]|\\(\\s*a\\s*q\\s*\\)))';
+const CHARGE_END = '(?=\\s*(?:$|[+\\-−=<>→⇌⇄⇋⇔↔]|\\(\\s*a\\s*q\\s*\\)|_\\s*\\{?\\s*\\(?\\s*(?:aq|s|l|g)(?![a-z])))';
 const CHARGE = CHARGE_SIGN + CHARGE_END;
 /* After a caret the pluses of a charge are typed together, so that in
    Mg^2+ + the last plus stands alone, as the editor writes Mg²⁺ +. */
@@ -1637,8 +1638,12 @@ const SALT_POINT = /[·⋅∙*](?<=\p{Lu}\p{Ll}?[\d₀-₉]*\s*[·⋅∙*])\s*(?
 const CHARGE_POINT = /[·⋅∙*](?<=(?:[⁺⁻]|\^[+\-])\s*[·⋅∙*])\s*(?=\d+(?:[.,/]\d+)?\s*\p{Lu})/gu;
 
 function asTyped(text, capitals = false) {
-  const charges = (value) => value.replace(RAISED_LOOSE, (found, base, digits, sign) => base
-    + (digits ? '^' + [...digits].map((char) => SUPERSCRIPTS[char]).join('') : '') + (sign === '⁻' ? '-' : sign.replace(/\s+/g, '').replace(/⁺/g, '+')));
+  /* A lone sign is typed with its caret or without it, as Cl^- or Cl-, so
+     that both stand beside a charge of more than one, as in Fe^3+.6H2O et
+     Cl^-.6H2O. */
+  const charges = (value, caret = false) => value.replace(RAISED_LOOSE, (found, base, digits, sign) => base
+    + (digits ? '^' + [...digits].map((char) => SUPERSCRIPTS[char]).join('') : caret ? '^' : '')
+    + (sign === '⁻' ? '-' : sign.replace(/\s+/g, '').replace(/⁺/g, '+')));
   /* Between two digits the point joins a hydrate after an index, as in
      CuSO4·5H2O, and not after a number alone, as in 2·3x₂. */
   const points = (value) => {
@@ -1654,7 +1659,7 @@ function asTyped(text, capitals = false) {
     return (capitals ? hydrates : hydrates.replace(SALT_POINT, '.')).replace(CHARGE_POINT, '.');
   };
   /* Either may have been typed as written, or both. */
-  return [charges(text), points(text), points(charges(text))];
+  return [charges(text), points(text), points(charges(text)), charges(text, true), points(charges(text, true))];
 }
 
 /* Grades a typed answer against one text, taken whole. */
@@ -1694,7 +1699,7 @@ function compare(typed, expected, options) {
        aside, but not an ellipsis, as in 0,333... */
     const forms = (whole) => {
       const text = whole.trimEnd().replace(/\.$(?<![.…]\s*\.)/u, '');
-      return [text, ...asTyped(text), ...asTyped(text.toUpperCase(), true)];
+      return [...new Set([text, ...asTyped(text), ...asTyped(text.toUpperCase(), true)])];
     };
     const typedForms = forms(typed);
     const expectedForms = forms(expected);
