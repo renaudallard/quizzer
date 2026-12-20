@@ -578,6 +578,7 @@ async function run() {
       assert(text.grade(source, text.typeset(source, { chemistry }), { chemistry }).verdict === 'correct', 'source juste pour sa carte: ' + source);
     }
     assert(text.plain('$\\ce{SO4^{2}-.5H2O}$') === 'SO₄²-.5H₂O' && text.plain('$\\ce{SO4^{2-}.5H2O}$') === 'SO₄²⁻·5H₂O', 'point après une charge aux chiffres entre accolades');
+    assert(text.typeset('NO3-_{(aq)}', true) === 'NO₃⁻(aq)' && text.typeset('CuSO4_{(s)}.5H2O', true) === 'CuSO₄(s)·5H₂O', 'état en indice entre accolades dans un jeu de chimie');
     assert(text.typeset('Cu^2+_{(aq)}') === 'Cu²⁺(aq)' && text.typeset('Na^+_{(aq)}') === 'Na⁺(aq)', 'charge avant un état en indice entre accolades');
     assert(text.grade('Cu^2+(s)', 'Cu²⁺(s)').verdict === 'correct' && text.grade('Mg^2- + (S)', 'Mg²⁻ + (S)').verdict === 'correct'
       && text.grade('Mg^2+ + (s)', 'Mg²⁺ + (s)').verdict === 'correct' && text.grade('^ (s) - (s)', '^(s)-(s)').verdict === 'correct', 'charge suivie de (s)');

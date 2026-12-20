@@ -497,9 +497,13 @@ function elementIndices(text) {
   });
 }
 
+/* A state lowered in braces is the state, as \ce reads it, so that a
+   chemistry set writes NO3-_{(aq)} as it writes NO3-(aq). */
+const BRACED_STATE = new RegExp('_\\s*\\{\\s*(' + STATE + ')\\s*\\}', 'g');
+
 export function typeset(text, chemical = false) {
   return segments(text).map((part) => (part.tex === undefined
-    ? (chemical ? chemicalWords(notation(chemicalWords(elementIndices(part.raw)))) : notation(part.raw)) : part.raw)).join('');
+    ? (chemical ? chemicalWords(notation(chemicalWords(elementIndices(part.raw.replace(BRACED_STATE, '$1'))))) : notation(part.raw)) : part.raw)).join('');
 }
 
 /* LaTeX sits between dollars, as in "$\frac{1}{2}$", or between double
