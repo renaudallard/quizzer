@@ -589,7 +589,8 @@ ions than the card has minuses: `F-, Cl-` is wrong for `F, Cl`, as `Cl-` is for
 `–` or `⁻` as well: `F– et Cl⁻` is right for `F- et Cl-`, and apart from its
 ion too, so `Cl -` is wrong for `Cl` as `Cl-` is. A hyphen inside a word
 stands for no ion's minus, so `Cl : anion mono-atomique` is wrong for
-`Cl- : anion mono-atomique`. A
+`Cl- : anion mono-atomique`, while the minus of an ion of the card glued to the
+next word stays its minus, case aside, so `cl-et f-` is right for `Cl- et F-`. A
 minus before `>` is a charge too, as in `F- > Cl-`, unless it touches the `>`
 or has a space on both sides, as in `x - > 0`, an arrow. A
 charge of more than one needs its caret, since `Fe3+` could be read as an
