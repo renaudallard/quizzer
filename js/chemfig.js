@@ -741,12 +741,14 @@ export function sameElements(text, counts) {
    multiplied out: H_3C is three H and a C, C(CH_3)_3 four C and nine H.
    What follows ^ is a charge, and \phantom holds nothing. A count after
    a dot counts what follows it as many times, as the five waters of
-   CuSO_4\cdot5H_2O, and only a whole one does: with a count that is no
+   CuSO_4\cdot5H_2O or CuSO_4.5H_2O, a point after an element or its
+   index being one, and only a whole one does: with a count that is no
    whole number, as in 0.5H_2O, 1/2H_2O, xH_2O or C_nH_{2n+1}, the label
    has no formula, and null is returned. */
 function elements(raw) {
   const read = raw.replace(PHANTOM, '').replace(/\^(\{[^{}]*\}|\\[a-zA-Z]+|.)/g, '')
-    .replace(/\\cdot(?![a-zA-Z])/g, '·').replace(/\\[a-zA-Z]+/g, '');
+    .replace(/\\cdot(?![a-zA-Z])/g, '·').replace(/\\[a-zA-Z]+/g, '')
+    .replace(/(?<=[\p{L})\]}]|_\{?\d+\}?)\s*\.(?=\s*\d*(?:[.,]\d+)?\s*\p{Lu})/gu, '·');
   if (/·[\s{}]*\p{Ll}/u.test(read) || [...read.matchAll(INDEX)].some(([, index]) => !/^\d+$/.test(index.replace(/[{}\s]/g, '')))) return null;
   const text = read.replace(/[{}|\s_]/g, '');
   const total = new Map();

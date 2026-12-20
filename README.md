@@ -765,7 +765,8 @@ A molecule drawn with `\chemfig` is read, graded and read aloud as its
 molecular formula, in Hill order: carbon, then hydrogen, then the other
 elements alphabetically, or all of them alphabetically when there is no
 carbon, so `$\chemfig{H-Cl}$` reads `ClH`. A count after a dot counts what
-follows it that many times, so `$\chemfig{CuSO_4\cdot5H_2O}$` reads
+follows it that many times, a point after an element or its index being one
+too, so `$\chemfig{CuSO_4\cdot5H_2O}$` and `$\chemfig{CuSO_4.5H_2O}$` read
 `CuH₁₀O₉S`, and a molecule with a count that is no whole number, as
 `\cdot0.5H_2O`, `\cdot xH_2O` or `C_nH_{2n+1}`, or with groups told apart by a
 number or a prime wherever they stand, as `R_1` and `R_2`, `R1` and `R2`,
