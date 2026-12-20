@@ -137,9 +137,10 @@ const FUNCTION_CALL = new RegExp('(' + FUNCTIONS + ')(\\^[\\p{L}\\d]+|' + BASE +
 const NESTED_CALL = new RegExp('(' + FUNCTIONS + ')(\\^[\\p{L}\\d]+|' + BASE + '\\d+)?\\(((?:(?:' + FUNCTIONS + ')(?:\\^(?:(?!(?:' + FUNCTIONS + '))[\\p{L}\\d])+|' + BASE + '\\d+)?)+\\(' + CALL_ARGUMENT + '\\))\\)', 'gu');
 /* Brackets around a function and its argument alone may go as well, as in
    (ln x)/x or 1/(ln(1+x)), unless a power or another term follows them, as
-   in (sin x)^2, or an argument out of brackets holds another function, as
-   in 1/(sin x cos x). */
-const ARGUMENT = '(?:(?!(?:' + FUNCTIONS + '))[\\p{L}\\d.])+';
+   in (sin x)^2, or an argument out of brackets is more than one letter or
+   number, as in 1/(√2 x) or 1/(sin x cos x). They go before the brackets
+   of the call itself, so that those of (sin(2)x) stay. */
+const ARGUMENT = '(?:\\p{L}\\d*|\\d+(?:\\.\\d+)?)';
 const LONE_CALL = new RegExp('(?<![\\p{L}\\d)\\]\'′' + JOINED + '])\\(((?:' + FUNCTIONS + ')(?:\\^[\\p{L}\\d]|' + BASE + '\\d+)?(?:' + ARGUMENT + '|\\([^()]*\\)))\\)(?![\\p{L}\\d(\\[^_!\'′' + JOINED + '])', 'gu');
 /* Brackets around a side of a slash may go too where they change
    nothing: around a numerator that holds no sum, as in (x^2)/2, (2x)/3
@@ -411,7 +412,7 @@ function formula(text) {
     .replace(/(?<![\p{L})\]])\^(\d+)_(-?\d+)(?=\p{L})/gu, '_$2^$1')
     .replace(/_(?=\d)/g, '');
   /* Calls inside calls go too, the innermost first, as in sqrt(ln(x)). */
-  return innermost(starred, NESTED_CALL, '$1$2$3').replace(FUNCTION_CALL, '$1$2$3').replace(LONE_CALL, '$1').replace(SIDE, (found, below, above) => (above !== undefined && above.includes(JOINED) && CALLED_ANYWHERE.test(above) ? found : below ?? above)).replaceAll(JOINED, '').replaceAll(BASE, '_').replaceAll(HYDRATE_MARK, '.');
+  return innermost(starred, NESTED_CALL, '$1$2$3').replace(LONE_CALL, '$1').replace(FUNCTION_CALL, '$1$2$3').replace(SIDE, (found, below, above) => (above !== undefined && above.includes(JOINED) && CALLED_ANYWHERE.test(above) ? found : below ?? above)).replaceAll(JOINED, '').replaceAll(BASE, '_').replaceAll(HYDRATE_MARK, '.');
 }
 
 /* Writes the notation typed on a keyboard with the signs it stands for, as

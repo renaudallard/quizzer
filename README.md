@@ -654,9 +654,11 @@ is right for `$\frac{1}{\ln(1+x)}$` as `1/(ln(1+x))` is, while `x^2/2` is
 right for `$\frac{x^2}{2}$`, `[A]/[B]` for `$\frac{[A]}{[B]}$` and `ln(x)/x`
 or `(ln x)/x` for `$\frac{\ln x}{x}$`, a function and its argument being one
 term, while two of them are not, so `1/sin x cos x` is wrong for
-`$\frac{1}{\sin x \cos x}$`. Brackets that change nothing may be typed too:
-around a numerator with no sum, a sign before it aside, so `(x^2)/2` is right
-for `$\frac{x^2}{2}$` and `-1/x^2` for `$\frac{-1}{x^2}$`, and around a
+`$\frac{1}{\sin x \cos x}$`. Brackets around a function, its argument and
+another term stay, so `1/(sin(2)x)` and `1/(√2 x)` are wrong for `1/sin(2x)`
+and `1/√(2x)`. Brackets that change nothing may be typed too: around a
+numerator with no sum, a sign before it aside, so `(x^2)/2` is right for
+`$\frac{x^2}{2}$` and `-1/x^2` for `$\frac{-1}{x^2}$`, and around a
 denominator of a single factor, a letter, a number or an absolute value with
 its powers, indices or factorial, or a letter and its argument, so `1/(x^2)`,
 `1/(|x+1|)` and `1/(f(x))` are right for `$\frac{1}{x^2}$`,
