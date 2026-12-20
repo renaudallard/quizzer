@@ -1469,8 +1469,9 @@ function asTyped(text, capitals = false) {
    Co- et Ex- and F- et Cl-. A slash parts ions too, as in CH3COOH/CH3COO-. */
 const ions = (text) => text.split(/[\s,;/]+/).filter((word) => ION_WORD.test(word)).length;
 const minuses = (text) => text.match(/[-−–⁻]/g)?.length ?? 0;
-/* A hyphen inside a word, as in mono-atomique, is no ion's minus. */
-const hyphens = (text) => text.match(/(?<=\p{L})[-−–](?=\p{L})/gu)?.length ?? 0;
+/* A hyphen inside a word, after a small letter, as in mono-atomique, is
+   no ion's minus, while the minus of F in F-etCl- is. */
+const hyphens = (text) => text.match(/(?<=\p{Ll})[-−–](?=\p{L})/gu)?.length ?? 0;
 const gluedMinus = (text) => text.replace(/(?<=[\p{L}\d)\]])\s+([-−–⁻])(?=\s*(?:$|[,;.!?)\]]))/gu, '$1');
 
 function compare(typed, expected, options) {
@@ -1523,11 +1524,11 @@ function compare(typed, expected, options) {
   typed = gluedMinus(typed.replace(/\^\s*(?:\{\s*([-−–⁻])\s*\}|\(\s*([-−–⁻])\s*\)|([-−–⁻])(?![\p{L}\p{N}]))/gu, (found, braced, bracketed, bare) => braced ?? bracketed ?? bare));
   const card = gluedMinus(expected);
   if (ION_WORD.test(typed.trim()) && !/[-−–⁻][^\p{L}\d\-−–⁻]*$/u.test(card)) return WRONG;
-  /* The hyphens of words, on either side, pay for no ion, so that
-     Cl : anion mono-atomique is wrong for Cl- : anion mono-atomique and
-     F-, Cl (mono-atomiques) for F, Cl (mono-atomiques). */
+  /* The hyphens of words pay for no ion, so that Cl : anion mono-atomique
+     is wrong for Cl- : anion mono-atomique and Cl- monoatomique for
+     Cl mono-atomique. */
   const typedMinuses = minuses(typed) - Math.min(hyphens(typed), minuses(card) - ions(card));
-  const cardMinuses = minuses(card) - Math.min(hyphens(card), minuses(typed) - ions(typed));
+  const cardMinuses = minuses(card) - hyphens(card);
   if (typedMinuses < ions(card) || ions(typed) > cardMinuses) return WRONG;
   /* A sign that opens the answer before a letter, brackets aside, counts
      for a card of single letters and functions that opens on none,
