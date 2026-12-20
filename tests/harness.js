@@ -272,6 +272,7 @@ async function run() {
     assert(text.plain('$\\ce{Fe^-3.5H2O}$') === 'Fe₃⁻·5H₂O' && text.plain('$\\ce{Fe++3.5H2O}$') === 'Fe₃⁺⁺·5H₂O' && text.plain('$\\ce{Cl-3.5H2O}$') === 'Cl-3.5H₂O', 'point d’hydrate après un moins levé ou une suite de plus');
     assert(['\\ce{Fe+3.5H2O}', '\\ce{Fe^+3.5H2O}', '\\ce{Fe^{+}3.5H2O}'].every((tex) => text.plain('$' + tex + '$') === 'Fe₃⁺·5H₂O')
       && text.plain('$\\ce{CaSO4.0.5H2O}$') === 'CaSO₄·0.5H₂O' && text.plain('$\\ce{^{+}0.5+3}$') === '⁺0.5+3', 'point d’hydrate après une charge');
+    assert(text.plain('$\\pu{1.23(4)e5 m}$') === '1.23(4)·10⁵ m' && text.plain('$\\pu{(1.2)e3 kJ}$') === '(1.2)e³ kJ', 'exposant après une incertitude entre parenthèses dans \\pu');
     assert(text.plain('$\\pu{0.6 W//(m.K)}$') === '0.6 W/(m·K)' && text.grade('0.6 W/(m.K)', '$\\pu{0.6 W//(m.K)}$').verdict === 'correct', 'fraction de \\pu déjà entre parenthèses');
     assert(text.plain('$\\pu{4.18 J//g.K}$') === '4.18 J/(g·K)' && text.plain('$\\pu{123 kJ//mol}$') === '123 kJ/mol' && text.plain('$\\pu{1 J/g.K}$') === '1 J/g·K'
       && text.grade('4.18 J/(g.K)', '$\\pu{4.18 J//g.K}$').verdict === 'correct', 'fraction de \\pu à plusieurs unités en bas');
