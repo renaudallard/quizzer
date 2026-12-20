@@ -267,10 +267,11 @@ function formula(text) {
     })
     .replace(SPELLED_SIGN, (char) => SPELLED[char])
     .replace(/infinity/g, 'inf')
-    /* An empty group is nothing and a group of a name alone is the name,
-       as in {}^{14}C or {Fe}^{3+}, as \ce reads them. */
+    /* An empty group is nothing and a group of a name alone before a
+       caret or an underscore is the name, as in {}^{14}C or {Fe}^{3+}, as
+       \ce reads them, while {1} elsewhere is a set. */
     .replace(/\{\s*\}/g, '')
-    .replace(/(?<![\^_]\s*)\{([\p{L}\d()[\]\s]+)\}/gu, '$1');
+    .replace(/(?<![\^_]\s*)\{([\p{L}\d()[\]\s]+)\}(?=\s*[\^_])/gu, '$1');
   /* A group in braces after a caret or an underscore is one in brackets,
      the innermost first, as in e^{x_{0}}, a space before it aside, as in
      x^ {2}. */
