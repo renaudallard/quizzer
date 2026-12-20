@@ -384,6 +384,12 @@ async function run() {
       assert(performance.now() - started < 2000, 'liste longue lue une fois: ' + Math.round(performance.now() - started) + ' ms');
     }
     {
+      /* A long text with no bracket is not read again before each sign. */
+      const started = performance.now();
+      text.grade('x', 'n='.repeat(20000));
+      assert(performance.now() - started < 1000, 'charge avant un état lue en ' + Math.round(performance.now() - started) + ' ms');
+    }
+    {
       /* A long run of raised letters is read once. */
       const started = performance.now();
       text.grade('x', 'x' + 'ⁿ'.repeat(5000));
@@ -530,7 +536,8 @@ async function run() {
     assert(text.grade('Cu^2+(aq)', '$\\ce{Cu^2+(aq)}$').verdict === 'correct', 'charge suivie de son état');
     assert(text.grade('x - (s)', 'x-(s)').verdict === 'correct', '(s) pris pour un état en maths');
     assert(text.grade('Na+(g)', '$\\ce{Na+(g)}$').verdict === 'correct', 'charge suivie de (g)');
-    assert(text.grade('Cu^2+(s)', 'Cu²⁺(s)').verdict === 'correct', 'charge suivie de (s)');
+    assert(text.grade('Cu^2+(s)', 'Cu²⁺(s)').verdict === 'correct' && text.grade('Mg^2- + (S)', 'Mg²⁻ + (S)').verdict === 'correct'
+      && text.grade('Mg^2+ + (s)', 'Mg²⁺ + (s)').verdict === 'correct' && text.grade('^ (s) - (s)', '^(s)-(s)').verdict === 'correct', 'charge suivie de (s)');
     for (const [typed, expected] of [['x^2-(s)', 'x²-(s)'], ['x^(2) - (s)', 'x² - (s)'], ['x^2-(s)', '$x^2-(s)$'], ['inf-(s)', '∞-(s)'], ['Mg^{2}+(s)', 'Mg²⁺(s)']]) {
       assert(text.grade(typed, expected).verdict === 'correct', 'signe avant (s) après un exposant: ' + typed + ' pour ' + expected);
     }

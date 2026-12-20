@@ -247,12 +247,15 @@ function script(mark, plain) {
 /* A charge before a state other than that of a solution, as in Na+(g)
    or Cu^2+(s), read as \ce reads it. It follows a letter or a bracket
    and its index, spaces aside, as both sides must read alike: x-(s) then
-   reads as a charge too. It is looked for once the raised and lowered
-   signs are written as they are typed, so that x²-(s) and x^2-(s) read
-   alike, as do NH₄+(l) and NH4+(l). Its digits may sit in brackets, as
-   in Mg^{2}+(s). Each space sits in a group that needs a digit or a sign
-   after it, so that a long run of them is not tried in many ways. */
-const SOLID_CHARGE = /((?:\p{L}|[)\]])(?:\s*(?:_\s*)?\d)*)\s*(?:\^\s*(?:\(\s*((?:\d\s*)+|\p{L}\s*)\)\s*([+-])|((?:\d\s*)*(?:\+(?:\s*\+)*|-)|\p{L}\s*[+-]))|(\+(?:\s*\+)*|-))(?=\s*\(\s*[slg]\s*\))/gu;
+   reads as a charge too, though not after a raised group, as in
+   Mg²⁻ + (s), where the plus is no charge. It is looked for once the
+   raised and lowered signs are written as they are typed, so that x²-(s)
+   and x^2-(s) read alike, as do NH₄+(l) and NH4+(l). Its digits may sit
+   in brackets, as in Mg^{2}+(s), and the pluses after its caret are
+   typed together, as in Mg^2+ + (s). Each space sits in a group that
+   needs a digit or a sign after it, so that a long run of them is not
+   tried in many ways. */
+const SOLID_CHARGE = /((?:\p{L}|\]|\)(?<!\^\s*\([^()]*\)))(?:\s*(?:_\s*)?\d)*)\s*(?:\^\s*(?:\(\s*((?:\d\s*)+|\p{L}\s*)\)\s*([+-])|((?:\d\s*)*(?:\++|-)|\p{L}\s*[+-]))|(\+(?:\s*\+)*|-))(?=\s*\(\s*[slg]\s*\))/gu;
 
 /* A formula is compared as written, apart from case, spaces, a decimal
    comma and the signs spelled as they are typed. Brackets around a single
