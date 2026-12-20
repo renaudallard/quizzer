@@ -546,8 +546,11 @@ function latex(tex, depth = 0) {
   let level = depth;
   /* A side of a fraction goes in brackets when it holds more than one
      term, an operator or a space outside its own brackets, as in x+1, and
-     not for x^2 or [A], nor for a function and its argument, as ln x. */
-  const wrap = (part) => {
+     not for x^2 or [A], nor for a function and its argument, as ln x. A
+     denominator goes in them too when a root or a sum in brackets follows
+     a term, as in 2√x or n(n+1), so that 1/(2√x) is not read as 1/2 √x. */
+  const wrap = (part, below = false) => {
+    if (below && /[\p{L}\p{N})\]′'*](?:√|\([^()]*[+\-−][^()]*\))/u.test(part)) return '(' + part + ')';
     let open = 0;
     for (const char of part.replace(FUNCTION_SPACE, '$1')) {
       if ('([{'.includes(char)) open++;
@@ -606,7 +609,7 @@ function latex(tex, depth = 0) {
     if (LATEX_CONTENT.has(name)) return argument();
     if (LATEX_FRACTIONS.has(name)) {
       const top = argument();
-      return wrap(top) + '/' + wrap(argument());
+      return wrap(top) + '/' + wrap(argument(), true);
     }
     if (name === 'sqrt') {
       let index = '';

@@ -628,7 +628,9 @@ are formulas, and so is anything that holds another operator, such as
 LaTeX is graded as it reads on one line, so the answer is typed the way the
 rest of a formula is. `\frac{a}{b}` reads `a/b`, with brackets around a side
 that holds more than one term, so `(x+1)/2` is right for `$\frac{x+1}{2}$` and
-`x+1/2` is not, while `x^2/2` is right for `$\frac{x^2}{2}$`, `[A]/[B]` for
+`x+1/2` is not, and around a denominator in which a root or a sum in brackets
+follows a term, so `1/(2√x)` is right for `$\frac{1}{2\sqrt{x}}$` and
+`1/2√x` is not, while `x^2/2` is right for `$\frac{x^2}{2}$`, `[A]/[B]` for
 `$\frac{[A]}{[B]}$` and `ln(x)/x` or `(ln x)/x` for `$\frac{\ln x}{x}$`, a
 function and its argument being one term, while two of them are not, so
 `1/sin x cos x` is wrong for `$\frac{1}{\sin x \cos x}$`. A function is set
