@@ -743,8 +743,8 @@ carbon, so `$\chemfig{H-Cl}$` reads `ClH`. A count after a dot counts what
 follows it that many times, so `$\chemfig{CuSO_4\cdot5H_2O}$` reads
 `CuH₁₀O₉S`, and a molecule with a count that is no whole number, as
 `\cdot0.5H_2O`, `\cdot xH_2O` or `C_nH_{2n+1}`, or with groups told apart by a
-number or a prime, as `R_1` and `R_2` or `R` and `R'`, has no formula and reads
-as its code. When the drawing is the whole answer, a precision in brackets
+number or a prime wherever they stand, as `R_1` and `R_2`, `R^1` and `R^2` or
+`R` and `R'`, has no formula and reads as its code. When the drawing is the whole answer, a precision in brackets
 aside, its elements may be typed in any order and any case, with their
 counts, so `HCl`, `NH3` and `CH3CH2OH` are right for the molecules drawn,
 though not with brackets, and so are `CuSO4·5H2O` and `CuSO4.5H2O` for the

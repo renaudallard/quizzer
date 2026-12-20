@@ -645,19 +645,27 @@ export function moleculeCounts(tex) {
   }
   const counts = new Map();
   const add = (symbol, count) => counts.set(symbol, (counts.get(symbol) || 0) + count);
-  const groups = new Set();
+  /* Groups told apart by a number or a prime, as R_1 and R_2, R^1 and R^2
+     or R and R', make no one formula, wherever they stand, as in
+     R_1-C(=O)-OR_2: R_{1} and R_1 are one. */
+  const forms = new Set();
+  for (const made of nodes) {
+    for (const atom of made.atoms) {
+      const group = atom.raw.match(/^R(?:_\{?(\d+)\}?|\^\{?(\d+)\}?|('+))?$/);
+      if (group) forms.add(group[1] ? '_' + group[1] : group[2] ? '^' + group[2] : group[3] ?? '');
+    }
+  }
+  if (forms.size > 1) return null;
   for (const made of new Set(nodes.map(same))) {
     if (made.empty) {
       add('C', 1);
       const hydrogens = 4 - (valence.get(made) || 0) - (aromatic.has(made) && !multiple.has(made) ? 1 : 0);
       if (hydrogens > 0) add('H', hydrogens);
     } else {
-      /* A group alone is one, whatever number tells it apart, as R_1, and
-         groups told apart, as R_1 and R_2 or R and R', make no one
-         formula. */
+      /* A group drawn alone is one, whatever number tells it apart, as
+         R_1, while one in a label keeps its count, as in NR_2. */
       const label = made.atoms.map((atom) => atom.raw).join('');
-      if (/^R(?:_?\{?\d+\}?|'+)?$/.test(label)) {
-        groups.add(label);
+      if (/^R(?:_?\{?\d+\}?|\^\{?\d+\}?|'+)?$/.test(label)) {
         add('R', 1);
         continue;
       }
@@ -669,7 +677,6 @@ export function moleculeCounts(tex) {
       for (const [symbol, count] of found) add(symbol, count);
     }
   }
-  if (groups.size > 1) return null;
   /* An element counted none, as in H_0, is no part of the formula. */
   for (const [symbol, count] of counts) if (!count) counts.delete(symbol);
   return counts;
