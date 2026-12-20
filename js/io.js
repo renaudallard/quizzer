@@ -156,10 +156,14 @@ export function parseDelimited(source) {
    no card. options.chemText writes LaTeX chemistry as text. */
 export function parseCards(source, options = {}) {
   if (!isLatex(source)) return parseDelimited(source);
-  return texBlocks(source, options)
+  const cards = texBlocks(source, options)
     .flatMap(({ rows, header }) => (rows.length && (header || looksLikeHeader(rows[0])) ? rows.slice(1) : rows))
     .map((cells) => ({ term: cells[0] || '', def: cells[1] || '', hint: cells[2] || '' }))
     .filter((card) => card.term && card.def);
+  /* Lines that only start with commands, as cards about LaTeX itself,
+     close no environment and give no card read as LaTeX: they are read
+     as delimited lines then. */
+  return cards.length || /\\end\s*\{/.test(source) ? cards : parseDelimited(source);
 }
 
 /* Quoted when it holds a separator or a line break, or when it starts with
