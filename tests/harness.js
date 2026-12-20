@@ -577,12 +577,14 @@ async function run() {
     assert(text.plain('$\\chemfig{R1-O-R2}$') === 'R1-O-R2' && text.plain('$\\chemfig{R_1-O-R1}$') === 'OR₂', 'groupes numérotés sur la ligne');
     assert(text.grade('NH_{3}', '$\\chemfig{H-N(-[2]H)-H}$').verdict === 'correct' && text.grade('C_{2}H_{5}OH', '$\\chemfig{H_3C-CH_2-OH}$').verdict === 'correct'
       && text.grade('NH_{4}', '$\\chemfig{H-N(-[2]H)-H}$').verdict === 'wrong', 'indice entre accolades pour une molécule dessinée');
-    for (const [source, chemistry] of [['Fe^3+.6H2O et Cl^-.6H2O', false], ['Cu^2+.6H2O + Cl^-.6H2O', false], ['Cu^2+.nH2O + 2Cl^-.nH2O', true], ['Fe^3+_(aq) + 3OH^-_(aq)', true], ['Ca^(2+)_(aq) + CO3^2-_(aq)', true], ['C2H4(NH2)2.2HCl', true], ['CuCl2(s).2KCl', true], ['P+.2KCl', true]]) {
+    for (const [source, chemistry] of [['Fe^3+.6H2O et Cl^-.6H2O', false], ['Cu^2+.6H2O + Cl^-.6H2O', false], ['Cu^2+.nH2O + 2Cl^-.nH2O', true], ['Fe^3+_(aq) + 3OH^-_(aq)', true], ['Ca^(2+)_(aq) + CO3^2-_(aq)', true], ['C2H4(NH2)2.2HCl', true], ['CuCl2(s).2KCl', true], ['P+.2KCl', true], ['Fe^3+.6H2O et Cu^{2+}.6H2O', true], ['Cu^2+.nH2O + 2Cl^-.nH2O', false]]) {
       assert(text.grade(source, text.typeset(source, { chemistry }), { chemistry }).verdict === 'correct', 'source juste pour sa carte: ' + source);
     }
     assert(text.plain('$\\ce{SO4^{2}-.5H2O}$') === 'SO₄²-.5H₂O' && text.plain('$\\ce{SO4^{2-}.5H2O}$') === 'SO₄²⁻·5H₂O', 'point après une charge aux chiffres entre accolades');
     assert(text.typeset('NO3-_{(aq)}', true) === 'NO₃⁻(aq)' && text.typeset('CuSO4_{(s)}.5H2O', true) === 'CuSO₄(s)·5H₂O', 'état en indice entre accolades dans un jeu de chimie');
     assert(text.typeset('Cu^2+_{(aq)}') === 'Cu²⁺(aq)' && text.typeset('Na^+_{(aq)}') === 'Na⁺(aq)', 'charge avant un état en indice entre accolades');
+    assert(text.grade('Fe^3 + 0.6H2O', 'Fe³⁺·6H₂O').verdict === 'wrong' && text.grade('Cu^2 + .6H2O', 'Cu^2+.6H2O').verdict === 'correct' && text.grade('H₂+.5O₂', 'H₂ +.5O₂').verdict === 'correct'
+      && text.grade('x+.5', 'x+0.5').verdict === 'correct', 'point d’un hydrate après une charge');
     assert(text.grade('Cu^2+(s)', 'Cu²⁺(s)').verdict === 'correct' && text.grade('Mg^2- + (S)', 'Mg²⁻ + (S)').verdict === 'correct'
       && text.grade('Mg^2+ + (s)', 'Mg²⁺ + (s)').verdict === 'correct' && text.grade('^ (s) - (s)', '^(s)-(s)').verdict === 'correct', 'charge suivie de (s)');
     for (const [typed, expected] of [['x^2-(s)', 'x²-(s)'], ['x^(2) - (s)', 'x² - (s)'], ['x^2-(s)', '$x^2-(s)$'], ['inf-(s)', '∞-(s)'], ['Mg^{2}+(s)', 'Mg²⁺(s)']]) {

@@ -239,7 +239,15 @@ const SPELLED_SIGN = new RegExp('[' + Object.keys(SPELLED).join('') + ']', 'g');
 const STATE = '\\((?:aq|s|l|g)\\)';
 const NOT_ARROW = '(?!>|(?<=\\s[\\-−])\\s+>)';
 const CHARGE_SIGN = '(?:\\+(?:\\s*\\+)*|[\\-−]' + NOT_ARROW + ')';
-const CHARGE_END = '(?=\\s*(?:$|[+\\-−=<>→⇌⇄⇋⇔↔]|\\(\\s*a\\s*q\\s*\\)|_\\s*\\{?\\s*\\(?\\s*(?:aq|s|l|g)(?![a-z])))';
+/* Stands for the point of a hydrate after a charge, as in Fe^3+.6H2O,
+   Na⁺·5H₂O or Cu²+.nH2O: it ends the charge, which then reads as Fe³⁺
+   does, and its count takes no zero, as a decimal .6 would, spaces
+   aside. A sign with no caret is no such charge, as H₂+.5O₂ is half an
+   oxygen. A run of raised digits is taken from its first one, so that it
+   is read once. */
+const HYDRATE_MARK = '\uE008';
+const CHARGED_HYDRATE = new RegExp('([⁺⁻]|(?<![⁰¹²³⁴-⁹])[⁰¹²³⁴-⁹]+\\s*[+\\-−]|\\^\\s*(?:\\(\\s*\\d*\\s*[+\\-−]+\\s*\\)|\\{\\s*\\d*\\s*[+\\-−]+\\s*\\}|(?:\\d\\s*)*[+\\-−]+))\\s*[.·⋅∙*]\\s*(?=(?:\\d+(?:[.,/]\\d+)?\\s*|[½¼¾⅓⅔]\\s*|\\p{Ll})?\\p{Lu})', 'gu');
+const CHARGE_END = '(?=\\s*(?:$|[+\\-−=<>→⇌⇄⇋⇔↔' + HYDRATE_MARK + ']|\\(\\s*a\\s*q\\s*\\)|_\\s*\\{?\\s*\\(?\\s*(?:aq|s|l|g)(?![a-z])))';
 const CHARGE = CHARGE_SIGN + CHARGE_END;
 /* After a caret the pluses of a charge are typed together, so that in
    Mg^2+ + the last plus stands alone, as the editor writes Mg²⁺ +. */
@@ -292,7 +300,8 @@ function innermost(text, pattern, replacement) {
 }
 
 function formula(text) {
-  const braced = String(text).normalize('NFC').replaceAll(NUCLIDE, '')
+  const braced = String(text).normalize('NFC').replaceAll(NUCLIDE, '').replaceAll(HYDRATE_MARK, '')
+    .replace(CHARGED_HYDRATE, (found, charge) => charge + HYDRATE_MARK)
     .toLowerCase()
     .replace(LOG_BASE, (found, lowered, braced, bracketed, typed, glued) => 'log' + BASE + (lowered ? [...lowered].map((char) => SUBSCRIPTS[char]).join('') : braced ?? bracketed ?? typed ?? glued))
     /* Ligatures are spelling, typed as a keyboard does: oeuf for œuf. */
@@ -391,7 +400,7 @@ function formula(text) {
     .replace(/(?<![\p{L})\]])\^(\d+)_(-?\d+)(?=\p{L})/gu, '_$2^$1')
     .replace(/_(?=\d)/g, '');
   /* Calls inside calls go too, the innermost first, as in sqrt(ln(x)). */
-  return innermost(starred, NESTED_CALL, '$1$2$3').replace(FUNCTION_CALL, '$1$2$3').replace(LONE_CALL, '$1').replace(SIDE, (found, below, above) => (above !== undefined && above.includes(JOINED) && CALLED_ANYWHERE.test(above) ? found : below ?? above)).replaceAll(JOINED, '').replaceAll(BASE, '_');
+  return innermost(starred, NESTED_CALL, '$1$2$3').replace(FUNCTION_CALL, '$1$2$3').replace(LONE_CALL, '$1').replace(SIDE, (found, below, above) => (above !== undefined && above.includes(JOINED) && CALLED_ANYWHERE.test(above) ? found : below ?? above)).replaceAll(JOINED, '').replaceAll(BASE, '_').replaceAll(HYDRATE_MARK, '.');
 }
 
 /* Writes the notation typed on a keyboard with the signs it stands for, as

@@ -576,55 +576,54 @@ inside goes in brackets: `x^(n-1)` is right for `xⁿ⁻¹`, `x^n-1` is not, and
 A sign at the end of a chemical formula is its charge when nothing or another
 operator follows it, or a state, `(aq)` always and `(s)`, `(l)` or `(g)` after
 a letter or a bracket and its index, also `Cr_2O_7^2-(s)` or `NH₄+(l)`:
-`Na+ + Cl- -> NaCl` is right for
-`Na⁺ + Cl⁻ → NaCl`, `SO4^2-` for `SO₄²⁻`, `Cu^2+(aq)` for `Cu²⁺(aq)` and
-`Na^(+).5H2O` for `Na⁺.5H₂O`. A
-card that is a formula alone ending on a minus, as `Cl-` or `NO3-`, is graded
-as a formula too, so `Cl⁻` is right for it and `Cl` is not, as `Cl-` is not
-right for a card `Cl`. So each ion of a list or a text keeps its minus:
-`F, Cl` is wrong for `F-, Cl-` and `F et Cl` for `F- et Cl-`, and so are
-`CH3COOH/CH3COO` for `CH3COOH/CH3COO-` and
-`chlorure (Cl)` for `chlorure (Cl-)`, punctuation around an ion leaving it
-one, while `Cl-` is right for `Cl-.` or `(Cl-)`. Nor may an answer type more
-ions than the card has minuses: `F-, Cl-` is wrong for `F, Cl`, as `Cl-` is for
-`Cl`, and so are `F^-, Cl^{-}`, a minus after a caret being the same minus, so
-`F^- et Cl^-` is right for `F- et Cl-`. The minus may be typed `−`,
-`–` or `⁻` as well: `F– et Cl⁻` is right for `F- et Cl-`, and apart from its
-ion too, so `Cl -` is wrong for `Cl` as `Cl-` is. A hyphen inside a word
-stands for no ion's minus, so `Cl : anion mono-atomique` is wrong for
-`Cl- : anion mono-atomique`, while the minus of an ion of the card glued to the
-next word stays its minus, case aside, so `cl-et f-` is right for `Cl- et F-`. A
-minus before `>` is a charge too, as in `F- > Cl-`, unless it touches the `>`
-or has a space on both sides, as in `x - > 0`, an arrow. A
+`Na+ + Cl- -> NaCl` is right for `Na⁺ + Cl⁻ → NaCl`, `SO4^2-` for `SO₄²⁻`,
+`Cu^2+(aq)` for `Cu²⁺(aq)` and `Na^(+).5H2O` for `Na⁺.5H₂O`. A card that is a
+formula alone ending on a minus, as `Cl-` or `NO3-`, is graded as a formula
+too, so `Cl⁻` is right for it and `Cl` is not, as `Cl-` is not right for a
+card `Cl`. So each ion of a list or a text keeps its minus: `F, Cl` is wrong
+for `F-, Cl-` and `F et Cl` for `F- et Cl-`, and so are `CH3COOH/CH3COO` for
+`CH3COOH/CH3COO-` and `chlorure (Cl)` for `chlorure (Cl-)`, punctuation around
+an ion leaving it one, while `Cl-` is right for `Cl-.` or `(Cl-)`. Nor may an
+answer type more ions than the card has minuses: `F-, Cl-` is wrong for
+`F, Cl`, as `Cl-` is for `Cl`, and so are `F^-, Cl^{-}`, a minus after a caret
+being the same minus, so `F^- et Cl^-` is right for `F- et Cl-`. The minus may
+be typed `−`, `–` or `⁻` as well: `F– et Cl⁻` is right for `F- et Cl-`, and
+apart from its ion too, so `Cl -` is wrong for `Cl` as `Cl-` is. A hyphen
+inside a word stands for no ion's minus, so `Cl : anion mono-atomique` is
+wrong for `Cl- : anion mono-atomique`, while the minus of an ion of the card
+glued to the next word stays its minus, case aside, so `cl-et f-` is right for
+`Cl- et F-`. A minus before `>` is a charge too, as in `F- > Cl-`, unless it
+touches the `>` or has a space on both sides, as in `x - > 0`, an arrow. A
 charge of more than one needs its caret, since `Fe3+` could be read as an
 index: `Fe^3+` is right for `Fe³⁺`, and so is `Fe^{3}+` or `Fe^(3)+`, as
 `OH^{-}` is for `OH⁻` and `M^n+` for `Mⁿ⁺`. Where a chemistry set raised a
-sign that a typed one would not read as a charge, before anything but the end, an
-operator, a state or another raised sign, the answer may be typed as it was
+sign that a typed one would not read as a charge, before anything but the end,
+an operator, a state or another raised sign, the answer may be typed as it was
 written, all of it or part of it, a charge with its caret or without it:
 `Na+ et Cl-`, `Na⁺ et Cl-` and `Na^+ et Cl-` are right for `Na⁺ et Cl⁻`,
-`(Na+) et (Cl^-)` for `(Na⁺) et (Cl⁻)`, `CuSO4.5H2O` for `CuSO₄·5H₂O` and `CuSO4.nH2O` for `CuSO₄·nH₂O`. So is a
-charge with its caret among words for one written without it, either way:
-`Na^+ et Cl^-` is right for `Na+ et Cl-`, and so are `Na^{+} et Cl^{-}` and,
-after an index, `NO_3^- et Na^+` for `NO3- et Na+`, a space before the sign
-after it aside, as `Ag^+ / Ag` is for `Ag+ / Ag`. The point of a hydrate may be typed as
-a point or a star on a card of text too, as `CuSO4·5H2O`, for which
-`CuSO4.5H2O` and `CuSO4*5H2O` are right, or `Ni(NO3)2·6H2O`, for which
-`Ni(NO3)2.6H2O` is. Arrows and the
-signs of sets and logic, such as `∈` or `∪`, make a formula only when no word
-sits in the answer, so `x → 0` is a formula and `cheval → chevaux` is text, for which
+`(Na+) et (Cl^-)` for `(Na⁺) et (Cl⁻)`, `CuSO4.5H2O` for `CuSO₄·5H₂O` and
+`CuSO4.nH2O` for `CuSO₄·nH₂O`. So is a charge with its caret among words for
+one written without it, either way: `Na^+ et Cl^-` is right for `Na+ et Cl-`,
+and so are `Na^{+} et Cl^{-}` and, after an index, `NO_3^- et Na^+` for
+`NO3- et Na+`, a space before the sign after it aside, as `Ag^+ / Ag` is for
+`Ag+ / Ag`. The point of a hydrate may be typed as a point or a star on a card
+of text too, as `CuSO4·5H2O`, for which `CuSO4.5H2O` and `CuSO4*5H2O` are
+right, or `Ni(NO3)2·6H2O`, for which `Ni(NO3)2.6H2O` is, and after a charge,
+as `Fe^3+.6H2O` is right for `Fe³⁺·6H₂O`, the point ending the charge and its
+count no decimal, so `Fe^3 + 0.6H2O` is wrong. Arrows and the signs of sets
+and logic, such as `∈` or `∪`, make a formula only when no word sits in the
+answer, so `x → 0` is a formula and `cheval → chevaux` is text, for which
 `cheval -> chevaux` is right as well. A colon may sit in a formula, and so may
 the semicolon of an interval: `f : R -> R` is right for `f : ℝ → ℝ` and
 `x in [0;1]` for `x ∈ [0 ; 1]`, while `x ∈ ]0 ; 1[` is wrong for it. Between
 brackets or braces the semicolon reads as a comma, so `x ∈ [0, 1]` is right as
 well, and an interval or a set of numbers alone is a formula too, so `0` and
 `]0 ; 1[` are wrong for `[0 ; 1]`, with doubled brackets or a fraction as
-bound as well, as in `[[1 ; 10]]`, `⟦1 ; 10⟧` or `[0 ; 1/2]`, and so is a union of
-them. A bound that starts with its point gets its zero, so `[0 ; .5]` is right
-for `[0 ; 0,5]`.
-A semicolon elsewhere parts two answers in text, as in `x-1 ; 1-x`, while a
-card that holds a sign such as `+` or `=` is one formula, graded whole:
-`x = 2` alone is wrong for `x = 2 ; x = -2`.
+bound as well, as in `[[1 ; 10]]`, `⟦1 ; 10⟧` or `[0 ; 1/2]`, and so is a
+union of them. A bound that starts with its point gets its zero, so `[0 ; .5]`
+is right for `[0 ; 0,5]`. A semicolon elsewhere parts two answers in text, as
+in `x-1 ; 1-x`, while a card that holds a sign such as `+` or `=` is one
+formula, graded whole: `x = 2` alone is wrong for `x = 2 ; x = -2`.
 
 Between single letters, a slash with a space beside it and a bracket after a
 space mean what they mean in text: `y / e` lists two answers and `α (Α)`
