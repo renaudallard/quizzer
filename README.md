@@ -632,111 +632,110 @@ LaTeX is graded as it reads on one line, so the answer is typed the way the
 rest of a formula is. `\frac{a}{b}` reads `a/b`, with brackets around a side
 that holds more than one term, so `(x+1)/2` is right for `$\frac{x+1}{2}$` and
 `x+1/2` is not, and around a denominator in which a root or a sum in brackets
-follows a term, so `1/(2√x)` is right for `$\frac{1}{2\sqrt{x}}$` and
-`1/2√x` is not, while `x^2/2` is right for `$\frac{x^2}{2}$`, `[A]/[B]` for
+follows a term, so `1/(2√x)` is right for `$\frac{1}{2\sqrt{x}}$` and `1/2√x`
+is not, as `1/(x(x^2+1))` and `1/(2!(n-2)!)` are, a function called on a sum
+being one term, so `1/ln(1+x)` is right for `$\frac{1}{\ln(1+x)}$` as
+`1/(ln(1+x))` is, while `x^2/2` is right for `$\frac{x^2}{2}$`, `[A]/[B]` for
 `$\frac{[A]}{[B]}$` and `ln(x)/x` or `(ln x)/x` for `$\frac{\ln x}{x}$`, a
 function and its argument being one term, while two of them are not, so
 `1/sin x cos x` is wrong for `$\frac{1}{\sin x \cos x}$`. A function is set
 apart from what it follows, as TeX sets it, so `$x\ln x - x$` reads
-`x ln x - x`, a formula in which `-x ln x - x` is wrong. A command that reads as a letter takes the letter after it,
-the space between them aside, as in TeX: `$\frac{\Delta x}{\Delta t}$` reads
-`Δx/Δt` and `$\pi r^2$` reads `πr²`. `\sqrt{x}` reads `√x`, which `sqrt x` matches,
-its content in brackets unless it is letters and digits, as `\sqrt{x^2}` reads
-`√(x²)`, and a root of another index, as in `\sqrt[3]{x}`, reads `x^(1/3)`, as
-`\sqrt[3]{x^2}` reads `(x²)^(1/3)`. Exponents and indices
-read as above, `$u_{n+1}$` as `uₙ₊₁`, and the commands as the signs they stand
-for, `\alpha` as `α`, `\leq` or `\leqslant` as `≤`, `\|` or `\Vert` as `‖`, `\longrightarrow` as `→`,
-`\mathbb{R}` as `ℝ`, `^\circ` as `°`, a charge `^\oplus` as `⊕`, `^{\prime}` as
-`′`, a star after a caret as a star, so `$\mathbb{N}^*$` reads `ℕ*`, and an arrow with its
-condition as in `\ce`, `\xrightarrow{\Delta}` as `→[Δ]`. In `\ce{}` the digits
-after an element or a bracket are its index and a final sign is the charge,
-as mhchem draws them:
-`$\ce{Fe3+}$` reads `Fe₃⁺`, so write `$\ce{Fe^3+}$` for the iron ion. A sign
-before the digits makes them the index too, after an element or a bracket with
-none, as `$\ce{Fe+3}$` and `$\ce{Fe^+3}$` read `Fe₃⁺`, while after an index
-they stay on the line, as `$\ce{CO3^-2}$` reads `CO₃⁻2` and `$\ce{S_n^-2}$` reads `Sₙ⁻2`. An index
-in braces is its digits, so `$\ce{NO_{3}-/NO}$` reads `NO₃⁻/NO`, a sign after
-any index in braces is the charge, as `$\ce{C_nH_{2n+1}-}$` reads `CₙH₂ₙ₊₁⁻`, and a
-decimal one is lowered with its point, as `$\ce{Na_{0.5}CoO2}$` reads
+`x ln x - x`, a formula in which `-x ln x - x` is wrong. A command that reads
+as a letter takes the letter after it, the space between them aside, as in
+TeX: `$\frac{\Delta x}{\Delta t}$` reads `Δx/Δt` and `$\pi r^2$` reads `πr²`.
+`\sqrt{x}` reads `√x`, which `sqrt x` matches, its content in brackets unless
+it is letters and digits, as `\sqrt{x^2}` reads `√(x²)`, and a root of another
+index, as in `\sqrt[3]{x}`, reads `x^(1/3)`, as `\sqrt[3]{x^2}` reads
+`(x²)^(1/3)`. Exponents and indices read as above, `$u_{n+1}$` as `uₙ₊₁`, and
+the commands as the signs they stand for, `\alpha` as `α`, `\leq` or
+`\leqslant` as `≤`, `\|` or `\Vert` as `‖`, `\longrightarrow` as `→`,
+`\mathbb{R}` as `ℝ`, `^\circ` as `°`, a charge `^\oplus` as `⊕`, `^{\prime}`
+as `′`, a star after a caret as a star, so `$\mathbb{N}^*$` reads `ℕ*`, and an
+arrow with its condition as in `\ce`, `\xrightarrow{\Delta}` as `→[Δ]`. In
+`\ce{}` the digits after an element or a bracket are its index and a final
+sign is the charge, as mhchem draws them: `$\ce{Fe3+}$` reads `Fe₃⁺`, so write
+`$\ce{Fe^3+}$` for the iron ion. A sign before the digits makes them the index
+too, after an element or a bracket with none, as `$\ce{Fe+3}$` and
+`$\ce{Fe^+3}$` read `Fe₃⁺`, while after an index they stay on the line, as
+`$\ce{CO3^-2}$` reads `CO₃⁻2` and `$\ce{S_n^-2}$` reads `Sₙ⁻2`. An index in
+braces is its digits, so `$\ce{NO_{3}-/NO}$` reads `NO₃⁻/NO`, a sign after any
+index in braces is the charge, as `$\ce{C_nH_{2n+1}-}$` reads `CₙH₂ₙ₊₁⁻`, and
+a decimal one is lowered with its point, as `$\ce{Na_{0.5}CoO2}$` reads
 `Na₀.₅CoO₂`. A radical dot in braces is the dot, as `$\ce{O2^{.-}}$` reads
 `O₂·-` as `$\ce{O2^.-}$` does, and spaces just inside the braces of an index
 or an exponent count for nothing, as `$\ce{NO_{ 3 }-}$` reads `NO₃⁻`. A state,
 `(aq)`, `(s)`, `(l)` or `(g)`, may follow the charge: `$\ce{Cu^2+(aq)}$` reads
-`Cu²⁺(aq)`, and so does `$\ce{Cu^{2+}_{(aq)}}$`, its state lowered. So may
-a slash, a comma, a semicolon, a bar or a closing bracket, as mhchem draws them:
-`$\ce{Cu^2+/Cu}$` reads `Cu²⁺/Cu` and `$\ce{[H+]}$`
-`[H⁺]`, but a minus before a round bracket is a bond, as in `$\ce{(OH-)}$`,
-and a sign after a number alone stays on the line, as in `$\ce{Fe(2+)}$`.
-A plus before a letter is a charge too, as mhchem draws it: `$\ce{Na+Cl-}$`
-reads `Na⁺Cl⁻`, so a reaction needs its spaces, as in `$\ce{2H2 + O2}$`. A
-charge after its caret is raised before a formula too, as `$\ce{Ca^2+(OH)2}$`
-reads `Ca²⁺(OH)₂`. A run of signs is one charge, as mhchem draws it:
-`$\ce{Ca++}$` and `$\ce{Ca^++}$` read `Ca⁺⁺` and `$\ce{O^--}$` reads `O⁻⁻`, while
-minuses that no caret raises stay on the line, as in `$\ce{O--}$`, and so does
-the last of them before an arrow or a hydrate, as `$\ce{Cl^--->Cl}$` reads
-`Cl⁻−→Cl`. `Ca++`, `Ca^++` and `Ca⁺⁺` are all right for `Ca⁺⁺`.
-An arrow needs none: `$\ce{Na+->Na}$` reads `Na⁺→Na` and `$\ce{A<-B}$` reads
-`A←B`, though a minus that no caret raises is a bond before it, as in
-`$\ce{Cl-->Cl}$`, which reads `Cl−→Cl`.
-A minus that no caret raises is a bond before the point of a hydrate, so
-`$\ce{NO3-*5H2O}$` reads `NO₃−·5H₂O`, and before a point and a number the
-point stays one, as `$\ce{X^2-.5H2O}$` reads `X²⁻.5H₂O`, as mhchem draws them.
-`\bond{=}` and the other bonds read as their signs, and `\%`, `\&`, a
-spacing command such as `\,` or a tilde as LaTeX reads them, so
-`$\ce{H2O2 30\%}$` reads `H₂O₂ 30%` and `$\ce{H2O~(l)}$` reads `H₂O (l)`.
-`(^)` and `(v)` set apart are a gas and a precipitate, as `^` and `v` are,
-`(^)` closing a formula keeps its brackets, as in `$\ce{CO2(^)}$`, read
-`CO₂(↑)`, and
-a card that is a `\ce` formula or a `\pu` quantity alone, between single or
-double dollars, is right typed as its source too, its commands typed as
-their signs or not, a spacing as a space: `1 μm-1` and `1 \mu m-1` are right
-for `$\pu{1 \mu m-1}$`, and `1 mol Ω-1` for `$\pu{1 mol\,\Omega-1}$`.
-A quantity is right typed as `\pu` reads it as well, its notations mixed, so
-`6.02e23 mol^-1` and `6.02*10^23 mol-1` are right for `$\pu{6.02e23 mol-1}$`.
-The condition over an arrow is read too, so `$\ce{A ->[\Delta] B}$` reads
-`A →[Δ] B` and `->[\text{T = 300 K}]` reads `→[T = 300 K]`. A command
-elsewhere stands for its sign, as in `$\ce{^4_2\alpha}$`, read `⁴₂α`, an
-empty group is nothing, as in `$\ce{{}^{14}C}$`, read `¹⁴C`, and another
-group is written as it stands, as mhchem does. A point
-between digits, or before them, at the start of a formula is a decimal point:
-`$\ce{0.5 O2}$` reads `0.5 O₂`, `$\ce{.5O2}$` `.5O₂` and `$\ce{CaSO4.0.5H2O}$`
-`CaSO₄·0.5H₂O`, and
-so is one whose digits are no index, as in `$\ce{x=0.5}$`, while digits after
-a charge sign are, as `$\ce{Fe+3.5H2O}$` reads `Fe₃⁺·5H₂O`. A
-nuclide starts with its numbers, braced or not: `$\ce{^14_6C}$` reads `¹⁴₆C`,
-for which `^14_6C`, `_6^14C` and `₆¹⁴C` are all right, whichever order the card
-writes its numbers in, and so are `¹⁴6C` and `^(14)6C`, its atomic number on the
-line. `^146C` and `^14 6C` are not, as their numbers could be cut anywhere, and
-the editor leaves `^14 6C` as typed rather than raise it into one.
-A quantity in `\pu{}` reads as mhchem draws it, its exponent as a power of ten
-and the signed number after a unit as its power: `$\pu{1.2e3 kJ}$` reads
-`1.2·10³ kJ`, `$\pu{1.2x10^3 kJ}$` and `$\pu{1.2E3 kJ}$` read `1.2×10³ kJ`,
-`$\pu{1.0e+3}$` reads `1.0·10⁺³`, `$\pu{1.2+-0.1 m}$` and `$\pu{1.2+/-0.1 m}$` read
+`Cu²⁺(aq)`, and so does `$\ce{Cu^{2+}_{(aq)}}$`, its state lowered. So may a
+slash, a comma, a semicolon, a bar or a closing bracket, as mhchem draws them:
+`$\ce{Cu^2+/Cu}$` reads `Cu²⁺/Cu` and `$\ce{[H+]}$` `[H⁺]`, but a minus before
+a round bracket is a bond, as in `$\ce{(OH-)}$`, and a sign after a number
+alone stays on the line, as in `$\ce{Fe(2+)}$`. A plus before a letter is a
+charge too, as mhchem draws it: `$\ce{Na+Cl-}$` reads `Na⁺Cl⁻`, so a reaction
+needs its spaces, as in `$\ce{2H2 + O2}$`. A charge after its caret is raised
+before a formula too, as `$\ce{Ca^2+(OH)2}$` reads `Ca²⁺(OH)₂`. A run of signs
+is one charge, as mhchem draws it: `$\ce{Ca++}$` and `$\ce{Ca^++}$` read
+`Ca⁺⁺` and `$\ce{O^--}$` reads `O⁻⁻`, while minuses that no caret raises stay
+on the line, as in `$\ce{O--}$`, and so does the last of them before an arrow
+or a hydrate, as `$\ce{Cl^--->Cl}$` reads `Cl⁻−→Cl`. `Ca++`, `Ca^++` and
+`Ca⁺⁺` are all right for `Ca⁺⁺`. An arrow needs none: `$\ce{Na+->Na}$` reads
+`Na⁺→Na` and `$\ce{A<-B}$` reads `A←B`, though a minus that no caret raises is
+a bond before it, as in `$\ce{Cl-->Cl}$`, which reads `Cl−→Cl`. A minus that
+no caret raises is a bond before the point of a hydrate, so `$\ce{NO3-*5H2O}$`
+reads `NO₃−·5H₂O`, and before a point and a number the point stays one, as
+`$\ce{X^2-.5H2O}$` reads `X²⁻.5H₂O`, as mhchem draws them. `\bond{=}` and the
+other bonds read as their signs, and `\%`, `\&`, a spacing command such as
+`\,` or a tilde as LaTeX reads them, so `$\ce{H2O2 30\%}$` reads `H₂O₂ 30%`
+and `$\ce{H2O~(l)}$` reads `H₂O (l)`. `(^)` and `(v)` set apart are a gas and
+a precipitate, as `^` and `v` are, `(^)` closing a formula keeps its brackets,
+as in `$\ce{CO2(^)}$`, read `CO₂(↑)`, and a card that is a `\ce` formula or a
+`\pu` quantity alone, between single or double dollars, is right typed as its
+source too, its commands typed as their signs or not, a spacing as a space:
+`1 μm-1` and `1 \mu m-1` are right for `$\pu{1 \mu m-1}$`, and `1 mol Ω-1` for
+`$\pu{1 mol\,\Omega-1}$`. A quantity is right typed as `\pu` reads it as well,
+its notations mixed, so `6.02e23 mol^-1` and `6.02*10^23 mol-1` are right for
+`$\pu{6.02e23 mol-1}$`. The condition over an arrow is read too, so
+`$\ce{A ->[\Delta] B}$` reads `A →[Δ] B` and `->[\text{T = 300 K}]` reads
+`→[T = 300 K]`. A command elsewhere stands for its sign, as in
+`$\ce{^4_2\alpha}$`, read `⁴₂α`, an empty group is nothing, as in
+`$\ce{{}^{14}C}$`, read `¹⁴C`, and another group is written as it stands, as
+mhchem does. A point between digits, or before them, at the start of a formula
+is a decimal point: `$\ce{0.5 O2}$` reads `0.5 O₂`, `$\ce{.5O2}$` `.5O₂` and
+`$\ce{CaSO4.0.5H2O}$` `CaSO₄·0.5H₂O`, and so is one whose digits are no index,
+as in `$\ce{x=0.5}$`, while digits after a charge sign are, as
+`$\ce{Fe+3.5H2O}$` reads `Fe₃⁺·5H₂O`. A nuclide starts with its numbers,
+braced or not: `$\ce{^14_6C}$` reads `¹⁴₆C`, for which `^14_6C`, `_6^14C` and
+`₆¹⁴C` are all right, whichever order the card writes its numbers in, and so
+are `¹⁴6C` and `^(14)6C`, its atomic number on the line. `^146C` and `^14 6C`
+are not, as their numbers could be cut anywhere, and the editor leaves
+`^14 6C` as typed rather than raise it into one. A quantity in `\pu{}` reads
+as mhchem draws it, its exponent as a power of ten and the signed number after
+a unit as its power: `$\pu{1.2e3 kJ}$` reads `1.2·10³ kJ`,
+`$\pu{1.2x10^3 kJ}$` and `$\pu{1.2E3 kJ}$` read `1.2×10³ kJ`, `$\pu{1.0e+3}$`
+reads `1.0·10⁺³`, `$\pu{1.2+-0.1 m}$` and `$\pu{1.2+/-0.1 m}$` read
 `1.2±0.1 m`, as `$\pu{+-0.1 m}$` reads `±0.1 m`, and
-`$\pu{8.314 J K-1 mol-1}$` reads `8.314 J K⁻¹ mol⁻¹`. A point or a star between
-units is their product: `$\pu{m.s-2}$` reads `m·s⁻²`, and a double slash is
-a fraction, read on one line: `$\pu{123 kJ//mol}$` reads `123 kJ/mol`, with
-brackets around a denominator of several units, as `$\pu{4.18 J//g.K}$`
-reads `4.18 J/(g·K)`.
-Its commands read as in LaTeX: `$\pu{1 \mu mol}$` reads `1 μmol`,
-`$\pu{25 ^\circ C}$` reads `25 °C`, `$\pu{1.5 \AA}$` reads `1.5 Å` and a tilde is
-a space, as `$\pu{1~m}$` reads `1 m`. As mhchem
-draws it, a number after a command is no power, as `$\pu{1 \Omega-1}$` reads
-`1 Ω-1`, and a point after it is a product, as `$\pu{1 \Omega-1.m-1}$` reads
-`1 Ω-1·m⁻¹`, unless a unit, a group or a spacing comes right before the command,
-as `$\pu{1 k\Omega-1}$` and `$\pu{1 mol\,\Omega-1}$` read `1 kΩ⁻¹` and
-`1 mol Ω⁻¹`, or the command takes a group, as `$\pu{1 \mathrm{m}2}$` reads
-`1 m²`. A group in braces reads as what it holds, as `$\pu{{n} mol}$` reads
-`n mol`, and an empty one as a space, as `$\pu{1.5{}e3 m}$` reads `1.5 e³ m`.
-An `e3` that opens the quantity is a power of ten, as `$\pu{e3 g}$` reads
-`10³ g`, and so is one that opens a side of a fraction, after the number and
-a space or after the slash, as mhchem reads each side again:
-`$\pu{1.2 e3 g/L}$` reads `1.2 10³ g/L`, a product, for which `1.2·10^3 g/L`
-is right and `1.210^3 g/L` is not, while `$\pu{1.2 e3 g}$` reads `1.2 e³ g`.
-An answer may also be typed in LaTeX, with or without its dollars:
-`\frac{1}{2}` is right for `1/2` and `\{1,2\}` for `$\{1,2\}$`, while a
-backslash that the card writes as it stands, as in `A\B`, is right typed as it
-stands too.
+`$\pu{8.314 J K-1 mol-1}$` reads `8.314 J K⁻¹ mol⁻¹`. A point or a star
+between units is their product: `$\pu{m.s-2}$` reads `m·s⁻²`, and a double
+slash is a fraction, read on one line: `$\pu{123 kJ//mol}$` reads
+`123 kJ/mol`, with brackets around a denominator of several units, as
+`$\pu{4.18 J//g.K}$` reads `4.18 J/(g·K)`. Its commands read as in LaTeX:
+`$\pu{1 \mu mol}$` reads `1 μmol`, `$\pu{25 ^\circ C}$` reads `25 °C`,
+`$\pu{1.5 \AA}$` reads `1.5 Å` and a tilde is a space, as `$\pu{1~m}$` reads
+`1 m`. As mhchem draws it, a number after a command is no power, as
+`$\pu{1 \Omega-1}$` reads `1 Ω-1`, and a point after it is a product, as
+`$\pu{1 \Omega-1.m-1}$` reads `1 Ω-1·m⁻¹`, unless a unit, a group or a spacing
+comes right before the command, as `$\pu{1 k\Omega-1}$` and
+`$\pu{1 mol\,\Omega-1}$` read `1 kΩ⁻¹` and `1 mol Ω⁻¹`, or the command takes a
+group, as `$\pu{1 \mathrm{m}2}$` reads `1 m²`. A group in braces reads as what
+it holds, as `$\pu{{n} mol}$` reads `n mol`, and an empty one as a space, as
+`$\pu{1.5{}e3 m}$` reads `1.5 e³ m`. An `e3` that opens the quantity is a
+power of ten, as `$\pu{e3 g}$` reads `10³ g`, and so is one that opens a side
+of a fraction, after the number and a space or after the slash, as mhchem
+reads each side again: `$\pu{1.2 e3 g/L}$` reads `1.2 10³ g/L`, a product, for
+which `1.2·10^3 g/L` is right and `1.210^3 g/L` is not, while
+`$\pu{1.2 e3 g}$` reads `1.2 e³ g`. An answer may also be typed in LaTeX, with
+or without its dollars: `\frac{1}{2}` is right for `1/2` and `\{1,2\}` for
+`$\{1,2\}$`, while a backslash that the card writes as it stands, as in `A\B`,
+is right typed as it stands too.
 
 A molecule drawn with `\chemfig` is read, graded and read aloud as its
 molecular formula, in Hill order: carbon, then hydrogen, then the other

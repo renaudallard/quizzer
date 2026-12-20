@@ -380,12 +380,22 @@ async function run() {
       text.grade(list, list);
       assert(performance.now() - started < 2000, 'liste longue lue une fois: ' + Math.round(performance.now() - started) + ' ms');
     }
+    {
+      /* A long denominator is read in one pass. */
+      const below = '$\\frac{1}{' + 'x^{2}+(1+x)'.repeat(8000) + '}$';
+      const started = performance.now();
+      text.plain(below);
+      assert(performance.now() - started < 1000, 'dénominateur long lu en ' + Math.round(performance.now() - started) + ' ms');
+    }
     assert(text.grade('2 · 3', '2·3').verdict === 'correct' && text.grade('N * m', 'N·m').verdict === 'correct', 'espaces autour d’un produit');
     assert(text.grade('x^2/2', '$\\frac{x^2}{2}$').verdict === 'correct' && text.grade('[A]/[B]', '$\\frac{[A]}{[B]}$').verdict === 'correct'
       && text.grade('(x+1)/2', '$\\frac{x+1}{2}$').verdict === 'correct' && text.grade('x+1/2', '$\\frac{x+1}{2}$').verdict === 'wrong'
       && text.grade('sqrt(x^2)', '$\\sqrt{x^2}$').verdict === 'correct' && text.grade('sqrt(x)^2', '$\\sqrt{x^2}$').verdict === 'wrong'
       && text.grade('(x^2)^(1/3)', '$\\sqrt[3]{x^2}$').verdict === 'correct'
       && text.grade('1/(2√x)', '$\\frac{1}{2\\sqrt{x}}$').verdict === 'correct' && text.grade('1/2√x', '$\\frac{1}{2\\sqrt{x}}$').verdict === 'wrong'
+      && text.grade('1/(x(x^2+1))', '$\\frac{1}{x(x^2+1)}$').verdict === 'correct' && text.grade('1/(2!(n-2)!)', '$\\frac{1}{2!(n-2)!}$').verdict === 'correct'
+      && text.grade('1/ln(1+x)', '$\\frac{1}{\\ln(1+x)}$').verdict === 'correct' && text.grade('1/(ln(1+x))', '$\\frac{1}{\\ln(1+x)}$').verdict === 'correct'
+      && text.plain('$\\frac{1}{x((a+b)+c)}$') === '1/(x((a+b)+c))'
       && text.grade('1/(n(n+1))', '$\\frac{1}{n(n+1)}$').verdict === 'correct' && text.grade('m/ρV', '$\\frac{m}{\\rho V}$').verdict === 'correct', 'crochets d’une fraction');
     assert(text.plain('$f^{\\prime}(x)$') === 'f′(x)' && text.grade("f'(x)", '$f^{\\prime}(x)$').verdict === 'correct'
       && text.grade("f''(x)", '$f^{\\prime\\prime}(x)$').verdict === 'correct', 'prime en exposant');

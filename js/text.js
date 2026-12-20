@@ -107,6 +107,8 @@ const FUNCTION_NAME = new RegExp('(?<!\\p{L})(\\p{L}(?=(?:' + FUNCTIONS + ')\\()
    that a card without one, as x y, sin x or sh x, reads as maths. */
 const LETTER_WORD = new RegExp('(?<!\\p{L})(?!(?:' + FUNCTIONS + '|' + OPERATORS + ')(?!\\p{L}))\\p{L}{2}', 'iu');
 const FUNCTION_WORD = new RegExp('^(?:' + FUNCTIONS + ')$');
+/* A function name that ends a text, as before the bracket of its call. */
+const CALLED = new RegExp('(?<!\\p{L})(?:' + FUNCTIONS + ')$', 'u');
 const FUNCTION_SPACE = new RegExp('(?<!\\p{L})(' + FUNCTIONS + ') (?=[\\p{L}\\d(])', 'gu');
 /* Stands for a star that joins two terms once it is taken away, so that
    a call reads across it, as sin(2*x) as sin(2x), and brackets around a
@@ -126,10 +128,11 @@ const FUNCTION_CALL = new RegExp('(' + FUNCTIONS + ')(\\^[\\p{L}\\d]+|' + BASE +
    function holds no function name, so that the names read one way only. */
 const NESTED_CALL = new RegExp('(' + FUNCTIONS + ')(\\^[\\p{L}\\d]+|' + BASE + '\\d+)?\\(((?:(?:' + FUNCTIONS + ')(?:\\^(?:(?!(?:' + FUNCTIONS + '))[\\p{L}\\d])+|' + BASE + '\\d+)?)+\\(' + CALL_ARGUMENT + '\\))\\)', 'gu');
 /* Brackets around a function and its argument alone may go as well, as in
-   (ln x)/x, unless a power or another term follows them, as in (sin x)^2,
-   or the argument holds another function, as in 1/(sin x cos x). */
+   (ln x)/x or 1/(ln(1+x)), unless a power or another term follows them, as
+   in (sin x)^2, or an argument out of brackets holds another function, as
+   in 1/(sin x cos x). */
 const ARGUMENT = '(?:(?!(?:' + FUNCTIONS + '))[\\p{L}\\d.])+';
-const LONE_CALL = new RegExp('(?<![\\p{L}\\d)\\]\'′' + JOINED + '])\\(((?:' + FUNCTIONS + ')(?:\\^[\\p{L}\\d]|' + BASE + '\\d+)?' + ARGUMENT + ')\\)(?![\\p{L}\\d(\\[^_!\'′' + JOINED + '])', 'gu');
+const LONE_CALL = new RegExp('(?<![\\p{L}\\d)\\]\'′' + JOINED + '])\\(((?:' + FUNCTIONS + ')(?:\\^[\\p{L}\\d]|' + BASE + '\\d+)?(?:' + ARGUMENT + '|\\([^()]*\\)))\\)(?![\\p{L}\\d(\\[^_!\'′' + JOINED + '])', 'gu');
 const LETTER_EXPONENTS = 'ᵃᵇᶜᵈᵉⁱᵏᵐᵖᵗᵘᵛˣʸᶻ⁼⁽⁾';
 const ABBREVIATION = /(?<=[\d\p{Lu}])(?:\p{Lm}{2,}|ᵉ)(?!\p{Lm})/gu;
 /* A run of spaces is taken from its first one, or a long run with no
@@ -564,9 +567,11 @@ function latex(tex, depth = 0) {
      term, an operator or a space outside its own brackets, as in x+1, and
      not for x^2 or [A], nor for a function and its argument, as ln x. A
      denominator goes in them too when a root or a sum in brackets follows
-     a term, as in 2√x or n(n+1), so that 1/(2√x) is not read as 1/2 √x. */
+     a term, as in 2√x, n(n+1), x(x²+1) or 2!(n-2)!, so that 1/(2√x) is not
+     read as 1/2 √x, a function called on a sum being one term, as in
+     ln(1+x). */
   const wrap = (part, below = false) => {
-    if (below && /[\p{L}\p{N})\]′'*](?:√|\([^()]*[+\-−][^()]*\))/u.test(part)) return '(' + part + ')';
+    if (below && product(part)) return '(' + part + ')';
     let open = 0;
     for (const char of part.replace(FUNCTION_SPACE, '$1')) {
       if ('([{'.includes(char)) open++;
@@ -574,6 +579,41 @@ function latex(tex, depth = 0) {
       else if (open <= 0 && /[+\-−*/×·÷=<>±∓\s]/.test(char)) return '(' + part + ')';
     }
     return part;
+  };
+  /* Whether a root or a sum in brackets follows a term in part, powers
+     and indices aside: after a letter, a digit, a bracket, a prime, a star,
+     a factorial or a bar that closes an absolute value, and not right
+     after the name of the function it is the argument of. One pass keeps
+     the open brackets and the last characters read, which hold any
+     function name. */
+  const product = (part) => {
+    const open = [];
+    let script = 0;
+    let bars = 0;
+    let tail = '';
+    const term = (called) => {
+      const name = called ? tail.match(CALLED) : null;
+      const before = name ? tail.slice(0, -name[0].length) : tail;
+      return /[\p{L}\p{N})\]′'*!]$/u.test(before) || (/[|‖]$/.test(before) && bars % 2 === 0);
+    };
+    for (const char of part) {
+      if (script) {
+        script += char === '(' ? 1 : char === ')' ? -1 : 0;
+      } else if (char === '(' && /[\^_]$/.test(tail)) {
+        script = 1;
+        tail = tail.slice(0, -1);
+      } else {
+        if (char === '√' && term(false)) return true;
+        if (char === '(') open.push({ after: term(true), sum: false });
+        else if (char === ')') {
+          const group = open.pop();
+          if (group?.after && group.sum) return true;
+        } else if (/[+\-−]/.test(char) && open.length) open[open.length - 1].sum = true;
+        else if (/[|‖]/.test(char)) bars++;
+        tail = (tail + char).slice(-8);
+      }
+    }
+    return false;
   };
   /* The content of a root goes in brackets unless it is letters, digits
      and points alone, as √2 or √x, so that √(x²) is no (√x)², and the
