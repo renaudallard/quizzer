@@ -938,8 +938,10 @@ function physicalUnit(source) {
     /* A point between units is a product, after a power left on the line
        too, as in \Omega-1.m-1 or \Omega2.m, drawn Ω-1·m⁻¹ and Ω2·m, a
        percent being a unit, as in \%.K-1, drawn %·K⁻¹, and spaces around
-       it aside, as in m . s-1, drawn m·s⁻¹. */
-    .replace(/(?:(?<=[\p{L}⁰¹²³⁴-⁹⁻%])|(?<=[-−]\d+)|(?<=\uE003\d+))\s*[.*]\s*(?=[\p{L}°%])/gu, '·')
+       it aside, as in m . s-1, drawn m·s⁻¹. A power is looked for over a
+       few digits only, so that a long number is not read again at each
+       of its digits. */
+    .replace(/(?:(?<=[\p{L}⁰¹²³⁴-⁹⁻%])|(?<=[-−]\d{1,9})|(?<=\uE003\d{1,9}))\s*[.*]\s*(?=[\p{L}°%])/gu, '·')
     .replaceAll(COMMAND_END, '')
     .replace(/\s+/g, ' ')
     .replace(BELOW_FRACTION, (found, below) => '/' + (/[·\s]/.test(below.trim()) && !/^\((?:[^()]|\([^()]*\))*\)$/.test(below.trim()) ? '(' + below.trim() + ')' : below));

@@ -388,6 +388,12 @@ async function run() {
       assert(performance.now() - started < 2000, 'liste longue lue une fois: ' + Math.round(performance.now() - started) + ' ms');
     }
     {
+      /* A long number in a quantity is read once. */
+      const started = performance.now();
+      text.grade('1'.repeat(20000) + ' Ω', '$\\pu{1 m}$');
+      assert(performance.now() - started < 1000, 'nombre long d’une grandeur lu en ' + Math.round(performance.now() - started) + ' ms');
+    }
+    {
       /* A long text with no bracket is not read again before each sign. */
       const started = performance.now();
       text.grade('x', 'n='.repeat(20000));
