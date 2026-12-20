@@ -662,6 +662,9 @@ async function run() {
       text.plain('$' + '2\\frac{1}{3}'.repeat(40000) + '$');
       assert(performance.now() - started < 2000, 'longue suite de nombres fractionnaires lue en ' + Math.round(performance.now() - started) + ' ms');
     }
+    assert(text.grade('21/3x', '2⅓x').verdict === 'wrong' && text.grade('2 1/3x', '2⅓x').verdict === 'correct' && text.grade('-2+1/3', '-2⅓').verdict === 'wrong'
+      && text.grade('2(1/3)x', '$2\\frac{1}{3}x$').verdict === 'wrong' && text.grade('1/21/3', '1/2⅓').verdict === 'wrong' && text.grade('2 1 / 3', '2⅓').verdict === 'correct'
+      && text.grade('2 3/4, 1 1/2', '1 1/2, 2 3/4').verdict === 'correct' && text.grade('-2+1/3', '$-2\\frac{1}{3}$').verdict === 'wrong', 'nombre fractionnaire dans une formule');
     for (const [typed, chemical] of [['Fe^{3}+.6H2O', false], ['Fe^(3)+.6H2O', true], ['SO4^{2}-.5H2O', true]]) {
       assert(text.grade(typed, text.typeset(typed, chemical)).verdict === 'correct', 'charge entre accolades avant le point d’un hydrate: ' + typed);
     }

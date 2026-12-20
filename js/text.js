@@ -96,17 +96,23 @@ const bracketComma = (text) => text.replace(BRACKETED, (found) => found.replaceA
 const SET_NUMBER = '[-−+]?(?:\\d+(?:[.,]\\d+)?|[.,]\\d+)(?:\\/\\d+)?';
 const NUMBER_GROUP = '(?:\\[\\[|\\]\\]|[[\\]{⟦⟧])\\s*' + SET_NUMBER + '(?:\\s*(?:;|,(?=\\s))\\s*' + SET_NUMBER + ')+\\s*(?:\\[\\[|\\]\\]|[[\\]}⟦⟧])';
 /* Numbers alone with a number glued before a fraction in brackets are a
-   formula too, as \frac reads 2\frac{1}{3}: 2(1/3), so that 2 1/3 is no
-   answer, while after a space the bracket stays a precision, as in
-   3 (1/2). */
+   formula too, as 2(1/3) is the product of 2 and 1/3, while after a space
+   the bracket stays a precision, as in 3 (1/2). */
 const NUMBERS_ONLY = /^[\d\s.,/()+\-−*·×]*$/;
 const NUMBER_FRACTION = /\d\([\d\s.,]*\/[\d\s.,]*\)/;
 /* A whole number and a fraction of whole numbers below one apart after
-   it are a mixed number, as 2 1/3 is 2⅓ and no 21/3, though not a group
-   of thousands, as in 12 345/1000. */
-const MIXED = /(?<![\p{L}\d.,/^_])(\d+)\s+(\d{1,2})\/(\d+)(?![\p{L}\d.,/(^_])/gu;
+   it are a mixed number, as 2 1/3 or 2⅓, and no 21/3, though not a group
+   of thousands, as in 12 345/1000. It reads as the sum in brackets,
+   (2+1/3), so that nothing around it takes one part of it only. */
+const MIXED = /(?<![\p{L}\d.,/^_])(\d+)\s+(\d{1,2})\s*\/\s*(\d+)(?![\d/^_]|[.,]\d|\s*\/)/gu;
+const MIXED_VULGAR = /(?<![\p{L}\d.,/^_])(\d+)\s*([½¼¾⅓⅔])/gu;
 const isMixed = (top, bottom) => Number(top) < Number(bottom);
-const hasMixed = (text) => [...String(text).matchAll(MIXED)].some(([, , top, bottom]) => isMixed(top, bottom));
+/* A mixed number alone, its sign aside, is a formula, while a list of
+   them is read as a list. */
+const loneMixed = (text) => {
+  const found = /^\s*[-−+]?(\d+)\s+(\d{1,2})\s*\/\s*(\d+)\s*$/.exec(text);
+  return found !== null && isMixed(found[2], found[3]);
+};
 const NUMBER_SET = new RegExp('^\\s*' + NUMBER_GROUP + '(?:\\s*[∪∩]\\s*' + NUMBER_GROUP + ')*\\s*$');
 const OPERATOR = /[-−–*·⋅/^_=<>()[\]{}⟦⟧!|‖∥→←⇒⇔↔∈∉⊂⊆∪∩∀∃¬∧∨⊕⊖]/u;
 const FUNCTIONS = 'arcsin|arccos|arctan|sinh|cosh|tanh|sin|cos|tan|cot|ln|log|exp|sqrt';
@@ -186,7 +192,7 @@ export function isMath(text) {
      letter: uʼ/u is u’/u. */
   const value = String(text).replace(ABBREVIATION, '').replaceAll('ʼ', '’');
   if (MATH_SIGN.test(value) || ANION.test(value.trim()) || NUMBER_SET.test(value)) return true;
-  if (NUMBERS_ONLY.test(value) && (NUMBER_FRACTION.test(value) || hasMixed(value))) return true;
+  if (NUMBERS_ONLY.test(value) && (NUMBER_FRACTION.test(value) || loneMixed(value))) return true;
   const bare = value.replace(FUNCTION_NAME, (found, letter) => (letter ? letter + ' ' : '') + 'f');
   const chars = [...bare];
   if (chars.some((char) => LETTER_EXPONENTS.includes(char))
@@ -344,12 +350,18 @@ function formula(text) {
       const plain = [...found].map((char) => SUBSCRIPTS[char]).join('');
       return /^\d+$/.test(plain) ? plain : script('_', plain);
     })
-    /* A fraction right after a number stays apart from it, so that 2⅓
-       is the mixed number 2 1/3, not 21/3, while one after a word or a
-       letter does not, as in environ ⅓. */
-    .replace(SPELLED_SIGN, (char, at, whole) => (VULGAR.test(char) && /\d/.test(whole[at - 1] || '') ? ' ' : '') + SPELLED[char])
-    /* A mixed number is the sum it stands for, as 2 1/3 is 2+1/3. */
-    .replace(MIXED, (found, number, top, bottom) => (isMixed(top, bottom) ? number + '+' + top + '/' + bottom : found))
+    /* A vulgar fraction after a whole number, spaces aside, makes a mixed
+       number with it, and one after another number stays apart from it in
+       brackets, as in 1/2⅓, while one after a word or a letter does
+       neither, as in environ ⅓. */
+    .replace(MIXED_VULGAR, (found, number, char) => '(' + number + '+' + SPELLED[char] + ')')
+    .replace(SPELLED_SIGN, (char, at, whole) => {
+      if (!VULGAR.test(char)) return SPELLED[char];
+      let before = at - 1;
+      while (before >= 0 && /\s/.test(whole[before])) before--;
+      return /\d/.test(whole[before] || '') ? '(' + SPELLED[char] + ')' : SPELLED[char];
+    })
+    .replace(MIXED, (found, number, top, bottom) => (isMixed(top, bottom) ? '(' + number + '+' + top + '/' + bottom + ')' : found))
     .replace(/infinity/g, 'inf')
     /* An empty group is nothing and a group of a name alone before a
        caret or an underscore is the name, as in {}^{14}C or {Fe}^{3+}, as
@@ -878,8 +890,8 @@ function latex(tex, depth = 0, strict = false, textual = false) {
   /* A fraction that what is read so far would run into goes in brackets,
      in braces or after \mathrm too, as 2{\frac{1}{3}} reads 2(1/3). */
   const apart = (read, begin) => {
-    const fraction = /^(\d{1,2})\/(\d+)$/.exec(read);
-    if (fraction && isMixed(fraction[1], fraction[2]) && wholeBefore(begin)) return ' ' + read;
+    const fraction = /^\(?(\d{1,2})\/(\d+)\)?$/.exec(read);
+    if (fraction && isMixed(fraction[1], fraction[2]) && wholeBefore(begin)) return ' ' + fraction[1] + '/' + fraction[2];
     return !read.startsWith('(') && ((digit && /^\d/.test(read)) || slash || (strict && term)) ? '(' + read + ')' : read;
   };
   /* Whether the source ends on a whole number before end, spaces and thin
