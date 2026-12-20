@@ -80,13 +80,14 @@ export function normalize(text, stripAccents = true) {
    slash with a space beside it and a bracket after a space are no
    operators: they set alternatives and a precision apart, as in any text,
    so "y / e" and "α (Α)" are no formulas, while "u/v" and "f(x)" are, a
-   prime written as a curly quote too, as in "u’/v", as phones set it. A
+   prime written as a curly quote too, as in "u’/v", as phones set it,
+   and a minus written as an en dash, as in "x – 1". A
    colon may stand in a formula, as in "f : ℝ → ℝ", and so may a semicolon
    between brackets or braces, as in "x ∈ [0 ; 1]" or "{1 ; 2}", where it
    reads as a comma, while one elsewhere parts two answers, as in
    "x-1 ; 1-x". */
 const MATH_SIGN = /[+=<>×÷*^√∑∏∫∬∮±∓≤≥≠≈≡≢∝∞∂∇⇌⇄⇋′∉∄⊄≮≯⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿ₀₁₂₃₄₅₆₇₈₉₊₋₌ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓ½¼¾⅓⅔]|\d!|(^|[^\p{Script=Greek}])π(?!\p{Script=Greek})|\p{Script=Greek}[a-z\d]|[a-z\d]\p{Script=Greek}/iu;
-const FORMULA = /^[\s\p{L}\d.,:()[\]{}⟦⟧+\-−*·⋅/^_=<>!|‖∥'’ʼ′→←⇒⇔↔∈∉⊂⊆∪∩∀∃¬∧∨⊕⊖]*$/u;
+const FORMULA = /^[\s\p{L}\d.,:()[\]{}⟦⟧+\-−–*·⋅/^_=<>!|‖∥'’ʼ′→←⇒⇔↔∈∉⊂⊆∪∩∀∃¬∧∨⊕⊖]*$/u;
 const BRACKETED = /(?:\[\[|\]\]|[[\]{⟦⟧])[^[\]{}⟦⟧]*(?:\[\[|\]\]|[[\]}⟦⟧])/g;
 const bracketComma = (text) => text.replace(BRACKETED, (found) => found.replaceAll(';', ','));
 /* An interval or a set of numbers is a formula too, though no letter sits
@@ -95,7 +96,7 @@ const bracketComma = (text) => text.replace(BRACKETED, (found) => found.replaceA
 const SET_NUMBER = '[-−+]?(?:\\d+(?:[.,]\\d+)?|[.,]\\d+)(?:\\/\\d+)?';
 const NUMBER_GROUP = '(?:\\[\\[|\\]\\]|[[\\]{⟦⟧])\\s*' + SET_NUMBER + '(?:\\s*(?:;|,(?=\\s))\\s*' + SET_NUMBER + ')+\\s*(?:\\[\\[|\\]\\]|[[\\]}⟦⟧])';
 const NUMBER_SET = new RegExp('^\\s*' + NUMBER_GROUP + '(?:\\s*[∪∩]\\s*' + NUMBER_GROUP + ')*\\s*$');
-const OPERATOR = /[-−*·⋅/^_=<>()[\]{}⟦⟧!|‖∥→←⇒⇔↔∈∉⊂⊆∪∩∀∃¬∧∨⊕⊖]/u;
+const OPERATOR = /[-−–*·⋅/^_=<>()[\]{}⟦⟧!|‖∥→←⇒⇔↔∈∉⊂⊆∪∩∀∃¬∧∨⊕⊖]/u;
 const FUNCTIONS = 'arcsin|arccos|arctan|sinh|cosh|tanh|sin|cos|tan|cot|ln|log|exp|sqrt';
 /* Operator names, whose bracket holds their argument, as in ker(f). */
 const OPERATORS = 'det|var|cov|max|min|arg|lim|sup|inf|pgcd|ppcm|gcd|lcm|card|deg|ker|dim|rang|rank|sgn|re|im|id|ch|sh|th|cotan|cotg|tg|sec|cosec|csc|argsh|argch|argth|arcsinh|arccosh|arctanh|abs|erf|rg|tr|lg|coth|sech|csch|arccot|arctg|arcsec|arccsc|arsinh|arcosh|artanh|grad|rot|div|conj|ceil|erfc|gamma|ent|floor|sign';
