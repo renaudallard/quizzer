@@ -1655,16 +1655,18 @@ const PLAIN_CHARGE = /(?:\p{L}|[)\]])(?:_?\{?\d*\}?|[₀-₉]*)[+-](?:\s+[\p{L}(
    5H2O, 5H_2O, ½H2O, nH2O or NH3, and not before a
    letter alone, even in capitals, so that 2*5t is not 2.5t. */
 const HYDRATE_POINT = /([\p{L}\d₀-₉)\]}⁺⁻−+-])\s*[·⋅∙*]\s*(?=(?:\d+(?:[.,/]\d+)?\s*|[½¼¾⅓⅔]\s*|\p{Ll})?\p{Lu}+(?:_\{?)?[\d₀-₉])/gu;
-/* After an element and its index a number and a capital follow the point
-   of a double salt too, as in CuCl2.2KCl, as written: read in capitals,
+/* After an element or a bracket and its index a number and a capital
+   follow the point of a double salt too, as in CuCl2.2KCl,
+   C2H4(NH2)2.2HCl or CuCl2(s).2KCl, as written: read in capitals,
    where any letter could pass for an element, this is not looked for. */
 /* The point comes first, so that what stands before it is only looked at
    where there is one: looking back from every place would read a long
    run of digits again each time. */
-const SALT_POINT = /[·⋅∙*](?<=\p{Lu}\p{Ll}?[\d₀-₉]*\s*[·⋅∙*])\s*(?=\d+(?:[.,/]\d+)?\s*\p{Lu})/gu;
-/* So do a number and a capital after a charge, as in OH⁻·2H⁺, which a
-   chemistry set writes as mhchem draws OH^-.2H^+. */
-const CHARGE_POINT = /[·⋅∙*](?<=(?:[⁺⁻]|\^[+\-])\s*[·⋅∙*])\s*(?=\d+(?:[.,/]\d+)?\s*\p{Lu})/gu;
+const SALT_POINT = /[·⋅∙*](?<=(?:\p{Lu}\p{Ll}?|[)\]])[\d₀-₉]*\s*[·⋅∙*])\s*(?=\d+(?:[.,/]\d+)?\s*\p{Lu})/gu;
+/* So do a number and a capital after a charge, raised or not, as in
+   OH⁻·2H⁺ or P+.2KCl, which a chemistry set writes as mhchem draws
+   OH^-.2H^+. */
+const CHARGE_POINT = /[·⋅∙*](?<=(?:[⁺⁻]|\^[+\-]|\p{L}[+\-])\s*[·⋅∙*])\s*(?=\d+(?:[.,/]\d+)?\s*\p{Lu})/gu;
 
 function asTyped(text, capitals = false) {
   /* A lone sign is typed with its caret or without it, as Cl^- or Cl-, so
