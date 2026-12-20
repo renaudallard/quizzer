@@ -1535,7 +1535,7 @@ function compare(typed, expected, options) {
      punctuation aside, as -sin x and -(sin x) are no sin x and (-x) no x,
      while for a card of words it goes as other punctuation does, as in
      -l'eau for l'eau or -ment for ment. */
-  if (/^[([{]*[-−–+][([{]*\p{L}/u.test(typed.trim()) && !LETTER_WORD.test(expected)
+  if (/^[([{\s]*[-−–+][([{]*\p{L}/u.test(typed.trim()) && !LETTER_WORD.test(expected)
     && !/^[^\p{L}\p{N}+\-−–]*[+\-−–]/u.test(expected.trim())) return WRONG;
   const strict = textKeyOf(expected, false);
   const loose = textKeyOf(expected, true);
