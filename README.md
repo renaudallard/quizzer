@@ -282,20 +282,22 @@ take their real shape:
 | `->`, `<=>`, `<->`, `<-->`, `<<=>`, `=>` | →, ⇌, ↔, ⇄, ⇋, ⇒ |
 | `<=`, `>=`, `!=` | ≤, ≥, ≠ |
 
-A caret or an underscore takes a group in brackets or braces, or else a
-number or a single letter with no letter or digit after it, so `is_set` and
-`e^xy` stay as they are, while `e^(xy)` gives eˣʸ. A caret also takes a
-closing charge sign, or a run of them, before the end, an operator, a state,
-a comma, a closing bracket or a slash that a capital follows, as in
-`Cu^2+(s)`, `[Cu^2+]`, `Ca^++` or `Cu^2+/Cu`, while the sign
-of `10^3+/-5` stays as it is. An underscore takes none: `NO_3-` gives NO₃-,
-and NO₃⁻ in a chemistry set. A state lowered in braces is the state, as in
-`\ce`: `H2O_{(l)}` and `H2O_{ (l) }` give H2O(l). Unicode has no superscript
-or subscript form of some letters, such as q, and of signs such as `/` or a
-decimal point: those stay as typed, `x^q`, `x^(1/2)` or `x^1.5`, which the
-grading reads just as well. The title and the
-description are never changed, and neither is a LaTeX document pasted in the
-bulk box, which is read as LaTeX.
+A caret or an underscore takes a group in brackets or braces, or else a number
+or a single letter with no letter or digit after it, so `is_set` and `e^xy`
+stay as they are, while `e^(xy)` gives eˣʸ. A caret also takes a closing
+charge sign, or a run of them, before the end of the text or of a line, a tab,
+a closing quote, an operator, a state, lowered in braces or not, a comma, a
+semicolon, a middle dot, a closing bracket, a slash or the bar of a cell set
+apart by spaces that a capital follows, or the point of a hydrate, as in
+`Cu^2+(s)`, `[Cu^2+]`, `Ca^++`, `Cu^2+/Cu`, `Cu^2+ | Cu` or `Cu^2+.nH2O`,
+while the sign of `10^3+/-5` stays as it is. An underscore takes none: `NO_3-`
+gives NO₃-, and NO₃⁻ in a chemistry set. A state lowered in braces is the
+state, as in `\ce`: `H2O_{(l)}` and `H2O_{ (l) }` give H2O(l). Unicode has no
+superscript or subscript form of some letters, such as q, and of signs such as
+`/` or a decimal point: those stay as typed, `x^q`, `x^(1/2)` or `x^1.5`,
+which the grading reads just as well. The title and the description are never
+changed, and neither is a LaTeX document pasted in the bulk box, which is read
+as LaTeX.
 
 ### LaTeX
 
