@@ -73,8 +73,10 @@ function uncomment(source) {
 }
 
 /* Options in square brackets are short: one is looked for over this many
-   characters at most, a group in braces counting as one. */
+   characters at most, a group in braces counting as one. The label of an
+   item is a term, which may run longer. */
 const OPTION_REACH = 256;
+const LABEL_REACH = 4096;
 /* Groups nested deeper than this are read as the text they hold. */
 const MAX_NESTING = 8;
 
@@ -92,10 +94,10 @@ function scanner(text) {
     else if (text[i] === '{') open.push(i);
     else if (text[i] === '}' && open.length) pairs[open.pop()] = i + 1;
   }
-  const close = (at) => {
+  const close = (at, reach = OPTION_REACH) => {
     if (text[at] === '{') return pairs[at] || -1;
     if (text[at] !== '[') return -1;
-    for (let i = at + 1, steps = 0; i < text.length && steps < OPTION_REACH; i++, steps++) {
+    for (let i = at + 1, steps = 0; i < text.length && steps < reach; i++, steps++) {
       if (text[i] === '\\') i++;
       else if (text[i] === ']') return i + 1;
       else if (text[i] === '}') return -1;
@@ -817,7 +819,7 @@ function cardText(source, chemText, depth = 0) {
       if (name === 'item') {
         put('\n');
         while (text[at] === ' ') at++;
-        const end = text[at] === '[' ? close(at) : -1;
+        const end = text[at] === '[' ? close(at, LABEL_REACH) : -1;
         if (end > 0) {
           emit(cardText(text.slice(at + 1, end - 1), chemText, depth + 1), end);
           put(' ');
@@ -1032,7 +1034,7 @@ function descriptionRows(body, chemText) {
   for (const part of split(body, '\\item').slice(1)) {
     const at = part.search(/\S/);
     if (at < 0 || part[at] !== '[') continue;
-    const end = scanner(part).close(at);
+    const end = scanner(part).close(at, LABEL_REACH);
     if (end < 0) continue;
     rows.push([cardText(part.slice(at + 1, end - 1), chemText), cardText(part.slice(end), chemText)]);
   }
