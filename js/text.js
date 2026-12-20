@@ -774,7 +774,7 @@ function physicalUnit(source) {
     .replace(/(?:(?<=[\p{L}⁰¹²³⁴-⁹⁻])|(?<=[-−]\d+)|(?<=\uE003\d+))[.*](?=[\p{L}°])/gu, '·')
     .replaceAll(COMMAND_END, '')
     .replace(/\s+/g, ' ')
-    .replace(BELOW_FRACTION, (found, below) => '/' + (/[·\s]/.test(below.trim()) ? '(' + below.trim() + ')' : below));
+    .replace(BELOW_FRACTION, (found, below) => '/' + (/[·\s]/.test(below.trim()) && !/^\((?:[^()]|\([^()]*\))*\)$/.test(below.trim()) ? '(' + below.trim() + ')' : below));
 }
 
 /* Chemistry as mhchem writes it in \ce{}: the digits after an element or a
