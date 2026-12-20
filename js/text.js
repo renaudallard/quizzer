@@ -414,10 +414,10 @@ const TYPED_SIGN = /<-->|<<=>|<=>|<->|->|=>|<=|>=|!=/g;
 /* A charge as written also ends a line, and before a state, lowered in
    braces or not, a comma, a semicolon, a closing bracket, a slash or the
    point of a hydrate, as in Cu^2+(s), Cu^2+_{(aq)}, Fe^3+, Fe^2+,
-   [Cu^2+] or Cu^2+/Cu, where mhchem and the grading read one. The slash
-   and the point need a capital or a number and a capital after them,
-   since 10^3+/-5 and 2^3-.1 hold no charge. */
-const WRITTEN_CHARGE = '(?:\\++|[\\-−]+' + NOT_ARROW + ')(?=[^\\S\\n]*(?:$|\\n|[+\\-−=<>→⇌⇄⇋⇔↔]|_?\\{?\\s*\\(\\s*(?:aq|s|l|g)\\s*\\)|[,;·)\\]]|/\\s*[\\p{Lu}([]|\\.\\d+(?:[.,]\\d+)?\\p{Lu}))';
+   [Cu^2+], Cu^2+/Cu or Cu^2+.nH2O, where mhchem and the grading read
+   one. The slash and the point need a capital after them, a count before
+   it or not, since 10^3+/-5 and 2^3-.1 hold no charge. */
+const WRITTEN_CHARGE = '(?:\\++|[\\-−]+' + NOT_ARROW + ')(?=[^\\S\\n]*(?:$|\\n|[+\\-−=<>→⇌⇄⇋⇔↔]|_?\\{?\\s*\\(\\s*(?:aq|s|l|g)\\s*\\)|[,;·)\\]]|/\\s*[\\p{Lu}([]|\\.(?:\\d+(?:[.,/]\\d+)?|[½¼¾⅓⅔]|\\p{Ll})?\\p{Lu}))';
 const SCRIPT = new RegExp('([\\^_])(?:\\(([^()]+)\\)|\\{([^{}]+)\\}|((?:[+\\-−]?(?:\\d+(?![.,]?\\d)|(?<=_[+\\-−]?)\\d+|\\p{L}(?![\\p{L}\\d])))(?:'
   + WRITTEN_CHARGE + ')?|' + WRITTEN_CHARGE + '))', 'gu');
 const invert = (table) => Object.fromEntries(Object.entries(table).map(([sign, plain]) => [plain, sign]));
