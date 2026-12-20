@@ -34,13 +34,30 @@ export function isLatex(text) {
    An empty line after it still ends the paragraph. */
 /* An address keeps its per cent signs, as \url{a.b/x%20y} does. */
 const LINK = /\\(?:url|href)[ \t]*\{[^{}\n]*\}/y;
+/* Verbatim text, after \verb or \verb* between the character after it
+   and the next one like it on the line, or after \lstinline and its
+   options in braces too, a thousand characters at most, is set aside as
+   it is written: nothing in it starts a comment, a cell, a row or an
+   environment, as in \verb|50%| or \verb|&|. Each of its characters is
+   held as one of a private plane until its cell is read. */
+const VERBATIM_SPAN = /\\verb\*?([^a-zA-Z\s*])([^\n]{0,1000}?)\1|\\lstinline(?:\[[^\]\n]{0,256}\])?(?:\{([^}\n]{0,1000})\}|([^a-zA-Z\s[{])([^\n]{0,1000}?)\4)/y;
+const VERBATIM = '\uE010';
+const VERBATIM_END = '\uE011';
+const HELD = 0xF0000;
+const hold = (text) => text.replace(/[^]/g, (unit) => String.fromCodePoint(HELD + unit.charCodeAt(0)));
+const release = (text) => text.replace(/[\u{F0000}-\u{FFFFF}]/gu, (char) => String.fromCharCode(char.codePointAt(0) - HELD));
 
 function uncomment(source) {
   let out = '';
   for (let at = 0; at < source.length; at++) {
+    VERBATIM_SPAN.lastIndex = at;
+    const verbatim = source[at] === '\\' ? VERBATIM_SPAN.exec(source) : null;
     LINK.lastIndex = at;
-    const link = source[at] === '\\' ? LINK.exec(source) : null;
-    if (link) {
+    const link = source[at] === '\\' && !verbatim ? LINK.exec(source) : null;
+    if (verbatim) {
+      out += VERBATIM + hold(verbatim[2] ?? verbatim[3] ?? verbatim[5]) + VERBATIM_END;
+      at += verbatim[0].length - 1;
+    } else if (link) {
       out += link[0];
       at += link[0].length - 1;
     } else if (source[at] === '\\') {
@@ -718,6 +735,14 @@ function cardText(source, chemText, depth = 0) {
       continue;
     }
     const char = text[at];
+    /* Verbatim text set aside reads as it was written. */
+    if (char === VERBATIM) {
+      const stop = text.indexOf(VERBATIM_END, at + 1);
+      const end = stop < 0 ? text.length : stop;
+      put(release(text.slice(at + 1, end)).replace(/[*$]/g, '\\$&'));
+      at = end + 1;
+      continue;
+    }
     if (char === '\\') {
       const name = (text.slice(at + 1).match(/^[a-zA-Z]+/) || [text[at + 1] || ''])[0];
       const begin = at;
@@ -1005,7 +1030,7 @@ function descriptionRows(body, chemText) {
    { rows, header }, header saying that the first row names the columns.
    options.chemText writes \ce formulas as text when it can. */
 export function texBlocks(source, options = {}) {
-  const text = uncomment(String(source).replace(/\r\n?/g, '\n'));
+  const text = uncomment(String(source).replace(/\r\n?/g, '\n').replace(/[\uE010\uE011]/g, ''));
   const out = [];
   const { close, environments } = scanner(text);
   let done = 0;
