@@ -340,7 +340,7 @@ function formula(text) {
      after it, as in 2*x, 2*(x+1) or 2*|x|, the bar opening an absolute
      value, and so 2*-3 keeps it. */
   const starred = out.replace(/\*/g, (star, at) => ((/\d/.test(out[at - 1] || '') && /\d/.test(out[at + 1] || ''))
-    || (out[at - 1] !== '*' && !/^[\p{L}\d([{|*]$/u.test(out[at + 1] || '')) ? star : JOINED))
+    || (out[at - 1] !== '*' && !/^[\p{L}\d([{|*]$/u.test(out[at + 1] || '') && !/^_\d/.test(out.slice(at + 1, at + 3))) ? star : JOINED))
     /* And so is a nuclide typed, ^14_6C as _6^14C. */
     .replace(/(?<![\p{L})\]])\^(\d+)_(-?\d+)(?=\p{L})/gu, '_$2^$1')
     .replace(/_(?=\d)/g, '');
