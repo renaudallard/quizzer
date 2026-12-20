@@ -79,13 +79,14 @@ export function normalize(text, stripAccents = true) {
    words, so "cheval → chevaux" stays text while "x → 0" does not. A
    slash with a space beside it and a bracket after a space are no
    operators: they set alternatives and a precision apart, as in any text,
-   so "y / e" and "α (Α)" are no formulas, while "u/v" and "f(x)" are. A
+   so "y / e" and "α (Α)" are no formulas, while "u/v" and "f(x)" are, a
+   prime written as a curly quote too, as in "u’/v", as phones set it. A
    colon may stand in a formula, as in "f : ℝ → ℝ", and so may a semicolon
    between brackets or braces, as in "x ∈ [0 ; 1]" or "{1 ; 2}", where it
    reads as a comma, while one elsewhere parts two answers, as in
    "x-1 ; 1-x". */
 const MATH_SIGN = /[+=<>×÷*^√∑∏∫∬∮±∓≤≥≠≈≡≢∝∞∂∇⇌⇄⇋′∉∄⊄≮≯⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿ₀₁₂₃₄₅₆₇₈₉₊₋₌ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓ½¼¾⅓⅔]|\d!|(^|[^\p{Script=Greek}])π(?!\p{Script=Greek})|\p{Script=Greek}[a-z\d]|[a-z\d]\p{Script=Greek}/iu;
-const FORMULA = /^[\s\p{L}\d.,:()[\]{}⟦⟧+\-−*·⋅/^_=<>!|‖∥'′→←⇒⇔↔∈∉⊂⊆∪∩∀∃¬∧∨⊕⊖]*$/u;
+const FORMULA = /^[\s\p{L}\d.,:()[\]{}⟦⟧+\-−*·⋅/^_=<>!|‖∥'’ʼ′→←⇒⇔↔∈∉⊂⊆∪∩∀∃¬∧∨⊕⊖]*$/u;
 const BRACKETED = /(?:\[\[|\]\]|[[\]{⟦⟧])[^[\]{}⟦⟧]*(?:\[\[|\]\]|[[\]}⟦⟧])/g;
 const bracketComma = (text) => text.replace(BRACKETED, (found) => found.replaceAll(';', ','));
 /* An interval or a set of numbers is a formula too, though no letter sits
