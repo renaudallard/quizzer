@@ -97,7 +97,7 @@ const NUMBER_SET = new RegExp('^\\s*' + NUMBER_GROUP + '(?:\\s*[∪∩]\\s*' + N
 const OPERATOR = /[-−*·⋅/^_=<>()[\]{}⟦⟧!|‖∥→←⇒⇔↔∈∉⊂⊆∪∩∀∃¬∧∨⊕⊖]/u;
 const FUNCTIONS = 'arcsin|arccos|arctan|sinh|cosh|tanh|sin|cos|tan|cot|ln|log|exp|sqrt';
 /* Operator names, whose bracket holds their argument, as in ker(f). */
-const OPERATORS = 'det|var|cov|max|min|arg|lim|sup|inf|pgcd|ppcm|gcd|lcm|card|deg|ker|dim|rang|rank|sgn|re|im|id|ch|sh|th|cotan|cotg|tg|sec|cosec|csc|argsh|argch|argth|arcsinh|arccosh|arctanh|abs|erf|rg|tr|lg|coth|sech|csch|arccot|arctg|arcsec|arccsc|arsinh|arcosh|artanh|grad|rot|div|conj';
+const OPERATORS = 'det|var|cov|max|min|arg|lim|sup|inf|pgcd|ppcm|gcd|lcm|card|deg|ker|dim|rang|rank|sgn|re|im|id|ch|sh|th|cotan|cotg|tg|sec|cosec|csc|argsh|argch|argth|arcsinh|arccosh|arctanh|abs|erf|rg|tr|lg|coth|sech|csch|arccot|arctg|arcsec|arccsc|arsinh|arcosh|artanh|grad|rot|div|conj|ceil|erfc|gamma|ent';
 const FORMULA_POINT = new RegExp('(^|[^\\p{L}\\d.,)\\]]|,(?=\\.)|(?<!\\p{L})(?:' + FUNCTIONS + '))(?:\\.|(?<![+-]),)(?=\\d)', 'gu');
 /* A function name counts as one letter, after a digit too, as in 2ln(x),
    and after a letter that it is called on, as in xln(x), but not before
