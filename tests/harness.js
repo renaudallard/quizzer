@@ -433,6 +433,8 @@ async function run() {
       && text.grade('(x^2)/2', '$\\frac{x^2}{2}$').verdict === 'correct' && text.grade('1/(x^2)', '$\\frac{1}{x^2}$').verdict === 'correct'
       && text.grade('1/(|x+1|)', '$\\frac{1}{|x+1|}$').verdict === 'correct' && text.grade('1/|x+1|', '$\\frac{1}{|x+1|}$').verdict === 'correct'
       && text.grade('1/(x^2)', '$\\frac{1}{x}^2$').verdict === 'wrong' && text.grade('a/2x/3', 'a/(2x)/3').verdict === 'wrong'
+      && text.grade('nRT/V', '$\\frac{n \\cdot R \\cdot T}{V}$').verdict === 'correct' && text.grade('(2x)/3', '(2*x)/3').verdict === 'correct'
+      && text.grade('sqrt(2x)/3', '(√2·x)/3').verdict === 'wrong' && text.grade('sin(2x)/3', '(sin 2·x)/3').verdict === 'wrong'
       && text.plain('$\\binom{n}{k}$') === 'C(n, k)' && text.grade('C(5, 2)', '$\\binom{5}{2}$').verdict === 'correct' && text.grade('C(5.2)', '$\\binom{5}{2}$').verdict === 'wrong' && text.grade('C(n, k)', '$\\binom{n}{k}$').verdict === 'correct' && text.grade('C(k,n)', '$\\binom{n}{k}$').verdict === 'wrong'
       && text.grade('x²₁', 'x₁²').verdict === 'correct' && text.grade('x^2_1', 'x₁²').verdict === 'correct' && text.grade('x²₁', 'x²¹').verdict === 'wrong'
       && text.grade('x²_1', 'x²₁').verdict === 'correct' && text.grade('x^2₁', 'x²₁').verdict === 'correct' && text.grade('v^2_max', 'v²ₘₐₓ').verdict === 'correct'

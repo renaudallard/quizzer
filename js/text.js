@@ -148,10 +148,13 @@ const LONE_CALL = new RegExp('(?<![\\p{L}\\d)\\]\'′' + JOINED + '])\\(((?:' + 
    factorial, or a letter and its argument, as in 1/(e^x), 1/(|x+1|) or
    1/(f(x)), the letter after a ∂ too, as in (∂f)/(∂x), while a product,
    as in 1/(2x), keeps them, and so does a side with a term next to it,
-   as in 1/(x^2)y. Each piece of either can be read one way only, so a
-   side that fails is not tried again. */
+   as in 1/(x^2)y. A numerator may hold the stars of a product, as in
+   (n*R*T)/V, unless a function holds them too, as in (√2·x)/3, which is
+   no √(2x)/3. Each piece of either can be read one way only, so a side
+   that fails is not tried again. */
 const FACTOR = '(?:(?:partial)?\\p{L}\\d*(?:\\([^()+\\-−]*\\))?|\\d+(?:\\.\\d+)?|\\|[^|]*\\||‖[^‖]*‖)(?:[\\^_](?:[+\\-−]?(?:\\d+|\\p{L})|\\([^()]*\\))|[\'′!])*';
-const NUMERATOR = '(?:[\\^_][+\\-−]?|[\\p{L}\\d.\'′!]|\\([^()]*\\)|\\|[^|]*\\||‖[^‖]*‖)+';
+const CALLED_ANYWHERE = new RegExp(FUNCTIONS);
+const NUMERATOR = '(?:[\\^_][+\\-−]?|[\\p{L}\\d.\'′!' + JOINED + ']|\\([^()]*\\)|\\|[^|]*\\||‖[^‖]*‖)+';
 const SIDE = new RegExp('(?<=\\/)\\((' + FACTOR + ')\\)(?![\\p{L}\\d(\\[^_!\'′|‖' + JOINED + '])|(?<![\\p{L}\\d)\\]\'′!|‖/^_' + JOINED + '])\\((' + NUMERATOR + ')\\)(?=\\/)', 'gu');
 const LETTER_EXPONENTS = 'ᵃᵇᶜᵈᵉⁱᵏᵐᵖᵗᵘᵛˣʸᶻ⁼⁽⁾';
 const ABBREVIATION = /(?<=[\d\p{Lu}])(?:\p{Lm}{2,}|ᵉ)(?!\p{Lm})/gu;
@@ -387,7 +390,7 @@ function formula(text) {
     .replace(/(?<![\p{L})\]])\^(\d+)_(-?\d+)(?=\p{L})/gu, '_$2^$1')
     .replace(/_(?=\d)/g, '');
   /* Calls inside calls go too, the innermost first, as in sqrt(ln(x)). */
-  return innermost(starred, NESTED_CALL, '$1$2$3').replace(FUNCTION_CALL, '$1$2$3').replace(LONE_CALL, '$1').replace(SIDE, (found, below, above) => below ?? above).replaceAll(JOINED, '').replaceAll(BASE, '_');
+  return innermost(starred, NESTED_CALL, '$1$2$3').replace(FUNCTION_CALL, '$1$2$3').replace(LONE_CALL, '$1').replace(SIDE, (found, below, above) => (above !== undefined && above.includes(JOINED) && CALLED_ANYWHERE.test(above) ? found : below ?? above)).replaceAll(JOINED, '').replaceAll(BASE, '_');
 }
 
 /* Writes the notation typed on a keyboard with the signs it stands for, as
