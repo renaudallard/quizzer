@@ -168,10 +168,12 @@ export function parseCards(source, options = {}) {
     .map((cells) => ({ term: cells[0] || '', def: cells[1] || '', hint: cells[2] || '' }))
     .filter((card) => card.term && card.def);
   /* Lines that only start with commands, as cards about LaTeX itself, are
-     read as delimited lines when each of two or more gives a card so, or
-     when they close no environment and give no card read as LaTeX. */
+     read as delimited lines when each of two or more gives a card so, more
+     than read as LaTeX, or when they close no environment and give no card
+     read as LaTeX. A table written on few lines gives as many either way. */
   const lines = delimited(source);
-  return lines.whole || (!cards.length && !/\\end\s*\{/.test(source)) ? lines.cards : cards;
+  const more = lines.whole && lines.cards.length > cards.length;
+  return more || (!cards.length && !/\\end\s*\{/.test(source)) ? lines.cards : cards;
 }
 
 /* Quoted when it holds a separator or a line break, or when it starts with
