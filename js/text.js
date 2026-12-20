@@ -844,6 +844,9 @@ function latex(tex, depth = 0, strict = false, textual = false) {
   let digit = false;
   let term = false;
   let slash = false;
+  /* A fraction that what is read so far would run into goes in brackets,
+     in braces or after \mathrm too, as 2{\frac{1}{3}} reads 2(1/3). */
+  const apart = (read) => (!read.startsWith('(') && ((digit && /^\d/.test(read)) || slash || (strict && term)) ? '(' + read + ')' : read);
   const ends = (read) => {
     if (!/\S/.test(read)) return;
     digit = /\d\s*$/.test(read);
@@ -873,11 +876,11 @@ function latex(tex, depth = 0, strict = false, textual = false) {
     }
     if (char === '\\') {
       COMMAND_NAME.lastIndex = at + 1;
-      const fraction = LATEX_FRACTIONS.has(COMMAND_NAME.exec(tex)?.[0]);
+      const name = COMMAND_NAME.exec(tex)?.[0];
       /* A function is set apart from what it follows, as TeX sets its
          name, so that x\ln x reads x ln x. */
       let read = command();
-      if (fraction && !read.startsWith('(') && ((digit && /^\d/.test(read)) || slash || (strict && term))) read = '(' + read + ')';
+      if (LATEX_FRACTIONS.has(name) || (LATEX_CONTENT.has(name) && read.includes('/'))) read = apart(read);
       out += (FUNCTION_WORD.test(read) && /[\p{L}\p{N})\]]$/u.test(out.slice(-2)) ? ' ' : '') + read;
       ends(read);
     } else if (char === '{') {
@@ -887,6 +890,7 @@ function latex(tex, depth = 0, strict = false, textual = false) {
          {\frac{a}{b}}^2 (a/b)², while {x_1}^2 stays x₁². */
       SCRIPT_AFTER.lastIndex = at;
       if (/[\^/]/.test(group) && SCRIPT_AFTER.test(tex)) group = '(' + group + ')';
+      else if (group.includes('/')) group = apart(group);
       out += group;
       ends(group);
     } else if (char === '^' || char === '_') {
