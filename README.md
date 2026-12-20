@@ -629,20 +629,22 @@ are formulas, and so is anything that holds another operator, such as
 `a - b / c`: write a division of single letters without spaces.
 
 LaTeX is graded as it reads on one line, so the answer is typed the way the
-rest of a formula is. `\frac{a}{b}` reads `a/b`, with brackets around a side
-that holds more than one term, so `(x+1)/2` is right for `$\frac{x+1}{2}$` and
-`x+1/2` is not, and around a denominator in which a root or a sum in brackets
-follows a term, so `1/(2√x)` is right for `$\frac{1}{2\sqrt{x}}$` and `1/2√x`
-is not, as `1/(x(x^2+1))` and `1/(2!(n-2)!)` are, a function called on a sum
-being one term, so `1/ln(1+x)` is right for `$\frac{1}{\ln(1+x)}$` as
-`1/(ln(1+x))` is, while `x^2/2` is right for `$\frac{x^2}{2}$`, `[A]/[B]` for
-`$\frac{[A]}{[B]}$` and `ln(x)/x` or `(ln x)/x` for `$\frac{\ln x}{x}$`, a
-function and its argument being one term, while two of them are not, so
-`1/sin x cos x` is wrong for `$\frac{1}{\sin x \cos x}$`. A function is set
-apart from what it follows, as TeX sets it, so `$x\ln x - x$` reads
-`x ln x - x`, a formula in which `-x ln x - x` is wrong. A command that reads
-as a letter takes the letter after it, the space between them aside, as in
-TeX: `$\frac{\Delta x}{\Delta t}$` reads `Δx/Δt` and `$\pi r^2$` reads `πr²`.
+rest of a formula is. `\frac{a}{b}` reads `a/b`, in brackets when a power or
+an index follows it, as `$\frac{a}{b}^2$` reads `(a/b)²`, with brackets around
+a side that holds more than one term, so `(x+1)/2` is right for
+`$\frac{x+1}{2}$` and `x+1/2` is not, and around a denominator in which a root
+or a sum in brackets follows a term, so `1/(2√x)` is right for
+`$\frac{1}{2\sqrt{x}}$` and `1/2√x` is not, as `1/(x(x^2+1))` and
+`1/(2!(n-2)!)` are, a function called on a sum being one term, so `1/ln(1+x)`
+is right for `$\frac{1}{\ln(1+x)}$` as `1/(ln(1+x))` is, while `x^2/2` is
+right for `$\frac{x^2}{2}$`, `[A]/[B]` for `$\frac{[A]}{[B]}$` and `ln(x)/x`
+or `(ln x)/x` for `$\frac{\ln x}{x}$`, a function and its argument being one
+term, while two of them are not, so `1/sin x cos x` is wrong for
+`$\frac{1}{\sin x \cos x}$`. A function is set apart from what it follows, as
+TeX sets it, so `$x\ln x - x$` reads `x ln x - x`, a formula in which
+`-x ln x - x` is wrong. A command that reads as a letter takes the letter
+after it, the space between them aside, as in TeX:
+`$\frac{\Delta x}{\Delta t}$` reads `Δx/Δt` and `$\pi r^2$` reads `πr²`.
 `\sqrt{x}` reads `√x`, which `sqrt x` matches, its content in brackets unless
 it is letters and digits, as `\sqrt{x^2}` reads `√(x²)`, and a root of another
 index, as in `\sqrt[3]{x}`, reads `x^(1/3)`, as `\sqrt[3]{x^2}` reads

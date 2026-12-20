@@ -540,6 +540,7 @@ const LATEX = {
 const LABELLED_ARROWS = { xrightarrow: '→', xleftarrow: '←', xleftrightarrow: '↔', xrightleftharpoons: '⇌',
   xLeftrightarrow: '⇔', xRightarrow: '⇒' };
 const LETTER_SPACE = /\s+(?=[\p{L}\\])/uy;
+const SCRIPT_AFTER = /\s*[\^_]/y;
 const LATEX_SPACE = new Set(['quad', 'qquad', ',', ';', ':', ' ', '\\']);
 const LATEX_DROP = new Set(['big', 'Big', 'bigg', 'Bigg', 'bigl', 'bigr', 'Bigl', 'Bigr', 'displaystyle',
   'textstyle', 'limits', 'nolimits', '!']);
@@ -671,7 +672,11 @@ function latex(tex, depth = 0) {
     if (LATEX_CONTENT.has(name)) return argument();
     if (LATEX_FRACTIONS.has(name)) {
       const top = argument();
-      return wrap(top) + '/' + wrap(argument(), true);
+      const fraction = wrap(top) + '/' + wrap(argument(), true);
+      /* A power or an index after a fraction takes it whole, as
+         \frac{a}{b}^2 reads (a/b)², not a/b². */
+      SCRIPT_AFTER.lastIndex = at;
+      return SCRIPT_AFTER.test(tex) ? '(' + fraction + ')' : fraction;
     }
     if (name === 'sqrt') {
       let index = '';
