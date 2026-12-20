@@ -263,6 +263,8 @@ async function run() {
       && text.grade('Cu^{2+}_{(aq)}', 'Cu^{2+}_{ (aq) }').verdict === 'correct', 'état en indice avec des espaces');
     assert(['\\ce{Fe+3.5H2O}', '\\ce{Fe^+3.5H2O}', '\\ce{Fe^{+}3.5H2O}'].every((tex) => text.plain('$' + tex + '$') === 'Fe₃⁺·5H₂O')
       && text.plain('$\\ce{CaSO4.0.5H2O}$') === 'CaSO₄·0.5H₂O' && text.plain('$\\ce{^{+}0.5+3}$') === '⁺0.5+3', 'point d’hydrate après une charge');
+    assert(text.plain('$\\pu{4.18 J//g.K}$') === '4.18 J/(g·K)' && text.plain('$\\pu{123 kJ//mol}$') === '123 kJ/mol' && text.plain('$\\pu{1 J/g.K}$') === '1 J/g·K'
+      && text.grade('4.18 J/(g.K)', '$\\pu{4.18 J//g.K}$').verdict === 'correct', 'fraction de \\pu à plusieurs unités en bas');
     assert(text.plain('$\\pu{1.2+/-0.1 m}$') === '1.2±0.1 m' && text.plain('$\\pu{+-0.1 m}$') === '±0.1 m' && text.plain('$\\pu{m +- 1}$') === 'm +- 1', 'plus ou moins de \\pu');
     assert([['\\pu{1.2 e3 g/L}', '1.2 10³ g/L'], ['\\pu{e3 g}', '10³ g'], ['\\pu{1 g/e3 L}', '1 g/10³ L'], ['\\pu{1.2 e3 g}', '1.2 e³ g'],
       ['\\pu{1.2\\,e3 g/L}', '1.2 e³ g/L'], ['\\pu{1.5{}e3 m}', '1.5 e³ m'], ['\\pu{1.2(3) e3 g/L}', '1.2(3) 10³ g/L'], ['\\pu{1.2+-0.1 e3 g/L}', '1.2±0.1 10³ g/L']].every(([tex, read]) => text.plain('$' + tex + '$') === read)

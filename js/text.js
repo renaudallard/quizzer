@@ -706,6 +706,9 @@ function latex(tex, depth = 0) {
    gives μΩ⁻¹, and a command that takes a group makes a unit, as in
    \mathrm{m}2, drawn m². */
 const COMMAND_END = '\uE003';
+/* Stands for the bar of a fraction of units, written // in \pu. */
+const FRACTION = '\uE006';
+const BELOW_FRACTION = new RegExp(FRACTION + '(.*)$', 's');
 
 function unitBefore(whole, at) {
   /* A short look back is enough: what is longer, as a raised group of
@@ -738,7 +741,10 @@ function physicalUnit(source) {
   let after = -1;
   let carried = false;
   return text
-    /* A double slash sets a fraction, which reads on one line as a slash. */
+    /* A double slash sets a fraction, which reads on one line as a slash,
+       its denominator in brackets when it holds several units, as
+       \pu{4.18 J//g.K} reads 4.18 J/(g·K), once its units are read. */
+    .replace('//', FRACTION)
     .replace(/\/\//g, '/')
     .replace(/\^\s*(?:\\circ(?![a-zA-Z])\s*|\{\s*\\circ\s*\})/g, '°')
     .replace(/\\(?:[a-zA-Z]+(?:(?:\{[^{}]*\})+|\s*)|.)|~/g, (command, at, whole) => {
@@ -761,7 +767,8 @@ function physicalUnit(source) {
        too, as in \Omega-1.m-1 or \Omega2.m, drawn Ω-1·m⁻¹ and Ω2·m. */
     .replace(/(?:(?<=[\p{L}⁰¹²³⁴-⁹⁻])|(?<=[-−]\d+)|(?<=\uE003\d+))[.*](?=[\p{L}°])/gu, '·')
     .replaceAll(COMMAND_END, '')
-    .replace(/\s+/g, ' ');
+    .replace(/\s+/g, ' ')
+    .replace(BELOW_FRACTION, (found, below) => '/' + (/[·\s]/.test(below.trim()) ? '(' + below.trim() + ')' : below));
 }
 
 /* Chemistry as mhchem writes it in \ce{}: the digits after an element or a

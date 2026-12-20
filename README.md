@@ -710,7 +710,9 @@ and the signed number after a unit as its power: `$\pu{1.2e3 kJ}$` reads
 `1.2±0.1 m`, as `$\pu{+-0.1 m}$` reads `±0.1 m`, and
 `$\pu{8.314 J K-1 mol-1}$` reads `8.314 J K⁻¹ mol⁻¹`. A point or a star between
 units is their product: `$\pu{m.s-2}$` reads `m·s⁻²`, and a double slash is
-a fraction, read on one line: `$\pu{123 kJ//mol}$` reads `123 kJ/mol`.
+a fraction, read on one line: `$\pu{123 kJ//mol}$` reads `123 kJ/mol`, with
+brackets around a denominator of several units, as `$\pu{4.18 J//g.K}$`
+reads `4.18 J/(g·K)`.
 Its commands read as in LaTeX: `$\pu{1 \mu mol}$` reads `1 μmol`,
 `$\pu{25 ^\circ C}$` reads `25 °C`, `$\pu{1.5 \AA}$` reads `1.5 Å` and a tilde is
 a space, as `$\pu{1~m}$` reads `1 m`. As mhchem
