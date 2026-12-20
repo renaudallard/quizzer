@@ -1298,19 +1298,21 @@ function withoutPrecision(whole) {
    may be left out, as in voiture (familier), unless it is a modulus, as in
    3 (mod 7). One of small letters glued to a word of two letters or more
    marks a gender or a plural, as in ami(e), directeur(-trice) or
-   ami(e)(s), and may go too, while f(x), P(A), ln(x), ker(f) or Fe(OH)3
+   ami(e)(s), and so does one of capitals after a word in capitals, as in
+   AMI(E), and may go too, while f(x), P(A), ln(x), ker(f) or Fe(OH)3
    keep theirs. A marker right after another one takes its verdict, so a
    run of them is read once. */
 function withoutPrecisions(text) {
   let after = -1;
   let gone = false;
-  return text.replace(/(^|\s)\(([^)]*)\)|(?<=[\p{L})])\((-?\p{Ll}+)\)/gu, (found, space, inner, marker, at, whole) => {
+  return text.replace(/(^|\s)\(([^)]*)\)|(?<=[\p{L})])\((-?(?:\p{Ll}+|\p{Lu}+))\)/gu, (found, space, inner, marker, at, whole) => {
     if (marker === undefined) return MODULUS.test(inner.trim()) ? found : space + ' ';
     if (at !== after) {
       let start = at;
       while (start > 0 && /\p{L}/u.test(whole[start - 1])) start--;
       const word = whole.slice(start, at);
-      gone = word.length > 1 && !FUNCTION_ALONE.test(word) && !OPERATOR_ALONE.test(word);
+      gone = word.length > 1 && !FUNCTION_ALONE.test(word) && !OPERATOR_ALONE.test(word)
+        && (/\p{Ll}/u.test(marker) || /^\p{Lu}+$/u.test(word));
     }
     after = at + found.length;
     return gone ? '' : found;
