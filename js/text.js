@@ -709,10 +709,10 @@ function latex(tex, depth = 0) {
       return SCRIPT_AFTER.test(tex) ? '(' + fraction + ')' : fraction;
     }
     /* A binomial coefficient reads as typed on one line, \binom{n}{k} as
-       C(n,k). */
+       C(n, k), the space keeping \binom{5}{2} from the decimal C(5,2). */
     if (LATEX_BINOMIALS.has(name)) {
       const top = argument();
-      return 'C(' + top + ',' + argument() + ')';
+      return 'C(' + top + ', ' + argument() + ')';
     }
     if (name === 'sqrt') {
       let index = '';

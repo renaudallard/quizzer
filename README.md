@@ -663,7 +663,7 @@ read as above, `$u_{n+1}$` as `uₙ₊₁`, an index after a power before it, as
 KaTeX draws them, so `$x^2_1$` reads `x₁²` while `$Cu^{2+}_{(aq)}$` keeps its
 state after its charge, and the commands as the signs they stand for, `\alpha`
 as `α`, `\leq` or `\leqslant` as `≤`, `\|` or `\Vert` as `‖`,
-`\longrightarrow` as `→`, `\mathbb{R}` as `ℝ`, `\binom{n}{k}` as `C(n,k)`,
+`\longrightarrow` as `→`, `\mathbb{R}` as `ℝ`, `\binom{n}{k}` as `C(n, k)`,
 `^\circ` as `°`, a charge `^\oplus` as `⊕`, `^{\prime}` as `′`, a star after a
 caret as a star, so `$\mathbb{N}^*$` reads `ℕ*`, and an arrow with its
 condition as in `\ce`, `\xrightarrow{\Delta}` as `→[Δ]`. In `\ce{}` the digits
