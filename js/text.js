@@ -869,8 +869,10 @@ function latex(tex, depth = 0, strict = false, textual = false) {
   let slash = false;
   /* A fraction that what is read so far would run into goes in brackets,
      in braces or after \mathrm too, as 2{\frac{1}{3}} reads 2(1/3). */
-  const apart = (read, begin) => {
-    const fraction = /^\(?(\d{1,2})\/(\d+)\)?$/.exec(read);
+  /* The brackets of a \frac read are the reader's own, which a power after
+     it or the strict reading adds, while those of a group are its writer's. */
+  const apart = (read, begin, command) => {
+    const fraction = (command ? /^\(?(\d{1,2})\/(\d+)\)?$/ : /^(\d{1,2})\/(\d+)$/).exec(read);
     const whole = fraction && isMixed(fraction[1], fraction[2]) ? wholeBefore(begin) : '';
     if (whole) return (whole === 'spaced' ? ' ' : '') + fraction[1] + '/' + fraction[2];
     return !read.startsWith('(') && ((digit && /^\d/.test(read)) || slash || (strict && term)) ? '(' + read + ')' : read;
@@ -929,7 +931,7 @@ function latex(tex, depth = 0, strict = false, textual = false) {
       /* A function is set apart from what it follows, as TeX sets its
          name, so that x\ln x reads x ln x. */
       let read = command();
-      if (LATEX_FRACTIONS.has(name) || (LATEX_CONTENT.has(name) && read.includes('/'))) read = apart(read, begin);
+      if (LATEX_FRACTIONS.has(name) || (LATEX_CONTENT.has(name) && read.includes('/'))) read = apart(read, begin, LATEX_FRACTIONS.has(name));
       out += (FUNCTION_WORD.test(read) && /[\p{L}\p{N})\]]$/u.test(out.slice(-2)) ? ' ' : '') + read;
       ends(read);
     } else if (char === '{') {

@@ -669,7 +669,8 @@ async function run() {
     }
     assert(text.grade('2 1/3x', '2⅓x').verdict === 'correct' && text.grade('-2+1/3', '-2⅓').verdict === 'wrong' && text.grade('3 ÷ 1 1/2', '3 ÷ 1½').verdict === 'correct'
       && text.grade('2(1/3)x', '$2\\frac{1}{3}x$').verdict === 'wrong' && text.grade('2 1 / 3', '2⅓').verdict === 'correct' && text.grade('2 3/4, 1 1/2', '1 1/2, 2 3/4').verdict === 'correct'
-      && text.grade('2 1/3 + 1 1/2', '$2\\frac{1}{3}-1\\frac{1}{2}$').verdict === 'wrong' && text.plain('$3\\,\\frac{1}{2}$') === '3 1/2', 'nombre fractionnaire dans une formule');
+      && text.grade('2 1/3 + 1 1/2', '$2\\frac{1}{3}-1\\frac{1}{2}$').verdict === 'wrong' && text.plain('$3\\,\\frac{1}{2}$') === '3 1/2'
+      && text.plain('$2{(1/3)}$') === '2(1/3)' && text.plain('$2\\frac{1}{3}^2$') === '21/3²', 'nombre fractionnaire dans une formule');
     for (const [typed, chemical] of [['Fe^{3}+.6H2O', false], ['Fe^(3)+.6H2O', true], ['SO4^{2}-.5H2O', true]]) {
       assert(text.grade(typed, text.typeset(typed, chemical)).verdict === 'correct', 'charge entre accolades avant le point d’un hydrate: ' + typed);
     }
