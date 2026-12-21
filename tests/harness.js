@@ -659,6 +659,11 @@ async function run() {
     }
     {
       const started = performance.now();
+      text.textKey('(log_' + '1'.repeat(20000) + 'x');
+      assert(performance.now() - started < 1000, 'longue base de logarithme lue en ' + Math.round(performance.now() - started) + ' ms');
+    }
+    {
+      const started = performance.now();
       text.plain('$' + '2\\frac{1}{3}'.repeat(40000) + '$');
       assert(performance.now() - started < 2000, 'longue suite de nombres fractionnaires lue en ' + Math.round(performance.now() - started) + ' ms');
     }

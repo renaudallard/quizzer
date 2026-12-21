@@ -140,9 +140,11 @@ const NESTED_CALL = new RegExp('(' + FUNCTIONS + ')(\\^[\\p{L}\\d]+|' + BASE + '
    (ln x)/x or 1/(ln(1+x)), unless a power or another term follows them, as
    in (sin x)^2, or an argument out of brackets holds another function, as
    in 1/(sin x cos x). They go before the brackets of the call itself, so
-   that those of (sin(2)x) stay. */
+   that those of (sin(2)x) stay. The digits of a base of log are taken all
+   at once, the argument after them being any rest, so that a long run of
+   them is not split each way. */
 const ARGUMENT = '(?:(?!(?:' + FUNCTIONS + '))[\\p{L}\\d.])+';
-const LONE_CALL = new RegExp('(?<![\\p{L}\\d)\\]\'′' + JOINED + '])\\(((?:' + FUNCTIONS + ')(?:\\^[\\p{L}\\d]|' + BASE + '\\d+)?(?:' + ARGUMENT + '|\\([^()]*\\)))\\)(?![\\p{L}\\d(\\[^_!\'′' + JOINED + '])', 'gu');
+const LONE_CALL = new RegExp('(?<![\\p{L}\\d)\\]\'′' + JOINED + '])\\(((?:' + FUNCTIONS + ')(?:\\^[\\p{L}\\d](?:' + ARGUMENT + '|\\([^()]*\\))|' + BASE + '\\d+(?!\\d)(?:' + ARGUMENT + '|\\([^()]*\\))?|' + ARGUMENT + '|\\([^()]*\\)))\\)(?![\\p{L}\\d(\\[^_!\'′' + JOINED + '])', 'gu');
 /* Brackets around a side of a slash may go too where they change
    nothing: around a numerator that holds no sum, as in (x^2)/2, (2x)/3
    or (-1)/x^2, and a denominator that holds a single factor, a letter, a
