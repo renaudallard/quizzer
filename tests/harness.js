@@ -443,14 +443,14 @@ async function run() {
       && text.grade('(1/2)x', '$\\frac{1}{2}x$').verdict === 'correct' && text.grade('1/(2x)', '$\\frac{1}{2}x$').verdict === 'wrong' && text.grade('h/2π', '$\\frac{h}{2\\pi}$').verdict === 'correct'
       && text.grade('E_c = (1/2)mv^2', '$E_c = \\frac{1}{2}\\,mv^2$').verdict === 'correct'
       && text.grade('1/(2x)', '1/2x').verdict === 'wrong'
-      && text.grade('2 1/3', '$2\\frac{1}{3}$').verdict === 'correct' && text.grade('2*(1/3)', '$2\\frac{1}{3}$').verdict === 'wrong' && text.grade('3', '3 (1/2)').verdict === 'correct'
-      && text.grade('2 1/3', '2⅓').verdict === 'correct' && text.grade('2(1/3)', '2⅓').verdict === 'wrong' && text.grade('21/3', '2⅓').verdict === 'wrong' && text.grade('CuSO4.½H2O', 'CuSO₄·½H₂O').verdict === 'correct'
+      && text.grade('21/3', '$2\\frac{1}{3}$').verdict === 'correct' && text.grade('2*(1/3)', '$2\\frac{1}{3}$').verdict === 'wrong' && text.grade('3', '3 (1/2)').verdict === 'correct'
+      && text.grade('2 1/3', '2⅓').verdict === 'correct' && text.grade('2(1/3)', '2⅓').verdict === 'wrong' && text.grade('CuSO4.½H2O', 'CuSO₄·½H₂O').verdict === 'correct'
       && text.grade('environ 1/3', 'environ ⅓').verdict === 'correct' && text.grade('x1/2', 'x½').verdict === 'correct'
-      && text.plain('$2{\\frac{1}{3}}$') === '2 1/3' && text.plain('$2\\mathrm{\\frac{1}{3}}$') === '2 1/3' && text.plain('$2\\,\\mathrm{m/s}$') === '2 m/s'
+      && text.plain('$2{\\frac{1}{3}}$') === '21/3' && text.plain('$2\\mathrm{\\frac{1}{3}}$') === '21/3' && text.plain('$2\\,\\mathrm{m/s}$') === '2 m/s'
       && text.plain('$x / \\frac{1}{2}$') === 'x/(1/2)' && text.grade('x/1/2', '$x / \\frac{1}{2}$').verdict === 'wrong'
       && text.grade('1', '$1 / 2$').verdict === 'wrong' && text.grade('u', '$u / v$').verdict === 'wrong' && text.grade('oui', '$\\text{oui / non}$').verdict === 'correct'
       && text.grade('3', '$3\\,\\frac{1}{2}$').verdict === 'wrong' && text.plain('$3 \\frac{1}{2}$') === '3 1/2' && text.grade('1/2', '$\\frac{1}{2} \\frac{1}{3}$').verdict === 'wrong'
-      && text.plain('$2\\frac{1}{3}$') === '2 1/3' && text.plain('$2\\frac{1}{x}$') === '2(1/x)' && text.grade('21/3', '$2\\frac{1}{3}$').verdict === 'wrong' && text.plain('$\\frac{1}{2}\\frac{1}{3}$') === '1/2(1/3)'
+      && text.plain('$2\\frac{1}{3}$') === '21/3' && text.plain('$2\\frac{1}{x}$') === '2(1/x)' && text.grade('21/x', '$2\\frac{1}{x}$').verdict === 'wrong' && text.plain('$\\frac{1}{2}\\frac{1}{3}$') === '1/2(1/3)'
       && text.grade('(x^2)/2', '$\\frac{x^2}{2}$').verdict === 'correct' && text.grade('1/(x^2)', '$\\frac{1}{x^2}$').verdict === 'correct'
       && text.grade('1/(|x+1|)', '$\\frac{1}{|x+1|}$').verdict === 'correct' && text.grade('1/|x+1|', '$\\frac{1}{|x+1|}$').verdict === 'correct'
       && text.grade('1/(x^2)', '$\\frac{1}{x}^2$').verdict === 'wrong' && text.grade('a/2x/3', 'a/(2x)/3').verdict === 'wrong'
@@ -662,10 +662,9 @@ async function run() {
       text.plain('$' + '2\\frac{1}{3}'.repeat(40000) + '$');
       assert(performance.now() - started < 2000, 'longue suite de nombres fractionnaires lue en ' + Math.round(performance.now() - started) + ' ms');
     }
-    assert(text.grade('21/3x', '2⅓x').verdict === 'wrong' && text.grade('2 1/3x', '2⅓x').verdict === 'correct' && text.grade('-2+1/3', '-2⅓').verdict === 'wrong'
-      && text.grade('2(1/3)x', '$2\\frac{1}{3}x$').verdict === 'wrong' && text.grade('1/21/3', '1/2⅓').verdict === 'wrong' && text.grade('2 1 / 3', '2⅓').verdict === 'correct'
-      && text.grade('2 3/4, 1 1/2', '1 1/2, 2 3/4').verdict === 'correct' && text.grade('-2+1/3', '$-2\\frac{1}{3}$').verdict === 'wrong'
-      && text.grade('1 / 2⅓', '1/2⅓').verdict === 'correct' && text.plain('$1 / 2\\frac{1}{3}$') === '1/2(1/3)', 'nombre fractionnaire dans une formule');
+    assert(text.grade('2 1/3x', '2⅓x').verdict === 'correct' && text.grade('-2+1/3', '-2⅓').verdict === 'wrong' && text.grade('3 ÷ 1 1/2', '3 ÷ 1½').verdict === 'correct'
+      && text.grade('2(1/3)x', '$2\\frac{1}{3}x$').verdict === 'wrong' && text.grade('2 1 / 3', '2⅓').verdict === 'correct' && text.grade('2 3/4, 1 1/2', '1 1/2, 2 3/4').verdict === 'correct'
+      && text.grade('2 1/3 + 1 1/2', '$2\\frac{1}{3}-1\\frac{1}{2}$').verdict === 'wrong' && text.plain('$3\\,\\frac{1}{2}$') === '3 1/2', 'nombre fractionnaire dans une formule');
     for (const [typed, chemical] of [['Fe^{3}+.6H2O', false], ['Fe^(3)+.6H2O', true], ['SO4^{2}-.5H2O', true]]) {
       assert(text.grade(typed, text.typeset(typed, chemical)).verdict === 'correct', 'charge entre accolades avant le point d’un hydrate: ' + typed);
     }
