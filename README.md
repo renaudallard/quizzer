@@ -1031,8 +1031,9 @@ the storage figure in the settings counts it.
   Sessions whose set is missing, entries that are not valid, pictures that
   are not images or are over 2 MB, and settings of the wrong type, such as
   `"false"` for a switch, are skipped. So is a second set with the id of an
-  earlier one in the file, while a card, a labelled picture or a zone that
-  repeats an earlier id gets a new one made from it, `c-2` after `c`. Older
+  earlier one in the file, while cards, labelled pictures or zones that
+  share an id each get a new one, made from what they hold, so that a
+  corrected file read again does not mix them up. Older
   exports that only hold sets still import, and a set they replace keeps the
   folder it was in, as a folder keeps the one it sits in when the file was
   made before folders went into folders. A folder the file puts inside

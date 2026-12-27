@@ -1,7 +1,7 @@
 /* The whole application state lives under one localStorage key and is written
    back on every change. The data is small, so there is nothing to optimise. */
 
-import { uid, dayKey, lastDayKeys, addDays, clamp, pct } from './util.js';
+import { uid, dayKey, lastDayKeys, addDays, clamp, digest, pct } from './util.js';
 import { schedule, isDue, MAX_BOX } from './srs.js';
 import { t } from './i18n/index.js';
 
@@ -87,22 +87,27 @@ function normalizeDiagram(raw) {
   };
 }
 
-/* A card, a labelled picture or a zone is found by its id, so one that
-   repeats an earlier id, as in a file put together by hand, takes a new
-   one. It is made from the old one, c-2 after c, so that every tab that
-   reads the same data gives the same. */
+/* A card, a labelled picture or a zone is found by its id, so those that
+   share one, as in a file put together by hand, each take a new one. It is
+   made from what they hold, so that every tab that reads the same data
+   gives the same, and that it never passes to another card when the file
+   is changed and read again. Only two that are the same are numbered. */
 function distinct(items) {
-  const taken = new Set(items.map((item) => item.id));
+  const uses = new Map();
+  for (const { id } of items) uses.set(id, (uses.get(id) || 0) + 1);
+  const taken = new Set(uses.keys());
   const counts = new Map();
   for (const item of items) {
-    const { id } = item;
-    let count = (counts.get(id) || 0) + 1;
-    if (count > 1) {
-      while (taken.has(id + '-' + count)) count += 1;
-      item.id = id + '-' + count;
-      taken.add(item.id);
-    }
-    counts.set(id, count);
+    const { id, ...content } = item;
+    if (uses.get(id) === 1) continue;
+    const made = id + '-' + digest(JSON.stringify(content));
+    let count = counts.get(made) || 0;
+    do {
+      count += 1;
+      item.id = count > 1 ? made + '-' + count : made;
+    } while (taken.has(item.id));
+    taken.add(item.id);
+    counts.set(made, count);
   }
   return items;
 }

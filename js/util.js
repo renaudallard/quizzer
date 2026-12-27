@@ -76,3 +76,11 @@ export function pct(part, total) {
   if (!total) return 0;
   return Math.round((part / total) * 100);
 }
+
+/* A short name for a text, the same wherever it is worked out: the 32 bit
+   FNV-1a hash of its code units. It tells texts apart, and hides none. */
+export function digest(text) {
+  let hash = 0x811c9dc5;
+  for (let i = 0; i < text.length; i++) hash = Math.imul(hash ^ text.charCodeAt(i), 0x01000193);
+  return (hash >>> 0).toString(36);
+}

@@ -2565,17 +2565,19 @@ async function run() {
       assert(count === 1, count + ' jeux importés');
       assert(store.getSets().filter((entry) => entry.id === 'double').length === 1, 'jeu en double');
       const [first, second] = store.getSet('double').cards;
-      assert(store.getSet('double').title === 'Un' && first.id === 'c' && second.id !== 'c', 'cartes: ' + first.id + ', ' + second.id);
+      assert(store.getSet('double').title === 'Un' && first.id !== second.id, 'cartes: ' + first.id + ', ' + second.id);
       store.recordAnswer('double', second.id, true);
       assert(first.seen === 0 && second.seen === 1, 'réponse comptée sur une autre carte');
-      /* The same data read twice, as by two tabs, takes the same ids, and
-         one that is already in use is left alone. */
-      const read = () => {
-        store.importPayload({ sets: [{ ...twice, cards: ['c', 'c', 'c-2', 'c'].map((id, i) => ({ id, term: 't' + i, def: 'd' })) }] });
-        return store.getSet('double').cards.map((card) => card.id).join(' ');
+      /* Each card keeps its id when the file is read again, with a card more
+         or in another order, and an id used once is left alone. */
+      const read = (terms) => {
+        store.importPayload({ sets: [{ ...twice, cards: terms.map((term) => ({ id: term === 'seul' ? 'c-2' : 'c', term, def: 'd' })) }] });
+        return new Map(store.getSet('double').cards.map((card) => [card.term, card.id]));
       };
-      const ids = read();
-      assert(ids === 'c c-3 c-2 c-4' && read() === ids, 'identifiants: ' + ids);
+      const ids = read(['un', 'deux', 'seul']);
+      const again = read(['trois', 'deux', 'un', 'seul']);
+      assert(ids.get('seul') === 'c-2' && new Set(again.values()).size === 4 && [...ids].every(([term, id]) => again.get(term) === id), 'identifiants: ' + [...ids.values(), ...again.values()].join(' '));
+      assert(new Set(store.normalizeSet({ ...twice, cards: Array(3).fill(twice.cards[0]) }).cards.map((card) => card.id)).size === 3, 'cartes identiques');
       return 'ok';
     } finally {
       store.deleteSet('double');
