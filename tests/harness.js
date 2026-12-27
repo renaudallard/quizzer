@@ -2011,6 +2011,40 @@ async function run() {
     }
   });
 
+  /* A pick draws its question again, and must not send a keyboard back to
+     the top of the page. */
+  check('une réponse choisie garde le focus dans le test', () => {
+    const start = (kind) => {
+      main.replaceChildren(testView(set.id));
+      main.querySelector('.panel input[type="number"]').value = '4';
+      for (const box of main.querySelectorAll('.panel input[type="checkbox"]')) box.checked = box.dataset.id === kind;
+      main.querySelector('.panel .btn-primary').click();
+    };
+    const pick = (button) => {
+      button.focus();
+      button.click();
+      return document.activeElement;
+    };
+    try {
+      start('choice');
+      const option = pick(main.querySelectorAll('.test-question .option')[2]);
+      assert(option === main.querySelectorAll('.test-question .option')[2] && option.getAttribute('aria-pressed') === 'true', 'choix: ' + option.className);
+      const unknown = pick(main.querySelector('.test-dont-know button'));
+      assert(unknown === main.querySelector('.test-dont-know button'), 'je ne sais pas: ' + unknown.className);
+      teardown();
+      start('matching');
+      for (let left = 4; left; left--) {
+        const next = pick(main.querySelectorAll('.match-chip')[0]);
+        assert(main.contains(next) && next.className === (left > 1 ? 'match-chip' : 'match-slot'), 'association: ' + next.className);
+      }
+      const slot = pick(main.querySelectorAll('.match-slot')[1]);
+      assert(slot === main.querySelectorAll('.match-slot')[1], 'case: ' + slot.className);
+      return 'ok';
+    } finally {
+      teardown();
+    }
+  });
+
   /* A question left blank counts as missed once the learner confirms. */
   check('un test rendu vide compte tout comme raté', () => {
     main.replaceChildren(testView(set.id));

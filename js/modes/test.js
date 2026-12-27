@@ -204,10 +204,20 @@ export function testView(id) {
     if (target) target.focus();
   }
 
+  /* A pick draws its block again, which would drop the focus and send a
+     keyboard back to the top of the page: it goes to the button now at the
+     same place, or to the last one. */
+  function redraw(node, ...content) {
+    const buttons = () => [...node.querySelectorAll('button')];
+    const at = buttons().indexOf(document.activeElement);
+    mount(node, ...content);
+    if (at >= 0) (buttons()[at] || buttons().at(-1)).focus({ preventScroll: true });
+  }
+
   function optionsBlock(block, node) {
     const [question] = block.questions;
     const repaint = () => {
-      mount(node, questionPrompt(question, placeOf(block, run.questions)),
+      redraw(node, questionPrompt(question, placeOf(block, run.questions)),
         optionButtons(question, {
           picked: question.given,
           select: true,
@@ -286,7 +296,7 @@ export function testView(id) {
       const pool = block.pool.map((answer, item) => (used.has(item) ? null : el('button', {
         type: 'button', class: 'match-chip', onclick: () => take(item),
       }, cardText(answer.text, answer.lang))));
-      mount(node,
+      redraw(node,
         matchHead(placeOf(block, run.questions)),
         el('div', { class: 'match-rows' }, rows),
         el('div', { class: 'match-pool' }, pool));
