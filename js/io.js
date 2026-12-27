@@ -218,13 +218,18 @@ export function encodeShare(set) {
   return base64urlEncode(JSON.stringify(compact));
 }
 
+/* A side that is neither text nor a number, as in a link cut or changed
+   by hand, is no side, and its card is left out. */
+const sharedText = (value) => (typeof value === 'string' || typeof value === 'number' ? String(value) : '');
+
 export function decodeShare(payload) {
   try {
     const data = JSON.parse(base64urlDecode(payload));
     if (!data || typeof data.t !== 'string' || !Array.isArray(data.c)) return null;
     const cards = data.c
-      .filter((entry) => Array.isArray(entry) && entry.length >= 2 && String(entry[0]).trim() && String(entry[1]).trim())
-      .map((entry) => ({ term: String(entry[0]), def: String(entry[1]), hint: entry[2] ? String(entry[2]) : '' }));
+      .filter(Array.isArray)
+      .map((entry) => ({ term: sharedText(entry[0]), def: sharedText(entry[1]), hint: sharedText(entry[2]) }))
+      .filter((card) => card.term.trim() && card.def.trim());
     if (!cards.length) return null;
     return {
       title: data.t,

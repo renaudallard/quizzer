@@ -1203,6 +1203,15 @@ async function run() {
     return payload.length + ' caractères';
   });
 
+  check('un lien de partage abîmé ne crée pas de carte vide', () => {
+    const link = (cards) => btoa(JSON.stringify({ t: 'x', c: cards })).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    const read = io.decodeShare(link([[null, 'b'], ['a', {}], ['a'], 'ab', [1, 2], ['c', 'd', null], ['e', 'f', 'g']]));
+    const shown = read.cards.map((card) => [card.term, card.def, card.hint].join('/')).join(' ');
+    assert(shown === '1/2/ c/d/ e/f/g', shown);
+    assert(io.decodeShare(link([[null, 'b']])) === null, 'lien sans carte accepté');
+    return shown;
+  });
+
   check('CSV aller retour', () => {
     const parsed = io.parseDelimited(io.toCSV(set));
     assert(parsed.length === set.cards.length, parsed.length + ' au lieu de ' + set.cards.length);
