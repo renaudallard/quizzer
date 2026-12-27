@@ -288,9 +288,13 @@ export function load() {
     state = normalizeState(parsed);
     return state;
   }
-  /* Keep a payload we cannot read aside rather than overwrite it blindly. */
+  /* Keep a payload we cannot read aside rather than overwrite it blindly,
+     on a line under the one kept earlier if any. The same payload, read
+     again on the next visit, is kept once. */
   try {
-    localStorage.setItem(SALVAGE_KEY, raw);
+    const kept = localStorage.getItem(SALVAGE_KEY);
+    if (kept === null) localStorage.setItem(SALVAGE_KEY, raw);
+    else if (kept !== raw && !kept.endsWith('\n' + raw)) localStorage.setItem(SALVAGE_KEY, kept + '\n' + raw);
   } catch {
     locked = true;
     setUnsaved(true);

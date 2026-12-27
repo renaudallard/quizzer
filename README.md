@@ -1010,7 +1010,8 @@ tab keeps its own changes rather than take up what other tabs save, and once
 it can save again, its copy is the one written.
 
 If the stored data is ever unreadable, it is copied aside to
-`quizzer.v1.unreadable` rather than overwritten, and the app starts empty.
+`quizzer.v1.unreadable` rather than overwritten, and the app starts empty. If
+it happens again, the new copy goes on a line under the earlier one.
 When the browser has no room left for that copy, nothing is saved during the
 visit, so the original is never lost. "Tout effacer" removes the copy too, and
 the storage figure in the settings counts it.

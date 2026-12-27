@@ -2533,6 +2533,25 @@ async function run() {
     return 'ok';
   });
 
+  check('des données illisibles sont mises de côté sans perdre les précédentes', () => {
+    const state = localStorage.getItem(store.STORAGE_KEY);
+    const aside = () => localStorage.getItem(store.SALVAGE_KEY);
+    try {
+      localStorage.removeItem(store.SALVAGE_KEY);
+      for (const raw of ['{abîmé', '{abîmé', '[1]', '[1]']) {
+        localStorage.setItem(store.STORAGE_KEY, raw);
+        store.load();
+      }
+      assert(aside() === '{abîmé\n[1]', 'gardé: ' + aside());
+      assert(!store.getSets().length && !store.unsaved(), 'la page doit repartir vide');
+      return 'ok';
+    } finally {
+      localStorage.setItem(store.STORAGE_KEY, state);
+      localStorage.removeItem(store.SALVAGE_KEY);
+      store.load();
+    }
+  });
+
   /* Sets and cards are found by their id, so a file must not bring two of
      the same. */
   check('une sauvegarde aux identifiants répétés', () => {
