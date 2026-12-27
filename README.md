@@ -907,6 +907,14 @@ labels, the keyboard notation and LaTeX tables are worked out by the same
 code the editor and the grading use, and the test page checks every typed
 answer its table calls right, so the manual cannot drift from the site.
 
+### Security
+
+`index.html` carries a content security policy: scripts, styles, fonts and
+data come from the site itself, pictures from the site or the browser's own
+store, and no inline script runs. Inline styles are let through, since KaTeX
+sizes some of its drawings with them. Card text is never parsed as HTML. The
+policy needs no server setting.
+
 ## Layout
 
     index.html            page shell, written in French with data-i18n hooks
@@ -968,7 +976,8 @@ holds and on any `{placeholder}` left unfilled, LaTeX aside. It checks
 that each catalogue has exactly the French keys, with the same
 `{placeholders}` in every string, and that the French text built
 into `index.html` matches the French catalogue and its attribute keys
-exist. On the home page it checks that
+exist. The test page runs under the content security policy of `index.html`,
+and fails when the two differ or when the policy refuses anything. On the home page it checks that
 the daily goal figure stops at the goal, that the goal tile opens its setting
 with the field focused, and that percentages follow the interface language. It
 checks that every sample set belongs to a group, and that folders hold their

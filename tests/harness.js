@@ -40,6 +40,12 @@ const results = document.getElementById('results');
 const summary = document.getElementById('summary');
 const main = document.getElementById('main');
 
+/* What the content security policy of the page refused. */
+const refused = [];
+document.addEventListener('securitypolicyviolation', (event) => {
+  refused.push(event.effectiveDirective + ' ' + event.blockedURI);
+});
+
 let passed = 0;
 let failed = 0;
 
@@ -1331,8 +1337,8 @@ async function run() {
   let pictureUrl = null;
   let vectorUrl = null;
   let pictureBackup = {};
+  const bytes = Uint8Array.from(atob('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=='), (char) => char.charCodeAt(0));
   try {
-    const bytes = Uint8Array.from(atob('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=='), (char) => char.charCodeAt(0));
     picture = await images.addImage(new File([bytes], 'test.png', { type: 'image/png' }));
     pictureUrl = await images.imageUrl(picture);
     pictureBackup = await images.exportImages([picture]);
@@ -1353,7 +1359,7 @@ async function run() {
     type(main.querySelector('[data-role="term"]'), 'chien');
     type(main.querySelector('[data-role="def"]'), 'hond');
     const files = new DataTransfer();
-    files.items.add(new File([await (await fetch(pictureUrl)).blob()], 'chien.png', { type: 'image/png' }));
+    files.items.add(new File([bytes], 'chien.png', { type: 'image/png' }));
     const pick = main.querySelector('.editor-image input[type="file"]');
     pick.files = files.files;
     pick.dispatchEvent(new Event('change'));
@@ -2606,6 +2612,18 @@ async function run() {
     });
   }
 
+  /* Both kinds of picture and the fonts of KaTeX are asked for here, since the
+     views above may be gone before they are. */
+  for (const url of [pictureUrl, vectorUrl].filter(Boolean)) {
+    await new Promise((resolve) => {
+      const image = new Image();
+      image.onload = resolve;
+      image.onerror = resolve;
+      image.src = url;
+    });
+  }
+  if (document.fonts) await document.fonts.load('1em KaTeX_Main').catch(() => {});
+
   /* index.html carries French text for the first paint and for visitors
      without JavaScript. It must match the catalogue, or the page changes under
      the reader as soon as the script runs. */
@@ -2619,6 +2637,19 @@ async function run() {
     const unknown = keyed.filter((key) => !Object.hasOwn(reference, key));
     assert(!unknown.length, 'clés inconnues: ' + unknown.join(', '));
     return nodes.length + ' textes, ' + keyed.length + ' attributs';
+  });
+  /* This page runs under the policy of index.html, so whatever that refuses
+     to a view or to KaTeX has been refused here too. */
+  check('la politique de sécurité est posée et ne gêne rien', () => {
+    const [policy, own] = [shell, document].map((page) => {
+      const meta = page.querySelector('meta[http-equiv="Content-Security-Policy"]');
+      return meta ? meta.getAttribute('content') : '';
+    });
+    assert(policy.startsWith("default-src 'none'; script-src 'self';"), 'politique: ' + policy);
+    assert(own === policy, 'une autre politique ici: ' + own);
+    assert(!shell.querySelector('script:not([src])'), 'script dans la page');
+    assert(!refused.length, 'refusé: ' + [...new Set(refused)].join(', '));
+    return 'ok';
   });
 }
 
