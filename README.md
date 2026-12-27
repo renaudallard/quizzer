@@ -815,7 +815,11 @@ Two tolerances are on by default and can be turned off in the settings:
 - **Accents.** `ecole` is accepted for `école`, and the verdict then shows
   the exact spelling. Letters with a stroke such as ø or ł count as
   accented. With the tolerance off the answer is graded "presque" and the
-  interface says accents count.
+  interface says accents count. The vowel points of Hebrew and Arabic follow
+  the same rule, so `שלום` is accepted for `שָׁלוֹם`, while a hamza is a letter
+  and has to be typed. The point of a letter that stands alone, as `بَ`, or a
+  point alone, has to be the right one, in an answer that holds no whole
+  Hebrew or Arabic word.
 - **Typos.** One wrong letter up to eight letters, two beyond that, gives
   "presque" rather than "raté". Under five letters nothing is forgiven,
   and in a number nothing ever is, even inside a longer answer.

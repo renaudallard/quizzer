@@ -32,8 +32,11 @@ function latinSigns(text) {
     .replace(/[\uFF01-\uFF9F]+/g, (run) => run.normalize('NFKC'));
 }
 /* The slash of ≠, ∉ or ≮ is no accent: it turns the sign into its
-   opposite. */
-const DIACRITICS = /[\u0300-\u0337\u0339-\u036f]/g;
+   opposite. The vowel points of Hebrew and Arabic go as accents do, since
+   most texts leave them out, but not the hamza, which is a letter. */
+const POINTS = '\\u0591-\\u05bd\\u05bf\\u05c1\\u05c2\\u05c4\\u05c5\\u05c7\\u064b-\\u0652\\u0670';
+const POINTED = new RegExp('[' + POINTS + ']');
+const DIACRITICS = new RegExp('[\\u0300-\\u0337\\u0339-\\u036f' + POINTS + ']', 'g');
 /* Ligatures are spelling, not accents: "coeur" is how "cœur" is typed. */
 const LIGATURES = { 'œ': 'oe', 'æ': 'ae', 'ß': 'ss' };
 /* Letters that NFD does not split into a base and a mark. */
@@ -1833,6 +1836,7 @@ const gluedMinus = (text) => text.replace(/(?<=[\p{L}\d)\]])\s+([-−–⁻])(?=
 
 function compare(typed, expected, options) {
   const { accents = true, typos = true } = options;
+  const pointed = () => loneLetters(typed) === loneLetters(expected);
   /* A formula is right or wrong: one sign more or less is another one. */
   if (isMath(expected)) {
     /* The typed answer is read both ways too, so that a charge typed and
@@ -1866,7 +1870,7 @@ function compare(typed, expected, options) {
     if (!/\p{L}{2}/u.test(expected)) return WRONG;
     const bare = (text) => loose(formula(text.normalize('NFD').replace(DIACRITICS, '').normalize('NFC')));
     const bareKeys = new Set(typedForms.map(bare));
-    if (expectedForms.some((form) => bareKeys.has(bare(form)))) return { verdict: accents ? 'correct' : 'almost', accent: true };
+    if (expectedForms.some((form) => bareKeys.has(bare(form))) && pointed()) return { verdict: accents ? 'correct' : 'almost', accent: true };
     return WRONG;
   }
   /* An ion typed alone, as Cl-, is no answer for text, as Cl is none
@@ -1908,14 +1912,25 @@ function compare(typed, expected, options) {
   if (!strict) return typed === card ? { verdict: 'correct', accent: false } : WRONG;
   const givenLoose = textKeyOf(typed, true);
   if (textKeyOf(typed, false) === strict) return { verdict: 'correct', accent: false };
-  if (givenLoose === loose) return { verdict: accents ? 'correct' : 'almost', accent: true };
+  if (givenLoose === loose) return pointed() ? { verdict: accents ? 'correct' : 'almost', accent: true } : WRONG;
   /* The allowance follows the expected answer, so padding a short answer
      cannot buy a typo and a long answer keeps its slack. */
   if (typos && Math.abs(givenLoose.length - loose.length) <= typoBudget(loose.length) && !NUMBER.test(loose) && numbers(givenLoose) === numbers(loose)
-    && levenshtein(givenLoose, loose, typoBudget(loose.length)) <= typoBudget(loose.length)) {
+    && levenshtein(givenLoose, loose, typoBudget(loose.length)) <= typoBudget(loose.length) && pointed()) {
     return { verdict: 'almost', accent: false };
   }
   return WRONG;
+}
+
+const SEMITIC_WORD = /(?:(?=\p{Lo})[\p{Script=Hebrew}\p{Script=Arabic}]\p{M}*){2}/u;
+
+/* The letters with a vowel point of a text that holds no whole Hebrew or
+   Arabic word, as بَ, and the points alone. There a point is what the card
+   asks for, so it is not forgiven. */
+function loneLetters(text) {
+  const value = text.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  if (SEMITIC_WORD.test(value)) return '';
+  return (value.match(/[\p{Lo}\p{Lm}\p{M}]+/gu) || []).filter((letter) => POINTED.test(letter)).join(' ');
 }
 
 /* A missing article is forgiven, on either side. When both sides have

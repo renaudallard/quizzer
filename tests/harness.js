@@ -394,6 +394,18 @@ async function run() {
       ['1', '１（いち）'], ['H2O', 'H₂O（水）'], ['。', '。 (maru)'], ['A（2，3）', 'A(2,3)'], ['f(x)', 'f（x）'], ['3、2、5', '2、3、5'], ['。', '。']]) {
       assert(text.grade(typed, card).verdict === 'correct', 'signes d’une autre écriture: ' + typed + ' pour ' + card);
     }
+    for (const [typed, card] of [['שלום', 'שָׁלוֹם'], ['ספר', 'סֵפֶר'], ['كتاب', 'كِتَاب']]) {
+      const result = text.grade(typed, card, { accents: true });
+      assert(result.verdict === 'correct' && result.accent && text.grade(typed, card, { accents: false }).verdict === 'almost', 'voyelles omises: ' + card);
+      assert(text.grade(card, card).verdict === 'correct' && !text.grade(card, card).accent, 'voyelles écrites: ' + card);
+    }
+    for (const [typed, card] of [['ِ', 'َ'], ['.', 'َ'], ['ִ', 'ָ'], ['بِ', 'بَ'], ['ب', 'بَ'], ['أُ', 'أَ'], ['ـِـ', 'ـَـ']]) {
+      assert(text.grade(typed, card).verdict === 'wrong' && text.grade(card, card).verdict === 'correct', 'voyelle demandée pour elle-même: ' + typed);
+    }
+    assert(text.grade('voyelle breve بَ', 'voyelle brève بَ').verdict === 'correct' && text.grade('voyelle brève بِ', 'voyelle brève بَ').verdict === 'wrong'
+      && text.grade('أنا و أنت', 'أنا وَ أنت').verdict === 'correct' && text.grade('بِ', 'ب').verdict === 'wrong'
+      && text.grade('kasra = بَ', 'kasra = بِ').verdict === 'wrong', 'voyelle isolée parmi des mots');
+    assert(text.grade('ملك', 'كِتَاب').verdict === 'wrong' && text.grade('سال', 'سأل', { accents: true, typos: false }).verdict === 'wrong', 'voyelles et lettres');
     assert(text.grade('猫', '犬。').verdict === 'wrong' && text.grade('１３', '12').verdict === 'wrong'
       && text.grade('おはよう', 'おはよう、おはようございます').verdict === 'almost', 'signes d’une autre écriture');
     assert(['，', '.'].every((sign) => text.grade(sign, '、').verdict === 'wrong') && text.grade('『』', '「」').verdict === 'wrong'
