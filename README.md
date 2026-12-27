@@ -18,9 +18,10 @@ ES modules are blocked over `file://`, so the site needs to be served over
 HTTP. Anything that serves static files will do:
 
     cd quizzer
-    python3 -m http.server 8080
+    python3 -m http.server --bind 127.0.0.1 8080
 
-Then open <http://localhost:8080/>.
+Then open <http://localhost:8080/>. Without `--bind`, the server would show
+the whole directory, `.git` included, to every machine on the network.
 
 To publish it, copy the directory to any web server. There is nothing to
 compile and nothing to configure.
