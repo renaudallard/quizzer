@@ -70,6 +70,12 @@ export function teardown() {
 
 let shownPath = null;
 
+/* Whether the page being built is the one already shown, built again, so
+   that a view can keep what was typed in it. */
+export function isRebuild() {
+  return currentPath() === shownPath;
+}
+
 export function render() {
   teardown();
 

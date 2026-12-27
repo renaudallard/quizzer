@@ -6,6 +6,7 @@ import { t, tn, formatDayKey, formatPercent } from '../i18n/index.js';
 import * as store from '../store.js';
 import { dueCards, masteryPct } from '../srs.js';
 import { statTile, meter, activityChart, figure } from '../chart.js';
+import { isRebuild } from '../router.js';
 import { foldersIn, folderTree, folderPath, toastSaved } from './shared.js';
 
 function setCard(set) {
@@ -175,6 +176,10 @@ function folderSection(folder, level, view) {
   return takesDrops(node, folder.id, zone, repaint);
 }
 
+/* What the search holds, for when the page is built again under it, after a
+   save in another tab or a change of language. */
+let sought = '';
+
 /* The folders by name, each with those it holds, then the sets in none,
    which is also where a set or a folder is dropped to leave its folder:
    with every set in a folder, that place only shows while something is
@@ -214,10 +219,15 @@ function setsSection() {
         : grid);
   }
 
+  const searchable = store.getSets().length > 4;
+  if (!searchable || !isRebuild()) sought = '';
   const search = el('input', {
-    type: 'search', class: 'input', placeholder: t('home.searchPlaceholder'),
-    'aria-label': t('home.searchPlaceholder'), oninput: paint,
+    type: 'search', id: 'home-search', class: 'input', value: sought,
+    placeholder: t('home.searchPlaceholder'), 'aria-label': t('home.searchPlaceholder'),
+    oninput: () => { sought = search.value; paint(); },
   });
+  /* The router gives a rebuilt field its focus back through its id. */
+  search.setSelectionRange(sought.length, sought.length);
   paint();
 
   /* The samples stay on offer once sets exist: only the missing ones are
@@ -229,7 +239,7 @@ function setsSection() {
         samplesButton(),
         newFolderButton('', paint, 'btn'),
         el('a', { class: 'btn', href: '#/new' }, icon('plus'), t('home.cta.create')))),
-    store.getSets().length > 4 ? el('div', { class: 'search-bar' }, search) : null,
+    searchable ? el('div', { class: 'search-bar' }, search) : null,
     notice,
     body);
 }

@@ -246,9 +246,9 @@ with a click and stays as it was left, and offers to create a set inside
 it, to rename it and to delete it; deleting a folder keeps its sets and its
 folders, which move up one level. The editor and the page of a set name a
 folder with those it sits in, as in "Langues / Anglais". A search looks
-through every set and lists what it finds without the folders. Folders
-travel in the JSON backup, but not in share links or CSV, since they
-belong to whoever files the sets.
+through every set and lists what it finds without the folders, and stays when
+another tab saves or the language changes. Folders travel in the JSON backup,
+but not in share links or CSV, since they belong to whoever files the sets.
 
 ### Editing sets
 
