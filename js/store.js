@@ -89,12 +89,20 @@ function normalizeDiagram(raw) {
 
 /* A card, a labelled picture or a zone is found by its id, so one that
    repeats an earlier id, as in a file put together by hand, takes a new
-   one. */
+   one. It is made from the old one, c-2 after c, so that every tab that
+   reads the same data gives the same. */
 function distinct(items) {
-  const ids = new Set();
+  const taken = new Set(items.map((item) => item.id));
+  const counts = new Map();
   for (const item of items) {
-    if (ids.has(item.id)) item.id = uid();
-    ids.add(item.id);
+    const { id } = item;
+    let count = (counts.get(id) || 0) + 1;
+    if (count > 1) {
+      while (taken.has(id + '-' + count)) count += 1;
+      item.id = id + '-' + count;
+      taken.add(item.id);
+    }
+    counts.set(id, count);
   }
   return items;
 }

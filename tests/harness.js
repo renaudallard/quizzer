@@ -2564,6 +2564,14 @@ async function run() {
       assert(store.getSet('double').title === 'Un' && first.id === 'c' && second.id !== 'c', 'cartes: ' + first.id + ', ' + second.id);
       store.recordAnswer('double', second.id, true);
       assert(first.seen === 0 && second.seen === 1, 'réponse comptée sur une autre carte');
+      /* The same data read twice, as by two tabs, takes the same ids, and
+         one that is already in use is left alone. */
+      const read = () => {
+        store.importPayload({ sets: [{ ...twice, cards: ['c', 'c', 'c-2', 'c'].map((id, i) => ({ id, term: 't' + i, def: 'd' })) }] });
+        return store.getSet('double').cards.map((card) => card.id).join(' ');
+      };
+      const ids = read();
+      assert(ids === 'c c-3 c-2 c-4' && read() === ids, 'identifiants: ' + ids);
       return 'ok';
     } finally {
       store.deleteSet('double');

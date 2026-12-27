@@ -1031,13 +1031,13 @@ the storage figure in the settings counts it.
   Sessions whose set is missing, entries that are not valid, pictures that
   are not images or are over 2 MB, and settings of the wrong type, such as
   `"false"` for a switch, are skipped. So is a second set with the id of an
-  earlier one in the file, and a card that repeats the id of another card
-  of its set gets a new one. Older exports that only hold sets
-  still import, and a set they replace keeps the folder it was in, as a
-  folder keeps the one it sits in when the file was made before folders
-  went into folders. A folder the file puts inside itself, in a folder
-  that is not there or more than six levels deep is taken out of the
-  folder it names.
+  earlier one in the file, while a card, a labelled picture or a zone that
+  repeats an earlier id gets a new one made from it, `c-2` after `c`. Older
+  exports that only hold sets still import, and a set they replace keeps the
+  folder it was in, as a folder keeps the one it sits in when the file was
+  made before folders went into folders. A folder the file puts inside
+  itself, in a folder that is not there or more than six levels deep is
+  taken out of the folder it names.
 - **CSV** is quote aware on both sides, so a definition may contain a comma,
   a semicolon or a line break. A header row is recognised and skipped, in
   French, English or Dutch. It holds text only: pictures stay behind, a card
