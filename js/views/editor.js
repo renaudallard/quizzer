@@ -6,7 +6,7 @@ import { t, tn, getLocale } from '../i18n/index.js';
 import * as store from '../store.js';
 import { parseCards } from '../io.js';
 import { isLatex } from '../tex.js';
-import { navigate, onCleanup, setBusy } from '../router.js';
+import { currentPath, navigate, onCleanup, render, setBusy } from '../router.js';
 import { notFoundPanel, toastSaved, folderTree, folderPath, switchRow, cardFileButton } from './shared.js';
 import { addImage, cardImage, IMAGE_ERRORS } from '../images.js';
 import { typeset, hasMath, hasEmphasis, tableSource, blocks, segments } from '../text.js';
@@ -110,6 +110,23 @@ export function editorView(id, folder = '') {
 
   let dirty = false;
   const markDirty = () => { dirty = true; };
+  /* Pictures still being shrunk and stored, which a save waits for. */
+  const arriving = new Set();
+  const changed = () => dirty || arriving.size > 0;
+
+  /* Keeps a picture and hands its id to use. One that cannot be kept is
+     reported and changes nothing. */
+  function takePicture(file, use) {
+    const job = addImage(file).then((image) => {
+      use(image);
+      markDirty();
+      return true;
+    }, (error) => {
+      toast(t(IMAGE_ERRORS[error.message] || 'editor.imageFailed'));
+      return false;
+    }).finally(() => arriving.delete(job));
+    arriving.add(job);
+  }
 
   /* A side is filled by its text or its picture. A row nobody used is a
      blank starter row, never a stored card, which would take its progress
@@ -120,10 +137,17 @@ export function editorView(id, folder = '') {
   const unused = (card) => !stored.has(card.id) && !card.hint.trim()
     && !filled(card.term, card.termImage) && !filled(card.def, card.defImage);
 
-  const guard = (event) => { if (dirty) { event.preventDefault(); event.returnValue = ''; } };
+  const guard = (event) => { if (changed()) { event.preventDefault(); event.returnValue = ''; } };
   window.addEventListener('beforeunload', guard);
-  onCleanup(() => window.removeEventListener('beforeunload', guard));
-  setBusy(() => dirty);
+  /* Whether the page was left, and whether the set was there then. */
+  let gone = false;
+  let left = false;
+  onCleanup(() => {
+    window.removeEventListener('beforeunload', guard);
+    gone = true;
+    left = Boolean(existing && store.getSet(existing.id));
+  });
+  setBusy(changed);
 
   const list = el('div', { class: 'card-list' });
 
@@ -132,30 +156,38 @@ export function editorView(id, folder = '') {
     if (input) input.focus();
   }
 
+  /* For each side of each card, how many pictures it was given or lost, the
+     rank of the last of these that counts, so that an earlier picture still
+     on its way never replaces it, and what draws the side on the page now,
+     since moving a card builds its row anew. */
+  const sides = new Map();
+
   /* The picture of one side: a thumbnail with a way to take it off, or a
      button to pick one. attach() also serves pasted and dropped pictures. */
   function imagePicker(card, key, label) {
+    const side = sides.get(card.id + key) || { turn: 0, last: 0 };
+    sides.set(card.id + key, side);
+    side.show = show;
     const holder = el('div', { class: 'editor-image' });
     const file = el('input', { type: 'file', accept: 'image/*', class: 'sr-only', tabindex: '-1', 'aria-hidden': 'true' });
     file.addEventListener('change', () => {
       if (file.files && file.files[0]) attach(file.files[0]);
       file.value = '';
     });
-    async function attach(picture) {
-      try {
-        card[key] = await addImage(picture);
-      } catch (error) {
-        toast(t(IMAGE_ERRORS[error.message] || 'editor.imageFailed'));
-        return;
-      }
-      markDirty();
-      show();
+    function attach(picture) {
+      const turn = ++side.turn;
+      takePicture(picture, (image) => {
+        if (turn < side.last) return;
+        side.last = turn;
+        card[key] = image;
+        side.show();
+      });
     }
     function show() {
       mount(holder, file, card[key]
         ? [cardImage(card[key], '', 'thumb'), el('button', {
             type: 'button', class: 'icon-btn', 'aria-label': t('editor.removeImage'),
-            onclick: () => { card[key] = ''; markDirty(); show(); },
+            onclick: () => { side.last = ++side.turn; card[key] = ''; markDirty(); show(); },
           }, icon('close'))]
         : el('button', {
             type: 'button', class: 'btn btn-ghost btn-image', 'aria-label': label, onclick: () => file.click(),
@@ -306,11 +338,30 @@ export function editorView(id, folder = '') {
   description.value = draft.description;
   queueMicrotask(() => fit(description));
 
+  const saveButton = el('button', { type: 'button', class: 'btn btn-primary btn-lg', onclick: save }, t('common.save'));
+  let waiting = false;
+
   function save() {
     draft.title = draft.title.trim();
     if (!draft.title) {
       toast(t('editor.needName'));
       title.focus();
+      return;
+    }
+    /* A card is not kept without a picture still on its way. When one
+       fails, which was reported, the draft stays open, unless the page was
+       left meanwhile and would take the draft with it. A set deleted since
+       the page was left stays deleted. */
+    if (arriving.size) {
+      waiting = true;
+      saveButton.disabled = true;
+      Promise.all(arriving).then((kept) => {
+        if (!waiting) return;
+        waiting = false;
+        saveButton.disabled = false;
+        if (left && !store.getSet(existing.id)) return;
+        if (gone || kept.every(Boolean)) save();
+      });
       return;
     }
     /* Unused rows are left out, but a card with one side missing, or an
@@ -352,13 +403,17 @@ export function editorView(id, folder = '') {
     /* The set may have been deleted in another tab meanwhile: keep the draft. */
     const saved = (existing && store.updateSet(existing.id, payload)) || store.createSet(payload);
     toastSaved(t('editor.saved'));
-    navigate('set/' + saved.id);
+    /* Of the pages reached meanwhile, only those that show the set are
+       built again: another may hold something half typed. */
+    if (!gone) navigate('set/' + saved.id);
+    else if (['', 'set/' + saved.id].includes(currentPath())) render();
   }
 
   const cancel = el('button', { type: 'button', class: 'btn btn-ghost' }, t('common.cancel'));
   cancel.addEventListener('click', () => {
-    if (dirty && !confirm(t('editor.discard'))) return;
+    if (changed() && !confirm(t('editor.discard'))) return;
     dirty = false;
+    waiting = false;
     navigate(existing ? 'set/' + existing.id : '');
   });
 
@@ -480,7 +535,7 @@ export function editorView(id, folder = '') {
     return true;
   });
 
-  const pictures = diagramsEditor(draft.diagrams, markDirty);
+  const pictures = diagramsEditor(draft.diagrams, markDirty, takePicture);
 
   const addCard = el('button', { type: 'button', class: 'btn' }, icon('plus'), t('editor.addCard'));
   addCard.addEventListener('click', () => {
@@ -536,7 +591,7 @@ export function editorView(id, folder = '') {
       el('div', { class: 'row' }, bulkButton)),
 
     el('div', { class: 'sticky-actions' },
-      el('button', { type: 'button', class: 'btn btn-primary btn-lg', onclick: save }, t('common.save')),
+      saveButton,
       cancel));
   root.addEventListener('focusin', (event) => {
     if (event.target.matches('input[type="text"], textarea')) lastField = event.target;

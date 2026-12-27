@@ -1327,11 +1327,37 @@ async function run() {
   } catch (error) {
     picture = error;
   }
+  /* A set saved right after a picture was picked, while it is still being
+     stored. */
+  let withPicture = null;
+  if (typeof picture === 'string') {
+    main.replaceChildren(editorView(null));
+    const type = (field, value) => {
+      field.value = value;
+      field.dispatchEvent(new Event('input', { bubbles: true }));
+    };
+    type(main.querySelector('input[type="text"]'), 'Photo pressée');
+    type(main.querySelector('[data-role="term"]'), 'chien');
+    type(main.querySelector('[data-role="def"]'), 'hond');
+    const files = new DataTransfer();
+    files.items.add(new File([await (await fetch(pictureUrl)).blob()], 'chien.png', { type: 'image/png' }));
+    const pick = main.querySelector('.editor-image input[type="file"]');
+    pick.files = files.files;
+    pick.dispatchEvent(new Event('change'));
+    main.querySelector('.sticky-actions .btn-primary').click();
+    for (let i = 0; i < 100 && !withPicture; i++) {
+      await new Promise((done) => setTimeout(done, 20));
+      withPicture = store.getSets().find((entry) => entry.title === 'Photo pressée') || null;
+    }
+    if (withPicture) store.deleteSet(withPicture.id);
+    teardown();
+  }
   check('une image se garde, se relit et part dans la sauvegarde', () => {
     if (picture instanceof Error && picture.message === 'unavailable') return 'IndexedDB indisponible: pas d’images ici';
     assert(typeof picture === 'string', 'image refusée: ' + (picture && picture.message));
     assert(pictureUrl && pictureUrl.startsWith('blob:'), 'adresse: ' + pictureUrl);
     assert(/^data:image\/png;base64,/.test(pictureBackup[picture] || ''), 'absente de la sauvegarde');
+    assert(withPicture && withPicture.cards[0].termImage, 'jeu enregistré sans son image');
     return 'ok';
   });
 

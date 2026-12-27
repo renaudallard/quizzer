@@ -5,7 +5,6 @@
 
 import { el, icon, toast, mount } from '../dom.js';
 import { t } from '../i18n/index.js';
-import { addImage, IMAGE_ERRORS } from '../images.js';
 import { uid, clamp } from '../util.js';
 import { diagramStage, place } from '../diagram.js';
 
@@ -54,9 +53,10 @@ function drawZones(stage, done) {
   });
 }
 
-/* diagrams is the draft's list, changed in place. check() says what stops
-   the save, with the focus there, or returns true. */
-export function diagramsEditor(diagrams, markDirty) {
+/* diagrams is the draft's list, changed in place. takePicture(file, use)
+   keeps a picture and hands its id to use. check() says what stops the
+   save, with the focus there, or returns true. */
+export function diagramsEditor(diagrams, markDirty, takePicture) {
   const list = el('div', { class: 'stack' });
 
   function panel(diagram, index) {
@@ -130,20 +130,14 @@ export function diagramsEditor(diagrams, markDirty) {
   paint();
 
   const file = el('input', { type: 'file', accept: 'image/*', class: 'sr-only', tabindex: '-1', 'aria-hidden': 'true' });
-  file.addEventListener('change', async () => {
+  file.addEventListener('change', () => {
     const chosen = file.files && file.files[0];
     file.value = '';
     if (!chosen) return;
-    let image;
-    try {
-      image = await addImage(chosen);
-    } catch (error) {
-      toast(t(IMAGE_ERRORS[error.message] || 'editor.imageFailed'));
-      return;
-    }
-    diagrams.push({ id: uid(), image, caption: '', zones: [] });
-    markDirty();
-    paint();
+    takePicture(chosen, (image) => {
+      diagrams.push({ id: uid(), image, caption: '', zones: [] });
+      paint();
+    });
   });
 
   function check() {
