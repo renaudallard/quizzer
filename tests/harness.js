@@ -30,6 +30,7 @@ import { labelsView } from '../js/modes/labels.js';
 import { mathReady } from '../js/math.js';
 import { cardText } from '../js/study.js';
 import { indexCards, buildQuestion } from '../js/question.js';
+import { mergeLists } from '../js/merge.js';
 import * as chemfig from '../js/chemfig.js';
 
 /* Both keys the app writes, its state and the copy of a payload it could not
@@ -1389,6 +1390,66 @@ async function run() {
     }
   }
   i18n.setLocale('fr');
+
+  check('un brouillon garde ce qu’un autre onglet a changé', () => {
+    const list = (...items) => items.map(([id, term]) => ({ id, term }));
+    const merged = (mine, theirs) => mergeLists(list(['a', '1'], ['b', '2'], ['c', '3']), mine, theirs, ['term'])
+      .map((item) => item.id + item.term).join(' ');
+    const base = list(['a', '1'], ['b', '2'], ['c', '3']);
+    assert(merged(list(['a', 'x'], ['n', '9'], ['b', '2'], ['c', '3']), list(['a', '1'], ['b', 'y'], ['m', '8'], ['c', '3'])) === 'ax n9 by m8 c3', 'cartes changées des deux côtés');
+    assert(merged(list(['b', '2'], ['c', '3']), base) === 'b2 c3' && merged(base, list(['b', '2'], ['c', '3'])) === 'b2 c3', 'carte supprimée');
+    assert(merged(list(['a', 'x'], ['b', '2'], ['c', '3']), list(['b', '2'], ['c', '3'])) === 'ax b2 c3', 'carte supprimée là, changée ici');
+    assert(merged(list(['c', '3'], ['a', '1'], ['b', '2']), base) === 'c3 a1 b2' && merged(base, list(['c', '3'], ['a', '1'], ['b', '2'])) === 'c3 a1 b2', 'ordre changé');
+
+    const shared = store.createSet({ title: 'Deux onglets', cards: [{ term: 'un', def: 'een' }, { term: 'deux', def: 'twee' }] });
+    try {
+      main.replaceChildren(editorView(shared.id));
+      const field = main.querySelector('[data-role="term"]');
+      field.value = 'une';
+      field.dispatchEvent(new Event('input', { bubbles: true }));
+      /* What another tab writes meanwhile, read as the page does. */
+      const other = JSON.parse(localStorage.getItem(store.STORAGE_KEY));
+      const theirs = other.sets.find((entry) => entry.id === shared.id);
+      theirs.title = 'Renommé';
+      theirs.cards[0].box = 3;
+      theirs.cards[1].def = 'tweede';
+      theirs.cards.push({ id: 'ailleurs', term: 'trois', def: 'drie' });
+      localStorage.setItem(store.STORAGE_KEY, JSON.stringify(other));
+      store.load();
+      main.querySelector('.sticky-actions .btn-primary').click();
+      const saved = store.getSet(shared.id);
+      const shown = saved.title + ': ' + saved.cards.map((card) => [card.term, card.def, card.box].join(' ')).join(', ');
+      assert(shown === 'Renommé: une een 3, deux tweede 0, trois drie 0', shown);
+
+      /* The set changes in this very tab while a draft of it is open. */
+      main.replaceChildren(editorView(shared.id));
+      store.updateSet(shared.id, { cards: [...saved.cards.map((card) => ({ ...card, hint: 'aide' })), { term: 'quatre', def: 'vier' }] });
+      const name = main.querySelector('input[type="text"]');
+      name.value = 'Encore';
+      name.dispatchEvent(new Event('input', { bubbles: true }));
+      main.querySelector('.sticky-actions .btn-primary').click();
+      const again = store.getSet(shared.id);
+      assert(again.title === 'Encore' && again.cards.length === 4 && again.cards[0].hint === 'aide', 'changement du même onglet perdu');
+
+      const zones = [{ x: 0.1, y: 0.1, w: 0.2, h: 0.2, text: 'noyau' }];
+      const twins = store.updateSet(shared.id, { diagrams: [{ id: 'd', image: 'i1', zones }, { id: 'd', image: 'i2', zones }] }).diagrams;
+      assert(twins.length === 2 && twins[0].id !== twins[1].id, 'images de même identifiant');
+
+      /* A zone added in another tab while this one corrects another zone. */
+      main.replaceChildren(editorView(shared.id));
+      store.updateSet(shared.id, { diagrams: [{ ...twins[0], zones: [...twins[0].zones, { ...zones[0], text: 'paroi' }] }] });
+      const label = main.querySelector('.zone-list input');
+      label.value = 'le noyau';
+      label.dispatchEvent(new Event('input', { bubbles: true }));
+      main.querySelector('.sticky-actions .btn-primary').click();
+      const labels = store.getSet(shared.id).diagrams.map((diagram) => diagram.zones.map((zone) => zone.text).join('+')).join();
+      assert(labels === 'le noyau+paroi', 'zones: ' + labels);
+      return shown;
+    } finally {
+      store.deleteSet(shared.id);
+      teardown();
+    }
+  });
 
   check('l’éditeur écrit les formules en quittant un champ', () => {
     main.replaceChildren(editorView(null));

@@ -11,6 +11,7 @@ import { notFoundPanel, toastSaved, folderTree, folderPath, switchRow, cardFileB
 import { addImage, cardImage, IMAGE_ERRORS } from '../images.js';
 import { typeset, hasMath, hasEmphasis, tableSource, blocks, segments } from '../text.js';
 import { clamp } from '../util.js';
+import { changes, mergeLists } from '../merge.js';
 import { diagramsEditor } from './diagrams.js';
 import { tableEditors, focusTable } from './tables.js';
 import { chemistryPanel } from './chemistry.js';
@@ -30,6 +31,20 @@ const SYMBOLS = [
   ['editor.symbolsArrows', '→⇌↔↑↓'],
   ['editor.symbolsGreek', 'αβγδεζηθικλμνξπρστυφχψωΓΔΘΛΞΠΣΦΨΩ'],
 ];
+
+/* What a draft holds of a set, of its cards and of its labelled pictures.
+   The rest, such as the progress of a card, is not edited here. */
+const SET_FIELDS = ['title', 'description', 'termLang', 'defLang', 'chemistry', 'folder'];
+const CARD_FIELDS = ['term', 'def', 'hint', 'termImage', 'defImage'];
+const DIAGRAM_FIELDS = ['image', 'caption', 'zones'];
+const ZONE_FIELDS = ['x', 'y', 'w', 'h', 'text'];
+
+/* A labelled picture is dropped without its zones, so when each side took
+   off those the other kept, the draft's stay. */
+function mergeZones(old, here, there) {
+  const zones = mergeLists(old.zones, here.zones, there.zones, ZONE_FIELDS);
+  return { zones: zones.length ? zones : here.zones };
+}
 
 /* The most columns, and rows under the header, an inserted table starts
    with. More can be typed. */
@@ -92,15 +107,13 @@ function folderSelect(value, onChange) {
 
 /* folder is the folder a new set starts in. */
 export function editorView(id, folder = '') {
-  const existing = id ? store.getSet(id) : null;
+  /* A copy, since the store changes its own set in place and a save has to
+     know what the draft began from. */
+  const existing = id ? structuredClone(store.getSet(id)) : null;
   if (id && !existing) return notFoundPanel(t('set.notFound'));
 
   const draft = existing
-    ? {
-        ...existing,
-        cards: existing.cards.map((card) => ({ ...card })),
-        diagrams: existing.diagrams.map((diagram) => ({ ...diagram, zones: diagram.zones.map((zone) => ({ ...zone })) })),
-      }
+    ? structuredClone(existing)
     : {
         title: '', description: '', termLang: '', defLang: '', chemistry: false,
         folder: store.getFolder(folder) ? folder : '',
@@ -377,31 +390,23 @@ export function editorView(id, folder = '') {
       return;
     }
     if (!pictures.check()) return;
-    /* Text and pictures come from the draft, the progress and the star from
-       the store as it is now, since another tab may have moved them on. */
+    /* Another tab may have changed the set since it was opened here: only
+       what this draft changed goes over the set as it is now, whose cards
+       keep their progress. If the set was deleted there, the draft is kept
+       whole. */
+    const own = { ...draft, description: draft.description.trim(), cards: draft.cards.filter(complete) };
     const current = existing && store.getSet(existing.id);
-    const live = new Map(current ? current.cards.map((card) => [card.id, card]) : []);
-    const cards = draft.cards.filter(complete).map((card) => ({
-      ...card, ...live.get(card.id),
-      term: card.term, def: card.def, hint: card.hint, termImage: card.termImage, defImage: card.defImage,
-    }));
-    if (!cards.length && !draft.diagrams.length) {
+    const payload = current ? {
+      ...changes(existing, own, SET_FIELDS),
+      cards: mergeLists(existing.cards, own.cards, current.cards, CARD_FIELDS),
+      diagrams: mergeLists(existing.diagrams, own.diagrams, current.diagrams, DIAGRAM_FIELDS, mergeZones),
+    } : own;
+    if (!payload.cards.length && !payload.diagrams.length) {
       toast(t('editor.needCard'));
       return;
     }
     dirty = false;
-    const payload = {
-      title: draft.title,
-      description: draft.description.trim(),
-      termLang: draft.termLang,
-      defLang: draft.defLang,
-      chemistry: draft.chemistry,
-      folder: draft.folder,
-      cards,
-      diagrams: draft.diagrams,
-    };
-    /* The set may have been deleted in another tab meanwhile: keep the draft. */
-    const saved = (existing && store.updateSet(existing.id, payload)) || store.createSet(payload);
+    const saved = current ? store.updateSet(current.id, payload) : store.createSet(payload);
     toastSaved(t('editor.saved'));
     /* Of the pages reached meanwhile, only those that show the set are
        built again: another may hold something half typed. */

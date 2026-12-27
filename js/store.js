@@ -78,7 +78,7 @@ function normalizeZone(raw) {
    caption and the zones whose labels are to be found. One with no picture
    or no zone left is dropped. */
 function normalizeDiagram(raw) {
-  const zones = Array.isArray(raw && raw.zones) ? raw.zones.map(normalizeZone) : [];
+  const zones = distinct(Array.isArray(raw && raw.zones) ? raw.zones.map(normalizeZone) : []);
   return {
     id: str(raw && raw.id) || uid(),
     image: str(raw && raw.image),
@@ -87,21 +87,22 @@ function normalizeDiagram(raw) {
   };
 }
 
-/* A card is found by its id, so one that repeats the id of an earlier
-   card, as in a file put together by hand, takes a new one. */
-function distinct(cards) {
+/* A card, a labelled picture or a zone is found by its id, so one that
+   repeats an earlier id, as in a file put together by hand, takes a new
+   one. */
+function distinct(items) {
   const ids = new Set();
-  for (const card of cards) {
-    if (ids.has(card.id)) card.id = uid();
-    ids.add(card.id);
+  for (const item of items) {
+    if (ids.has(item.id)) item.id = uid();
+    ids.add(item.id);
   }
-  return cards;
+  return items;
 }
 
 export function normalizeSet(raw) {
   const now = Date.now();
   const cards = distinct(Array.isArray(raw && raw.cards) ? raw.cards.map(normalizeCard) : []);
-  const diagrams = Array.isArray(raw && raw.diagrams) ? raw.diagrams.map(normalizeDiagram) : [];
+  const diagrams = distinct(Array.isArray(raw && raw.diagrams) ? raw.diagrams.map(normalizeDiagram) : []);
   return {
     id: str(raw && raw.id) || uid(),
     /* A set that comes without a title, as a share link may bring, is

@@ -924,6 +924,7 @@ answer its table calls right, so the manual cannot drift from the site.
       io.js               delimited text, LaTeX documents, downloads, share
                           links
       images.js           card pictures, kept in IndexedDB
+      merge.js            a draft put together with what another tab saved
       diagram.js          a labelled picture with its zones laid over it
       util.js             identifiers, shuffling, dates
       theme.js            light, dark and system
@@ -993,7 +994,10 @@ machine that runs the browser. Nothing is sent anywhere. Clearing the site
 data clears the sets, so save a backup from time to time if the work matters.
 Tabs of the same browser stay in step: what one saves, the others pick up at
 once, so an older tab never writes stale data back. A study page or a draft
-keeps showing what it had until you move on.
+keeps showing what it had until you move on. Saving a draft whose set was
+changed in another tab meanwhile writes only what the draft changed: cards,
+labelled pictures and zones added, edited or deleted there stay so, and a
+field changed on both sides takes the draft's text.
 
 When the browser refuses to save, because its storage is full or blocked, a
 notice stays at the top of every page until saving works again, no message
