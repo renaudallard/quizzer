@@ -374,7 +374,7 @@ export default {
   "stats.activitySub": "Over the last 14 days",
   "stats.hardestTitle": "Most stubborn cards",
   "stats.hardestSub": "Ranked by how often they slipped",
-  "stats.hardestEmpty": "Not enough answers yet to rank the cards.",
+  "stats.hardestEmpty": "No card has slipped so far.",
   "stats.sessionsTitle": "Recent sessions",
   "stats.sessionsEmpty": "No session recorded for this set.",
   "stats.tableView": "See the data as a table",

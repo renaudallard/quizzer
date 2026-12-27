@@ -28,9 +28,10 @@ function sessionActivity(setId) {
   }));
 }
 
+/* Only cards that slipped at least once: one never missed is not hard. */
 function hardestCards(set) {
   return set.cards
-    .filter((card) => card.seen > 0)
+    .filter((card) => card.seen > 0 && card.lapses > 0)
     .sort((a, b) => (b.lapses - a.lapses) || (a.correct / a.seen - b.correct / b.seen))
     .slice(0, HARDEST_LIMIT);
 }

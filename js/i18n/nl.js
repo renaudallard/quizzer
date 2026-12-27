@@ -374,7 +374,7 @@ export default {
   "stats.activitySub": "In de afgelopen 14 dagen",
   "stats.hardestTitle": "Hardnekkigste kaarten",
   "stats.hardestSub": "Gerangschikt op hoe vaak ze vergeten werden",
-  "stats.hardestEmpty": "Nog niet genoeg antwoorden om de kaarten te rangschikken.",
+  "stats.hardestEmpty": "Nog geen enkele kaart vergeten.",
   "stats.sessionsTitle": "Recente sessies",
   "stats.sessionsEmpty": "Nog geen sessie opgeslagen voor deze set.",
   "stats.tableView": "Gegevens als tabel bekijken",

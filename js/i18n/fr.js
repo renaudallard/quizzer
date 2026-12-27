@@ -374,7 +374,7 @@ export default {
   "stats.activitySub": "Sur les 14 derniers jours",
   "stats.hardestTitle": "Cartes les plus rebelles",
   "stats.hardestSub": "Classées par nombre d’oublis",
-  "stats.hardestEmpty": "Pas encore assez de réponses pour classer les cartes.",
+  "stats.hardestEmpty": "Aucune carte oubliée pour l’instant.",
   "stats.sessionsTitle": "Dernières séances",
   "stats.sessionsEmpty": "Aucune séance enregistrée pour ce jeu.",
   "stats.tableView": "Voir les données en tableau",

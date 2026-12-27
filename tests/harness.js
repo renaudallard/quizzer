@@ -2236,6 +2236,22 @@ async function run() {
     return 'ok';
   });
 
+  check('les cartes rebelles ont été oubliées au moins une fois', () => {
+    const stubborn = store.createSet({ title: 'Rebelles', cards: [
+      { term: 'facile', def: 'a' }, { term: 'dur', def: 'b' }, { term: 'neuve', def: 'c' }] });
+    const [easy, hard] = stubborn.cards;
+    try {
+      store.recordAnswer(stubborn.id, easy.id, true);
+      assert(statsView(stubborn.id).textContent.includes(i18n.t('stats.hardestEmpty')), 'carte jamais oubliée classée');
+      store.recordAnswer(stubborn.id, hard.id, false);
+      const page = statsView(stubborn.id);
+      assert(!page.textContent.includes(i18n.t('stats.hardestEmpty')) && page.textContent.includes('dur') && !page.textContent.includes('facile'), 'classement: ' + page.textContent);
+      return 'ok';
+    } finally {
+      store.deleteSet(stubborn.id);
+    }
+  });
+
   /* Past the goal the figure stops at the goal and the caption carries the
      real count. */
   check('l’objectif du jour s’arrête à l’objectif', () => {
