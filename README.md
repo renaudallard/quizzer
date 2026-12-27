@@ -323,7 +323,8 @@ The drawing is done by KaTeX 0.19.0 with its mhchem extension, MIT
 licensed, which lives in `vendor/katex` with its fonts. The site fetches it
 from there the first time a card holds LaTeX, and never from anywhere else.
 Until it has arrived, or if it cannot be loaded, each formula shows written
-on one line. A mistake in the LaTeX shows in red rather than breaking the
+on one line. After such a failure, a formula shown five seconds later or more
+tries again. A mistake in the LaTeX shows in red rather than breaking the
 card. Commands that could reach a link, a picture or the page, such as
 `\href` or `\includegraphics`, are refused.
 

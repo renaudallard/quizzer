@@ -12,19 +12,26 @@ const BASE = new URL('../vendor/katex/', import.meta.url);
 let katex = null;
 let loading = null;
 const waiting = new Set();
+/* How long a failure to load it stands before a formula tries again, so
+   that a preview does not ask for it at every key. */
+const RETRY_MS = 5000;
 
 function script(file) {
   return new Promise((resolve, reject) => {
     const node = document.createElement('script');
     node.src = new URL(file, BASE).href;
     node.onload = resolve;
-    node.onerror = reject;
+    node.onerror = (error) => {
+      node.remove();
+      reject(error);
+    };
     document.head.appendChild(node);
   });
 }
 
-/* Resolves once KaTeX is ready, or with null when it could not be loaded.
-   Formulas drawn as text meanwhile are drawn again. */
+/* Resolves once KaTeX is ready, or with null when it could not be loaded,
+   which a later formula tries again. Formulas drawn as text meanwhile are
+   drawn again. */
 export function mathReady() {
   if (!loading) {
     const sheet = document.createElement('link');
@@ -39,6 +46,10 @@ export function mathReady() {
       }, () => null)
       .then((found) => {
         if (found) for (const job of waiting) draw(job);
+        else {
+          sheet.remove();
+          setTimeout(() => { loading = null; }, RETRY_MS);
+        }
         waiting.clear();
         return found;
       });
