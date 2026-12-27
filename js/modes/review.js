@@ -7,7 +7,7 @@ import { t, tn, formatRelativeDays } from '../i18n/index.js';
 import * as store from '../store.js';
 import { dueCards, isDue, nextDueInDays } from '../srs.js';
 import { shuffle } from '../util.js';
-import { studyShell, flipCard, summaryPanel, saveSession, bindKeys } from '../study.js';
+import { studyShell, flipCard, summaryPanel, saveSession, bindKeys, digitOf } from '../study.js';
 import { notFoundPanel } from '../views/shared.js';
 
 const CATCH_UP = 20;
@@ -128,9 +128,9 @@ export function reviewView(id) {
     if (!run.revealed && (event.key === ' ' || event.key === 'Enter')) {
       event.preventDefault();
       reveal();
-    } else if (run.revealed && (event.key === '1' || event.key === 'j')) {
+    } else if (run.revealed && (digitOf(event) === 1 || event.key === 'j')) {
       grade(false);
-    } else if (run.revealed && (event.key === '2' || event.key === 'k')) {
+    } else if (run.revealed && (digitOf(event) === 2 || event.key === 'k')) {
       grade(true);
     }
   });

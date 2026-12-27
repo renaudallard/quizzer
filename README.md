@@ -1138,6 +1138,9 @@ the storage figure in the settings counts it.
 | `S` | cards | mark as hard |
 | `A` | cards | read aloud the side in view |
 
+The digits need no Shift on an AZERTY keyboard, whose digit row gives other
+signs without it.
+
 ## Adding a language
 
 1. Copy `js/i18n/fr.js` to `js/i18n/xx.js` and translate the values.

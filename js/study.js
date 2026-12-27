@@ -312,6 +312,14 @@ export function countdown(minutes, onEnd) {
   return { node, stop };
 }
 
+/* The digit of a key, or 0. The digit row of an AZERTY keyboard gives & or é
+   without Shift, so the place of the key counts when its sign is none. */
+export function digitOf(event) {
+  if (/^[1-9]$/.test(event.key)) return Number(event.key);
+  const place = event.shiftKey ? null : /^Digit([1-9])$/.exec(event.code || '');
+  return place ? Number(place[1]) : 0;
+}
+
 const ACTIVATABLE = 'button, a[href]';
 
 /* Document level shortcuts for a study mode, taken back down when the route

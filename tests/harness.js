@@ -1845,6 +1845,34 @@ async function run() {
     return steps + ' questions, ' + wrong + ' associations fausses';
   });
 
+  /* The digit row of an AZERTY keyboard, pressed without Shift. */
+  check('les chiffres choisissent une réponse sur un clavier AZERTY', () => {
+    const press = (key, code, shiftKey = false) => {
+      const event = new Event('keydown', { bubbles: true, cancelable: true });
+      document.body.dispatchEvent(Object.assign(event, { key, code, shiftKey }));
+    };
+    const start = () => {
+      main.replaceChildren(quizView(set.id));
+      for (const box of main.querySelectorAll('.panel input[type="checkbox"]')) box.checked = box.dataset.id === 'choice';
+      main.querySelector('.panel .btn-primary').click();
+    };
+    const picked = () => [...main.querySelectorAll('.option')].some((option) => option.disabled);
+    try {
+      for (const [key, code] of [['&', 'Digit1'], ['é', 'Digit2'], ['3', 'Digit3'], ['4', 'Numpad4']]) {
+        start();
+        press(key, code);
+        assert(picked(), 'touche ' + key + ' sans effet');
+        teardown();
+      }
+      start();
+      for (const [key, code, shift] of [['a', 'KeyQ'], ['-', 'Digit6'], ['!', 'Digit1', true], ['&', '']]) press(key, code, shift);
+      assert(!picked(), 'une autre touche a répondu');
+      return 'ok';
+    } finally {
+      teardown();
+    }
+  });
+
   check('le quiz minuté affiche son décompte', () => {
     main.replaceChildren(quizView(set.id));
     main.querySelectorAll('select')[2].value = '1';

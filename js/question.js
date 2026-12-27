@@ -11,7 +11,7 @@ import { gradeAny, textKey } from './text.js';
 import { richText } from './math.js';
 import {
   answerField, answerFeedback, typedAnswer, bindKeys, speakButton, cardText, cardSide, sideKey, sameSide,
-  interpolateNode,
+  interpolateNode, digitOf,
 } from './study.js';
 
 const ASK_KEYS = {
@@ -272,8 +272,8 @@ export function questionAsker(stage, { onAnswer, onContinue }) {
       if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); advance(); }
       return;
     }
-    const slot = Number(event.key);
-    if (!Number.isInteger(slot) || slot < 1) return;
+    const slot = digitOf(event);
+    if (!slot) return;
     /* Written questions have no options, so the lookup finds nothing there. */
     const option = stage.querySelectorAll('.option')[slot - 1];
     if (option) option.click();
