@@ -3,7 +3,7 @@
    field keeps the table as Markdown, written again from the grid at every
    change, so nobody has to line pipes up by hand. */
 
-import { el, icon, mount } from '../dom.js';
+import { el, icon, isEnter, mount } from '../dom.js';
 import { t } from '../i18n/index.js';
 import { blocks, tableSource } from '../text.js';
 
@@ -64,7 +64,7 @@ export function tableEditors(field) {
           : t('editor.tableCell', { row: row + 1, col: col + 1 }),
         oninput: () => { cells[col] = input.value; write(); },
         onkeydown: (event) => {
-          if (event.key !== 'Enter') return;
+          if (!isEnter(event)) return;
           event.preventDefault();
           const below = root.querySelectorAll('.table-edit')[index]
             .querySelector('[data-row="' + (row + 1) + '"][data-col="' + col + '"]');

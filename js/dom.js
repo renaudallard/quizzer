@@ -108,3 +108,12 @@ export function toast(message) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => { node.dataset.show = '0'; }, 2600);
 }
+
+/* Whether a key typed in a field is Enter for the page. While an input
+   method composes characters, as for Chinese or Japanese, Enter only takes
+   them, and browsers then give 229 as its key code. isComposing would not
+   do: Android keyboards compose plain words too, and there it holds for an
+   Enter that is meant for the page. */
+export function isEnter(event) {
+  return event.key === 'Enter' && event.keyCode !== 229;
+}

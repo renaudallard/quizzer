@@ -1144,7 +1144,8 @@ the storage figure in the settings counts it.
 | `A` | cards | read aloud the side in view |
 
 The digits need no Shift on an AZERTY keyboard, whose digit row gives other
-signs without it.
+signs without it. In a field, an `Enter` that only confirms the characters of
+an input method, as for Chinese or Japanese, moves nowhere.
 
 ## Adding a language
 

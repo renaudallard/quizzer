@@ -2007,11 +2007,15 @@ async function run() {
     try {
       const fields = [...main.querySelectorAll('.test-question .answer-form input')];
       assert(fields.length === 3, fields.length + ' champs');
-      const enter = (field) => {
+      const enter = (field, how) => {
         field.focus();
-        field.dispatchEvent(Object.assign(new Event('keydown', { bubbles: true, cancelable: true }), { key: 'Enter' }));
+        field.dispatchEvent(Object.assign(new Event('keydown', { bubbles: true, cancelable: true }), { key: 'Enter' }, how));
         return document.activeElement;
       };
+      /* The Enter that takes the characters an input method composed, then
+         one of an Android keyboard beside a word it still underlines. */
+      assert(enter(fields[0], { isComposing: true, keyCode: 229 }) === fields[0], 'Entrée d’une saisie en cours');
+      assert(enter(fields[0], { isComposing: true, keyCode: 13 }) === fields[1], 'Entrée d’un clavier Android');
       assert(enter(fields[0]) === fields[1], 'arrivé sur ' + document.activeElement.className);
       assert(enter(fields[2]) === main.querySelector('.test-submit'), 'après la dernière question');
       return 'ok';

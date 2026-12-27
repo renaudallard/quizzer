@@ -3,7 +3,7 @@
    the test in. Nothing is written to the store before then, so answers can
    change freely; a question left blank counts as missed. */
 
-import { el, icon, mount } from '../dom.js';
+import { el, icon, isEnter, mount } from '../dom.js';
 import { t, tn, formatPercent } from '../i18n/index.js';
 import * as store from '../store.js';
 import { shuffle, pct, clamp } from '../util.js';
@@ -243,7 +243,7 @@ export function testView(id) {
     });
     input.addEventListener('input', () => { question.given = input.value; progress(); });
     input.addEventListener('keydown', (event) => {
-      if (event.key !== 'Enter') return;
+      if (!isEnter(event)) return;
       event.preventDefault();
       nextFocus(input);
     });

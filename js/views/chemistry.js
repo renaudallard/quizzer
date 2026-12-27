@@ -3,7 +3,7 @@
    $\ce{H2SO4}$, at the learner's choice. A \chemfig molecule always goes
    in as LaTeX, since only LaTeX draws it. */
 
-import { el, toast, mount } from '../dom.js';
+import { el, isEnter, toast, mount } from '../dom.js';
 import { t } from '../i18n/index.js';
 import { balanced, chemicalFormula } from '../text.js';
 import { richText } from '../math.js';
@@ -50,7 +50,7 @@ export function chemistryPanel(insert) {
     show();
   };
   field.addEventListener('keydown', (event) => {
-    if (event.key !== 'Enter') return;
+    if (!isEnter(event)) return;
     event.preventDefault();
     add();
   });

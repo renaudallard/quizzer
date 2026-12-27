@@ -3,7 +3,7 @@
    typed answer is graded, then lists what was expected. Labelled pictures
    have no review schedule, so a round only goes into the history. */
 
-import { el, icon, mount } from '../dom.js';
+import { el, icon, isEnter, mount } from '../dom.js';
 import { t } from '../i18n/index.js';
 import * as store from '../store.js';
 import { grade } from '../text.js';
@@ -50,7 +50,7 @@ export function labelsView(id) {
         type: 'text', class: 'diagram-answer', autocomplete: 'off', autocapitalize: 'off',
         autocorrect: 'off', spellcheck: 'false', 'aria-label': t('labels.zone', { n: i + 1 }),
         onkeydown: (event) => {
-          if (event.key !== 'Enter') return;
+          if (!isEnter(event)) return;
           event.preventDefault();
           if (i + 1 < fields.length) fields[i + 1].focus();
           else check();
