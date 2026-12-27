@@ -16,6 +16,8 @@ const GRACE_MS = 24 * 60 * 60 * 1000;
 
 let opening = null;
 
+/* The database is opened once and kept, but a failure is not, nor a
+   connection the browser closed: the next picture tries again. */
 function open() {
   if (!opening) {
     opening = new Promise((resolve, reject) => {
@@ -25,9 +27,13 @@ function open() {
       }
       const request = indexedDB.open(DB_NAME, 1);
       request.onupgradeneeded = () => request.result.createObjectStore(STORE);
-      request.onsuccess = () => resolve(request.result);
+      request.onsuccess = () => {
+        request.result.onclose = () => { opening = null; };
+        resolve(request.result);
+      };
       request.onerror = () => reject(new Error('unavailable'));
     });
+    opening.catch(() => { opening = null; });
   }
   return opening;
 }
@@ -90,12 +96,19 @@ export async function addImage(file) {
 
 const urls = new Map();
 
-/* An object URL for the picture, or null once it is gone. */
+/* An object URL for the picture, or null when there is none. A missing one
+   is looked for again the next time, since another tab may bring it back
+   from a backup. */
 export function imageUrl(id) {
   if (!urls.has(id)) {
-    urls.set(id, transact('readonly', (store) => store.get(id))
+    const found = transact('readonly', (store) => store.get(id))
       .then((record) => (record ? URL.createObjectURL(record.blob) : null))
-      .catch(() => null));
+      .catch(() => null)
+      .then((url) => {
+        if (!url && urls.get(id) === found) urls.delete(id);
+        return url;
+      });
+    urls.set(id, found);
   }
   return urls.get(id);
 }

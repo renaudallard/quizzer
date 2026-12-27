@@ -445,7 +445,8 @@ dropped on the side, lands there too. Pictures are shrunk to 800 pixels on
 their longest side before they are kept, and one still over 2 MB is refused.
 They live in the browser's IndexedDB, apart from the cards, so they leave the
 room localStorage has for the rest. Saving a set waits for a picture still
-being shrunk, so its card is never kept without it.
+being shrunk, so its card is never kept without it. When the browser fails to
+open that store, the next picture tries again.
 
 A side may be a picture alone, such as a photo of a dog with `de hond` as the
 answer. Answers are always typed or picked as text, so a quiz, test, Apprendre
