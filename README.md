@@ -23,8 +23,15 @@ HTTP. Anything that serves static files will do:
 Then open <http://localhost:8080/>. Without `--bind`, the server would show
 the whole directory, `.git` included, to every machine on the network.
 
-To publish it, copy the directory to any web server. There is nothing to
-compile and nothing to configure.
+To publish it, copy the files of the site to any web server, but not the
+whole directory, which holds `.git`:
+
+    mkdir -p /var/www/quizzer
+    git archive HEAD LICENSE index.html css js data vendor | tar -xf - -C /var/www/quizzer
+
+There is nothing to compile and nothing to configure. A server that serves a
+clone as it is should refuse `.git`, in nginx with
+`location ~ /\.git { deny all; }`.
 
 ## What it does
 
