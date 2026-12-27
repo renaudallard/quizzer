@@ -29,6 +29,7 @@ import { matchView } from '../js/modes/match.js';
 import { labelsView } from '../js/modes/labels.js';
 import { mathReady } from '../js/math.js';
 import { cardText } from '../js/study.js';
+import { indexCards, buildQuestion } from '../js/question.js';
 import * as chemfig from '../js/chemfig.js';
 
 /* Both keys the app writes, its state and the copy of a payload it could not
@@ -1671,6 +1672,43 @@ async function run() {
       return 'ok';
     } finally {
       store.deleteSet(labelled.id);
+    }
+  });
+
+  /* The same words over two pictures are two questions, but a picture on
+     one card only leaves both answers right. */
+  check('des images différentes font des questions différentes', () => {
+    const ask = 'Quel est cet animal ?';
+    const animals = store.createSet({ title: 'Animaux', cards: [
+      { id: 'chien', term: ask, termImage: 'image-1', def: 'chien' },
+      { id: 'chat', term: ask, termImage: 'image-2', def: 'chat' },
+      { id: 'canard', term: ask, termImage: 'image-3', def: 'canard' },
+      { id: 'hola', term: 'bonjour', termImage: 'image-4', def: 'hola' },
+      { id: 'dias', term: 'bonjour', def: 'buenos días' },
+    ] });
+    try {
+      const index = indexCards(animals.cards);
+      const asked = (at, kind) => buildQuestion(animals, index, animals.cards[at], kind, true);
+      assert(asked(0, 'written').accepted.join() === 'chien', 'réponses acceptées: ' + asked(0, 'written').accepted.join());
+      assert(asked(0, 'choice').options.length === 4, 'choix: ' + asked(0, 'choice').options.join());
+      assert(asked(3, 'written').accepted.join() === 'hola,buenos días' && asked(4, 'written').accepted.join() === 'buenos días,hola', 'image d’un seul côté');
+      const back = buildQuestion(animals, index, animals.cards[0], 'written', false);
+      assert(back.accepted.join() === ask, 'sens inverse: ' + back.accepted.join());
+      /* Typed for each of the three animals in turn, "chat" is right once. */
+      store.updateSet(animals.id, { cards: animals.cards.slice(0, 3) });
+      main.replaceChildren(writeView(animals.id));
+      let right = 0;
+      for (let i = 0; i < 3; i++) {
+        main.querySelector('.answer-form input').value = 'chat';
+        main.querySelector('.answer-form').dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+        if (main.querySelector('.banner-good')) right++;
+        main.querySelector('.study-nav .btn-primary').click();
+      }
+      assert(right === 1, 'chat juste ' + right + ' fois');
+      return 'ok';
+    } finally {
+      store.deleteSet(animals.id);
+      teardown();
     }
   });
 

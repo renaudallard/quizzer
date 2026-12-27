@@ -870,9 +870,12 @@ When several cards share a prompt, such as `hola` and `buenos días` which both
 mean `bonjour`, each of their answers is right: the quiz, the test and
 Apprendre never offer one as a wrong option, and a typed or matched answer may
 be any of them. Prompts are shared when they differ only by case or
-punctuation; accents count, so `ou` and `où` stay two different prompts. In
-Associer, tiles that read exactly the same are interchangeable, and whichever
-of them is used, the rest of the board can still be paired.
+punctuation; accents count, so `ou` and `où` stay two different prompts.
+Different pictures under the same words make different prompts too, so "Quel
+est cet animal ?" can be asked of a dog, then of a cat, while a picture on one
+card only does not set it apart. In Associer, tiles that read exactly the same
+are interchangeable, and whichever of them is used, the rest of the board can
+still be paired.
 
 A wrong answer can still be claimed with the "Je l'avais" button. Nothing is
 written to the store until you move to the next card, so the override never

@@ -10,7 +10,7 @@ import { shuffle, sample } from './util.js';
 import { gradeAny, textKey } from './text.js';
 import { richText } from './math.js';
 import {
-  answerField, answerFeedback, typedAnswer, bindKeys, speakButton, cardText, cardSide, sideKey,
+  answerField, answerFeedback, typedAnswer, bindKeys, speakButton, cardText, cardSide, sideKey, sameSide,
   interpolateNode,
 } from './study.js';
 
@@ -73,11 +73,13 @@ export function indexCards(cards) {
 
 /* A prompt can belong to several cards, such as two words that both mean
    "bonjour": the answer of each of them is right, so none of them may be
-   offered as a wrong option, and a typed answer may be any of them. */
+   offered as a wrong option, and a typed answer may be any of them. An
+   answer is told from another by its words alone, all that an option
+   shows. */
 function sidesOf(entry, forward) {
   return forward
-    ? { prompt: entry.term, key: entry.def, text: entry.card.def }
-    : { prompt: entry.def, key: entry.term, text: entry.card.term };
+    ? { prompt: entry.term, key: entry.def.key, text: entry.card.def }
+    : { prompt: entry.def, key: entry.term.key, text: entry.card.term };
 }
 
 /* One card asked as kind, "choice", "truefalse", "matching" or "written".
@@ -107,7 +109,7 @@ export function buildQuestion(set, index, card, kind, forward) {
   for (const entry of index) {
     if (entry.card.id === card.id) continue;
     const sides = sidesOf(entry, forward);
-    if (sides.prompt === own.prompt) {
+    if (sameSide(sides.prompt, own.prompt)) {
       if (sides.text) question.accepted.push(sides.text);
       taken.add(sides.key);
     }

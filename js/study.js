@@ -15,10 +15,17 @@ export function cardText(text, lang) {
   return el('span', lang ? { lang } : {}, richText(text));
 }
 
-/* What tells one side of a card from another: its text, or its picture when
-   it has no text. */
+/* One side of a card as a question is told from another: by its words, in
+   key, and by its picture. */
 export function sideKey(text, image) {
-  return text ? textKey(text) : 'image ' + image;
+  return { key: text ? textKey(text) : '', image };
+}
+
+/* Whether two sides ask the same thing. Different pictures under the same
+   words, as animals under "Quel est cet animal ?", ask different things,
+   while a picture on one of them only does not set it apart. */
+export function sameSide(a, b) {
+  return a.key === b.key && (a.image === b.image || Boolean(a.key && !(a.image && b.image)));
 }
 
 /* Answers are typed or picked as text, so a card needs text on one side to

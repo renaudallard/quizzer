@@ -10,7 +10,7 @@ import { gradeAny, maskAnswer } from '../text.js';
 import { richText } from '../math.js';
 import {
   studyShell, answerField, answerFeedback, typedAnswer, summaryPanel,
-  saveSession, bindKeys, speakButton, cardSide, sideKey, askable, nothingToAsk,
+  saveSession, bindKeys, speakButton, cardSide, sideKey, sameSide, askable, nothingToAsk,
 } from '../study.js';
 import { notFoundPanel } from '../views/shared.js';
 
@@ -60,7 +60,7 @@ export function writeView(id) {
     const accepted = [side.answer, ...set.cards
       .filter((other) => other.id !== card.id && askable(other))
       .map(asked)
-      .filter((other) => sideKey(other.text, other.image) === prompt)
+      .filter((other) => sameSide(sideKey(other.text, other.image), prompt))
       .map((other) => other.answer)];
     const verdict = gradeAny(value, accepted, { ...store.getSettings(), lang: side.answerLang });
     run.pending = { verdict, typed: value, correct: verdict.verdict !== 'wrong' };
