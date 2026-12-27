@@ -676,7 +676,7 @@ a.stat-tile:hover { border-color: var(--accent); transform: translateY(-2px); co
 .test-foot .quiz-timer { margin: 0; }
 .option[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
 .btn-ghost[aria-pressed="true"] { color: var(--accent); background: var(--accent-soft); }
-.chip[data-state="correct"] { color: var(--good-ink); background: color-mix(in srgb, var(--good) 14%, var(--surface)); }
+.chip[data-state="correct"] { color: var(--good-ink); background: color-mix(in srgb, var(--good) 10%, var(--surface)); }
 .chip[data-state="wrong"] { color: var(--critical-ink); background: color-mix(in srgb, var(--critical) 12%, var(--surface)); }
 .chip[data-state] svg { width: 14px; height: 14px; }
 
