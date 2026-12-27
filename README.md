@@ -449,6 +449,10 @@ room localStorage has for the rest. Saving a set waits for a picture still
 being shrunk, so its card is never kept without it. When the browser fails to
 open that store, the next picture tries again.
 
+An SVG can hold a script, which runs when the picture is opened on its own.
+It is handed to the page as a data URL, so such a script belongs to no site
+and cannot read the sets.
+
 A side may be a picture alone, such as a photo of a dog with `de hond` as the
 answer. Answers are always typed or picked as text, so a quiz, test, Apprendre
 or Écrire question asks toward the side that has text, whatever direction was
@@ -973,7 +977,8 @@ is dragged out, survive an older backup and let their sets go when
 deleted. Folders must go one into the other by the list and by a drag,
 refuse to go into themselves, into a folder they hold or deeper than six
 levels, hand what they hold to the folder above when deleted, and come
-out of a backup that nests them in a circle as a tree. It restores a full backup into an emptied store and compares every
+out of a backup that nests them in a circle as a tree. It keeps a picture and
+an SVG, and checks the kind of address each is shown from. It restores a full backup into an emptied store and compares every
 part, imports it a second time to show that nothing doubles, and feeds in a
 damaged backup that must change nothing. It also plays a full quiz, a timed
 one, a learn round, a full write round, a match round, a Légendes round over a

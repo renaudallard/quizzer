@@ -96,13 +96,22 @@ export async function addImage(file) {
 
 const urls = new Map();
 
-/* An object URL for the picture, or null when there is none. A missing one
+/* Formats a browser only ever draws. An SVG opened on its own runs the
+   scripts it holds, and from an object URL they could read all that this
+   site keeps. A data URL belongs to no site, so any other format gets one. */
+const DRAWN_ONLY = /^image\/(png|jpeg|gif|webp|avif|bmp)$/;
+
+function addressOf(blob) {
+  return DRAWN_ONLY.test(blob.type) ? URL.createObjectURL(blob) : dataUrl(blob);
+}
+
+/* An address for the picture, or null when there is none. A missing one
    is looked for again the next time, since another tab may bring it back
    from a backup. */
 export function imageUrl(id) {
   if (!urls.has(id)) {
     const found = transact('readonly', (store) => store.get(id))
-      .then((record) => (record ? URL.createObjectURL(record.blob) : null))
+      .then((record) => (record ? addressOf(record.blob) : null))
       .catch(() => null)
       .then((url) => {
         if (!url && urls.get(id) === found) urls.delete(id);

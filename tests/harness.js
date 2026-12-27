@@ -1324,16 +1324,19 @@ async function run() {
     return 'UTF-8, UTF-16 et Windows-1252';
   });
 
-  /* A one pixel PNG kept and read back. It stays in the store, where the
-     learner's own pictures are, until the start-up clean-up a day later. */
+  /* A one pixel PNG and an SVG kept and read back. They stay in the store,
+     where the learner's own pictures are, until the start-up clean-up a day
+     later. */
   let picture;
   let pictureUrl = null;
+  let vectorUrl = null;
   let pictureBackup = {};
   try {
     const bytes = Uint8Array.from(atob('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=='), (char) => char.charCodeAt(0));
     picture = await images.addImage(new File([bytes], 'test.png', { type: 'image/png' }));
     pictureUrl = await images.imageUrl(picture);
     pictureBackup = await images.exportImages([picture]);
+    vectorUrl = await images.imageUrl(await images.addImage(new File(['<svg xmlns="http://www.w3.org/2000/svg"/>'], 'test.svg', { type: 'image/svg+xml' })));
   } catch (error) {
     picture = error;
   }
@@ -1366,6 +1369,7 @@ async function run() {
     if (picture instanceof Error && picture.message === 'unavailable') return 'IndexedDB indisponible: pas d’images ici';
     assert(typeof picture === 'string', 'image refusée: ' + (picture && picture.message));
     assert(pictureUrl && pictureUrl.startsWith('blob:'), 'adresse: ' + pictureUrl);
+    assert(vectorUrl && vectorUrl.startsWith('data:image/svg+xml;'), 'un SVG ouvert seul agirait au nom du site: ' + vectorUrl);
     assert(/^data:image\/png;base64,/.test(pictureBackup[picture] || ''), 'absente de la sauvegarde');
     assert(withPicture && withPicture.cards[0].termImage, 'jeu enregistré sans son image');
     return 'ok';
