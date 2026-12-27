@@ -6,6 +6,31 @@ import { atomLabels, chemfigCode, molecularFormula, moleculeCounts, sameElements
 /* Punctuation that carries no meaning in an answer, French quotes, dashes and
    hyphens included. Symbols such as # / % & keep their meaning. */
 const PUNCT = /[.,;:!?"'‘’‚‛ʼ“”„‟«»‹›()[\]{}⟦⟧¿¡…·‐‑‒–—―-]/g;
+/* The letters of Chinese, Japanese and Korean, each of which may be a word. */
+const CJK = '[\\p{Script=Han}\\p{Script=Hiragana}\\p{Script=Katakana}\\p{Script=Hangul}ーｰ]';
+const CJK_EXCLAMATION = new RegExp('(?<=' + CJK + ')！', 'gu');
+const CJK_BRACKET = new RegExp('(?<=' + CJK + ')（|（(?=' + CJK + ')', 'gu');
+/* The signs of other scripts are read as the ones they stand for, so that
+   你好 is right for 你好！ and a sign parts answers or items as its Latin
+   form does. An enumeration comma parts digits too, as in 2、3, and after
+   a letter of theirs a full-width exclamation mark is no factorial. The
+   other full-width forms an input method types, digits and letters
+   included, have theirs in Unicode, as do the half-width katakana. A
+   full-width bracket is glued to the word before it where a Latin one
+   follows a space, as in 犬（いぬ）. A text of signs alone is left as it
+   is, since the sign is then what is asked. */
+const SIGNS = {
+  '。': '.', '｡': '.', '।': '.', '॥': '.', '、': ', ', '､': ', ', '،': ', ', '؛': ';', '؟': '?',
+  '・': ' ', '･': ' ', '־': '-', '׳': "'", '״': '"', '「': '"', '」': '"', '｢': '"', '｣': '"',
+  '『': '"', '』': '"', '《': '"', '》': '"', '〈': '"', '〉': '"', '【': '"', '】': '"', '〔': '"', '〕': '"',
+};
+const SIGN_LIST = new RegExp('[' + Object.keys(SIGNS).join('') + ']', 'g');
+function latinSigns(text) {
+  const value = String(text);
+  if (!/[\p{L}\p{N}]/u.test(value)) return value;
+  return value.replace(CJK_BRACKET, ' (').replace(CJK_EXCLAMATION, '.').replace(SIGN_LIST, (sign) => SIGNS[sign])
+    .replace(/[\uFF01-\uFF9F]+/g, (run) => run.normalize('NFKC'));
+}
 /* The slash of ≠, ∉ or ≮ is no accent: it turns the sign into its
    opposite. */
 const DIACRITICS = /[\u0300-\u0337\u0339-\u036f]/g;
@@ -188,7 +213,8 @@ export function isMath(text) {
   const chars = [...bare];
   if (chars.some((char) => LETTER_EXPONENTS.includes(char))
     && !/\p{L}{2}/u.test(chars.filter((char) => !LETTER_EXPONENTS.includes(char)).join(''))) return true;
-  return FORMULA.test(bracketComma(bare)) && /\p{L}/u.test(bare) && !/\p{L}{2}/u.test(bare)
+  return FORMULA.test(bracketComma(bare)) && /\p{L}/u.test(bare)
+    && !/\p{L}{2}/u.test(bare)
     && OPERATOR.test(bare.replace(SET_APART, ' '));
 }
 
@@ -1464,8 +1490,9 @@ export function textKey(text) {
   /* Isomers share their formula, so a molecule is told apart by how it
      is drawn: by its code, the text around it read as any text, its bold
      and italic aside. A sign of no meaning holds each molecule's place. */
+  const read = latinSigns(text);
   const codes = [];
-  const held = segments(text).map((part) => {
+  const held = segments(read).map((part) => {
     if (part.tex === undefined || !chemfigCode(part.tex)) return part.raw.replace(/\uE001/g, '');
     codes.push('$' + part.tex.replace(/\s+/g, '') + '$');
     return ' \uE001 ';
@@ -1474,7 +1501,7 @@ export function textKey(text) {
     let next = 0;
     return 'chemfig ' + normalize(plain(held), false).replace(/\uE001/g, () => codes[next++]);
   }
-  const value = plain(text);
+  const value = plain(read);
   if (isMath(value)) return formula(value);
   return normalize(value, false) || value.trim();
 }
@@ -1547,10 +1574,11 @@ function listItems(text) {
    optional precision in brackets: "voiture / auto (familier)". The whole
    definition is always accepted as well. A formula is taken whole, since
    its slashes divide and its brackets count. */
-/* Words, one of three letters at least. Two tests, as one pattern would
-   try each place of that word in a long run of letters. */
+/* Words, one of three letters at least, or of a single Chinese, Japanese or
+   Korean one. Two tests, as one pattern would try each place of that word
+   in a long run of letters. */
 const WORDS = /^[\p{L}\s'’,-]*$/u;
-const WORD = /\p{L}{3}/u;
+const WORD = new RegExp('\\p{L}{3}|' + CJK, 'u');
 const FUNCTION_ALONE = new RegExp('^(?:' + FUNCTIONS + ')$', 'i');
 /* An operator name before its bracket is no word either, so det (A+B)
    holds no precision, while 50 km/h (max) does. */
@@ -1939,18 +1967,30 @@ function compareList(typed, expected, options) {
 
 /* Returns { verdict, accent } where accent flags an answer that only differs by
    its diacritics, so the interface can point that out without failing anyone.
-   options.lang is the language of the answer, for its articles. */
+   options.lang is the language of the answer, for its articles. An answer
+   is graded as written, then with the signs of other scripts read as Latin
+   ones, and the better verdict holds. A sign typed alone is compared as
+   written only. */
 export function grade(input, expected, options = {}) {
+  const typed = latinSigns(input);
+  const card = latinSigns(expected);
+  const asIs = gradeWritten(String(input), String(expected), options);
+  if (rank(asIs) === 4 || (typed === String(input) && (card === String(expected) || !/[\p{L}\p{N}]/u.test(typed)))) return asIs;
+  const latin = gradeWritten(typed, card, options);
+  return rank(latin) > rank(asIs) ? latin : asIs;
+}
+
+function gradeWritten(typed, card, options) {
   /* A backslash typed may start LaTeX, as in \frac{1}{2}, or be one, as in
      A\B: both readings are tried. */
-  const read = plainTyped(input).trim();
-  const written = plain(String(input)).trim();
+  const read = plainTyped(typed).trim();
+  const written = plain(typed).trim();
   if (written !== read && written) {
-    const asLatex = gradeRead(read, expected, options);
-    const asWritten = gradeRead(written, expected, options);
+    const asLatex = gradeRead(read, card, options);
+    const asWritten = gradeRead(written, card, options);
     return rank(asWritten) > rank(asLatex) ? asWritten : asLatex;
   }
-  return gradeRead(read, expected, options);
+  return gradeRead(read, card, options);
 }
 
 function gradeRead(typed, expected, options) {

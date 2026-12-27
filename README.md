@@ -493,6 +493,13 @@ match oe, ae and ss, so `coeur` is right for `cœur`. Symbols that carry
 meaning, such as `#`, `/` or `%`, are kept, and an answer made only of
 punctuation, such as `?`, is compared exactly as typed.
 
+The signs of other scripts read as the ones they stand for: `你好` is right for
+`你好！`, `كيف حالك` for `كيف حالك؟`, and `１２`, typed full width, for `12`. A
+`、` or `،` parts the items of a list as a comma does, a `；` or `؛` parts two
+answers as a semicolon does, and full-width brackets hold a precision that may
+be left out, so `犬` is right for `犬（いぬ）`. An answer made only of such signs
+is compared exactly as typed too.
+
 Numbers keep their meaning. A point, comma or colon between digits still
 separates them, so `314` is wrong for `3,14` while `3.14` and `3 14` are
 right; a space before a group of three digits only groups them, so `1000`

@@ -388,6 +388,18 @@ async function run() {
       && text.grade('A*', 'A*').verdict === 'correct', 'étoile pour un point de produit dans un texte');
     assert(text.grade('3*14', '3,14').verdict === 'wrong' && text.grade('12*30', '12:30').verdict === 'wrong'
       && text.grade('2.3', '2·3').verdict === 'wrong', 'produit entre deux chiffres');
+    for (const [typed, card] of [['你好', '你好！'], ['你好吗?', '你好吗？'], ['你好世界', '你好，世界'], ['はい', 'はい。'],
+      ['犬', '犬（いぬ）'], ['ﾃﾚﾋﾞ', 'テレビ'], ['ジョンスミス', 'ジョン・スミス'], ['كيف حالك', 'كيف حالك؟'], ['नमस्ते', 'नमस्ते।'],
+      ['１２', '12'], ['２ｘ＋１', '2x+1'], ['車', '車；自動車'], ['好', '好！'], ['人々', '人々（ひとびと）'],
+      ['1', '１（いち）'], ['H2O', 'H₂O（水）'], ['。', '。 (maru)'], ['A（2，3）', 'A(2,3)'], ['f(x)', 'f（x）'], ['3、2、5', '2、3、5'], ['。', '。']]) {
+      assert(text.grade(typed, card).verdict === 'correct', 'signes d’une autre écriture: ' + typed + ' pour ' + card);
+    }
+    assert(text.grade('猫', '犬。').verdict === 'wrong' && text.grade('１３', '12').verdict === 'wrong'
+      && text.grade('おはよう', 'おはよう、おはようございます').verdict === 'almost', 'signes d’une autre écriture');
+    assert(['，', '.'].every((sign) => text.grade(sign, '、').verdict === 'wrong') && text.grade('『』', '「」').verdict === 'wrong'
+      && text.textKey('、') !== text.textKey('，'), 'signes demandés pour eux-mêmes');
+    assert(text.grade('5', '5！').verdict === 'wrong' && text.grade('5!', '5！').verdict === 'correct', 'factorielle pleine chasse');
+    assert(text.grade('.', '。 (maru)').verdict === 'wrong' && text.grade('2x-1円', '2(x-1)円').verdict === 'wrong', 'signe ou formule à côté d’une autre écriture');
     {
       /* A long typed answer held against a long list is read once. */
       const list = ',\\frac{'.repeat(1500);
