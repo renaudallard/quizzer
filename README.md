@@ -1135,6 +1135,7 @@ the storage figure in the settings counts it.
 | `1` `2` | review | à revoir, je savais |
 | `1` to `4` | quiz, learn | pick an answer |
 | `Enter` | quiz, learn, write | check what was typed, then continue |
+| `Enter` | test | go from a typed answer to the next question |
 | `S` | cards | mark as hard |
 | `A` | cards | read aloud the side in view |
 

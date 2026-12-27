@@ -193,12 +193,13 @@ export function testView(id) {
     shell.setProgress(run.questions.filter(answered).length, run.questions.length);
   }
 
-  /* Enter in a written answer goes on to the next question. */
+  /* Enter in a written answer goes on to the next question, past the
+     button that reads its prompt aloud. */
   function nextFocus(from) {
     const blocks = [...stage.querySelectorAll('.test-question')];
     const after = blocks[blocks.indexOf(from.closest('.test-question')) + 1];
     const target = after
-      ? after.querySelector('input, button')
+      ? after.querySelector('input, .option, .match-slot')
       : stage.querySelector('.test-submit');
     if (target) target.focus();
   }

@@ -1990,6 +1990,27 @@ async function run() {
     return kinds.length + ' blocs, 12/12';
   });
 
+  check('Entrée passe au champ de la question suivante du test', () => {
+    main.replaceChildren(testView(set.id));
+    main.querySelector('.panel input[type="number"]').value = '3';
+    for (const box of main.querySelectorAll('.panel input[type="checkbox"]')) box.checked = box.dataset.id === 'written';
+    main.querySelector('.panel .btn-primary').click();
+    try {
+      const fields = [...main.querySelectorAll('.test-question .answer-form input')];
+      assert(fields.length === 3, fields.length + ' champs');
+      const enter = (field) => {
+        field.focus();
+        field.dispatchEvent(Object.assign(new Event('keydown', { bubbles: true, cancelable: true }), { key: 'Enter' }));
+        return document.activeElement;
+      };
+      assert(enter(fields[0]) === fields[1], 'arrivé sur ' + document.activeElement.className);
+      assert(enter(fields[2]) === main.querySelector('.test-submit'), 'après la dernière question');
+      return 'ok';
+    } finally {
+      teardown();
+    }
+  });
+
   /* A question left blank counts as missed once the learner confirms. */
   check('un test rendu vide compte tout comme raté', () => {
     main.replaceChildren(testView(set.id));
