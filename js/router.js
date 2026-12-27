@@ -6,7 +6,7 @@ import { resetTooltip } from './chart.js';
 
 const routes = [];
 const afterRender = new Set();
-let cleanups = [];
+let cleanups = new Set();
 let outlet = null;
 let fallback = () => null;
 
@@ -35,9 +35,10 @@ export function navigate(path, { replace = false } = {}) {
 }
 
 /* Registered by a view that attaches something outside its own subtree, such
-   as a document key handler, so leaving the route takes it back down. */
+   as a document key handler, so leaving the route takes it back down. A
+   function handed in twice runs once. */
 export function onCleanup(fn) {
-  cleanups.push(fn);
+  cleanups.add(fn);
 }
 
 /* A view holding work that rebuilding it would throw away, such as a draft
@@ -63,7 +64,7 @@ export function onAfterRender(fn) {
    test page calls it too, since it builds views without routing to them. */
 export function teardown() {
   for (const fn of cleanups) fn();
-  cleanups = [];
+  cleanups = new Set();
   resetTooltip();
 }
 

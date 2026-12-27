@@ -1188,7 +1188,8 @@ with the arrow keys, and the page stays where it was scrolled.
   what export and share links are for.
 - Leaving the editor through the top bar without saving loses the draft. The
   save button is always visible in the sticky bar, and closing the tab warns.
-- Read aloud depends on the voices the browser and system provide.
+- Read aloud depends on the voices the browser and system provide. It stops
+  when you leave the page.
 - Molecules are drawn from a part of chemfig only (see
   [Chemistry](#chemistry)). The width of an atom is guessed from its letters
   before it is drawn, so a bond may stop a little short of or into an

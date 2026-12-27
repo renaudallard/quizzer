@@ -104,9 +104,14 @@ export function speakButton(text, lang) {
   }, icon('sound'));
 }
 
+const hush = () => speechSynthesis.cancel();
+
+/* Reads text aloud, in place of what was being read. Leaving the page stops
+   the voice. */
 export function speak(text, lang) {
   if (typeof speechSynthesis === 'undefined' || !getSettings().speech) return;
-  speechSynthesis.cancel();
+  hush();
+  onCleanup(hush);
   const utterance = new SpeechSynthesisUtterance(plain(text));
   utterance.lang = lang || getLocale();
   speechSynthesis.speak(utterance);

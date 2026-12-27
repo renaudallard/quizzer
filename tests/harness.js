@@ -2159,6 +2159,31 @@ async function run() {
     return steps + ' étapes';
   });
 
+  check('quitter la page coupe la lecture à voix haute', () => {
+    const calls = [];
+    const own = ['speechSynthesis', 'SpeechSynthesisUtterance'].map((name) => [name, Object.getOwnPropertyDescriptor(globalThis, name)]);
+    const stub = (name, value) => Object.defineProperty(globalThis, name, { configurable: true, value });
+    stub('speechSynthesis', { speak: (said) => calls.push(said.text), cancel: () => calls.push('stop') });
+    stub('SpeechSynthesisUtterance', function utterance(said) { this.text = said; });
+    try {
+      main.replaceChildren(flashcardsView(set.id));
+      const button = main.querySelector('.flashcard-tools .icon-btn');
+      button.click();
+      button.click();
+      const read = calls.filter((call) => call !== 'stop').length;
+      assert(read === 2 && calls.at(-1) !== 'stop', 'lecture: ' + calls.join());
+      teardown();
+      assert(calls.length === 5 && calls.at(-1) === 'stop', 'départ: ' + calls.join());
+      return 'ok';
+    } finally {
+      for (const [name, descriptor] of own) {
+        if (descriptor) Object.defineProperty(globalThis, name, descriptor);
+        else delete globalThis[name];
+      }
+      teardown();
+    }
+  });
+
   check('les flashcards se parcourent en entier', () => {
     main.replaceChildren(flashcardsView(set.id));
     let steps = 0;
