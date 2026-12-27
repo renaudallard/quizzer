@@ -523,7 +523,9 @@ function pruneActivity() {
   for (const key of keys) if (!keep.has(key)) delete state.activity[key];
 }
 
+/* A set deleted in another tab during the round keeps no session. */
 export function recordSession(setId, entry) {
+  if (!getSet(setId)) return;
   state.sessions.push({ id: uid(), setId, at: Date.now(), ...entry });
   if (state.sessions.length > MAX_SESSIONS) state.sessions = state.sessions.slice(-MAX_SESSIONS);
   save();

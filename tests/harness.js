@@ -2496,6 +2496,18 @@ async function run() {
     return 'ok';
   });
 
+  check('un jeu supprimé pendant une partie ne garde pas de séance', () => {
+    const doomed = store.createSet({ title: 'Éphémère', cards: [{ term: 'a', def: 'b' }] });
+    const count = () => JSON.parse(store.exportAll()).sessions.length;
+    const before = count();
+    store.recordSession(doomed.id, { mode: 'quiz', total: 1, correct: 1, ms: 5 });
+    assert(count() === before + 1, 'séance non gardée');
+    store.deleteSet(doomed.id);
+    store.recordSession(doomed.id, { mode: 'quiz', total: 1, correct: 1, ms: 5 });
+    assert(count() === before, 'séance orpheline gardée');
+    return 'ok';
+  });
+
   /* Sets and cards are found by their id, so a file must not bring two of
      the same. */
   check('une sauvegarde aux identifiants répétés', () => {
