@@ -539,6 +539,12 @@ async function run() {
     assert(text.maskAnswer('école primaire') === 'é···· p·······', 'indice: ' + text.maskAnswer('école primaire'));
     assert(text.maskAnswer('e\u0301cole') === 'é····', 'accent décomposé: ' + text.maskAnswer('e\u0301cole'));
     assert(text.maskAnswer('𝒳𝒴 a') === '𝒳· a', 'lettres hors du plan de base: ' + text.maskAnswer('𝒳𝒴 a'));
+    /* A hint never gives the whole answer. */
+    for (const [answer, hint] of [['1789', '1•••'], ['1 000', '1 •••'], ['3 h 15', '3 • ••'], ['0,25', '0,••'], ['x²', 'x•'], ['10⁻³', '1•⁻•'],
+      ['−5', '−•'], ['7', '•'], ['H', '•'], ['à', '•'], ['≠', '•'], ['', ''],
+      ['1789 (la Bastille)', '1••• (l· B·······)'], ['7 / sept', '• / s···'], ['x² (carré)', 'x• (c····)'], ['犬（いぬ）', '•（い·）'], ['K⁺（カリウム）', '•⁺ (カ···)'], ['（約）10³（千）', '(約)••• (•)'], ['7 ؛ سبعة', '• ؛ س···'], ['3 (trois) h', '• (t····) •'], ["l'", "•'"], ['α (Α)', '• (•)'], ['dérivée de ln(x)', 'd······ d· l·(x)'], ['aller (à pied).', 'a···· (à p···).']]) {
+      assert(text.maskAnswer(answer) === hint, 'indice de ' + answer + ': ' + text.maskAnswer(answer));
+    }
     /* Nor a long text of unclosed bold to read it slowly. */
     const opened = performance.now();
     text.runs('(**a'.repeat(25000));

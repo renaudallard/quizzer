@@ -60,7 +60,10 @@ rather than chase one made with fewer pairs.
 word, `é···· p·······` for `école primaire`. A formula has no words: only
 its first letter shows, with its digits and signs, and a bullet for each
 other letter, `C₂•₅••₂` for `C₂H₅NO₂`, unless it holds a word such as `sin`
-or `mol`.
+or `mol`. What would show whole that way, such as a number, shows its first
+digit or letter only, `1•••` for `1789`, and a single sign shows a bullet.
+This goes for each answer of a card that takes several, and for one with a
+precision in brackets, `1••• (B·······)` for `1789 (Bastille)`.
 
 The quiz can run against a time limit, from one to thirty minutes. The
 countdown sits above the question and turns red for the last fifth of the

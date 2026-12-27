@@ -2083,21 +2083,46 @@ export function gradeAny(input, answers, options = {}) {
    with its digits and signs, C₂•₅••₂, a bullet standing for each other
    letter, since a formula may hold a point of its own, as CuSO₄·5H₂O. A
    formula that holds a word, three small letters in a row as in sin or
-   mol, keeps the hint of words. */
+   mol, keeps the hint of words. What would show whole, as 1789, 3 h or x²,
+   shows its first letter or digit only, 1•••, and a single sign shows
+   none. This goes for each part of the answer, since one is right without
+   its precision, as 1789 (prise de la Bastille), or alone, as 7 / sept,
+   and a precision may be the answer again, as in α (Α). */
 export function maskAnswer(text) {
-  const value = plain(text).normalize('NFC');
-  if (isMath(value) && !/\p{Ll}{3}/u.test(value)) {
-    let shown = false;
-    return value.replace(/\p{L}\p{M}*/gu, (letter) => {
-      if (shown) return '•';
-      shown = true;
-      return letter;
-    });
-  }
+  const value = plain(text).normalize('NFC').trim();
+  if (!isMath(value)) return value.split(PART_ENDS).map((part, i) => (i % 2 ? part : maskPart(part))).join('');
+  /* Read with Latin brackets, as it is graded. */
+  const read = latinSigns(value).trim();
+  const rest = withoutPrecision(read) || read;
+  return maskPart(rest) + maskPart(read.slice(rest.length));
+}
+
+/* What stands between two parts of an answer: a semicolon, a comma, a slash
+   with a space beside it, or a bracket, with the signs after one that
+   closes. One glued to a word opens no part, as in ln(x). */
+const PART_ENDS = /([;；؛，、､،（]|,(?!\d)|\s[/／]|[/／]\s|(?<!\S)\(|[)）][^\p{L}\p{N}()（）]*)/u;
+
+function maskWords(value) {
   return value.replace(/\p{L}[\p{L}\p{M}'-]*/gu, (word) => {
     const [first, ...rest] = word;
-    return rest.length ? first + '·'.repeat(Math.min(rest.length, 12)) : word;
+    return /\p{L}/u.test(rest.join('')) || POINTED.test(word) ? first + '·'.repeat(Math.min(rest.length, 12)) : word;
   });
+}
+
+function maskPart(value) {
+  const hint = isMath(value) && !/\p{Ll}{3}/u.test(value)
+    ? bullets(value, /\p{L}\p{M}*/gu, 1)
+    : maskWords(value);
+  if (hint !== value) return hint;
+  const signs = /[\p{L}\p{N}]/u.test(value) ? /[\p{L}\p{N}]\p{M}*/gu : /\S/gu;
+  return bullets(value, signs, (value.match(signs) || []).length > 1 ? 1 : 0);
+}
+
+/* A bullet for each match of pattern after the first ones, kept in
+   number. */
+function bullets(value, pattern, kept) {
+  let left = kept;
+  return value.replace(pattern, (found) => (left-- > 0 ? found : '•'));
 }
 
 /* Cut between characters, never inside one that takes two code units, such
